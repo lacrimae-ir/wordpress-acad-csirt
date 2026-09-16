@@ -1,0 +1,1551 @@
+﻿/* ==========================================================================
+   ACAD CSIRT - History Page Styles (Modern Dynamic Island & Perfecto Typography)
+   Cybersecurity Incident Response Ecosystem - Indonesia
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Typography & Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --csirt-terracotta: #B85035;
+  --csirt-terracotta-bright: #E06341;
+  --csirt-terracotta-hover: #9A3E26;
+  --csirt-terracotta-glow: rgba(184, 80, 53, 0.45);
+  --csirt-terracotta-subtle: rgba(184, 80, 53, 0.15);
+  
+  --csirt-cyan: #38BDF8;
+  --csirt-cyan-glow: rgba(56, 189, 248, 0.35);
+  
+  --csirt-dark-deep: #06090F;
+  --csirt-dark-bg: #0A0E17;
+  --csirt-card-bg: #111726;
+  --csirt-card-border: rgba(255, 255, 255, 0.09);
+  
+  --csirt-text-light: #F8FAFC;
+  --csirt-text-muted: #94A3B8;
+  --csirt-text-body: #CBD5E1;
+
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+}
+
+html[data-theme="light"] {
+  --csirt-terracotta: #B85035;
+  --csirt-terracotta-bright: #C85332;
+  --csirt-terracotta-hover: #9A3E26;
+  --csirt-terracotta-glow: rgba(184, 80, 53, 0.25);
+  --csirt-terracotta-subtle: rgba(184, 80, 53, 0.08);
+
+  --csirt-cyan: #0284C7;
+  --csirt-cyan-glow: rgba(2, 132, 199, 0.2);
+
+  --csirt-dark-deep: #F6F8FC;
+  --csirt-dark-bg: #FFFFFF;
+  --csirt-card-bg: #FFFFFF;
+  --csirt-card-border: rgba(15, 23, 42, 0.1);
+
+  --csirt-text-light: #0F172A;
+  --csirt-text-muted: #64748B;
+  --csirt-text-body: #334155;
+}
+
+/* Hide Default Bulky Theme Header on History Page for Pristine Dynamic Island Look */
+body.page-template-template-history .tv-header,
+.page-template-template-history .tv-header,
+body.page-template-template-history .sticky-header,
+.page-template-template-history .sticky-header {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Smooth Scrolling & Universal Offset for Floating Island */
+html {
+  scroll-behavior: smooth;
+}
+
+.acad-history-hero,
+.acad-timeline-section,
+.acad-analysis-section,
+.acad-table-section,
+.acad-cta-section {
+  scroll-margin-top: 90px;
+}
+
+/* Base Wrapper */
+.acad-history-wrapper {
+  background-color: var(--csirt-dark-deep);
+  color: var(--csirt-text-body);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   1. Dynamic Island Navbar (Floating, Pill-Shaped, Glassmorphism, Interactive)
+   ========================================================================== */
+.acad-island-navbar {
+  position: fixed !important;
+  top: 18px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 999999 !important;
+  width: max-content !important;
+  max-width: calc(100vw - 32px) !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: auto !important;
+}
+
+.island-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  background: rgba(10, 16, 30, 0.88) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 9999px !important;
+  padding: 6px 8px 6px 18px !important;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8),
+              0 0 25px -5px rgba(184, 80, 53, 0.3) !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Scrolled / Compact Dynamic Island */
+.acad-island-navbar.island-compact .island-inner {
+  background: rgba(7, 12, 24, 0.95) !important;
+  border-color: rgba(184, 80, 53, 0.4) !important;
+  padding: 5px 6px 5px 14px !important;
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.9),
+              0 0 30px rgba(184, 80, 53, 0.38) !important;
+  gap: 12px !important;
+}
+
+/* Island Brand / Identity */
+.island-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+}
+
+.island-brand-img {
+  height: 34px !important;
+  width: auto !important;
+  max-width: 155px !important;
+  border-radius: 4px !important;
+  display: block !important;
+  object-fit: contain !important;
+  transition: transform 0.2s ease !important;
+}
+
+.island-brand:hover .island-brand-img {
+  transform: scale(1.04) !important;
+}
+
+.island-logo {
+  font-family: var(--font-heading) !important;
+  font-size: 1.18rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  display: flex !important;
+  align-items: center !important;
+  line-height: 1 !important;
+}
+
+.island-logo .logo-acad {
+  color: #FFFFFF !important;
+}
+
+.island-logo .logo-csirt {
+  color: var(--csirt-terracotta-bright) !important;
+  text-shadow: 0 0 12px rgba(224, 99, 65, 0.6) !important;
+}
+
+.island-status-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  padding: 2px 7px !important;
+  border-radius: 9999px !important;
+}
+
+.pulse-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #10B981 !important;
+  box-shadow: 0 0 8px #10B981 !important;
+  animation: pulseStatus 2s infinite ease-in-out !important;
+}
+
+@keyframes pulseStatus {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.35); }
+}
+
+.status-label {
+  font-family: var(--font-mono) !important;
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  color: #34D399 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1 !important;
+}
+
+/* Island Nav Menu */
+.island-nav-menu {
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+}
+
+.island-link {
+  font-family: var(--font-heading) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: #94A3B8 !important;
+  text-decoration: none !important;
+  padding: 6px 14px !important;
+  border-radius: 9999px !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  border: 1px solid transparent !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+
+.island-link i {
+  font-size: 0.8rem !important;
+  opacity: 0.75 !important;
+  transition: all 0.25s ease !important;
+}
+
+.island-link:hover {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ACTIVE STATE - STRICTLY USING ACAD-CSIRT TERRACOTTA THEME BRAND COLOR */
+.island-link.active {
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, rgba(184, 80, 53, 0.4) 0%, rgba(224, 99, 65, 0.25) 100%) !important;
+  border: 1px solid rgba(224, 99, 65, 0.7) !important;
+  box-shadow: 0 0 18px rgba(184, 80, 53, 0.5) !important;
+}
+
+.island-link.active i {
+  color: #FFA385 !important;
+  opacity: 1 !important;
+}
+
+/* Island Dropdown */
+.island-dropdown {
+  position: relative !important;
+}
+
+.island-dropdown-toggle {
+  font-family: var(--font-heading) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: #94A3B8 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  padding: 6px 12px !important;
+  border-radius: 9999px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  transition: all 0.25s ease !important;
+}
+
+.island-dropdown-toggle:hover,
+.island-dropdown.open .island-dropdown-toggle {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.island-dropdown-content {
+  position: absolute !important;
+  top: calc(100% + 14px) !important;
+  right: 0 !important;
+  min-width: 210px !important;
+  background: rgba(10, 16, 30, 0.96) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(184, 80, 53, 0.4) !important;
+  border-radius: 16px !important;
+  padding: 8px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8) !important;
+  display: none !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  z-index: 1000000 !important;
+}
+
+.island-dropdown.open .island-dropdown-content {
+  display: flex !important;
+  animation: islandDropdownFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes islandDropdownFade {
+  from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.island-dropdown-content a {
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  color: #CBD5E1 !important;
+  padding: 9px 14px !important;
+  border-radius: 10px !important;
+  text-decoration: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  transition: all 0.2s ease !important;
+}
+
+.island-dropdown-content a:hover {
+  background: rgba(184, 80, 53, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+.island-dropdown-content a i {
+  color: var(--csirt-terracotta-bright) !important;
+  font-size: 0.85rem !important;
+}
+
+/* Island CTA & Toggle */
+.island-cta-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.island-btn-cta {
+  font-family: var(--font-heading) !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, var(--csirt-terracotta) 0%, var(--csirt-terracotta-bright) 100%) !important;
+  padding: 7px 16px !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  box-shadow: 0 4px 15px rgba(184, 80, 53, 0.45) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  white-space: nowrap !important;
+}
+
+.island-btn-cta:hover {
+  transform: translateY(-1px) scale(1.02) !important;
+  box-shadow: 0 6px 22px rgba(224, 99, 65, 0.65) !important;
+  color: #FFFFFF !important;
+}
+
+/* Mobile Toggle */
+.island-mobile-toggle {
+  display: none !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #FFFFFF !important;
+  padding: 6px 10px !important;
+  border-radius: 9999px !important;
+  cursor: pointer !important;
+  font-size: 0.95rem !important;
+}
+
+/* Mobile Drawer */
+.island-mobile-drawer {
+  display: none !important;
+  background: rgba(10, 16, 30, 0.98) !important;
+  backdrop-filter: blur(25px) !important;
+  -webkit-backdrop-filter: blur(25px) !important;
+  border: 1px solid rgba(184, 80, 53, 0.4) !important;
+  border-radius: 20px !important;
+  margin-top: 10px !important;
+  padding: 14px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85) !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.island-mobile-drawer.open {
+  display: flex !important;
+  animation: islandDropdownFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.island-drawer-link {
+  font-family: var(--font-heading) !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  color: #CBD5E1 !important;
+  text-decoration: none !important;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+.island-drawer-link:hover,
+.island-drawer-link.active {
+  background: rgba(184, 80, 53, 0.25) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(184, 80, 53, 0.5) !important;
+}
+
+.island-drawer-link i {
+  color: var(--csirt-terracotta-bright) !important;
+  width: 18px !important;
+}
+
+.island-drawer-divider {
+  border: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  margin: 6px 0 !important;
+}
+
+@media (max-width: 1024px) {
+  .island-nav-menu,
+  .island-status-pill,
+  .island-btn-cta {
+    display: none !important;
+  }
+  .island-mobile-toggle {
+    display: inline-flex !important;
+  }
+  .island-inner {
+    padding: 6px 10px 6px 16px !important;
+  }
+}
+
+/* ==========================================================================
+   2. Background Ambient Lighting
+   ========================================================================== */
+.acad-ambient-glow {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  filter: blur(150px);
+  pointer-events: none;
+  opacity: 0.22;
+  z-index: 0;
+}
+.glow-1 {
+  top: 80px;
+  left: -120px;
+  background: radial-gradient(circle, var(--csirt-terracotta-bright), transparent 70%);
+}
+.glow-2 {
+  top: 1300px;
+  right: -150px;
+  background: radial-gradient(circle, #3B82F6, transparent 70%);
+}
+.glow-3 {
+  bottom: 500px;
+  left: 15%;
+  background: radial-gradient(circle, var(--csirt-terracotta), transparent 70%);
+}
+
+/* ==========================================================================
+   3. Section 1: Hero & Executive Summary (Perfecto Spacing & Typography)
+   ========================================================================== */
+.acad-history-hero {
+  position: relative;
+  z-index: 2;
+  padding: 140px 0 80px 0 !important;
+  background: linear-gradient(180deg, rgba(14, 21, 37, 0.6) 0%, rgba(6, 9, 15, 1) 100%);
+  text-align: center;
+}
+
+/* Badge Pill */
+.acad-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(184, 80, 53, 0.14);
+  border: 1px solid rgba(224, 99, 65, 0.45);
+  color: #FFA385;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 22px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 20px rgba(184, 80, 53, 0.25);
+}
+.acad-badge-pill i {
+  color: var(--csirt-terracotta-bright);
+}
+
+/* Hero Title - PERFECTO TYPOGRAPHY */
+.acad-hero-title {
+  font-family: var(--font-heading) !important;
+  font-size: clamp(2.6rem, 5.2vw, 4.3rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.035em !important;
+  color: #FFFFFF !important;
+  margin-bottom: 20px !important;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+.acad-hero-title span {
+  background: linear-gradient(135deg, #FFFFFF 20%, #FFA385 55%, var(--csirt-terracotta) 85%, var(--csirt-terracotta-bright) 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  display: inline-block !important;
+  filter: drop-shadow(0 4px 25px rgba(224, 99, 65, 0.45)) !important;
+}
+
+/* Hero Desc */
+.acad-hero-desc {
+  font-family: var(--font-body) !important;
+  font-size: 1.15rem !important;
+  line-height: 1.8 !important;
+  color: var(--csirt-text-muted) !important;
+  max-width: 820px !important;
+  margin: 0 auto 40px auto !important;
+  font-weight: 400 !important;
+}
+
+/* Executive Summary Box */
+.acad-exec-summary {
+  background: rgba(17, 23, 38, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 4px solid var(--csirt-terracotta-bright);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: left;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75),
+              0 0 30px -10px rgba(184, 80, 53, 0.2);
+}
+
+.acad-exec-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.acad-exec-header i {
+  font-size: 1.75rem;
+  color: var(--csirt-terracotta-bright);
+  filter: drop-shadow(0 0 10px rgba(224, 99, 65, 0.5));
+}
+.acad-exec-header h3 {
+  font-family: var(--font-heading) !important;
+  font-size: 1.55rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #FFFFFF !important;
+  margin: 0 !important;
+}
+
+.acad-exec-text {
+  font-family: var(--font-body) !important;
+  font-size: 1.05rem !important;
+  line-height: 1.85 !important;
+  color: #E2E8F0 !important;
+  margin-bottom: 18px !important;
+}
+.acad-exec-text:last-of-type {
+  margin-bottom: 30px !important;
+}
+.acad-exec-text strong {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+/* Citation Badges - Sleek Monospaced Cyber Badges */
+.acad-citation-badge {
+  font-family: var(--font-mono) !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  color: #FDA4AF !important;
+  background: rgba(184, 80, 53, 0.16) !important;
+  border: 1px solid rgba(224, 99, 65, 0.42) !important;
+  border-radius: 6px !important;
+  padding: 2px 7px !important;
+  letter-spacing: 0.02em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  vertical-align: middle !important;
+  transition: all 0.25s ease !important;
+  white-space: nowrap !important;
+}
+
+.acad-citation-badge:hover {
+  background: rgba(184, 80, 53, 0.35) !important;
+  border-color: var(--csirt-terracotta-bright) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 12px rgba(224, 99, 65, 0.55) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Key Milestone Stats */
+.acad-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 30px;
+}
+.acad-stat-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.acad-stat-card:hover {
+  background: rgba(184, 80, 53, 0.08);
+  border-color: rgba(224, 99, 65, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+.acad-stat-number {
+  font-family: var(--font-heading) !important;
+  font-size: 2.85rem !important;
+  font-weight: 800 !important;
+  color: #FFFFFF !important;
+  line-height: 1 !important;
+  letter-spacing: -0.03em !important;
+  margin-bottom: 8px !important;
+}
+.acad-stat-number .accent {
+  color: var(--csirt-terracotta-bright) !important;
+}
+.acad-stat-label {
+  font-family: var(--font-body) !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  color: var(--csirt-text-muted) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+}
+
+/* ==========================================================================
+   4. Section Headings (Global)
+   ========================================================================== -->
+   ========================================================================== */
+.acad-section-heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.acad-section-heading h2 {
+  font-family: var(--font-heading) !important;
+  font-size: clamp(2.1rem, 3.8vw, 3rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: #FFFFFF !important;
+  margin: 12px 0 16px 0 !important;
+}
+.acad-section-heading p {
+  font-family: var(--font-body) !important;
+  font-size: 1.08rem !important;
+  color: var(--csirt-text-muted) !important;
+  max-width: 700px !important;
+  margin: 0 auto !important;
+  line-height: 1.75 !important;
+}
+
+/* ==========================================================================
+   5. Section 2: Chronological Timeline
+   ========================================================================== */
+.acad-timeline-section {
+  position: relative;
+  z-index: 2;
+  padding: 100px 0;
+}
+.acad-timeline-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+/* Central Glowing Track */
+.acad-timeline-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(-50%);
+}
+
+.acad-timeline-fill {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 0%;
+  background: linear-gradient(180deg, var(--csirt-terracotta-bright) 0%, #FF8A65 100%);
+  box-shadow: 0 0 15px var(--csirt-terracotta-bright);
+  transform: translateX(-50%);
+  transition: height 0.1s linear;
+}
+
+/* Timeline Item */
+.acad-timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 0 40px 50px 40px;
+  box-sizing: border-box;
+}
+.acad-timeline-item.left {
+  left: 0;
+  text-align: right;
+}
+.acad-timeline-item.right {
+  left: 50%;
+  text-align: left;
+}
+
+/* Central Node */
+.acad-timeline-node {
+  position: absolute;
+  top: 15px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--csirt-dark-deep);
+  border: 3px solid var(--csirt-terracotta-bright);
+  box-shadow: 0 0 15px rgba(224, 99, 65, 0.7);
+  z-index: 3;
+}
+.acad-timeline-item.left .acad-timeline-node {
+  right: -9px;
+}
+.acad-timeline-item.right .acad-timeline-node {
+  left: -9px;
+}
+
+/* Content Card */
+.acad-timeline-content {
+  background: rgba(17, 23, 38, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--csirt-card-border);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+.acad-timeline-content:hover {
+  border-color: rgba(224, 99, 65, 0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75),
+              0 0 25px rgba(184, 80, 53, 0.3);
+}
+
+.acad-item-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.acad-timeline-item.left .acad-item-top {
+  justify-content: flex-end;
+}
+.acad-timeline-item.right .acad-item-top {
+  justify-content: flex-start;
+}
+
+.acad-date-tag {
+  font-family: var(--font-mono) !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  color: #FFA385 !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.acad-item-title {
+  font-family: var(--font-heading) !important;
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  letter-spacing: -0.015em !important;
+  margin: 0 0 10px 0 !important;
+  line-height: 1.35 !important;
+}
+
+.acad-item-desc {
+  font-family: var(--font-body) !important;
+  font-size: 0.96rem !important;
+  line-height: 1.75 !important;
+  color: #CBD5E1 !important;
+  margin-bottom: 16px !important;
+}
+
+.acad-item-meta {
+  font-family: var(--font-body) !important;
+  font-size: 0.84rem !important;
+  color: var(--csirt-text-muted) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding-top: 12px !important;
+}
+.acad-timeline-item.left .acad-item-meta {
+  justify-content: flex-end !important;
+}
+.acad-item-meta span {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   6. Section 3: Analysis of Key Developments (8 Modules)
+   ========================================================================== */
+.acad-analysis-section {
+  position: relative;
+  z-index: 2;
+  padding: 100px 0;
+  background: rgba(10, 14, 23, 0.6);
+}
+
+.acad-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.acad-analysis-card {
+  background: rgba(17, 23, 38, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--csirt-card-border);
+  border-radius: 20px;
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.acad-analysis-card:hover {
+  border-color: rgba(224, 99, 65, 0.5);
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7),
+              0 0 25px rgba(184, 80, 53, 0.3);
+}
+
+.acad-analysis-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.acad-card-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: rgba(184, 80, 53, 0.15);
+  border: 1px solid rgba(224, 99, 65, 0.35);
+  color: var(--csirt-terracotta-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 15px rgba(184, 80, 53, 0.25);
+}
+
+.acad-analysis-card h3 {
+  font-family: var(--font-heading) !important;
+  font-size: 1.32rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  letter-spacing: -0.015em !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+}
+
+.acad-analysis-card p {
+  font-family: var(--font-body) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.8 !important;
+  color: #CBD5E1 !important;
+  margin-bottom: 24px !important;
+  flex-grow: 1 !important;
+}
+
+.acad-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 16px;
+  margin-top: auto;
+}
+
+.acad-card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--csirt-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   7. Section 4: Comparative Table of Major Academic CSIRTs
+   ========================================================================== */
+.acad-table-section {
+  position: relative;
+  z-index: 2;
+  padding: 100px 0;
+}
+
+.acad-table-card {
+  background: rgba(17, 23, 38, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--csirt-card-border);
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+}
+
+/* Toolbar */
+.acad-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+.acad-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.acad-filter-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--csirt-text-muted);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.acad-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.acad-filter-btn.active {
+  background: linear-gradient(135deg, var(--csirt-terracotta) 0%, var(--csirt-terracotta-bright) 100%);
+  border-color: var(--csirt-terracotta-bright);
+  color: #FFFFFF;
+  box-shadow: 0 0 15px rgba(224, 99, 65, 0.4);
+}
+
+/* Search Box */
+.acad-search-box {
+  position: relative;
+  min-width: 260px;
+}
+.acad-search-box i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--csirt-text-muted);
+  font-size: 0.9rem;
+}
+.acad-search-box input {
+  width: 100%;
+  background: rgba(10, 14, 23, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
+  padding: 9px 16px 9px 38px;
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  outline: none;
+  transition: all 0.25s ease;
+}
+.acad-search-box input:focus {
+  border-color: var(--csirt-terracotta-bright);
+  box-shadow: 0 0 15px rgba(224, 99, 65, 0.35);
+}
+.acad-search-box input::placeholder {
+  color: #64748B;
+}
+
+/* Table Styling */
+.acad-custom-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+}
+
+.acad-custom-table thead th {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--csirt-text-muted);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.acad-custom-table tbody tr {
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.acad-custom-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.acad-custom-table tbody td {
+  padding: 20px;
+  color: #CBD5E1;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-family: var(--font-body);
+}
+
+.acad-inst-name {
+  font-family: var(--font-heading) !important;
+  font-size: 1.06rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  margin-bottom: 4px !important;
+}
+
+.acad-inst-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+.badge-public {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60A5FA;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+.badge-private {
+  background: rgba(245, 158, 11, 0.15);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.badge-network {
+  background: rgba(184, 80, 53, 0.2);
+  color: #FFA385;
+  border: 1px solid rgba(224, 99, 65, 0.4);
+}
+
+.acad-year-pill {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.acad-link-btn {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--csirt-terracotta-bright);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+.acad-link-btn:hover {
+  color: #FFA385;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   8. Section 5: Ecosystem & Call to Action
+   ========================================================================== */
+.acad-cta-section {
+  position: relative;
+  z-index: 2;
+  padding: 100px 0 120px 0;
+}
+
+.acad-cta-card {
+  background: linear-gradient(135deg, rgba(20, 28, 48, 0.95) 0%, rgba(10, 14, 23, 0.95) 100%);
+  border: 1px solid rgba(224, 99, 65, 0.45);
+  border-radius: 28px;
+  padding: 60px 40px;
+  text-align: center;
+  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.8),
+              0 0 40px -10px rgba(184, 80, 53, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.acad-cta-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--csirt-terracotta-bright), transparent);
+}
+
+.acad-cta-card h2 {
+  font-family: var(--font-heading) !important;
+  font-size: clamp(2rem, 3.5vw, 2.8rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: #FFFFFF !important;
+  margin-bottom: 18px !important;
+}
+
+.acad-cta-card p {
+  font-family: var(--font-body) !important;
+  font-size: 1.12rem !important;
+  line-height: 1.8 !important;
+  color: var(--csirt-text-muted) !important;
+  max-width: 680px !important;
+  margin: 0 auto 35px auto !important;
+}
+
+.acad-cta-btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   9. Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 991px) {
+  .acad-history-hero {
+    padding-top: 120px !important;
+  }
+  .acad-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .acad-timeline-track,
+  .acad-timeline-fill {
+    left: 20px;
+  }
+  .acad-timeline-item {
+    width: 100%;
+    padding-left: 55px;
+    padding-right: 15px;
+    text-align: left !important;
+  }
+  .acad-timeline-item.left,
+  .acad-timeline-item.right {
+    left: 0;
+  }
+  .acad-timeline-item.left .acad-timeline-node,
+  .acad-timeline-item.right .acad-timeline-node {
+    left: 11px;
+  }
+  .acad-timeline-item.left .acad-item-top,
+  .acad-timeline-item.left .acad-item-meta {
+    justify-content: flex-start !important;
+  }
+  .acad-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+  .acad-table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .acad-search-box {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .acad-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .acad-exec-summary {
+    padding: 24px;
+  }
+  .acad-table-card {
+    padding: 16px;
+  }
+}
+
+/* ==========================================================================
+   ACAD-CSIRT History Page Light Mode Overrides (Executive & High Contrast)
+   ========================================================================== */
+html[data-theme="light"] body,
+html[data-theme="light"] .acad-history-wrapper {
+  background-color: #F8FAFC !important;
+  color: #1E293B !important;
+}
+html[data-theme="light"] .acad-history-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%) !important;
+}
+html[data-theme="light"] .acad-ambient-glow {
+  opacity: 0.05 !important;
+}
+/* Badge Pill */
+html[data-theme="light"] .acad-badge-pill {
+  background: rgba(184, 80, 53, 0.08) !important;
+  border: 1px solid rgba(184, 80, 53, 0.25) !important;
+  color: #B85035 !important;
+  box-shadow: 0 2px 8px rgba(184, 80, 53, 0.08) !important;
+}
+/* Hero Section */
+html[data-theme="light"] .acad-hero-title {
+  color: #0F172A !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] .acad-hero-title span {
+  background: linear-gradient(135deg, #B85035 0%, #E06341 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme="light"] .acad-hero-desc {
+  color: #475569 !important;
+}
+/* Executive Summary Card */
+html[data-theme="light"] .acad-exec-summary {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05) !important;
+}
+html[data-theme="light"] .acad-summary-badge {
+  background: rgba(184, 80, 53, 0.08) !important;
+  border: 1px solid rgba(184, 80, 53, 0.2) !important;
+  color: #B85035 !important;
+}
+html[data-theme="light"] .acad-exec-summary h3 {
+  color: #0F172A !important;
+}
+html[data-theme="light"] .acad-exec-summary p {
+  color: #334155 !important;
+}
+html[data-theme="light"] .acad-exec-summary p strong {
+  color: #0F172A !important;
+}
+html[data-theme="light"] .acad-stat-card {
+  background: #F8FAFC !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+html[data-theme="light"] .acad-stat-card:hover {
+  background: #FFFFFF !important;
+  border-color: rgba(184, 80, 53, 0.4) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="light"] .acad-stat-val {
+  color: #B85035 !important;
+}
+html[data-theme="light"] .acad-stat-lbl {
+  color: #64748B !important;
+}
+/* Section Headings (Global) */
+html[data-theme="light"] .acad-section-heading h2,
+html[data-theme="light"] .acad-section-title {
+  color: #0F172A !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] .acad-section-heading p,
+html[data-theme="light"] .acad-section-subtitle {
+  color: #475569 !important;
+}
+/* Section 2: Chronological Timeline */
+html[data-theme="light"] .acad-timeline-track {
+  background: #E2E8F0 !important;
+}
+html[data-theme="light"] .acad-timeline-fill {
+  background: linear-gradient(180deg, #B85035, #E06341) !important;
+}
+html[data-theme="light"] .acad-timeline-node {
+  background: #FFFFFF !important;
+  border: 3px solid #B85035 !important;
+  box-shadow: 0 0 10px rgba(184, 80, 53, 0.3) !important;
+}
+html[data-theme="light"] .acad-timeline-node.active {
+  background: #B85035 !important;
+  box-shadow: 0 0 16px rgba(184, 80, 53, 0.5) !important;
+}
+html[data-theme="light"] .acad-timeline-content,
+html[data-theme="light"] .acad-timeline-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05) !important;
+}
+html[data-theme="light"] .acad-timeline-content:hover,
+html[data-theme="light"] .acad-timeline-card:hover {
+  border-color: rgba(184, 80, 53, 0.45) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08), 0 0 20px rgba(184, 80, 53, 0.12) !important;
+}
+html[data-theme="light"] .acad-date-tag {
+  background: #F1F5F9 !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #B85035 !important;
+}
+html[data-theme="light"] .acad-status-badge,
+html[data-theme="light"] .acad-item-tag {
+  background: rgba(184, 80, 53, 0.08) !important;
+  border: 1px solid rgba(184, 80, 53, 0.25) !important;
+  color: #B85035 !important;
+}
+html[data-theme="light"] .acad-item-title {
+  color: #0F172A !important;
+}
+html[data-theme="light"] .acad-item-desc,
+html[data-theme="light"] .acad-timeline-content p,
+html[data-theme="light"] .acad-timeline-card p {
+  color: #475569 !important;
+}
+html[data-theme="light"] .acad-item-meta {
+  color: #64748B !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="light"] .acad-item-meta span {
+  color: #0F172A !important;
+  font-weight: 600 !important;
+}
+/* Section 3: Analysis Cards */
+html[data-theme="light"] .acad-analysis-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05) !important;
+}
+html[data-theme="light"] .acad-analysis-card:hover {
+  border-color: rgba(184, 80, 53, 0.4) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08) !important;
+}
+html[data-theme="light"] .acad-card-icon {
+  background: rgba(184, 80, 53, 0.08) !important;
+  border: 1px solid rgba(184, 80, 53, 0.2) !important;
+  color: #B85035 !important;
+}
+html[data-theme="light"] .acad-analysis-card h3,
+html[data-theme="light"] .acad-analysis-card-header h3,
+html[data-theme="light"] .acad-analysis-card h4 {
+  color: #0F172A !important;
+}
+html[data-theme="light"] .acad-analysis-card p {
+  color: #475569 !important;
+}
+html[data-theme="light"] .acad-card-footer {
+  border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="light"] .acad-card-tag {
+  background: #F1F5F9 !important;
+  color: #475569 !important;
+  border: 1px solid #E2E8F0 !important;
+}
+html[data-theme="light"] .acad-citation-badge {
+  background: rgba(184, 80, 53, 0.08) !important;
+  color: #B85035 !important;
+  border: 1px solid rgba(184, 80, 53, 0.2) !important;
+}
+html[data-theme="light"] .acad-analysis-list li {
+  color: #334155 !important;
+}
+/* Section 4: Comparison Table */
+html[data-theme="light"] .acad-table-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05) !important;
+}
+html[data-theme="light"] .acad-search-box input {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #0F172A !important;
+}
+html[data-theme="light"] .acad-search-box input::placeholder {
+  color: #94A3B8 !important;
+}
+html[data-theme="light"] .acad-search-box i {
+  color: #94A3B8 !important;
+}
+html[data-theme="light"] .acad-filter-btn {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #475569 !important;
+}
+html[data-theme="light"] .acad-filter-btn:hover {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+html[data-theme="light"] .acad-filter-btn.active {
+  background: #B85035 !important;
+  border-color: #B85035 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="light"] .acad-custom-table thead th,
+html[data-theme="light"] .acad-comparison-table th {
+  background: #F8FAFC !important;
+  color: #475569 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+html[data-theme="light"] .acad-custom-table tbody tr,
+html[data-theme="light"] .acad-comparison-table tr {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="light"] .acad-custom-table tbody tr:hover,
+html[data-theme="light"] .acad-custom-table tbody tr:hover td,
+html[data-theme="light"] .acad-comparison-table tr:hover td {
+  background: rgba(184, 80, 53, 0.03) !important;
+}
+html[data-theme="light"] .acad-custom-table tbody td,
+html[data-theme="light"] .acad-comparison-table td {
+  color: #334155 !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="light"] .acad-inst-name {
+  color: #0F172A !important;
+}
+html[data-theme="light"] .badge-public {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #1D4ED8 !important;
+  border: 1px solid rgba(59, 130, 246, 0.25) !important;
+}
+html[data-theme="light"] .badge-private {
+  background: rgba(168, 85, 247, 0.1) !important;
+  color: #7E22CE !important;
+  border: 1px solid rgba(168, 85, 247, 0.25) !important;
+}
+html[data-theme="light"] .badge-network {
+  background: rgba(234, 88, 12, 0.1) !important;
+  color: #C2410C !important;
+  border: 1px solid rgba(234, 88, 12, 0.25) !important;
+}
+html[data-theme="light"] .acad-year-pill {
+  background: #F1F5F9 !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #475569 !important;
+}
+html[data-theme="light"] .acad-link-btn {
+  background: rgba(184, 80, 53, 0.08) !important;
+  border: 1px solid rgba(184, 80, 53, 0.2) !important;
+  color: #B85035 !important;
+}
+html[data-theme="light"] .acad-link-btn:hover {
+  background: #B85035 !important;
+  border-color: #B85035 !important;
+  color: #FFFFFF !important;
+}
+/* Section 5: History CTA Section */
+html[data-theme="light"] .acad-cta-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF5F2 100%) !important;
+  border: 1px solid rgba(184, 80, 53, 0.2) !important;
+  box-shadow: 0 15px 45px rgba(184, 80, 53, 0.08) !important;
+}
+html[data-theme="light"] .acad-cta-card h2 {
+  color: #0F172A !important;
+}
+html[data-theme="light"] .acad-cta-card p {
+  color: #475569 !important;
+}
+html[data-theme="light"] .acad-cta-btn-group .btn-style-one {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+html[data-theme="light"] .acad-cta-btn-group .btn-style-one:hover {
+  background: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+/* Section Background Fix in Light Mode */
+html[data-theme="light"] .acad-analysis-section,
+html[data-theme="light"] .acad-timeline-section,
+html[data-theme="light"] .acad-table-section,
+html[data-theme="light"] .acad-cta-section {
+  background: transparent !important;
+}
+
+/* Hide Card Icons as requested */
+.acad-card-icon {
+  display: none !important;
+}
+.acad-analysis-card-header {
+  display: block !important;
+  margin-bottom: 14px !important;
+}
+
+/* Synchronized Island Brand Logo Typography */
+.island-logo-text {
+  font-family: 'Outfit', var(--font-heading), sans-serif !important;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+  display: flex !important;
+  align-items: center !important;
+  line-height: 1 !important;
+}
+.island-logo-text .logo-acad {
+  color: #FFFFFF !important;
+  text-shadow: none !important;
+  transition: color 0.2s ease !important;
+}
+.island-logo-text .logo-csirt {
+  color: #E06341 !important;
+  text-shadow: none !important;
+  margin-left: 5px !important;
+  transition: color 0.2s ease !important;
+}
+html[data-theme="light"] .island-logo-text .logo-acad {
+  color: #0F172A !important;
+}
+html[data-theme="light"] .island-logo-text .logo-csirt {
+  color: #B85035 !important;
+}

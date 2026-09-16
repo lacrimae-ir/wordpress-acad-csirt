@@ -1,0 +1,22 @@
+*** Changelog - Inotek WordPress Theme ***
+-------------------------------------------
+21-03-2026 - version 1.0.0
+-------------------------------------------
+Updated:
+        - Added: New Two Demo
+        - Fixed: Some Bugs and Issues
+
+-------------------------------------------
+28-02-2026 - version 1.0.0
+-------------------------------------------
+ Updated:
+        - Added: WooCommerce
+        - Added: RTL
+        - Added: Shop and Shop Details Page
+        - Added: New Six Demo With OnePage
+        - Fixed: Some Bugs and Issues
+
+-------------------------------------------
+17-02-2026 - version 1.0.0
+-------------------------------------------
+Initial Release.

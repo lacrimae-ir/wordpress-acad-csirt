@@ -1,0 +1,28 @@
+# ==============================================================================
+# Git Ignore Configuration for ACAD-CSIRT WordPress Project
+# ==============================================================================
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Log files and temporary runtime artifacts
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Local test artifacts & subagent screenshots
+test-screenshots/
