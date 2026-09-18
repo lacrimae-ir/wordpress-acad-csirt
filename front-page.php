@@ -58,6 +58,534 @@ wp_enqueue_script( 'acadcsirt-home-js', $theme_assets_uri . '/assets/js/acadcsir
 })();
 </script>
 
+<!-- Early ACAD-CSIRT Directory & Interactive Modal Controller -->
+<script>
+window.campusDataRegistry = {
+  ugm: {
+    univName: "Universitas Gadjah Mada (UGM)",
+    csirtName: "UGM-CSIRT",
+    type: "PTN",
+    regionBadge: "D.I. Yogyakarta",
+    statusText: "Aktif (STR BSSN)",
+    statusClass: "status-active",
+    leadDept: "Direktorat Teknologi Informasi (DTI) UGM",
+    strNumber: "044/CSIRT.01.01/BSSN/09/2021",
+    date: "23 September 2021",
+    rfcCompliance: "RFC 2350 Terdaftar & Terverifikasi BSSN",
+    province: "D.I. Yogyakarta (Jawa & DIY)",
+    email: "csirt@ugm.ac.id",
+    web: "https://csirt.ugm.ac.id",
+    fullDesc: "UGM-CSIRT merupakan Computer Security Incident Response Team resmi di lingkungan Universitas Gadjah Mada yang bertugas melakukan pencegahan, mitigasi, deteksi, tanggap insiden darurat, serta investigasi forensik digital terhadap ancaman keamanan siber pada seluruh aset informasi dan sistem layanan akademik UGM.",
+    scope: "Seluruh sivitas akademika UGM, infrastruktur jaringan terpadu backbone, sistem Simaster, cloud datacenter, dan portal riset.",
+    services: [
+      "Penanganan & Respons Insiden Siber (24/7)",
+      "Peringatan Keamanan & Security Advisory",
+      "Vulnerability Assessment & Pen-Testing",
+      "Forensik Digital & Analisis Log",
+      "Simulasi Phishing & Edukasi Kesadaran Keamanan"
+    ]
+  },
+  maranatha: {
+    univName: "Universitas Kristen Maranatha",
+    csirtName: "Maranatha-CSIRT",
+    type: "PTS",
+    regionBadge: "Jawa Barat",
+    statusText: "Aktif (STR BSSN)",
+    statusClass: "status-active",
+    leadDept: "Direktorat Sistem & Sumber Daya Informasi (DSSDI)",
+    strNumber: "078/CSIRT.01.01/BSSN/11/2022",
+    date: "10 November 2022",
+    rfcCompliance: "RFC 2350 Terdaftar & Terpublikasi",
+    province: "Jawa Barat (Jawa & DIY)",
+    email: "csirt@maranatha.edu",
+    web: "https://csirt.maranatha.edu",
+    fullDesc: "Maranatha-CSIRT merupakan salah satu pelopor CSIRT Perguruan Tinggi Swasta di Jawa Barat yang meraih Surat Tanda Registrasi resmi BSSN. Bertindak sebagai garda pertahanan digital sivitas akademika UK Maranatha serta mitra aktif pertukaran ancaman siber ACAD-CSIRT.",
+    scope: "Seluruh domain maranatha.edu, sistem informasi akademik Morning, datacenter kampus Bandung, dan jaringan nirkabel sivitas.",
+    services: [
+      "Incident Triage & Containment Serangan Siber",
+      "Web Application Vulnerability Assessment",
+      "Security Advisory & Patch Management Alert",
+      "Audit Tata Kelola Keamanan Informasi",
+      "Cybersecurity Awareness Civitas Akademika"
+    ]
+  },
+  unand: {
+    univName: "Universitas Andalas (UNAND)",
+    csirtName: "UNAND-CSIRT",
+    type: "PTN",
+    regionBadge: "Sumatera Barat",
+    statusText: "Aktif (STR BSSN)",
+    statusClass: "status-active",
+    monogram: "UA",
+    leadDept: "Lembaga Pengembangan TIK (LPTIK) UNAND",
+    strNumber: "062/CSIRT.01.01/BSSN/05/2022",
+    date: "18 Mei 2022",
+    rfcCompliance: "RFC 2350 Terdaftar BSSN",
+    province: "Sumatera Barat (Sumatera)",
+    email: "csirt@unand.ac.id",
+    web: "https://csirt.unand.ac.id",
+    fullDesc: "UNAND-CSIRT mengoordinasikan penanganan kerentanan dan insiden siber pada seluruh fakultas, lembaga riset, dan unit kerja Universitas Andalas. Menjadi simpul koordinasi pertahanan siber strategis untuk perguruan tinggi di wilayah Sumatera Barat.",
+    scope: "Jaringan Intranet & Backbone Kampus Limau Manis, portal akademik, repositori riset, dan kluster server institusi.",
+    services: [
+      "Mitigasi Serangan DDoS & Web Defacement",
+      "Incident Handling & Rekomendasi Pemulihan",
+      "Monitoring Lalu Lintas Jaringan & IDS/IPS",
+      "Security Bulletin & Peringatan Dini Kerentanan",
+      "Workshop Kesiapsiagaan Insiden Siber"
+    ]
+  },
+  umy: {
+    univName: "Universitas Muhammadiyah Yogyakarta (UMY)",
+    csirtName: "UMY-CSIRT",
+    type: "PTS",
+    regionBadge: "D.I. Yogyakarta",
+    statusText: "Aktif (STR BSSN)",
+    statusClass: "status-active",
+    leadDept: "Lembaga Sistem Informasi (LSI) UMY",
+    strNumber: "091/CSIRT.01.01/BSSN/03/2023",
+    date: "21 Maret 2023",
+    rfcCompliance: "RFC 2350 Terdaftar & Terverifikasi",
+    province: "D.I. Yogyakarta (Jawa & DIY)",
+    email: "csirt@umy.ac.id",
+    web: "https://csirt.umy.ac.id",
+    fullDesc: "UMY-CSIRT dibentuk guna menjamin kedaulatan data dan ketahanan siber ekosistem kampus UMY. Menyediakan layanan monitoring terpadu, penanganan insiden darurat, dan edukasi pencegahan kebocoran data terakreditasi BSSN.",
+    scope: "Platform pembelajaran MyKlass, sistem informasi akademik, datacenter terpusat LSI, dan jaringan wireless kampus terpadu.",
+    services: [
+      "Response & Recovery Insiden Serangan Siber",
+      "Monitoring Keamanan Server & Datacenter",
+      "Scanning Kerentanan Sistem Informasi Berkala",
+      "Sosialisasi Perlindungan Data Pribadi (PDP)",
+      "Security Awareness Program Mahasiswa & Dosen"
+    ]
+  },
+  unram: {
+    univName: "Universitas Mataram (UNRAM)",
+    csirtName: "UNRAM-CSIRT",
+    type: "PTN",
+    regionBadge: "Nusa Tenggara Barat",
+    statusText: "Aktif (STR BSSN)",
+    statusClass: "status-active",
+    leadDept: "UPT Teknologi Informasi dan Komunikasi (TIK)",
+    strNumber: "095/CSIRT.01.01/BSSN/08/2023",
+    date: "15 Agustus 2023",
+    rfcCompliance: "RFC 2350 Terdaftar BSSN",
+    province: "Nusa Tenggara Barat (Bali-Nusra)",
+    email: "csirt@unram.ac.id",
+    web: "https://csirt.unram.ac.id",
+    fullDesc: "UNRAM-CSIRT mengampu pengamanan digital di zona kepulauan Nusa Tenggara Barat, aktif berkolaborasi dengan BSSN dan ACAD-CSIRT guna memperkuat postur keamanan siber perguruan tinggi negeri maupun swasta se-NTB.",
+    scope: "Sistem Informasi Akademik SIAKAD, Jaringan Kampus Majapahit, portal PMB, dan gerbang riset digital NTB.",
+    services: [
+      "Koordinasi Tanggap Insiden Wilayah NTB",
+      "Penanggulangan Web Phishing & Malware",
+      "Audit & Asesmen Kerentanan Aplikasi Kampus",
+      "Bimbingan Teknis Keamanan TIK Perguruan Tinggi",
+      "Sharing Intelijen Ancaman Siber (Threat Intel)"
+    ]
+  },
+  itk: {
+    univName: "Institut Teknologi Kalimantan (ITK)",
+    csirtName: "ITK-CSIRT",
+    type: "PTN",
+    regionBadge: "Kalimantan Timur",
+    statusText: "Tahap Pembentukan",
+    statusClass: "status-forming",
+    monogram: "ITK",
+    leadDept: "Pusat Teknologi Informasi dan Komunikasi (PUSTIK) ITK",
+    strNumber: "Dalam Proses Asesmen STR BSSN",
+    date: "Target Penyelesaian 2025",
+    rfcCompliance: "Draf Dokumen RFC 2350 dalam Asesmen",
+    province: "Kalimantan Timur (Kalimantan)",
+    email: "csirt@itk.ac.id",
+    web: "https://itk.ac.id",
+    fullDesc: "ITK-CSIRT beroperasi di kawasan strategis penyangga Ibu Kota Nusantara (IKN). Berada dalam pendampingan intensif ACAD-CSIRT dan BSSN untuk standarisasi SOP tanggap insiden, pembentukan SOC kampus, dan sertifikasi personel analis.",
+    scope: "Infrastruktur digital kampus ITK Balikpapan, kluster komputasi riset, laboratorium rekayasa, dan sistem penjaminan mutu.",
+    services: [
+      "Rintisan Penanganan Insiden Keamanan Informasi",
+      "Penyuluhan Keamanan Data & Etika Siber",
+      "Scanning Kerentanan Server Kampus",
+      "Penyusunan Kebijakan Keamanan Siber Institusi",
+      "Kolaborasi Riset Keamanan Siber Kawasan IKN"
+    ]
+  },
+  atmajaya: {
+    univName: "Universitas Atma Jaya Yogyakarta (UAJY)",
+    csirtName: "UAJY-CSIRT",
+    type: "PTS",
+    regionBadge: "D.I. Yogyakarta",
+    statusText: "Aktif (STR BSSN)",
+    statusClass: "status-active",
+    leadDept: "Kantor Sistem Informasi (KSI) UAJY",
+    strNumber: "102/CSIRT.01.01/BSSN/12/2023",
+    date: "20 Desember 2023",
+    rfcCompliance: "RFC 2350 Terdaftar & Terverifikasi BSSN",
+    province: "D.I. Yogyakarta (Jawa & DIY)",
+    email: "csirt@uajy.ac.id",
+    web: "https://csirt.uajy.ac.id",
+    fullDesc: "UAJY-CSIRT berkomitmen mewujudkan ruang siber kampus yang tangguh, aman, dan berintegritas. Terdaftar resmi di BSSN dan menyediakan kapabilitas deteksi serta penanggulangan insiden siber secara berkesinambungan bagi sivitas akademika.",
+    scope: "Jaringan multi-kampus Babarsari & Mrican, sistem perkuliahan Situs, datacenter KSI, dan email civitas akademika.",
+    services: [
+      "Security Incident Coordination & Mitigation",
+      "Network Hardening & Vulnerability Scanning",
+      "Analisis Forensik Serangan Digital Kampus",
+      "Pelatihan Cyber Hygiene Dosen & Karyawan",
+      "Advisory Penanganan Kebocoran Kredensial"
+    ]
+  },
+  unhas: {
+    univName: "Universitas Hasanuddin (UNHAS)",
+    csirtName: "UNHAS-CSIRT",
+    type: "PTN",
+    regionBadge: "Sulawesi Selatan",
+    statusText: "Tahap Pembentukan",
+    statusClass: "status-forming",
+    monogram: "UH",
+    leadDept: "Direktorat Transformasi Digital & SI (DTI)",
+    strNumber: "Dalam Proses Asesmen STR BSSN",
+    date: "Target Penyelesaian 2025",
+    rfcCompliance: "Draf Dokumen RFC 2350 dalam Asesmen",
+    province: "Sulawesi Selatan (Sulawesi)",
+    email: "csirt@unhas.ac.id",
+    web: "https://unhas.ac.id",
+    fullDesc: "UNHAS-CSIRT bertindak sebagai pusat rujukan ketahanan siber perguruan tinggi untuk kawasan Indonesia Timur. Aktif mengembangkan kapabilitas SOC internal, protokol tanggap darurat, dan pembinaan talent keamanan informasi bersama ACAD-CSIRT.",
+    scope: "Jaringan terintegrasi Kampus Tamalanrea & Gowa, portal Neosia, repositori riset Wallacea, dan server institusi.",
+    services: [
+      "Monitoring Anomali Lalu Lintas Jaringan",
+      "Penanganan Insiden Gangguan Siber Kampus",
+      "Sosialisasi Kesadaran Keamanan Informasi Sivitas",
+      "Kemitraan ACAD-CSIRT Zona Indonesia Timur",
+      "Simulasi Tabletop Exercise Penanggulangan Insiden"
+    ]
+  },
+  acadcsirt: {
+    univName: "Academic CSIRT Indonesia",
+    csirtName: "ACAD-CSIRT Sektoral",
+    type: "Nasional",
+    regionBadge: "Nasional",
+    statusText: "CSIRT Sektoral Nasional (BSSN)",
+    statusClass: "status-active",
+    leadDept: "Sekretariat ACAD-CSIRT Indonesia & Konsorsium PT",
+    strNumber: "SK-BSSN/SEK-PEND/2021",
+    date: "05 Oktober 2021",
+    rfcCompliance: "RFC 2350 Sektoral Nasional BSSN",
+    province: "Seluruh Indonesia (Nasional)",
+    email: "info@acad-csirt.or.id",
+    web: "https://acad-csirt.or.id",
+    fullDesc: "ACAD-CSIRT (Academic Computer Security Incident Response Team) adalah CSIRT sektoral pendidikan tinggi di Indonesia yang diakui resmi oleh Badan Siber dan Sandi Negara (BSSN). Mengoordinasikan pertukaran intelijen ancaman siber, eskalasi insiden lintas kampus, dan pendampingan registrasi STR bagi ribuan perguruan tinggi di tanah air.",
+    scope: "38 Provinsi, 4.000+ perguruan tinggi negeri & swasta se-Indonesia, serta protokol komunikasi darurat TTIS nasional.",
+    services: [
+      "National Threat Intelligence & IoC Exchange",
+      "Cross-Campus Incident Escalation 24/7",
+      "Pendampingan Registrasi STR BSSN Kampus",
+      "Cyber Drill & National Tabletop Exercise",
+      "Akademi & Pelatihan Analis CSIRT Bersertifikat"
+    ]
+  }
+};
+
+window.openCampusModal = function(campusId) {
+  if (!campusId) return;
+  var data = window.campusDataRegistry[campusId];
+  if (!data) return;
+
+  var modal = document.getElementById("acadCampusModal");
+  if (!modal) return;
+
+  var elUnivName = document.getElementById("cmUnivName");
+  var elCsirtName = document.getElementById("cmCsirtName");
+  if (elUnivName) elUnivName.textContent = data.univName;
+  if (elCsirtName) elCsirtName.innerHTML = '<i class="fa-solid fa-shield-halved"></i> ' + data.csirtName;
+
+  var elTypeBadge = document.getElementById("cmTypeBadge");
+  var elStatusBadge = document.getElementById("cmStatusBadge");
+  var elRegionBadge = document.getElementById("cmRegionBadge");
+
+  if (elTypeBadge) {
+    elTypeBadge.innerHTML = '<i class="fa-solid fa-building-columns"></i> ' + data.type;
+  }
+  if (elStatusBadge) {
+    var isAct = data.statusClass === "status-active";
+    elStatusBadge.className = "cm-badge-status " + (isAct ? "status-active" : "status-forming");
+    elStatusBadge.innerHTML = (isAct ? '<i class="fa-solid fa-circle-check"></i> ' : '<i class="fa-solid fa-hourglass-half"></i> ') + data.statusText;
+  }
+  if (elRegionBadge) {
+    elRegionBadge.innerHTML = '<i class="fa-solid fa-location-dot"></i> ' + data.regionBadge;
+  }
+
+  var elLogoImg = document.getElementById("cmLogoImg");
+  var elLogoBadge = document.getElementById("cmLogoBadge");
+  var cardImg = document.querySelector('.campus-card[data-campus-id="' + campusId + '"] img.campus-univ-logo');
+
+  if (cardImg && elLogoImg) {
+    elLogoImg.src = cardImg.src;
+    elLogoImg.alt = "Logo " + data.univName;
+    elLogoImg.style.display = "block";
+    if (elLogoBadge) elLogoBadge.style.display = "none";
+  } else if (elLogoBadge) {
+    if (elLogoImg) elLogoImg.style.display = "none";
+    elLogoBadge.textContent = data.monogram || "CSIRT";
+    elLogoBadge.style.display = "flex";
+  }
+
+  var elLeadDept = document.getElementById("cmLeadDept");
+  var elStrNumber = document.getElementById("cmStrNumber");
+  var elDate = document.getElementById("cmDate");
+  var elRfcCompliance = document.getElementById("cmRfcCompliance");
+  var elProvince = document.getElementById("cmProvince");
+
+  if (elLeadDept) elLeadDept.textContent = data.leadDept;
+  if (elStrNumber) elStrNumber.textContent = data.strNumber;
+  if (elDate) elDate.textContent = data.date;
+  if (elRfcCompliance) elRfcCompliance.textContent = data.rfcCompliance;
+  if (elProvince) elProvince.textContent = data.province;
+
+  var elEmailLink = document.getElementById("cmEmailLink");
+  var elWebLink = document.getElementById("cmWebLink");
+  var elVisitBtn = document.getElementById("cmVisitBtn");
+
+  if (elEmailLink) {
+    elEmailLink.href = "mailto:" + data.email;
+    elEmailLink.textContent = data.email;
+  }
+  if (elWebLink) {
+    elWebLink.href = data.web;
+    elWebLink.innerHTML = data.web.replace(/^https?:\/\//, "") + ' <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+  }
+  if (elVisitBtn) {
+    elVisitBtn.href = data.web;
+  }
+
+  var elFullDesc = document.getElementById("cmFullDesc");
+  var elScope = document.getElementById("cmScope");
+
+  if (elFullDesc) elFullDesc.textContent = data.fullDesc;
+  if (elScope) elScope.textContent = data.scope;
+
+  var elServicesGrid = document.getElementById("cmServicesGrid");
+  if (elServicesGrid) {
+    elServicesGrid.innerHTML = "";
+    (data.services || []).forEach(function (svc) {
+      var tag = document.createElement("span");
+      tag.className = "cm-service-tag";
+      tag.innerHTML = '<i class="fa-solid fa-shield-check"></i> ' + svc;
+      elServicesGrid.appendChild(tag);
+    });
+  }
+
+  modal.classList.add("open");
+  modal.classList.add("active");
+  modal.style.display = "flex";
+  document.body.classList.add("modal-open");
+  document.body.style.overflow = "hidden";
+};
+
+window.__closeCampusModal = function() {
+  var modal = document.getElementById("acadCampusModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.classList.remove("active");
+  modal.style.display = "none";
+  document.body.classList.remove("modal-open");
+  document.body.style.overflow = "";
+};
+
+window.switchDirectoryView = function(view) {
+  var btnCards = document.getElementById("btnViewCards");
+  var btnTable = document.getElementById("btnViewTable");
+  var cardsWrap = document.getElementById("campusCardsContainer");
+  var tableWrap = document.getElementById("campusDirectoryTableWrap");
+
+  if (view === "table") {
+    if (btnTable) btnTable.classList.add("active");
+    if (btnCards) btnCards.classList.remove("active");
+    if (cardsWrap) cardsWrap.style.display = "none";
+    if (tableWrap) {
+      tableWrap.style.display = "block";
+      tableWrap.style.visibility = "visible";
+      tableWrap.style.opacity = "1";
+    }
+  } else {
+    if (btnCards) btnCards.classList.add("active");
+    if (btnTable) btnTable.classList.remove("active");
+    if (cardsWrap) {
+      cardsWrap.style.display = "grid";
+      cardsWrap.style.visibility = "visible";
+      cardsWrap.style.opacity = "1";
+    }
+    if (tableWrap) tableWrap.style.display = "none";
+  }
+  if (typeof window.filterDirectory === "function") {
+    window.filterDirectory();
+  }
+};
+
+window.currentDirectoryFilter = { region: "all" };
+
+window.filterDirectory = function() {
+  var searchInput = document.getElementById("dirLiveSearchInput");
+  var statusSelect = document.getElementById("dirStatusSelect");
+  var typeSelect = document.getElementById("dirTypeSelect");
+  var clearBtn = document.getElementById("dirSearchClearBtn");
+  var resetBtn = document.getElementById("dirResetFiltersBtn");
+  var counterEl = document.getElementById("dirFilteredCount");
+  var emptyState = document.getElementById("dirEmptyState");
+  var cardsWrap = document.getElementById("campusCardsContainer");
+  var tableWrap = document.getElementById("campusDirectoryTableWrap");
+  var btnTable = document.getElementById("btnViewTable");
+  var isTableView = btnTable && btnTable.classList.contains("active");
+
+  var query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+  var status = statusSelect ? statusSelect.value : "all";
+  var type = typeSelect ? typeSelect.value : "all";
+  var region = window.currentDirectoryFilter.region || "all";
+
+  if (clearBtn) {
+    clearBtn.style.display = query ? "flex" : "none";
+  }
+
+  var isFiltered = (query !== "") || (status !== "all") || (type !== "all") || (region !== "all");
+  if (resetBtn) {
+    resetBtn.style.display = isFiltered ? "inline-flex" : "none";
+  }
+
+  var matchCards = 0;
+  var cards = document.querySelectorAll("#campusCardsContainer .campus-card");
+  cards.forEach(function (card) {
+    var cardRegion = card.getAttribute("data-region") || "";
+    var cardType = card.getAttribute("data-type") || "";
+    var cardStatus = card.getAttribute("data-status") || "";
+    var cardText = card.textContent.toLowerCase();
+
+    var matchRegion = (region === "all") || (cardRegion === region) || (region === "nasional" && cardRegion === "nasional");
+    var matchType = (type === "all") || (cardType === type);
+    var matchStatus = (status === "all") || (cardStatus === status);
+    var matchSearch = !query || cardText.includes(query);
+
+    if (matchRegion && matchType && matchStatus && matchSearch) {
+      card.style.display = "";
+      card.style.opacity = "1";
+      matchCards++;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  var matchRows = 0;
+  var rows = document.querySelectorAll("#csirtDirectoryTable tbody tr");
+  rows.forEach(function (row) {
+    var rowRegion = row.getAttribute("data-region") || "";
+    var rowType = row.getAttribute("data-type") || "";
+    var rowStatus = row.getAttribute("data-status") || "";
+    var rowText = row.textContent.toLowerCase();
+
+    var matchRegion = (region === "all") || (rowRegion === region) || (region === "nasional" && rowRegion === "nasional");
+    var matchType = (type === "all") || (rowType === type);
+    var matchStatus = (status === "all") || (rowStatus === status);
+    var matchSearch = !query || rowText.includes(query);
+
+    if (matchRegion && matchType && matchStatus && matchSearch) {
+      row.style.display = "";
+      matchRows++;
+    } else {
+      row.style.display = "none";
+    }
+  });
+
+  var totalMatches = Math.max(matchCards, matchRows);
+  if (counterEl) {
+    counterEl.textContent = totalMatches;
+  }
+
+  if (totalMatches === 0) {
+    if (emptyState) emptyState.style.display = "block";
+    if (cardsWrap) cardsWrap.style.display = "none";
+    if (tableWrap) tableWrap.style.display = "none";
+  } else {
+    if (emptyState) emptyState.style.display = "none";
+    if (isTableView) {
+      if (cardsWrap) cardsWrap.style.display = "none";
+      if (tableWrap) {
+        tableWrap.style.display = "block";
+        tableWrap.style.visibility = "visible";
+        tableWrap.style.opacity = "1";
+      }
+    } else {
+      if (cardsWrap) {
+        cardsWrap.style.display = "grid";
+        cardsWrap.style.visibility = "visible";
+        cardsWrap.style.opacity = "1";
+      }
+      if (tableWrap) tableWrap.style.display = "none";
+    }
+  }
+};
+
+window.activateRegion = function(regionKey) {
+  if (!regionKey) regionKey = "all";
+  window.currentDirectoryFilter.region = regionKey;
+
+  var regionCards = document.querySelectorAll(".region-select-card");
+  regionCards.forEach(function (card) {
+    var cardReg = card.getAttribute("data-region") || "all";
+    if (cardReg === regionKey) {
+      card.classList.add("active");
+    } else {
+      card.classList.remove("active");
+    }
+  });
+
+  var netIslands = document.querySelectorAll(".net-island-path");
+  netIslands.forEach(function (isl) {
+    var islReg = isl.getAttribute("data-region");
+    if (regionKey === "all" || islReg === regionKey) {
+      isl.classList.add("active-region");
+    } else {
+      isl.classList.remove("active-region");
+    }
+  });
+
+  var netNodes = document.querySelectorAll(".network-node");
+  netNodes.forEach(function (node) {
+    var nodeReg = node.getAttribute("data-region");
+    if (regionKey === "all" || nodeReg === regionKey) {
+      node.classList.add("active");
+    } else {
+      node.classList.remove("active");
+    }
+  });
+
+  var pills = document.querySelectorAll(".dir-pill-btn");
+  pills.forEach(function (pill) {
+    var pReg = pill.getAttribute("data-region") || "all";
+    if (pReg === regionKey) {
+      pill.classList.add("active");
+    } else {
+      pill.classList.remove("active");
+    }
+  });
+
+  window.filterDirectory();
+};
+
+window.resetDirectoryFilters = function() {
+  var liveSearchInput = document.getElementById("dirLiveSearchInput");
+  var statusSelect = document.getElementById("dirStatusSelect");
+  var typeSelect = document.getElementById("dirTypeSelect");
+  if (liveSearchInput) liveSearchInput.value = "";
+  if (statusSelect) statusSelect.value = "all";
+  if (typeSelect) typeSelect.value = "all";
+  window.activateRegion("all");
+};
+
+window.clearDirectorySearch = function() {
+  var liveSearchInput = document.getElementById("dirLiveSearchInput");
+  if (liveSearchInput) {
+    liveSearchInput.value = "";
+    liveSearchInput.focus();
+  }
+  window.filterDirectory();
+};
+</script>
+
 
 <!-- Google Fonts Preconnect & High-Impact Typography Loading -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1121,6 +1649,151 @@ html[data-theme="light"] .research-card-footer {
 .mini-tl-item-desc {
     flex-grow: 1 !important;
 }
+
+/* Featured Activities Cards Equal Height & Pinned Actions */
+.activities-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+}
+.activities-grid .activity-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+}
+.activity-content {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-grow: 1 !important;
+    padding: 20px !important;
+}
+.activity-content h4 {
+    font-size: 1.05rem !important;
+    line-height: 1.38 !important;
+    min-height: 2.9rem !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    margin-bottom: 8px !important;
+}
+.activity-content p {
+    font-size: 0.84rem !important;
+    line-height: 1.55 !important;
+    min-height: 4.2rem !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    margin-bottom: 14px !important;
+}
+.activity-click-hint {
+    margin-top: auto !important;
+}
+@media (max-width: 991px) {
+    .activities-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+@media (max-width: 640px) {
+    .activities-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Consortium Blog & News Cards Equal Height & Baseline */
+.expanded-posts-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 24px !important;
+    align-items: stretch !important;
+}
+.acad-blog-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+}
+.blog-card-body {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-grow: 1 !important;
+    padding: 20px !important;
+}
+.blog-card-title {
+    font-size: 1.05rem !important;
+    line-height: 1.4 !important;
+    min-height: 2.9rem !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    margin-bottom: 10px !important;
+}
+.blog-card-excerpt {
+    font-size: 0.86rem !important;
+    line-height: 1.6 !important;
+    min-height: 4.2rem !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    margin-bottom: 16px !important;
+}
+.blog-card-action {
+    margin-top: auto !important;
+    padding-top: 12px !important;
+}
+
+/* Functional Leadership Grouping Cards Equal Height */
+.functional-leadership-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 22px !important;
+    align-items: stretch !important;
+}
+.func-group-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+}
+.func-group-title {
+    min-height: 2.6rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+/* Join & Onboarding Profile Cards Equal Height */
+.join-profiles-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+}
+.join-profile-card {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+}
+.join-profile-title {
+    min-height: 2.6rem !important;
+    display: flex !important;
+    align-items: center !important;
+}
+.join-profile-desc {
+    min-height: 4.2rem !important;
+    margin-bottom: 16px !important;
+}
+.join-profile-action {
+    margin-top: auto !important;
+}
+
 
 
 /* ==========================================================================
@@ -3057,10 +3730,10 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                         Membangun Ketahanan Siber Akademik Kolektif untuk Melindungi Riset & Sivitas Kampus
                     </h2>
                     <p class="about-lead">
-                        <strong>ACAD-CSIRT (Academic Computer Security Incident Response Team)</strong> adalah konsorsium koordinasi keamanan siber nirlaba yang mewadahi perguruan tinggi negeri dan swasta di seluruh Indonesia. Beroperasi di bawah koordinasi dan pembinaan <strong>Badan Siber dan Sandi Negara (BSSN)</strong>, ACAD-CSIRT hadir sebagai pusat sinergi tanggap insiden akademik terpadu.
+                        <strong>ACAD-CSIRT (Academic Computer Security Incident Response Team)</strong> adalah konsorsium koordinasi keamanan siber nirlaba yang mewadahi perguruan tinggi negeri dan swasta di seluruh Indonesia. Beroperasi di bawah koordinasi dan pembinaan <strong>Badan Siber dan Sandi Negara (BSSN)</strong>, ACAD-CSIRT hadir sebagai pusat sinergi tanggap insiden dan ketahanan siber akademik terpadu.
                     </p>
                     <p class="about-desc">
-                        Dimulai sejak 2011 dan diperkuat melalui Musyawarah Nasional 2022, konsorsium ini mendedikasikan perannya untuk mendampingi kampus-kampus mendirikan CSIRT institusi, standarisasi dokumen RFC 2350, sertifikasi Surat Tanda Registrasi (STR) BSSN, serta pertukaran intelijen ancaman siber antar-universitas.
+                        Berakar dari inisiatif komunitas siber akademik sejak 2009 dan didirikan secara formal pada tahun 2011 di Swiss German University (SGU), ACAD-CSIRT terus bertransformasi. Dari riset kapabilitas awal, pembentukan SOC terintegrasi, hingga konsolidasi Musyawarah Nasional, kini ACAD-CSIRT mendampingi kampus-kampus meraih Surat Tanda Registrasi (STR) BSSN, kepatuhan RFC 2350, serta pertukaran intelijen ancaman siber nasional.
                     </p>
 
                     <!-- Core Value Cards -->
@@ -3094,14 +3767,14 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                         <div class="about-meta-list">
                             <div class="meta-item">
                                 <div>
-                                    <span class="m-title">Sejarah Panjang Sejak 2011</span>
-                                    <span class="m-desc">Dari rintisan awal akademisi perintis hingga rekonsiliasi Munas II dan Summit Nasional.</span>
+                                    <span class="m-title">Sejarah Panjang Sejak 2009 & Formal 2011</span>
+                                    <span class="m-desc">Berawal dari inisiatif komunitas 2009 dan didirikan secara formal di Swiss German University (SGU) pada tahun 2011.</span>
                                 </div>
                             </div>
                             <div class="meta-item">
                                 <div>
                                     <span class="m-title">Regulasi Resmi BSSN</span>
-                                    <span class="m-desc">Merujuk Peraturan BSSN No. 10/2020 dan mandat UU No. 27/2022 (PDP).</span>
+                                    <span class="m-desc">Merujuk Peraturan BSSN No. 10/2020, RFC 2350, dan mandat UU No. 27/2022 (PDP).</span>
                                 </div>
                             </div>
                             <div class="meta-item">
@@ -3118,11 +3791,11 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
             <!-- Bottom Full-Width Row: Linimasa Sejarah ACAD-CSIRT (Gambar Ketiga) spanning full width -->
             <div class="row">
                 <div class="col-12">
-                    <!-- Mini Timeline Horizontal Path (Linimasa Sejarah ACAD-CSIRT 1998-2026) -->
+                    <!-- Mini Timeline Horizontal Path (Linimasa Sejarah ACAD-CSIRT 2009-2026) -->
                     <div class="acad-mini-timeline-container" id="acadMiniTimeline">
                         <div class="mini-tl-header">
                             <div class="mini-tl-title-group">
-                                <span class="mini-tl-hint"><i class="fa-solid fa-arrows-left-right"></i> Geser horizontal untuk menjelajah linimasa</span>
+                                <span class="mini-tl-hint"><i class="fa-solid fa-arrows-left-right"></i> Geser horizontal untuk menjelajah linimasa (2009–2026)</span>
                             </div>
                             <div class="mini-tl-nav-controls">
                                 <button type="button" class="mini-tl-nav-btn" id="btnMiniTlPrev" aria-label="Geser ke kiri" disabled>
@@ -3139,7 +3812,7 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                             <div class="mini-tl-beam-line"></div>
                             
                             <div class="mini-tl-cards-track" id="miniTlCardsTrack">
-                                <!-- Node 1: 1998 -->
+                                <!-- Node 1: 2009 -->
                                 <div class="mini-tl-card-item" data-index="0">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3147,20 +3820,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 1998</span>
-                                            <span class="acad-citation-badge">Pionir Sektoral</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2009</span>
+                                            <span class="acad-citation-badge">Beginning</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">ID-CERT Founded by Academia</h4>
+                                        <h4 class="mini-tl-item-title">Awal Komunitas Academic CSIRT</h4>
                                         <p class="mini-tl-item-desc">
-                                            Prof. Budi Rahardjo (Universitas Indonesia) establishes Indonesia’s first Computer Emergency Response Team (ID-CERT), providing voluntary community incident response for national cybersecurity incidents.
+                                            Dokumentasi historis ACAD-CSIRT mengidentifikasi tahun 2009 sebagai titik mula lahirnya inisiatif komunitas Academic CSIRT di lingkungan pendidikan tinggi Indonesia.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-users"></i> Key Actors: <span>Prof. Budi Rahardjo, ID-CERT, UI</span>
+                                            <i class="fa-solid fa-users"></i> Key Actors: <span>Perintis Komunitas Akademik</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 2: Apr 2010 -->
+                                <!-- Node 2: 2010 -->
                                 <div class="mini-tl-card-item" data-index="1">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3168,20 +3841,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> Apr 2010</span>
-                                            <span class="acad-citation-badge">Inisiatif Nasional</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2010</span>
+                                            <span class="acad-citation-badge">Foundation-building</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">National Information Security Coordination</h4>
+                                        <h4 class="mini-tl-item-title">Pengembangan Fondasi & Kapabilitas</h4>
                                         <p class="mini-tl-item-desc">
-                                            The Indonesian Government through Kominfo forms the National InfoSec Coordination Team to orchestrate cyber defense across critical infrastructure, laying groundwork for institutional CSIRT collaboration.
+                                            Komunitas yang tumbuh mulai memperkuat riset, kesadaran keamanan siber (security awareness), serta kapabilitas teknis penanganan insiden, termasuk aktivitas rintisan yang terhubung dengan SGU.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-landmark"></i> Key Actors: <span>Govt (Ministry of Kominfo)</span>
+                                            <i class="fa-solid fa-microchip"></i> Key Actors: <span>Komunitas Siber Akademik, Peneliti SGU</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 3: 2012 (ID-SIRTII) -->
+                                <!-- Node 3: 2011 -->
                                 <div class="mini-tl-card-item" data-index="2">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3189,20 +3862,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2012</span>
-                                            <span class="acad-citation-badge">Regulasi Kominfo</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2011</span>
+                                            <span class="acad-citation-badge">Formal Establishment</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">ID-SIRTII/CC Formalized by Regulation</h4>
+                                        <h4 class="mini-tl-item-title">Pendirian Resmi di Swiss German University</h4>
                                         <p class="mini-tl-item-desc">
-                                            Ministerial Regulation No. 8/2012 officially establishes ID-SIRTII/CC as statutory national coordinator, building collaborative channels with academic computer security practitioners.
+                                            Komunitas keamanan siber akademik di Swiss German University (SGU) secara formal mendirikan ACAD-CSIRT sebagai tonggak sejarah utama entitas tanggap insiden akademik di Indonesia.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-scale-balanced"></i> Key Actors: <span>Kominfo, ID-SIRTII/CC</span>
+                                            <i class="fa-solid fa-building-columns"></i> Key Actors: <span>Swiss German University (SGU), Pendiri ACAD-CSIRT</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 4: 2012 (ID-ACAD-CSIRT) -->
+                                <!-- Node 4: 2012–2014 -->
                                 <div class="mini-tl-card-item" data-index="3">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3210,20 +3883,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2012</span>
-                                            <span class="acad-citation-badge">Jejaring Kampus</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2012–2014</span>
+                                            <span class="acad-citation-badge">Expansion</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">Formation of ID-ACAD-CSIRT Network</h4>
+                                        <h4 class="mini-tl-item-title">Ekspansi Edukasi & Pelatihan Antar-Kampus</h4>
                                         <p class="mini-tl-item-desc">
-                                            The Indonesia Academic CSIRT (ID-ACAD-CSIRT) network becomes active, uniting campus IT personnel across ~40 member universities to share threat telemetry and incident handling guidance.
+                                            Organisasi beralih dari komunitas pendiri menuju program edukasi keamanan siber universitas yang lebih luas, pelatihan teknis (hands-on training), dan lokakarya penanganan insiden lintas perguruan tinggi.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-graduation-cap"></i> Key Actors: <span>Academia (~40 Universities)</span>
+                                            <i class="fa-solid fa-graduation-cap"></i> Key Actors: <span>ACAD-CSIRT, Sivitas Akademika, Jaringan Kampus Mitra</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 5: Feb 2019 -->
+                                <!-- Node 5: 2015–2018 -->
                                 <div class="mini-tl-card-item" data-index="4">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3231,20 +3904,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> Feb 2019</span>
-                                            <span class="acad-citation-badge">CSIRT Perintis</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2015–2018</span>
+                                            <span class="acad-citation-badge">Professionalization</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">NF-CERT Launch at STT-Nurul Fikri</h4>
+                                        <h4 class="mini-tl-item-title">Profesionalisasi, IR & ISO 27001</h4>
                                         <p class="mini-tl-item-desc">
-                                            STT Terpadu Nurul Fikri in Jakarta formally inaugurates NF-CERT as an institutional campus CSIRT, supported by ID-SIRTII/CC and with technical collaboration from JPCERT/CC.
+                                            Metodologi tanggap insiden (incident response), asesmen keamanan (security assessment), adopsi standar tata kelola ISO 27001, serta sertifikasi kompetensi keamanan siber profesional kian matang.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-building-shield"></i> Key Actors: <span>STT-NF, ID-SIRTII/CC, JPCERT</span>
+                                            <i class="fa-solid fa-certificate"></i> Key Actors: <span>Tim Peneliti ACAD-CSIRT, Asesor Keamanan, Praktisi</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 6: 26 Aug 2022 -->
+                                <!-- Node 6: 2019–2020 -->
                                 <div class="mini-tl-card-item" data-index="5">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3252,20 +3925,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 26 Aug 2022</span>
-                                            <span class="acad-citation-badge">Registrasi TTIS</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2019–2020</span>
+                                            <span class="acad-citation-badge">Research & Coordination</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">UK Maranatha CSIRT Formed</h4>
+                                        <h4 class="mini-tl-item-title">Honeynet, Threat Intel & Riset Nasional</h4>
                                         <p class="mini-tl-item-desc">
-                                            Universitas Kristen Maranatha establishes its institutional CSIRT through its Faculty of Information Technology, holding official audience and technical alignment with BSSN.
+                                            Riset honeynet, pertukaran intelijen ancaman (threat intelligence), asesmen kerentanan sistem akademik kampus, dan riset ketahanan siber pendidikan tinggi menjadi agenda strategis utama.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-handshake"></i> Key Actors: <span>UK Maranatha, BSSN</span>
+                                            <i class="fa-solid fa-network-wired"></i> Key Actors: <span>Indonesian Honeynet Project, Tim Analis ACAD-CSIRT</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 7: 29 Oct 2022 -->
+                                <!-- Node 7: 2021–2022 -->
                                 <div class="mini-tl-card-item" data-index="6">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3273,20 +3946,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 29 Oct 2022</span>
-                                            <span class="acad-citation-badge">Munas II Bandung</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2021–2022</span>
+                                            <span class="acad-citation-badge">Institutionalization</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">Acad-CSIRT Munas II (National Meeting)</h4>
+                                        <h4 class="mini-tl-item-title">Institusionalisasi & Rekonsiliasi Munas II</h4>
                                         <p class="mini-tl-item-desc">
-                                            National conference “Build National Acad-CSIRT” convened at Maranatha University with APNIC participation, electing Prof. Richardus Eko Indrajit and revitalizing national consortia.
+                                            Komunitas CSIRT akademik mematangkan tata kelola organisasi nasional, dikukuhkan melalui Munas II di Bandung yang menetapkan Prof. Richardus Eko Indrajit bersama puluhan pimpinan universitas.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-landmark-flag"></i> Key Actors: <span>74 Universities, APNIC, BSSN</span>
+                                            <i class="fa-solid fa-landmark"></i> Key Actors: <span>Prof. Richardus Eko Indrajit, UK Maranatha, BSSN, APNIC</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 8: 15 Sep 2026 -->
+                                <!-- Node 8: 2023 -->
                                 <div class="mini-tl-card-item" data-index="7">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3294,15 +3967,78 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 15 Sep 2026</span>
-                                            <span class="acad-citation-badge">SOC Hub Nasional</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2023</span>
+                                            <span class="acad-citation-badge">Operational Transformation</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">Modern Cyber Shield & SOC Hub</h4>
+                                        <h4 class="mini-tl-item-title">Transformasi Operasional & SGU SOC</h4>
                                         <p class="mini-tl-item-desc">
-                                            Modern Higher Ed Security Operations Center operationalized, linking campus telemetry, automated incident triage, and verified RFC 2350 standards under national coordination.
+                                            SGU SOC menjadi manifestasi fisik dan operasional utama ekosistem ACAD-CSIRT, berfungsi sebagai laboratorium pembelajaran sekaligus pusat koordinasi tanggap insiden nasional bagi aduan ke ACAD-CSIRT.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-shield-halved"></i> Key Actors: <span>ACAD-CSIRT Consortium, SGU, BSSN</span>
+                                            <i class="fa-solid fa-display"></i> Key Actors: <span>Swiss German University (SGU), ACAD-CSIRT SOC Center</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Node 9: 2024 -->
+                                <div class="mini-tl-card-item" data-index="8">
+                                    <div class="mini-tl-node-wrap">
+                                        <div class="mini-tl-node"></div>
+                                        <div class="mini-tl-stalk"></div>
+                                    </div>
+                                    <div class="mini-tl-card">
+                                        <div class="acad-item-top">
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2024</span>
+                                            <span class="acad-citation-badge">SOC–CSIRT Integration</span>
+                                        </div>
+                                        <h4 class="mini-tl-item-title">Integrasi SOC Monitoring + CSIRT IR + Riset</h4>
+                                        <p class="mini-tl-item-desc">
+                                            Fokus berkembang melampaui keberadaan CSIRT semata menuju integrasi holistik: monitoring SOC + penanganan insiden CSIRT + koordinasi pemerintah (BSSN) + riset akademis terintegrasi.
+                                        </p>
+                                        <div class="mini-tl-item-meta">
+                                            <i class="fa-solid fa-arrows-split-up-and-left"></i> Key Actors: <span>BSSN, ACAD-CSIRT, Tim SOC & Peneliti Kampus</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Node 10: 2025 -->
+                                <div class="mini-tl-card-item" data-index="9">
+                                    <div class="mini-tl-node-wrap">
+                                        <div class="mini-tl-node"></div>
+                                        <div class="mini-tl-stalk"></div>
+                                    </div>
+                                    <div class="mini-tl-card">
+                                        <div class="acad-item-top">
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2025</span>
+                                            <span class="acad-citation-badge">National Scaling</span>
+                                        </div>
+                                        <h4 class="mini-tl-item-title">Akselerasi Registrasi STR BSSN Skala Nasional</h4>
+                                        <p class="mini-tl-item-desc">
+                                            ACAD-CSIRT dan BSSN secara eksplisit dan terstruktur menggerakkan pembentukan, standarisasi dokumen RFC 2350, dan registrasi resmi STR CSIRT perguruan tinggi dalam skala nasional.
+                                        </p>
+                                        <div class="mini-tl-item-meta">
+                                            <i class="fa-solid fa-stamp"></i> Key Actors: <span>BSSN (Direktorat Keamanan Siber), ACAD-CSIRT, PTN & PTS</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Node 11: 2026 -->
+                                <div class="mini-tl-card-item" data-index="10">
+                                    <div class="mini-tl-node-wrap">
+                                        <div class="mini-tl-node"></div>
+                                        <div class="mini-tl-stalk"></div>
+                                    </div>
+                                    <div class="mini-tl-card">
+                                        <div class="acad-item-top">
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2026</span>
+                                            <span class="acad-citation-badge">Ecosystem Maturity</span>
+                                        </div>
+                                        <h4 class="mini-tl-item-title">Ekosistem Ketahanan Siber Akademik Terpadu</h4>
+                                        <p class="mini-tl-item-desc">
+                                            ACAD-CSIRT matang sebagai ekosistem ketahanan siber terpadu: University CSIRTs → SOCs → Incident Response → Threat Intel → Honeynet Research → Cyber Education → Professional Training → Gov Coordination → Industry Collaboration.
+                                        </p>
+                                        <div class="mini-tl-item-meta">
+                                            <i class="fa-solid fa-shield-halved"></i> Key Actors: <span>Konsorsium Nasional ACAD-CSIRT, BSSN, Ekosistem Kampus</span>
                                         </div>
                                     </div>
                                 </div>
@@ -3316,7 +4052,7 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                             <span>Discover More</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                        <span class="discover-hint"><i class="fa-solid fa-clock-rotate-left"></i> Pelajari rekam jejak, kronologi sejarah (1998–2026), & regulasi CSIRT</span>
+                        <span class="discover-hint"><i class="fa-solid fa-clock-rotate-left"></i> Pelajari rekam jejak, kronologi sejarah (2009–2026), & regulasi CSIRT</span>
                     </div>
                 </div>
             </div>
@@ -3330,7 +4066,7 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
         <span id="network" style="position: relative; top: -100px; display: block; visibility: hidden;"></span>
         <div class="container">
             <div class="section-header-block">
-                <h2>Jejaring & Direktori CSIRT Perguruan Tinggi Indonesia</h2>
+                <h2>Peta Jejaring CSIRT Perguruan Tinggi Indonesia</h2>
                 <p>Ekosistem gotong royong siber yang menghubungkan universitas dan institut di seluruh Indonesia yang telah teregistrasi resmi di BSSN maupun sedang dalam proses pembentukan TTIS.</p>
             </div>
 
@@ -3382,9 +4118,9 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                     </div>
 
                     <div class="network-cta-wrap">
-                        <a href="#campusDirectoryGrid" class="network-view-map-btn" id="btnExploreDirectory">
+                        <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" data-base-url="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="network-view-map-btn" id="btnExploreDirectory">
                             <span>JELAJAHI DIREKTORI KAMPUS</span>
-                            <i class="fa-solid fa-arrow-down"></i>
+                            <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
                 </div>
@@ -3486,633 +4222,7 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                     </div>
                 </div>
 
-            <!-- Directory Grid Header & Anchor -->
-            <div class="directory-section-header" id="campusDirectoryGrid">
-                <div class="dir-header-title-wrap">
-                    <h3>Direktori Jejaring CSIRT Perguruan Tinggi Indonesia</h3>
-                    <p>Data profil resmi universitas anggota, asal provinsi, unit CSIRT, status registrasi BSSN, dan spektrum layanan keamanan informasi.</p>
-                </div>
-                <div class="dir-header-controls">
-                    <div class="dir-active-filter-badge" id="dirActiveFilterBadge">
-                        <i class="fa-solid fa-filter"></i> Wilayah: <strong id="dirCurrentRegionName">Semua Wilayah</strong> (<span id="dirCountNum">40+ Kampus</span>)
-                    </div>
-                    <div class="dir-view-toggle">
-                        <button type="button" class="dir-toggle-btn active" id="btnViewCards" title="Tampilan Kartu"><i class="fa-solid fa-grip"></i> Kartu</button>
-                        <button type="button" class="dir-toggle-btn" id="btnViewTable" title="Tampilan Tabel Direktori"><i class="fa-solid fa-table-list"></i> Tabel Direktori</button>
-                    </div>
-                </div>
             </div>
-
-            <!-- Card View: 5 Structured Points (University | Province | CSIRT | Status | Services) -->
-            <div class="network-campus-grid" id="campusCardsContainer">
-                <!-- UGM (Jawa) -->
-                <div class="campus-card" data-category="ptn" data-region="jawa">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ugm.png?v=20260916" alt="Logo Universitas Gadjah Mada" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Universitas Gadjah Mada (UGM)</h4>
-                        
-                        <!-- 5 Structured Points matching Supervisor Example -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Universitas Gadjah Mada</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">D.I. Yogyakarta</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">UGM-CSIRT</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 040/2023</span>
-                            </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Riset Siber</span>
-                                    <span class="cp-svc-tag">Edukasi</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc">PTN pertama di Indonesia yang meraih Surat Tanda Registrasi (STR) CSIRT resmi dari BSSN di bawah kepemimpinan Dit. DSSDI UGM.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="acad-link-btn">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- UK Maranatha (Jawa) -->
-                <div class="campus-card" data-category="pts" data-region="jawa">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-maranatha.png?v=20260916" alt="Logo Universitas Kristen Maranatha" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Universitas Kristen Maranatha</h4>
-                        
-                        <!-- 5 Structured Points matching Supervisor Example -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Universitas Kristen Maranatha</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Jawa Barat</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">Maranatha-CSIRT</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 054/2023</span>
-                            </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Edukasi</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc">Tuan rumah Munas II ACAD-CSIRT (2022) dan ACAD-CSIRT Summit 2025. Terdaftar resmi di BSSN melalui Fakultas Teknologi Informasi.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="acad-link-btn">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- UMY (Jawa) -->
-                <div class="campus-card" data-category="pts" data-region="jawa">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umy.png?v=20260916" alt="Logo Univ. Muhammadiyah Yogyakarta" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Univ. Muhammadiyah Yogyakarta</h4>
-                        
-                        <!-- 5 Structured Points matching Supervisor Example -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Univ. Muhammadiyah Yogyakarta</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">D.I. Yogyakarta</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">UMY-CSIRT</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 004/2026</span>
-                            </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Edukasi</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc">Institusi Muhammadiyah/Aisyiyah ke-3 yang tersertifikasi CSIRT oleh BSSN. Dipimpin Dr. Nur Hayati dengan kesiapsiagaan mitigasi insiden terpadu.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="acad-link-btn">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- Unram (Bali-Nusra) -->
-                <div class="campus-card" data-category="ptn" data-region="bali-nusra">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unram.png?v=20260916" alt="Logo Universitas Mataram" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Universitas Mataram (Unram)</h4>
-                        
-                        <!-- 5 Structured Points matching Supervisor Example -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Universitas Mataram (Unram)</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Nusa Tenggara Barat</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">UNRAM-CSIRT</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 021/2026</span>
-                            </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Edukasi</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc">Pilar utama pertahanan siber akademik wilayah Nusa Tenggara Barat (NTB). Memperoleh sertifikasi resmi TTIS dalam agenda penguatan regional BSSN.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="acad-link-btn">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- UNAND (Sumatra) -->
-                <div class="campus-card" data-category="ptn" data-region="sumatera">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <div style="width: 44px; height: 44px; border-radius: 10px; background: #0F172A; color: #EB5E28; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;">UA</div>
-                            </div>
-                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Universitas Andalas (UNAND)</h4>
-                        
-                        <!-- 5 Structured Points matching Supervisor Example -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Universitas Andalas (UNAND)</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Sumatera Barat</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">UNAND-CSIRT</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 129/2023</span>
-                            </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Riset Siber</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc">Sentra penanganan insiden siber wilayah Sumatera Barat dengan sertifikasi resmi BSSN No. 129/2023 untuk perlindungan sistem akademik.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="acad-link-btn">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- ITK (Kalimantan) -->
-                <div class="campus-card" data-category="ptn" data-region="kalimantan">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <div style="width: 44px; height: 44px; border-radius: 10px; background: #0F172A; color: #0D9488; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;">ITK</div>
-                            </div>
-                            <span class="campus-status-pill status-dev"><i class="fa-solid fa-clock"></i> Tahap Pembentukan</span>
-                        </div>
-                        <h4 class="campus-name">Institut Teknologi Kalimantan (ITK)</h4>
-                        
-                        <!-- 5 Structured Points matching Supervisor Example -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Institut Teknologi Kalimantan</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Kalimantan Timur</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">ITK-CSIRT</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-dev">Tahap Pembentukan TTIS</span>
-                            </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">Riset &amp; Sensor</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc">Hub kolaborasi pertahanan siber akademik kawasan penyangga Ibu Kota Nusantara (IKN) di Balikpapan, Kalimantan Timur.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="acad-link-btn">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- UNHAS (Sulawesi) -->
-                <div class="campus-card" data-category="ptn" data-region="sulawesi">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <div style="width: 44px; height: 44px; border-radius: 10px; background: #0F172A; color: #EB5E28; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem;">UH</div>
-                            </div>
-                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Universitas Hasanuddin (UNHAS)</h4>
-                        
-                        <!-- 5 Structured Points matching Supervisor Example -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Universitas Hasanuddin</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Sulawesi Selatan</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">UNHAS-CSIRT</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 110/2024</span>
-                            </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Riset CTI</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc">Sentra rujukan incident response dan riset keamanan siber perguruan tinggi terbesar di kawasan Indonesia Timur, Makassar.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="acad-link-btn">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- Atma Jaya (Jawa) -->
-                <div class="campus-card" data-category="pts" data-region="jawa">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-atmajaya.png?v=20260916" alt="Logo Unika Atma Jaya Jakarta" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Unika Atma Jaya Jakarta</h4>
-                        
-                        <!-- 5 Structured Points matching Supervisor Example -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Unika Atma Jaya Jakarta</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">DKI Jakarta</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">AtmaJaya-CSIRT</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 088/2025</span>
-                            </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Edukasi</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc">Universitas Katolik pertama yang terdaftar resmi dalam ekosistem CSIRT nasional BSSN, mengawal keamanan data riset dan rekam akademik sivitas.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="acad-link-btn">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- ACAD-CSIRT Konsorsium Nasional -->
-                <div class="campus-card" data-category="network" data-region="nasional">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-acadcsirt.png?v=20260916" alt="Logo ACAD-CSIRT Indonesia" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active"><i class="fa-solid fa-shield"></i> Terdaftar Nasional</span>
-                        </div>
-                        <h4 class="campus-name">ACAD-CSIRT Indonesia</h4>
-                        
-                        <!-- 5 Structured Points matching Supervisor Example -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">ACAD-CSIRT Indonesia (Konsorsium)</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Nasional (Pusat Koordinasi)</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">ACAD-CSIRT Pusat</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Koordinator Nasional • Sektor Pendidikan</span>
-                            </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Riset</span>
-                                    <span class="cp-svc-tag">Advokasi</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc">Entitas koordinasi nirlaba nasional dipimpin Prof. Richardus Eko Indrajit yang memayungi pembinaan, pelatihan, dan advokasi keamanan siber pendidikan tinggi.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <a href="https://acad-csirt.org" target="_blank" rel="noopener" class="acad-link-btn">acad-csirt.org <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Table View: Exact 5 Columns matching Supervisor Example (University | Province | CSIRT | Status | Services) -->
-            <div class="network-directory-table-wrap" id="campusDirectoryTableWrap" style="display: none;">
-                <div class="table-responsive">
-                    <table class="csirt-directory-table" id="csirtDirectoryTable">
-                        <thead>
-                            <tr>
-                                <th><i class="fa-solid fa-building-columns"></i> University</th>
-                                <th><i class="fa-solid fa-location-dot"></i> Province</th>
-                                <th><i class="fa-solid fa-shield-halved"></i> CSIRT</th>
-                                <th><i class="fa-solid fa-circle-check"></i> Status</th>
-                                <th><i class="fa-solid fa-layer-group"></i> Services</th>
-                                <th>Detail</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr data-region="jawa">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ugm.png?v=20260916" alt="UGM" class="tbl-univ-logo" />
-                                        <strong>Universitas Gadjah Mada (UGM)</strong>
-                                    </div>
-                                </td>
-                                <td>D.I. Yogyakarta</td>
-                                <td><span class="tbl-csirt-tag">UGM-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Riset</span>
-                                        <span class="chip-mini">Edukasi</span>
-                                    </div>
-                                </td>
-                                <td><a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="tbl-detail-link">Detail <i class="fa-solid fa-arrow-right"></i></a></td>
-                            </tr>
-                            <tr data-region="jawa">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-maranatha.png?v=20260916" alt="Maranatha" class="tbl-univ-logo" />
-                                        <strong>Universitas Kristen Maranatha</strong>
-                                    </div>
-                                </td>
-                                <td>Jawa Barat</td>
-                                <td><span class="tbl-csirt-tag">Maranatha-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Edukasi</span>
-                                    </div>
-                                </td>
-                                <td><a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="tbl-detail-link">Detail <i class="fa-solid fa-arrow-right"></i></a></td>
-                            </tr>
-                            <tr data-region="jawa">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umy.png?v=20260916" alt="UMY" class="tbl-univ-logo" />
-                                        <strong>Univ. Muhammadiyah Yogyakarta</strong>
-                                    </div>
-                                </td>
-                                <td>D.I. Yogyakarta</td>
-                                <td><span class="tbl-csirt-tag">UMY-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Edukasi</span>
-                                    </div>
-                                </td>
-                                <td><a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="tbl-detail-link">Detail <i class="fa-solid fa-arrow-right"></i></a></td>
-                            </tr>
-                            <tr data-region="bali-nusra">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unram.png?v=20260916" alt="Unram" class="tbl-univ-logo" />
-                                        <strong>Universitas Mataram (Unram)</strong>
-                                    </div>
-                                </td>
-                                <td>Nusa Tenggara Barat</td>
-                                <td><span class="tbl-csirt-tag">UNRAM-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Edukasi</span>
-                                    </div>
-                                </td>
-                                <td><a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="tbl-detail-link">Detail <i class="fa-solid fa-arrow-right"></i></a></td>
-                            </tr>
-                            <tr data-region="sumatera">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <div class="tbl-univ-initials" style="background:#0F172A; color:#EB5E28;">UA</div>
-                                        <strong>Universitas Andalas (UNAND)</strong>
-                                    </div>
-                                </td>
-                                <td>Sumatera Barat</td>
-                                <td><span class="tbl-csirt-tag">UNAND-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Riset</span>
-                                    </div>
-                                </td>
-                                <td><a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="tbl-detail-link">Detail <i class="fa-solid fa-arrow-right"></i></a></td>
-                            </tr>
-                            <tr data-region="kalimantan">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <div class="tbl-univ-initials" style="background:#0F172A; color:#0D9488;">ITK</div>
-                                        <strong>Institut Teknologi Kalimantan</strong>
-                                    </div>
-                                </td>
-                                <td>Kalimantan Timur</td>
-                                <td><span class="tbl-csirt-tag">ITK-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-dev"><i class="fa-solid fa-clock"></i> Tahap Pembentukan</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">Riset</span>
-                                    </div>
-                                </td>
-                                <td><a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="tbl-detail-link">Detail <i class="fa-solid fa-arrow-right"></i></a></td>
-                            </tr>
-                            <tr data-region="sulawesi">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <div class="tbl-univ-initials" style="background:#0F172A; color:#EB5E28;">UH</div>
-                                        <strong>Universitas Hasanuddin (UNHAS)</strong>
-                                    </div>
-                                </td>
-                                <td>Sulawesi Selatan</td>
-                                <td><span class="tbl-csirt-tag">UNHAS-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Riset</span>
-                                    </div>
-                                </td>
-                                <td><a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="tbl-detail-link">Detail <i class="fa-solid fa-arrow-right"></i></a></td>
-                            </tr>
-                            <tr data-region="jawa">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-atmajaya.png?v=20260916" alt="Atma Jaya" class="tbl-univ-logo" />
-                                        <strong>Unika Atma Jaya Jakarta</strong>
-                                    </div>
-                                </td>
-                                <td>DKI Jakarta</td>
-                                <td><span class="tbl-csirt-tag">AtmaJaya-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Edukasi</span>
-                                    </div>
-                                </td>
-                                <td><a href="<?php echo esc_url( home_url( '/history/' ) ); ?>#table" class="tbl-detail-link">Detail <i class="fa-solid fa-arrow-right"></i></a></td>
-                            </tr>
-                            <tr data-region="nasional">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-acadcsirt.png?v=20260916" alt="ACAD-CSIRT" class="tbl-univ-logo" />
-                                        <strong>ACAD-CSIRT Indonesia</strong>
-                                    </div>
-                                </td>
-                                <td>Nasional (Pusat Koordinasi)</td>
-                                <td><span class="tbl-csirt-tag">ACAD-CSIRT Pusat</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-shield"></i> Terdaftar Nasional</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Riset</span>
-                                        <span class="chip-mini">Advokasi</span>
-                                    </div>
-                                </td>
-                                <td><a href="https://acad-csirt.org" target="_blank" rel="noopener" class="tbl-detail-link">acad-csirt.org <i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
     </section>
 
     <!-- ==========================================================================
@@ -5191,6 +5301,116 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                     <i class="fa-solid fa-envelope"></i> Hubungi Sekretariat: <strong>sekretariat@acad-csirt.id</strong>
                 </span>
                 <button type="button" class="btn-org-secondary" onclick="__closeJoinModal()" style="padding: 9px 18px; font-size: 0.86rem;">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         INTERACTIVE MODAL 3: DETAIL PROFIL CSIRT KAMPUS (#acadCampusModal)
+         ========================================================================== -->
+    <div class="acad-modal-backdrop" id="acadCampusModal" role="dialog" aria-modal="true" aria-labelledby="cmUnivName">
+        <div class="acad-modal-dialog modal-dialog-large campus-profile-modal-dialog">
+            <div class="acad-modal-header">
+                <div class="campus-modal-header-left">
+                    <div class="campus-modal-logo-wrap" id="cmLogoWrap">
+                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ugm.png?v=20260916" id="cmLogoImg" alt="Logo Kampus" class="campus-modal-logo" />
+                        <div id="cmLogoBadge" class="campus-modal-placeholder-badge" style="display: none;"></div>
+                    </div>
+                    <div>
+                        <div class="campus-modal-kicker">PROFIL RESMI TIM TANGGAP INSIDEN SIBER (TTIS)</div>
+                        <h3 class="acad-modal-title" id="cmUnivName">Universitas Gadjah Mada</h3>
+                        <div class="campus-modal-subline">
+                            <span class="cm-badge-csirt" id="cmCsirtName"><i class="fa-solid fa-shield-halved"></i> UGM-CSIRT</span>
+                            <span class="cm-badge-status" id="cmStatusBadge"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                            <span class="cm-badge-type" id="cmTypeBadge"><i class="fa-solid fa-building-columns"></i> PTN</span>
+                            <span class="cm-badge-region" id="cmRegionBadge"><i class="fa-solid fa-location-dot"></i> D.I. Yogyakarta</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="acad-modal-close-btn" onclick="__closeCampusModal()" aria-label="Tutup Profil">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="acad-modal-body">
+                <div class="campus-modal-grid">
+                    <!-- Left Column: Specs & Identitas Legal -->
+                    <div class="campus-modal-specs-col">
+                        <h5 class="cm-section-title"><i class="fa-solid fa-id-card"></i> Identitas &amp; Legalitas CSIRT</h5>
+                        <div class="cm-spec-table">
+                            <div class="cm-spec-row">
+                                <span class="cm-spec-label"><i class="fa-solid fa-sitemap"></i> Unit Pengelola:</span>
+                                <span class="cm-spec-val" id="cmLeadDept">Dit. Sistem &amp; Sumber Daya Informasi</span>
+                            </div>
+                            <div class="cm-spec-row">
+                                <span class="cm-spec-label"><i class="fa-solid fa-certificate"></i> Registrasi BSSN:</span>
+                                <span class="cm-spec-val highlight-gold" id="cmStrNumber">STR BSSN No. 040/2023</span>
+                            </div>
+                            <div class="cm-spec-row">
+                                <span class="cm-spec-label"><i class="fa-solid fa-calendar-check"></i> Tanggal Registrasi:</span>
+                                <span class="cm-spec-val" id="cmDate">16 Juni 2023</span>
+                            </div>
+                            <div class="cm-spec-row">
+                                <span class="cm-spec-label"><i class="fa-solid fa-file-shield"></i> Profil RFC 2350:</span>
+                                <span class="cm-spec-val" id="cmRfcCompliance">Terpublikasi &amp; Terdaftar</span>
+                            </div>
+                            <div class="cm-spec-row">
+                                <span class="cm-spec-label"><i class="fa-solid fa-map"></i> Wilayah Operasi:</span>
+                                <span class="cm-spec-val" id="cmProvince">D.I. Yogyakarta</span>
+                            </div>
+                        </div>
+
+                        <h5 class="cm-section-title mt-4"><i class="fa-solid fa-headset"></i> Kontak &amp; Pelaporan Insiden</h5>
+                        <div class="cm-contact-card">
+                            <div class="cm-contact-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <div>
+                                    <span class="cm-contact-label">Email Incident Response:</span>
+                                    <a href="#" id="cmEmailLink" class="cm-contact-val">csirt@ugm.ac.id</a>
+                                </div>
+                            </div>
+                            <div class="cm-contact-item">
+                                <i class="fa-solid fa-globe"></i>
+                                <div>
+                                    <span class="cm-contact-label">Portal Resmi Institusi:</span>
+                                    <a href="#" id="cmWebLink" target="_blank" rel="noopener" class="cm-contact-val">ugm.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Deskripsi & Layanan -->
+                    <div class="campus-modal-desc-col">
+                        <h5 class="cm-section-title"><i class="fa-solid fa-circle-info"></i> Deskripsi &amp; Peran Strategis</h5>
+                        <p class="cm-full-desc" id="cmFullDesc">
+                            Deskripsi profil institusi kampus...
+                        </p>
+
+                        <h5 class="cm-section-title mt-3"><i class="fa-solid fa-crosshairs"></i> Cakupan Konstituensi</h5>
+                        <p class="cm-scope-text" id="cmScope">
+                            Seluruh civitas akademika, datacenter, SIAKAD, dan jaringan riset kampus.
+                        </p>
+
+                        <h5 class="cm-section-title mt-3"><i class="fa-solid fa-layer-group"></i> Layanan Keamanan Informasi</h5>
+                        <div class="cm-services-grid" id="cmServicesGrid">
+                            <!-- Chips inserted via JS -->
+                        </div>
+
+                        <div class="cm-alert-box">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Unit ini berkoordinasi aktif dengan Pusat Operasi Keamanan Siber Nasional (Pusopskamsinas) BSSN dan Hub Sektoral <strong>ACAD-CSIRT Indonesia</strong>.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="acad-modal-footer">
+                <span class="cm-footer-note"><i class="fa-solid fa-database"></i> Database Resmi TTIS Pendidikan Tinggi Terverifikasi</span>
+                <div class="cm-footer-btns">
+                    <button type="button" class="btn-org-secondary" onclick="__closeCampusModal()">Tutup</button>
+                    <a href="#" id="cmVisitBtn" target="_blank" rel="noopener" class="btn-org-primary">
+                        <span>Buka Portal Resmi</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
             </div>
         </div>
     </div>

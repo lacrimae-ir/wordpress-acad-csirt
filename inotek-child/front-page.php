@@ -3730,10 +3730,10 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                         Membangun Ketahanan Siber Akademik Kolektif untuk Melindungi Riset & Sivitas Kampus
                     </h2>
                     <p class="about-lead">
-                        <strong>ACAD-CSIRT (Academic Computer Security Incident Response Team)</strong> adalah konsorsium koordinasi keamanan siber nirlaba yang mewadahi perguruan tinggi negeri dan swasta di seluruh Indonesia. Beroperasi di bawah koordinasi dan pembinaan <strong>Badan Siber dan Sandi Negara (BSSN)</strong>, ACAD-CSIRT hadir sebagai pusat sinergi tanggap insiden akademik terpadu.
+                        <strong>ACAD-CSIRT (Academic Computer Security Incident Response Team)</strong> adalah konsorsium koordinasi keamanan siber nirlaba yang mewadahi perguruan tinggi negeri dan swasta di seluruh Indonesia. Beroperasi di bawah koordinasi dan pembinaan <strong>Badan Siber dan Sandi Negara (BSSN)</strong>, ACAD-CSIRT hadir sebagai pusat sinergi tanggap insiden dan ketahanan siber akademik terpadu.
                     </p>
                     <p class="about-desc">
-                        Dimulai sejak 2011 dan diperkuat melalui Musyawarah Nasional 2022, konsorsium ini mendedikasikan perannya untuk mendampingi kampus-kampus mendirikan CSIRT institusi, standarisasi dokumen RFC 2350, sertifikasi Surat Tanda Registrasi (STR) BSSN, serta pertukaran intelijen ancaman siber antar-universitas.
+                        Berakar dari inisiatif komunitas siber akademik sejak 2009 dan didirikan secara formal pada tahun 2011 di Swiss German University (SGU), ACAD-CSIRT terus bertransformasi. Dari riset kapabilitas awal, pembentukan SOC terintegrasi, hingga konsolidasi Musyawarah Nasional, kini ACAD-CSIRT mendampingi kampus-kampus meraih Surat Tanda Registrasi (STR) BSSN, kepatuhan RFC 2350, serta pertukaran intelijen ancaman siber nasional.
                     </p>
 
                     <!-- Core Value Cards -->
@@ -3767,14 +3767,14 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                         <div class="about-meta-list">
                             <div class="meta-item">
                                 <div>
-                                    <span class="m-title">Sejarah Panjang Sejak 2011</span>
-                                    <span class="m-desc">Dari rintisan awal akademisi perintis hingga rekonsiliasi Munas II dan Summit Nasional.</span>
+                                    <span class="m-title">Sejarah Panjang Sejak 2009 & Formal 2011</span>
+                                    <span class="m-desc">Berawal dari inisiatif komunitas 2009 dan didirikan secara formal di Swiss German University (SGU) pada tahun 2011.</span>
                                 </div>
                             </div>
                             <div class="meta-item">
                                 <div>
                                     <span class="m-title">Regulasi Resmi BSSN</span>
-                                    <span class="m-desc">Merujuk Peraturan BSSN No. 10/2020 dan mandat UU No. 27/2022 (PDP).</span>
+                                    <span class="m-desc">Merujuk Peraturan BSSN No. 10/2020, RFC 2350, dan mandat UU No. 27/2022 (PDP).</span>
                                 </div>
                             </div>
                             <div class="meta-item">
@@ -3791,11 +3791,11 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
             <!-- Bottom Full-Width Row: Linimasa Sejarah ACAD-CSIRT (Gambar Ketiga) spanning full width -->
             <div class="row">
                 <div class="col-12">
-                    <!-- Mini Timeline Horizontal Path (Linimasa Sejarah ACAD-CSIRT 1998-2026) -->
+                    <!-- Mini Timeline Horizontal Path (Linimasa Sejarah ACAD-CSIRT 2009-2026) -->
                     <div class="acad-mini-timeline-container" id="acadMiniTimeline">
                         <div class="mini-tl-header">
                             <div class="mini-tl-title-group">
-                                <span class="mini-tl-hint"><i class="fa-solid fa-arrows-left-right"></i> Geser horizontal untuk menjelajah linimasa</span>
+                                <span class="mini-tl-hint"><i class="fa-solid fa-arrows-left-right"></i> Geser horizontal untuk menjelajah linimasa (2009–2026)</span>
                             </div>
                             <div class="mini-tl-nav-controls">
                                 <button type="button" class="mini-tl-nav-btn" id="btnMiniTlPrev" aria-label="Geser ke kiri" disabled>
@@ -3812,7 +3812,7 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                             <div class="mini-tl-beam-line"></div>
                             
                             <div class="mini-tl-cards-track" id="miniTlCardsTrack">
-                                <!-- Node 1: 1998 -->
+                                <!-- Node 1: 2009 -->
                                 <div class="mini-tl-card-item" data-index="0">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3820,20 +3820,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 1998</span>
-                                            <span class="acad-citation-badge">Pionir Sektoral</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2009</span>
+                                            <span class="acad-citation-badge">Beginning</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">ID-CERT Founded by Academia</h4>
+                                        <h4 class="mini-tl-item-title">Awal Komunitas Academic CSIRT</h4>
                                         <p class="mini-tl-item-desc">
-                                            Prof. Budi Rahardjo (Universitas Indonesia) establishes Indonesia’s first Computer Emergency Response Team (ID-CERT), providing voluntary community incident response for national cybersecurity incidents.
+                                            Dokumentasi historis ACAD-CSIRT mengidentifikasi tahun 2009 sebagai titik mula lahirnya inisiatif komunitas Academic CSIRT di lingkungan pendidikan tinggi Indonesia.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-users"></i> Key Actors: <span>Prof. Budi Rahardjo, ID-CERT, UI</span>
+                                            <i class="fa-solid fa-users"></i> Key Actors: <span>Perintis Komunitas Akademik</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 2: Apr 2010 -->
+                                <!-- Node 2: 2010 -->
                                 <div class="mini-tl-card-item" data-index="1">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3841,20 +3841,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> Apr 2010</span>
-                                            <span class="acad-citation-badge">Inisiatif Nasional</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2010</span>
+                                            <span class="acad-citation-badge">Foundation-building</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">National Information Security Coordination</h4>
+                                        <h4 class="mini-tl-item-title">Pengembangan Fondasi & Kapabilitas</h4>
                                         <p class="mini-tl-item-desc">
-                                            The Indonesian Government through Kominfo forms the National InfoSec Coordination Team to orchestrate cyber defense across critical infrastructure, laying groundwork for institutional CSIRT collaboration.
+                                            Komunitas yang tumbuh mulai memperkuat riset, kesadaran keamanan siber (security awareness), serta kapabilitas teknis penanganan insiden, termasuk aktivitas rintisan yang terhubung dengan SGU.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-landmark"></i> Key Actors: <span>Govt (Ministry of Kominfo)</span>
+                                            <i class="fa-solid fa-microchip"></i> Key Actors: <span>Komunitas Siber Akademik, Peneliti SGU</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 3: 2012 (ID-SIRTII) -->
+                                <!-- Node 3: 2011 -->
                                 <div class="mini-tl-card-item" data-index="2">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3862,20 +3862,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2012</span>
-                                            <span class="acad-citation-badge">Regulasi Kominfo</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2011</span>
+                                            <span class="acad-citation-badge">Formal Establishment</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">ID-SIRTII/CC Formalized by Regulation</h4>
+                                        <h4 class="mini-tl-item-title">Pendirian Resmi di Swiss German University</h4>
                                         <p class="mini-tl-item-desc">
-                                            Ministerial Regulation No. 8/2012 officially establishes ID-SIRTII/CC as statutory national coordinator, building collaborative channels with academic computer security practitioners.
+                                            Komunitas keamanan siber akademik di Swiss German University (SGU) secara formal mendirikan ACAD-CSIRT sebagai tonggak sejarah utama entitas tanggap insiden akademik di Indonesia.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-scale-balanced"></i> Key Actors: <span>Kominfo, ID-SIRTII/CC</span>
+                                            <i class="fa-solid fa-building-columns"></i> Key Actors: <span>Swiss German University (SGU), Pendiri ACAD-CSIRT</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 4: 2012 (ID-ACAD-CSIRT) -->
+                                <!-- Node 4: 2012–2014 -->
                                 <div class="mini-tl-card-item" data-index="3">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3883,20 +3883,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2012</span>
-                                            <span class="acad-citation-badge">Jejaring Kampus</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2012–2014</span>
+                                            <span class="acad-citation-badge">Expansion</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">Formation of ID-ACAD-CSIRT Network</h4>
+                                        <h4 class="mini-tl-item-title">Ekspansi Edukasi & Pelatihan Antar-Kampus</h4>
                                         <p class="mini-tl-item-desc">
-                                            The Indonesia Academic CSIRT (ID-ACAD-CSIRT) network becomes active, uniting campus IT personnel across ~40 member universities to share threat telemetry and incident handling guidance.
+                                            Organisasi beralih dari komunitas pendiri menuju program edukasi keamanan siber universitas yang lebih luas, pelatihan teknis (hands-on training), dan lokakarya penanganan insiden lintas perguruan tinggi.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-graduation-cap"></i> Key Actors: <span>Academia (~40 Universities)</span>
+                                            <i class="fa-solid fa-graduation-cap"></i> Key Actors: <span>ACAD-CSIRT, Sivitas Akademika, Jaringan Kampus Mitra</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 5: Feb 2019 -->
+                                <!-- Node 5: 2015–2018 -->
                                 <div class="mini-tl-card-item" data-index="4">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3904,20 +3904,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> Feb 2019</span>
-                                            <span class="acad-citation-badge">CSIRT Perintis</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2015–2018</span>
+                                            <span class="acad-citation-badge">Professionalization</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">NF-CERT Launch at STT-Nurul Fikri</h4>
+                                        <h4 class="mini-tl-item-title">Profesionalisasi, IR & ISO 27001</h4>
                                         <p class="mini-tl-item-desc">
-                                            STT Terpadu Nurul Fikri in Jakarta formally inaugurates NF-CERT as an institutional campus CSIRT, supported by ID-SIRTII/CC and with technical collaboration from JPCERT/CC.
+                                            Metodologi tanggap insiden (incident response), asesmen keamanan (security assessment), adopsi standar tata kelola ISO 27001, serta sertifikasi kompetensi keamanan siber profesional kian matang.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-building-shield"></i> Key Actors: <span>STT-NF, ID-SIRTII/CC, JPCERT</span>
+                                            <i class="fa-solid fa-certificate"></i> Key Actors: <span>Tim Peneliti ACAD-CSIRT, Asesor Keamanan, Praktisi</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 6: 26 Aug 2022 -->
+                                <!-- Node 6: 2019–2020 -->
                                 <div class="mini-tl-card-item" data-index="5">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3925,20 +3925,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 26 Aug 2022</span>
-                                            <span class="acad-citation-badge">Registrasi TTIS</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2019–2020</span>
+                                            <span class="acad-citation-badge">Research & Coordination</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">UK Maranatha CSIRT Formed</h4>
+                                        <h4 class="mini-tl-item-title">Honeynet, Threat Intel & Riset Nasional</h4>
                                         <p class="mini-tl-item-desc">
-                                            Universitas Kristen Maranatha establishes its institutional CSIRT through its Faculty of Information Technology, holding official audience and technical alignment with BSSN.
+                                            Riset honeynet, pertukaran intelijen ancaman (threat intelligence), asesmen kerentanan sistem akademik kampus, dan riset ketahanan siber pendidikan tinggi menjadi agenda strategis utama.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-handshake"></i> Key Actors: <span>UK Maranatha, BSSN</span>
+                                            <i class="fa-solid fa-network-wired"></i> Key Actors: <span>Indonesian Honeynet Project, Tim Analis ACAD-CSIRT</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 7: 29 Oct 2022 -->
+                                <!-- Node 7: 2021–2022 -->
                                 <div class="mini-tl-card-item" data-index="6">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3946,20 +3946,20 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 29 Oct 2022</span>
-                                            <span class="acad-citation-badge">Munas II Bandung</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2021–2022</span>
+                                            <span class="acad-citation-badge">Institutionalization</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">Acad-CSIRT Munas II (National Meeting)</h4>
+                                        <h4 class="mini-tl-item-title">Institusionalisasi & Rekonsiliasi Munas II</h4>
                                         <p class="mini-tl-item-desc">
-                                            National conference “Build National Acad-CSIRT” convened at Maranatha University with APNIC participation, electing Prof. Richardus Eko Indrajit and revitalizing national consortia.
+                                            Komunitas CSIRT akademik mematangkan tata kelola organisasi nasional, dikukuhkan melalui Munas II di Bandung yang menetapkan Prof. Richardus Eko Indrajit bersama puluhan pimpinan universitas.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-landmark-flag"></i> Key Actors: <span>74 Universities, APNIC, BSSN</span>
+                                            <i class="fa-solid fa-landmark"></i> Key Actors: <span>Prof. Richardus Eko Indrajit, UK Maranatha, BSSN, APNIC</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Node 8: 15 Sep 2026 -->
+                                <!-- Node 8: 2023 -->
                                 <div class="mini-tl-card-item" data-index="7">
                                     <div class="mini-tl-node-wrap">
                                         <div class="mini-tl-node"></div>
@@ -3967,15 +3967,78 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                                     </div>
                                     <div class="mini-tl-card">
                                         <div class="acad-item-top">
-                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 15 Sep 2026</span>
-                                            <span class="acad-citation-badge">SOC Hub Nasional</span>
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2023</span>
+                                            <span class="acad-citation-badge">Operational Transformation</span>
                                         </div>
-                                        <h4 class="mini-tl-item-title">Modern Cyber Shield & SOC Hub</h4>
+                                        <h4 class="mini-tl-item-title">Transformasi Operasional & SGU SOC</h4>
                                         <p class="mini-tl-item-desc">
-                                            Modern Higher Ed Security Operations Center operationalized, linking campus telemetry, automated incident triage, and verified RFC 2350 standards under national coordination.
+                                            SGU SOC menjadi manifestasi fisik dan operasional utama ekosistem ACAD-CSIRT, berfungsi sebagai laboratorium pembelajaran sekaligus pusat koordinasi tanggap insiden nasional bagi aduan ke ACAD-CSIRT.
                                         </p>
                                         <div class="mini-tl-item-meta">
-                                            <i class="fa-solid fa-shield-halved"></i> Key Actors: <span>ACAD-CSIRT Consortium, SGU, BSSN</span>
+                                            <i class="fa-solid fa-display"></i> Key Actors: <span>Swiss German University (SGU), ACAD-CSIRT SOC Center</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Node 9: 2024 -->
+                                <div class="mini-tl-card-item" data-index="8">
+                                    <div class="mini-tl-node-wrap">
+                                        <div class="mini-tl-node"></div>
+                                        <div class="mini-tl-stalk"></div>
+                                    </div>
+                                    <div class="mini-tl-card">
+                                        <div class="acad-item-top">
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2024</span>
+                                            <span class="acad-citation-badge">SOC–CSIRT Integration</span>
+                                        </div>
+                                        <h4 class="mini-tl-item-title">Integrasi SOC Monitoring + CSIRT IR + Riset</h4>
+                                        <p class="mini-tl-item-desc">
+                                            Fokus berkembang melampaui keberadaan CSIRT semata menuju integrasi holistik: monitoring SOC + penanganan insiden CSIRT + koordinasi pemerintah (BSSN) + riset akademis terintegrasi.
+                                        </p>
+                                        <div class="mini-tl-item-meta">
+                                            <i class="fa-solid fa-arrows-split-up-and-left"></i> Key Actors: <span>BSSN, ACAD-CSIRT, Tim SOC & Peneliti Kampus</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Node 10: 2025 -->
+                                <div class="mini-tl-card-item" data-index="9">
+                                    <div class="mini-tl-node-wrap">
+                                        <div class="mini-tl-node"></div>
+                                        <div class="mini-tl-stalk"></div>
+                                    </div>
+                                    <div class="mini-tl-card">
+                                        <div class="acad-item-top">
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2025</span>
+                                            <span class="acad-citation-badge">National Scaling</span>
+                                        </div>
+                                        <h4 class="mini-tl-item-title">Akselerasi Registrasi STR BSSN Skala Nasional</h4>
+                                        <p class="mini-tl-item-desc">
+                                            ACAD-CSIRT dan BSSN secara eksplisit dan terstruktur menggerakkan pembentukan, standarisasi dokumen RFC 2350, dan registrasi resmi STR CSIRT perguruan tinggi dalam skala nasional.
+                                        </p>
+                                        <div class="mini-tl-item-meta">
+                                            <i class="fa-solid fa-stamp"></i> Key Actors: <span>BSSN (Direktorat Keamanan Siber), ACAD-CSIRT, PTN & PTS</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Node 11: 2026 -->
+                                <div class="mini-tl-card-item" data-index="10">
+                                    <div class="mini-tl-node-wrap">
+                                        <div class="mini-tl-node"></div>
+                                        <div class="mini-tl-stalk"></div>
+                                    </div>
+                                    <div class="mini-tl-card">
+                                        <div class="acad-item-top">
+                                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2026</span>
+                                            <span class="acad-citation-badge">Ecosystem Maturity</span>
+                                        </div>
+                                        <h4 class="mini-tl-item-title">Ekosistem Ketahanan Siber Akademik Terpadu</h4>
+                                        <p class="mini-tl-item-desc">
+                                            ACAD-CSIRT matang sebagai ekosistem ketahanan siber terpadu: University CSIRTs → SOCs → Incident Response → Threat Intel → Honeynet Research → Cyber Education → Professional Training → Gov Coordination → Industry Collaboration.
+                                        </p>
+                                        <div class="mini-tl-item-meta">
+                                            <i class="fa-solid fa-shield-halved"></i> Key Actors: <span>Konsorsium Nasional ACAD-CSIRT, BSSN, Ekosistem Kampus</span>
                                         </div>
                                     </div>
                                 </div>
@@ -3989,7 +4052,7 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                             <span>Discover More</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                        <span class="discover-hint"><i class="fa-solid fa-clock-rotate-left"></i> Pelajari rekam jejak, kronologi sejarah (1998–2026), & regulasi CSIRT</span>
+                        <span class="discover-hint"><i class="fa-solid fa-clock-rotate-left"></i> Pelajari rekam jejak, kronologi sejarah (2009–2026), & regulasi CSIRT</span>
                     </div>
                 </div>
             </div>
