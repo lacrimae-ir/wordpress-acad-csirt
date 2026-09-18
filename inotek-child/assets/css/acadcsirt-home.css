@@ -4919,20 +4919,9 @@ html[data-theme="light"] .track-footer-btn {
   display: none !important;
 }
 
-/* --- Animated Jumping Lines (Garis Lompat Satu Persatu) --- */
-.jumping-network-layer {
-  pointer-events: none;
-}
+.jumping-network-layer,
 .dynamic-jumping-beam {
-  pointer-events: none;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: opacity 0.35s ease-out;
-}
-.net-node-item.node-active-ping .node-core {
-  transform: scale(1.35);
-  transition: transform 0.2s ease;
+  display: none !important;
 }
 
 /* Interactive Radar Nodes */

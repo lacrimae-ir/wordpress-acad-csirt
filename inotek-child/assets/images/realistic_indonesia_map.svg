@@ -22,16 +22,6 @@
     <filter id="softDropShadow" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0284C7" flood-opacity="0.22" />
     </filter>
-
-    <!-- Jumping Beam Glowing Filters -->
-    <filter id="jumpBeamGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#EB5E28" flood-opacity="0.9" />
-      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#F59E0B" flood-opacity="0.5" />
-    </filter>
-    <filter id="jumpBeamGlowCyan" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#00F0FF" flood-opacity="0.9" />
-      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#38BDF8" flood-opacity="0.5" />
-    </filter>
   </defs>
   <!-- Soft atmospheric glow matching reference image -->
   <ellipse cx="600" cy="240" rx="550" ry="200" fill="url(#mapAtmosphere)" />
@@ -811,9 +801,5 @@
       <circle class="node-core" r="4.0" fill="#0D9488" />
       <title>UNCEN CSIRT (Jayapura)</title>
     </g>
-  </g>
-  <!-- Animated Jumping Network Layer (Garis Melompat Antar Spot) -->
-  <g class="jumping-network-layer" id="jumpingNetworkLayer" pointer-events="none">
-    <g class="jumping-active-paths" id="jumpingActivePaths"></g>
   </g>
 </svg>
