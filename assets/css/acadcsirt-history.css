@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    ACAD CSIRT - History Page Styles (Modern Dynamic Island & Perfecto Typography)
    Cybersecurity Incident Response Ecosystem - Indonesia
    ========================================================================== */
@@ -478,23 +478,7 @@ html {
 
 /* Badge Pill */
 .acad-badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(184, 80, 53, 0.14);
-  border: 1px solid rgba(224, 99, 65, 0.45);
-  color: #FFA385;
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-weight: 600;
-  padding: 6px 16px;
-  border-radius: 50px;
-  margin-bottom: 22px;
-  letter-spacing: 0.04em;
-  box-shadow: 0 0 20px rgba(184, 80, 53, 0.25);
-}
-.acad-badge-pill i {
-  color: var(--csirt-terracotta-bright);
+  display: none !important;
 }
 
 /* Hero Title - PERFECTO TYPOGRAPHY */
@@ -627,17 +611,26 @@ html {
   transform: translateY(-3px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
-.acad-stat-number {
+.acad-stat-number,
+.acad-stat-number span,
+.acad-stat-number .counter-target,
+.acad-stat-number .accent {
   font-family: var(--font-heading) !important;
   font-size: 2.85rem !important;
   font-weight: 800 !important;
-  color: #FFFFFF !important;
+  color: var(--csirt-terracotta-bright, #E06341) !important;
   line-height: 1 !important;
   letter-spacing: -0.03em !important;
   margin-bottom: 8px !important;
 }
 .acad-stat-number .accent {
-  color: var(--csirt-terracotta-bright) !important;
+  color: var(--csirt-terracotta-bright, #E06341) !important;
+}
+html[data-theme="light"] .acad-stat-number,
+html[data-theme="light"] .acad-stat-number span,
+html[data-theme="light"] .acad-stat-number .counter-target,
+html[data-theme="light"] .acad-stat-number .accent {
+  color: #B85035 !important;
 }
 .acad-stat-label {
   font-family: var(--font-body) !important;

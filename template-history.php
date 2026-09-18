@@ -595,10 +595,13 @@ html[data-theme="light"] .acad-stat-card:hover {
     border-color: rgba(184, 80, 53, 0.4) !important;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
 }
-html[data-theme="light"] .acad-stat-val {
+html[data-theme="light"] .acad-stat-number,
+html[data-theme="light"] .acad-stat-number span,
+html[data-theme="light"] .acad-stat-number .counter-target,
+html[data-theme="light"] .acad-stat-number .accent {
     color: #B85035 !important;
 }
-html[data-theme="light"] .acad-stat-lbl {
+html[data-theme="light"] .acad-stat-label {
     color: #64748B !important;
 }
 /* Section Headings (Global) in Light Mode */
@@ -1025,15 +1028,15 @@ html[data-theme="light"] .acad-card-icon {
                         <!-- Key Milestone Stats -->
                         <div class="acad-stats-grid">
                             <div class="acad-stat-card">
-                                <div class="acad-stat-number"><span class="counter-target" data-target="2009">0</span></div>
+                                <div class="acad-stat-number"><span class="counter-target accent" data-target="2009">0</span></div>
                                 <div class="acad-stat-label">Inception Year (Community)</div>
                             </div>
                             <div class="acad-stat-card">
-                                <div class="acad-stat-number"><span class="counter-target" data-target="2011">0</span></div>
+                                <div class="acad-stat-number"><span class="counter-target accent" data-target="2011">0</span></div>
                                 <div class="acad-stat-label">Formal Establishment (SGU)</div>
                             </div>
                             <div class="acad-stat-card">
-                                <div class="acad-stat-number"><span class="counter-target" data-target="17">0</span><span class="accent">+</span></div>
+                                <div class="acad-stat-number"><span class="counter-target accent" data-target="17">0</span><span class="accent">+</span></div>
                                 <div class="acad-stat-label">Years of Evolution</div>
                             </div>
                             <div class="acad-stat-card">
@@ -1062,7 +1065,7 @@ html[data-theme="light"] .acad-card-icon {
                 <div class="acad-timeline-fill"></div>
 
                 <!-- Milestone 1: 2009 (Left) -->
-                <div class="acad-timeline-item left">
+                <div class="acad-timeline-item left" data-year="2009">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
@@ -1080,7 +1083,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Milestone 2: 2010 (Right) -->
-                <div class="acad-timeline-item right">
+                <div class="acad-timeline-item right" data-year="2010">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
@@ -1098,7 +1101,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Milestone 3: 2011 (Left) -->
-                <div class="acad-timeline-item left">
+                <div class="acad-timeline-item left" data-year="2011">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
@@ -1116,7 +1119,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Milestone 4: 2012–2014 (Right) -->
-                <div class="acad-timeline-item right">
+                <div class="acad-timeline-item right" data-year="2012-2014">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
@@ -1134,7 +1137,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Milestone 5: 2015–2018 (Left) -->
-                <div class="acad-timeline-item left">
+                <div class="acad-timeline-item left" data-year="2015-2018">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
@@ -1152,7 +1155,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Milestone 6: 2019–2020 (Right) -->
-                <div class="acad-timeline-item right">
+                <div class="acad-timeline-item right" data-year="2019-2020">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
@@ -1170,7 +1173,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Milestone 7: 2021–2022 (Left) -->
-                <div class="acad-timeline-item left">
+                <div class="acad-timeline-item left" data-year="2021-2022">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
@@ -1188,7 +1191,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Milestone 8: 2023 (Right) -->
-                <div class="acad-timeline-item right">
+                <div class="acad-timeline-item right" data-year="2023">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
@@ -1206,7 +1209,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Milestone 9: 2024 (Left) -->
-                <div class="acad-timeline-item left">
+                <div class="acad-timeline-item left" data-year="2024">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
@@ -1224,7 +1227,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Milestone 10: 2025 (Right) -->
-                <div class="acad-timeline-item right">
+                <div class="acad-timeline-item right" data-year="2025">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
@@ -1242,7 +1245,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Milestone 11: 2026 (Left) -->
-                <div class="acad-timeline-item left">
+                <div class="acad-timeline-item left" data-year="2026">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
@@ -1275,7 +1278,7 @@ html[data-theme="light"] .acad-card-icon {
 
             <div class="acad-analysis-grid">
                 <!-- Module 1 -->
-                <div class="acad-analysis-card">
+                <div class="acad-analysis-card" data-module="1">
                     <div class="acad-analysis-card-header">
                         <h3>Community Inception & Formal Establishment at SGU (2009–2011)</h3>
                     </div>
@@ -1289,7 +1292,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Module 2 -->
-                <div class="acad-analysis-card">
+                <div class="acad-analysis-card" data-module="2">
                     <div class="acad-analysis-card-header">
                         <h3>Mandates & Regulatory Framework</h3>
                     </div>
@@ -1303,7 +1306,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Module 3 -->
-                <div class="acad-analysis-card">
+                <div class="acad-analysis-card" data-module="3">
                     <div class="acad-analysis-card-header">
                         <h3>Formation of Formal Campus CSIRTs</h3>
                     </div>
@@ -1317,7 +1320,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Module 4 -->
-                <div class="acad-analysis-card">
+                <div class="acad-analysis-card" data-module="4">
                     <div class="acad-analysis-card-header">
                         <h3>Personnel & Organizational Structure</h3>
                     </div>
@@ -1331,7 +1334,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Module 5 -->
-                <div class="acad-analysis-card">
+                <div class="acad-analysis-card" data-module="5">
                     <div class="acad-analysis-card-header">
                         <h3>Major Incidents & Threat Landscape</h3>
                     </div>
@@ -1345,7 +1348,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Module 6 -->
-                <div class="acad-analysis-card">
+                <div class="acad-analysis-card" data-module="6">
                     <div class="acad-analysis-card-header">
                         <h3>Organizational & Agency Realignment</h3>
                     </div>
@@ -1359,7 +1362,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Module 7 -->
-                <div class="acad-analysis-card">
+                <div class="acad-analysis-card" data-module="7">
                     <div class="acad-analysis-card-header">
                         <h3>Funding Models & Sustainability</h3>
                     </div>
@@ -1373,7 +1376,7 @@ html[data-theme="light"] .acad-card-icon {
                 </div>
 
                 <!-- Module 8 -->
-                <div class="acad-analysis-card">
+                <div class="acad-analysis-card" data-module="8">
                     <div class="acad-analysis-card-header">
                         <h3>Collaborations & Capacity Building</h3>
                     </div>
