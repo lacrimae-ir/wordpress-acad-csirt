@@ -1747,24 +1747,215 @@ html[data-theme="light"] .research-card-footer {
     padding-top: 12px !important;
 }
 
-/* Functional Leadership Grouping Cards Equal Height */
-.functional-leadership-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 22px !important;
-    align-items: stretch !important;
+/* ==========================================================================
+   Expert Team Powering Goals & Ambitions (Interactive 8-Member Grid)
+   ========================================================================== */
+.acad-expert-team-container {
+    margin-top: 55px !important;
+    padding-top: 20px !important;
+    width: 100% !important;
 }
-.func-group-card {
+.acad-team-header {
+    margin-bottom: 36px !important;
+    text-align: center !important;
+}
+.acad-team-title {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif) !important;
+    font-size: 2.1rem !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.02em !important;
+    margin: 0 !important;
+    line-height: 1.25 !important;
+}
+[data-theme="dark"] .acad-team-title,
+body.dark-mode .acad-team-title {
+    color: #f8fafc !important;
+}
+
+/* 3-Column Centered Flex Grid */
+.acad-team-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 26px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+}
+
+/* Card Styling: Pure White, Rounded, Soft Shadow */
+.acad-team-card {
+    background: #ffffff !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(0, 0, 0, 0.07) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+    padding: 16px 16px 22px !important;
     display: flex !important;
     flex-direction: column !important;
-    height: 100% !important;
+    align-items: center !important;
+    text-align: center !important;
+    flex: 0 1 calc(33.333% - 20px) !important;
+    max-width: 360px !important;
+    min-width: 280px !important;
     box-sizing: border-box !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
+    position: relative !important;
 }
-.func-group-title {
-    min-height: 2.6rem !important;
+.acad-team-card:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09) !important;
+    border-color: rgba(184, 80, 53, 0.35) !important;
+}
+
+/* Photo Wrapper */
+.acad-team-photo-wrap {
+    width: 100% !important;
+    height: 270px !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #f1f5f9 !important;
     display: flex !important;
     align-items: center !important;
-    gap: 8px !important;
+    justify-content: center !important;
+    position: relative !important;
+}
+.acad-team-photo-wrap img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+    display: block !important;
+    transition: transform 0.4s ease !important;
+}
+.acad-team-card:hover .acad-team-photo-wrap img {
+    transform: scale(1.03) !important;
+}
+
+/* Info: Name & Role */
+.acad-team-info {
+    width: 100% !important;
+    padding-top: 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 1 !important;
+}
+.acad-team-name {
+    font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif) !important;
+    font-size: 1.08rem !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin: 0 0 6px 0 !important;
+    line-height: 1.35 !important;
+    min-height: 2.7rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+}
+.acad-team-role {
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    color: #b85035 !important;
+    margin: 0 !important;
+    line-height: 1.35 !important;
+    min-height: 2.4rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+}
+
+/* Extra cards (4-8) initially hidden */
+.acad-team-card.acad-team-extra {
+    display: none !important;
+}
+
+/* When expanded: show extra cards with smooth fade */
+.acad-team-grid.is-expanded .acad-team-card.acad-team-extra {
+    display: flex !important;
+    animation: acadTeamFadeIn 0.4s ease forwards !important;
+}
+
+@keyframes acadTeamFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Load More Button */
+.acad-team-action {
+    margin-top: 36px !important;
+    text-align: center !important;
+    width: 100% !important;
+}
+.acad-team-btn {
+    background: #b85035 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 9999px !important;
+    padding: 12px 38px !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 4px 14px rgba(184, 80, 53, 0.3) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    outline: none !important;
+    text-decoration: none !important;
+}
+.acad-team-btn:hover {
+    background: #a04028 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(184, 80, 53, 0.4) !important;
+    color: #ffffff !important;
+}
+.acad-team-btn:active {
+    transform: translateY(0) !important;
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] .acad-team-card,
+body.dark-mode .acad-team-card {
+    background: #1e293b !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+[data-theme="dark"] .acad-team-name,
+body.dark-mode .acad-team-name {
+    color: #f8fafc !important;
+}
+[data-theme="dark"] .acad-team-role,
+body.dark-mode .acad-team-role {
+    color: #f97316 !important;
+}
+[data-theme="dark"] .acad-team-photo-wrap,
+body.dark-mode .acad-team-photo-wrap {
+    background: #0f172a !important;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 991px) {
+    .acad-team-card {
+        flex: 0 1 calc(50% - 20px) !important;
+    }
+}
+@media (max-width: 640px) {
+    .acad-team-card {
+        flex: 0 1 100% !important;
+        max-width: 360px !important;
+    }
+    .acad-team-title {
+        font-size: 1.6rem !important;
+    }
 }
 
 /* Join & Onboarding Profile Cards Equal Height */
@@ -5055,71 +5246,153 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                 </div>
             </div>
 
-            <!-- Functional Leadership Grouping (Categorized by Function) -->
-            <div class="functional-leadership-grid">
-                <!-- Group 1: Leadership & Advisory -->
-                <div class="func-group-card">
-                    <div class="func-group-header">
-                        <h4 class="func-group-title"><i class="fa-solid fa-crown"></i> Dewan Pimpinan &amp; Pengarah</h4>
-                    </div>
-                    <div class="func-member-item">
-                        <div class="func-member-avatar"><i class="fa-solid fa-user-tie"></i></div>
-                        <div class="func-member-info">
-                            <h5>Prof. Dr. Ir. Richardus Eko Indrajit</h5>
-                            <span>Ketua Umum ACAD-CSIRT • Guru Besar Ilmu Komputer</span>
+            <!-- ==========================================================================
+                 Section 5B: Meet the Expert Team Powering Our Goals and Ambitions
+                 ========================================================================== -->
+            <div class="acad-expert-team-container" id="expert-team">
+                <div class="acad-team-header text-center">
+                    <h2 class="acad-team-title" data-lang-key="team_section_title">Meet the Expert Team Powering Our Goals and Ambitions</h2>
+                </div>
+
+                <div class="acad-team-grid" id="acadTeamGrid">
+                    <!-- 1. Dr. Ir. Charles Lim BSc., MSc. -->
+                    <div class="acad-team-card" data-member="charles-lim">
+                        <div class="acad-team-photo-wrap">
+                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/team/charles-lim.jpg' ); ?>" alt="Dr. Ir. Charles Lim BSc., MSc." loading="lazy">
+                        </div>
+                        <div class="acad-team-info">
+                            <h4 class="acad-team-name">Dr. Ir. Charles Lim BSc., MSc.</h4>
+                            <p class="acad-team-role" data-lang-key="role_charles">Chief of Operation</p>
                         </div>
                     </div>
-                    <div class="func-member-item">
-                        <div class="func-member-avatar"><i class="fa-solid fa-user-shield"></i></div>
-                        <div class="func-member-info">
-                            <h5>Dr. Ir. Charles Lim, BSc., MSc.</h5>
-                            <span>Chief of Operation • Dewan Pembina &amp; Pakar Keamanan Siber</span>
+
+                    <!-- 2. Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc. -->
+                    <div class="acad-team-card" data-member="eko-indrajit">
+                        <div class="acad-team-photo-wrap">
+                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/team/eko-indrajit.jpg' ); ?>" alt="Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc." loading="lazy">
+                        </div>
+                        <div class="acad-team-info">
+                            <h4 class="acad-team-name">Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc.</h4>
+                            <p class="acad-team-role" data-lang-key="role_eko">Chairman</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Solikin, S.Si., M.T. -->
+                    <div class="acad-team-card" data-member="solikin">
+                        <div class="acad-team-photo-wrap">
+                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/team/solikin.jpg' ); ?>" alt="Solikin, S.Si., M.T." loading="lazy">
+                        </div>
+                        <div class="acad-team-info">
+                            <h4 class="acad-team-name">Solikin, S.Si., M.T.</h4>
+                            <p class="acad-team-role" data-lang-key="role_solikin">Chief of Organisation</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Muhammad Ainur Rony, M.T.I. -->
+                    <div class="acad-team-card acad-team-extra" data-member="ainur-rony">
+                        <div class="acad-team-photo-wrap">
+                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/team/ainur-rony.jpg' ); ?>" alt="Muhammad Ainur Rony, M.T.I." loading="lazy">
+                        </div>
+                        <div class="acad-team-info">
+                            <h4 class="acad-team-name">Muhammad Ainur Rony, M.T.I.</h4>
+                            <p class="acad-team-role" data-lang-key="role_rony">Deputy 1 (Secretary Generale)</p>
+                        </div>
+                    </div>
+
+                    <!-- 5. Prof. Ir. Dr. Dwiza Riana, S.Si, MM, M.Kom. -->
+                    <div class="acad-team-card acad-team-extra" data-member="dwiza-riana">
+                        <div class="acad-team-photo-wrap">
+                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/team/dwiza-riana.jpg' ); ?>" alt="Prof. Ir. Dr. Dwiza Riana, S.Si, MM, M.Kom." loading="lazy">
+                        </div>
+                        <div class="acad-team-info">
+                            <h4 class="acad-team-name">Prof. Ir. Dr. Dwiza Riana, S.Si, MM, M.Kom.</h4>
+                            <p class="acad-team-role" data-lang-key="role_dwiza">Deputy 2 (Financial)</p>
+                        </div>
+                    </div>
+
+                    <!-- 6. Djoni Setiawan K., S.T., M.T. -->
+                    <div class="acad-team-card acad-team-extra" data-member="djoni-setiawan">
+                        <div class="acad-team-photo-wrap">
+                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/team/djoni-setiawan.jpg' ); ?>" alt="Djoni Setiawan K., S.T., M.T." loading="lazy">
+                        </div>
+                        <div class="acad-team-info">
+                            <h4 class="acad-team-name">Djoni Setiawan K., S.T., M.T.</h4>
+                            <p class="acad-team-role" data-lang-key="role_djoni">Deputy 3 (General Deputy)</p>
+                        </div>
+                    </div>
+
+                    <!-- 7. Ir. Muhammad Izman Herdiansyah, ST, MM, PhD. -->
+                    <div class="acad-team-card acad-team-extra" data-member="izman-herdiansyah">
+                        <div class="acad-team-photo-wrap">
+                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/team/izman-herdiansyah.jpg' ); ?>" alt="Ir. Muhammad Izman Herdiansyah, ST, MM, PhD." loading="lazy">
+                        </div>
+                        <div class="acad-team-info">
+                            <h4 class="acad-team-name">Ir. Muhammad Izman Herdiansyah, ST, MM, PhD.</h4>
+                            <p class="acad-team-role" data-lang-key="role_izman">Deputy 1 (Collaboration, IR Team Operation, Curriculum Lead)</p>
+                        </div>
+                    </div>
+
+                    <!-- 8. Dr. Nina Kurnia Hikmawati, S.E., M.M. -->
+                    <div class="acad-team-card acad-team-extra" data-member="nina-kurnia">
+                        <div class="acad-team-photo-wrap">
+                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/team/nina-kurnia.jpg' ); ?>" alt="Dr. Nina Kurnia Hikmawati, S.E., M.M." loading="lazy">
+                        </div>
+                        <div class="acad-team-info">
+                            <h4 class="acad-team-name">Dr. Nina Kurnia Hikmawati, S.E., M.M.</h4>
+                            <p class="acad-team-role" data-lang-key="role_nina">Deputy 3 (Cooperation & Public Relation)</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Group 2: Operational & Organization -->
-                <div class="func-group-card">
-                    <div class="func-group-header">
-                        <h4 class="func-group-title"><i class="fa-solid fa-sitemap"></i> Manajemen Operasional &amp; Organisasi</h4>
-                    </div>
-                    <div class="func-member-item">
-                        <div class="func-member-avatar"><i class="fa-solid fa-user-gear"></i></div>
-                        <div class="func-member-info">
-                            <h5>Solikin, S.Si., M.T.</h5>
-                            <span>Chief of Organisation • Koordinasi Sektoral &amp; Kemitraan BSSN</span>
-                        </div>
-                    </div>
-                    <div class="func-member-item">
-                        <div class="func-member-avatar"><i class="fa-solid fa-user-check"></i></div>
-                        <div class="func-member-info">
-                            <h5>Muhammad Ainur Rony, S.Kom, M.T.I.</h5>
-                            <span>Sekretaris Jenderal • Pelayanan Registrasi &amp; Tata Kelola</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Group 3: Technical & Community Coordinators -->
-                <div class="func-group-card">
-                    <div class="func-group-header">
-                        <h4 class="func-group-title"><i class="fa-solid fa-microchip"></i> Kepemimpinan Teknis &amp; Riset</h4>
-                    </div>
-                    <div class="func-member-item">
-                        <div class="func-member-avatar"><i class="fa-solid fa-terminal"></i></div>
-                        <div class="func-member-info">
-                            <h5>Tim Triage &amp; Analis SOC Kampus</h5>
-                            <span>Operasional 24/7 • Monitoring Telemetri &amp; Mitigasi Insiden</span>
-                        </div>
-                    </div>
-                    <div class="func-member-item">
-                        <div class="func-member-avatar"><i class="fa-solid fa-network-wired"></i></div>
-                        <div class="func-member-info">
-                            <h5>Koordinator Wilayah Perguruan Tinggi</h5>
-                            <span>Perwakilan Regional • Pendampingan CSIRT Kampus Se-Indonesia</span>
-                        </div>
-                    </div>
+                <!-- Load More Button -->
+                <div class="acad-team-action text-center">
+                    <button type="button" class="acad-team-btn" id="acadTeamLoadMoreBtn" data-state="collapsed">
+                        <span class="acad-team-btn-text" data-lang-key="team_load_more">Load More</span>
+                    </button>
                 </div>
             </div>
+
+            <script>
+            (function() {
+                function initTeamToggle() {
+                    var btn = document.getElementById('acadTeamLoadMoreBtn');
+                    var grid = document.getElementById('acadTeamGrid');
+                    if (!btn || !grid) return;
+                    if (btn.__initialized) return;
+                    btn.__initialized = true;
+
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        var isExpanded = grid.classList.contains('is-expanded');
+                        var btnText = btn.querySelector('.acad-team-btn-text');
+                        var currentLang = localStorage.getItem('acad_site_lang') || 'en';
+
+                        if (isExpanded) {
+                            grid.classList.remove('is-expanded');
+                            btn.setAttribute('data-state', 'collapsed');
+                            if (btnText) {
+                                btnText.textContent = (currentLang === 'id') ? 'Muat Lebih Banyak' : 'Load More';
+                            }
+                            var container = document.getElementById('expert-team');
+                            if (container) {
+                                container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }
+                        } else {
+                            grid.classList.add('is-expanded');
+                            btn.setAttribute('data-state', 'expanded');
+                            if (btnText) {
+                                btnText.textContent = (currentLang === 'id') ? 'Tampilkan Lebih Sedikit' : 'Show Less';
+                            }
+                        }
+                    });
+                }
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initTeamToggle);
+                } else {
+                    initTeamToggle();
+                }
+            })();
+            </script>
         </div>
     </section>
 

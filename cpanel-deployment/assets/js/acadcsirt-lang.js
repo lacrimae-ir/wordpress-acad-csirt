@@ -243,7 +243,27 @@
       { id: "Jejaring Kolaborasi", en: "Our Network" },
       { id: "Tidak ada artikel yang cocok dengan filter atau kata kunci pencarian Anda.", en: "No articles match your filter or search keywords." },
       { id: "Lihat Kategori Lainnya", en: "Load More Categories" },
-      { id: "Lihat Lebih Sedikit", en: "Show Less" },
+      // Expert Team Section
+      { id: "Temui Tim Pakar yang Mendorong Visi dan Misi Kami", en: "Meet the Expert Team Powering Our Goals and Ambitions" },
+      { id: "Meet the Expert Team Powering Our Goals and Ambitions", en: "Meet the Expert Team Powering Our Goals and Ambitions" },
+      { id: "Muat Lebih Banyak", en: "Load More" },
+      { id: "Tampilkan Lebih Sedikit", en: "Show Less" },
+      { id: "Load More", en: "Load More" },
+      { id: "Show Less", en: "Show Less" },
+      { id: "Ketua Umum", en: "Chairman" },
+      { id: "Chairman", en: "Chairman" },
+      { id: "Chief of Operation", en: "Chief of Operation" },
+      { id: "Chief of Organisation", en: "Chief of Organisation" },
+      { id: "Wakil 1 (Sekretaris Jenderal)", en: "Deputy 1 (Secretary Generale)" },
+      { id: "Deputy 1 (Secretary Generale)", en: "Deputy 1 (Secretary Generale)" },
+      { id: "Wakil 2 (Keuangan)", en: "Deputy 2 (Financial)" },
+      { id: "Deputy 2 (Financial)", en: "Deputy 2 (Financial)" },
+      { id: "Wakil 3 (Wakil Umum)", en: "Deputy 3 (General Deputy)" },
+      { id: "Deputy 3 (General Deputy)", en: "Deputy 3 (General Deputy)" },
+      { id: "Wakil 1 (Kolaborasi, Operasi Tim IR, Kurikulum)", en: "Deputy 1 (Collaboration, IR Team Operation, Curriculum Lead)" },
+      { id: "Deputy 1 (Collaboration, IR Team Operation, Curriculum Lead)", en: "Deputy 1 (Collaboration, IR Team Operation, Curriculum Lead)" },
+      { id: "Wakil 3 (Kerjasama & Hubungan Masyarakat)", en: "Deputy 3 (Cooperation & Public Relation)" },
+      { id: "Deputy 3 (Cooperation & Public Relation)", en: "Deputy 3 (Cooperation & Public Relation)" },
 
       // Blog Post Titles
       { id: "Web Defacement: Cuma Pamer Hingga Mau Jadi ‘Pahlawan’", en: "Web Defacement: Mere Showing Off to Becoming a 'Hero'" },
@@ -692,6 +712,58 @@
       selector: '.load-more-all-loaded-note',
       id: '<i class="fa-solid fa-check"></i> Seluruh 13 warta konsorsium telah dimuat',
       en: '<i class="fa-solid fa-check"></i> All 13 consortium publications loaded'
+    },
+
+    // 9B. Expert Team Section
+    {
+      selector: '.acad-team-title',
+      id: 'Temui Tim Pakar yang Mendorong Visi dan Misi Kami',
+      en: 'Meet the Expert Team Powering Our Goals and Ambitions'
+    },
+    {
+      selector: '#acadTeamLoadMoreBtn .acad-team-btn-text',
+      id: 'Muat Lebih Banyak',
+      en: 'Load More'
+    },
+    {
+      selector: '.acad-team-card[data-member="charles-lim"] .acad-team-role',
+      id: 'Chief of Operation',
+      en: 'Chief of Operation'
+    },
+    {
+      selector: '.acad-team-card[data-member="eko-indrajit"] .acad-team-role',
+      id: 'Ketua Umum',
+      en: 'Chairman'
+    },
+    {
+      selector: '.acad-team-card[data-member="solikin"] .acad-team-role',
+      id: 'Chief of Organisation',
+      en: 'Chief of Organisation'
+    },
+    {
+      selector: '.acad-team-card[data-member="ainur-rony"] .acad-team-role',
+      id: 'Wakil 1 (Sekretaris Jenderal)',
+      en: 'Deputy 1 (Secretary Generale)'
+    },
+    {
+      selector: '.acad-team-card[data-member="dwiza-riana"] .acad-team-role',
+      id: 'Wakil 2 (Keuangan)',
+      en: 'Deputy 2 (Financial)'
+    },
+    {
+      selector: '.acad-team-card[data-member="djoni-setiawan"] .acad-team-role',
+      id: 'Wakil 3 (Wakil Umum)',
+      en: 'Deputy 3 (General Deputy)'
+    },
+    {
+      selector: '.acad-team-card[data-member="izman-herdiansyah"] .acad-team-role',
+      id: 'Wakil 1 (Kolaborasi, Operasi Tim IR, Kurikulum)',
+      en: 'Deputy 1 (Collaboration, IR Team Operation, Curriculum Lead)'
+    },
+    {
+      selector: '.acad-team-card[data-member="nina-kurnia"] .acad-team-role',
+      id: 'Wakil 3 (Kerjasama & Hubungan Masyarakat)',
+      en: 'Deputy 3 (Cooperation & Public Relation)'
     },
 
     // 10. Footer Section

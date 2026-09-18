@@ -5682,22 +5682,216 @@ html[data-theme="light"] .research-card-footer {
   padding-top: 12px !important;
 }
 
-/* Functional Leadership Grouping Cards Equal Height */
-.functional-leadership-grid {
-  display: grid !important;
-  grid-template-columns: repeat(3, 1fr) !important;
-  gap: 22px !important;
-  align-items: stretch !important;
+/* ==========================================================================
+   Expert Team Powering Goals & Ambitions (Interactive 8-Member Grid)
+   ========================================================================== */
+.acad-expert-team-container {
+  margin-top: 55px !important;
+  padding-top: 20px !important;
+  width: 100% !important;
 }
-.func-group-card {
+.acad-team-header {
+  margin-bottom: 36px !important;
+  text-align: center !important;
+}
+.acad-team-title {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 2.1rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+[data-theme="dark"] .acad-team-title,
+body.dark-mode .acad-team-title {
+  color: #f8fafc !important;
+}
+
+/* 3-Column Centered Flex Grid */
+.acad-team-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 26px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+/* Card Styling: Pure White, Rounded, Soft Shadow */
+.acad-team-card {
+  background: #ffffff !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+  padding: 16px 16px 22px !important;
   display: flex !important;
   flex-direction: column !important;
-  height: 100% !important;
+  align-items: center !important;
+  text-align: center !important;
+  flex: 0 1 calc(33.333% - 20px) !important;
+  max-width: 360px !important;
+  min-width: 280px !important;
   box-sizing: border-box !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
+  position: relative !important;
 }
-.func-group-title {
-  min-height: 2.6rem !important;
+.acad-team-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09) !important;
+  border-color: rgba(184, 80, 53, 0.35) !important;
+}
+
+/* Photo Wrapper */
+.acad-team-photo-wrap {
+  width: 100% !important;
+  height: 270px !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  background: #f1f5f9 !important;
   display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+.acad-team-photo-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  display: block !important;
+  transition: transform 0.4s ease !important;
+}
+.acad-team-card:hover .acad-team-photo-wrap img {
+  transform: scale(1.03) !important;
+}
+
+/* Info: Name & Role */
+.acad-team-info {
+  width: 100% !important;
+  padding-top: 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex: 1 !important;
+}
+.acad-team-name {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin: 0 0 6px 0 !important;
+  line-height: 1.35 !important;
+  min-height: 2.7rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+.acad-team-role {
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: #b85035 !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+  min-height: 2.4rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* Extra cards (4-8) initially hidden */
+.acad-team-card.acad-team-extra {
+  display: none !important;
+}
+
+/* When expanded: show extra cards with smooth fade */
+.acad-team-grid.is-expanded .acad-team-card.acad-team-extra {
+  display: flex !important;
+  animation: acadTeamFadeIn 0.4s ease forwards !important;
+}
+
+@keyframes acadTeamFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Load More Button */
+.acad-team-action {
+  margin-top: 36px !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+.acad-team-btn {
+  background: #b85035 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 12px 38px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 4px 14px rgba(184, 80, 53, 0.3) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  outline: none !important;
+  text-decoration: none !important;
+}
+.acad-team-btn:hover {
+  background: #a04028 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(184, 80, 53, 0.4) !important;
+  color: #ffffff !important;
+}
+.acad-team-btn:active {
+  transform: translateY(0) !important;
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] .acad-team-card,
+body.dark-mode .acad-team-card {
+  background: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+[data-theme="dark"] .acad-team-name,
+body.dark-mode .acad-team-name {
+  color: #f8fafc !important;
+}
+[data-theme="dark"] .acad-team-role,
+body.dark-mode .acad-team-role {
+  color: #f97316 !important;
+}
+[data-theme="dark"] .acad-team-photo-wrap,
+body.dark-mode .acad-team-photo-wrap {
+  background: #0f172a !important;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 991px) {
+  .acad-team-card {
+    flex: 0 1 calc(50% - 20px) !important;
+  }
+}
+@media (max-width: 640px) {
+  .acad-team-card {
+    flex: 0 1 100% !important;
+    max-width: 360px !important;
+  }
+  .acad-team-title {
+    font-size: 1.6rem !important;
+  }
+}
   align-items: center !important;
   gap: 8px !important;
 }
