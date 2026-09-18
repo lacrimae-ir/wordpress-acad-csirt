@@ -916,6 +916,106 @@ html[data-theme="light"] .acad-card-icon {
         grid-template-columns: 1fr !important;
     }
 }
+
+/* ==========================================================================
+   Section 4: Trusted Partners Grid & Logo Cards (Harmonized with Collaborate)
+   ========================================================================== */
+.acad-partners-section {
+    padding: 70px 0 90px 0 !important;
+    position: relative;
+    overflow: hidden;
+}
+.acad-partners-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 22px !important;
+    align-items: stretch !important;
+    margin-top: 36px !important;
+}
+.acad-partner-card {
+    background: #F8C793 !important;
+    border: 1px solid #EFA862 !important;
+    border-radius: 18px !important;
+    padding: 24px 20px !important;
+    min-height: 120px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 16px rgba(224, 99, 65, 0.1) !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
+    cursor: default;
+    box-sizing: border-box !important;
+}
+.acad-partner-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 12px 28px rgba(224, 99, 65, 0.24) !important;
+    border-color: #E06341 !important;
+}
+.acad-partner-logo-wrap {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+.acad-partner-logo-wrap img {
+    max-width: 85% !important;
+    max-height: 48px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.04));
+    transition: transform 0.3s ease !important;
+}
+.acad-partner-card[data-partner="bssn"] .acad-partner-logo-wrap img {
+    max-height: 58px !important;
+    max-width: 58px !important;
+}
+.acad-partner-card:hover .acad-partner-logo-wrap img {
+    transform: scale(1.06) !important;
+}
+
+/* Dark Mode Harmonization */
+html[data-theme="dark"] .acad-partner-card {
+    background: #F8C793 !important;
+    border: 1px solid rgba(248, 199, 147, 0.55) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(248, 199, 147, 0.15) !important;
+}
+html[data-theme="dark"] .acad-partner-card:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 26px rgba(248, 199, 147, 0.28) !important;
+    border-color: #F8C793 !important;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .acad-partners-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 18px !important;
+    }
+}
+@media (max-width: 680px) {
+    .acad-partners-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 14px !important;
+    }
+    .acad-partner-card {
+        min-height: 105px !important;
+        padding: 18px 14px !important;
+    }
+    .acad-partner-logo-wrap img {
+        max-height: 40px !important;
+    }
+    .acad-partner-card[data-partner="bssn"] .acad-partner-logo-wrap img {
+        max-height: 50px !important;
+        max-width: 50px !important;
+    }
+}
+@media (max-width: 420px) {
+    .acad-partners-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
 </style>
 
 
@@ -1267,128 +1367,53 @@ html[data-theme="light"] .acad-card-icon {
     </section>
 
     <!-- ==========================================================================
-         Section 4: Comparative Table of Major Academic CSIRTs
+         Section 4: Trusted Partners (Our Network)
          ========================================================================== -->
-    <section class="acad-table-section" id="table">
+    <section class="acad-partners-section" id="partners">
         <div class="container">
             <div class="acad-section-heading">
-                <h2>Comparative Table of Major Academic CSIRTs</h2>
-                <p>Structured comparison of recognized Indonesian academic incident response teams, operational scope, and official points of contact.</p>
+                <span class="acad-section-badge">
+                    <i class="fa-solid fa-handshake"></i>
+                    <span data-lang-key="partners_badge">Our Network</span>
+                </span>
+                <h2 data-lang-key="partners_title">Trusted Partners</h2>
+                <p data-lang-key="partners_subtitle">Organizations we're proud to work with</p>
             </div>
 
-            <div class="acad-table-card">
-                <!-- Toolbar with Filters and Search -->
-                <div class="acad-table-toolbar">
-                    <div class="acad-filter-group">
-                        <button type="button" class="acad-filter-btn active" data-filter="all">All Institutions (7)</button>
-                        <button type="button" class="acad-filter-btn" data-filter="public">State Universities (PTN)</button>
-                        <button type="button" class="acad-filter-btn" data-filter="private">Private Universities (PTS)</button>
-                        <button type="button" class="acad-filter-btn" data-filter="network">Consortium / Network</button>
-                    </div>
-                    <div class="acad-search-box">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="acadTableSearch" placeholder="Search institution, scope...">
+            <div class="acad-partners-grid">
+                <!-- APJII -->
+                <div class="acad-partner-card" data-partner="apjii" title="APJII - Asosiasi Penyelenggara Jasa Internet Indonesia">
+                    <div class="acad-partner-logo-wrap">
+                        <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/images/partners/logo-apjii.png" alt="APJII" loading="lazy">
                     </div>
                 </div>
 
-                <!-- Custom Responsive Table -->
-                <div class="table-responsive">
-                    <table class="acad-custom-table">
-                        <thead>
-                            <tr>
-                                <th>Institution</th>
-                                <th>Founded</th>
-                                <th>Operational Scope</th>
-                                <th>Personnel Structure</th>
-                                <th>Official Channel / Website</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- UGM -->
-                            <tr data-type="public">
-                                <td>
-                                    <span class="acad-inst-name">Universitas Gadjah Mada (UGM)</span>
-                                    <span class="acad-inst-badge badge-public">State University (PTN)</span>
-                                </td>
-                                <td><span class="acad-year-pill">c. 2022–23</span></td>
-                                <td>University-wide campus IT, datacenter & academic networks</td>
-                                <td>Unspecified (DSSDI IT Directorate)</td>
-                                <td><a href="https://ugm.ac.id" target="_blank" rel="noopener" class="acad-link-btn">IT Dir. DSSDI UGM <i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
-                            </tr>
+                <!-- APNIC -->
+                <div class="acad-partner-card" data-partner="apnic" title="APNIC - Asia-Pacific Network Information Centre">
+                    <div class="acad-partner-logo-wrap">
+                        <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/images/partners/logo-apnic.svg" alt="APNIC" loading="lazy">
+                    </div>
+                </div>
 
-                            <!-- UMY -->
-                            <tr data-type="private">
-                                <td>
-                                    <span class="acad-inst-name">Universitas Muhammadiyah Yogyakarta (UMY)</span>
-                                    <span class="acad-inst-badge badge-private">Private University (PTS)</span>
-                                </td>
-                                <td><span class="acad-year-pill">2025</span></td>
-                                <td>Campus incident response, vulnerability triage & threat alerts</td>
-                                <td>Small Core Team (Chaired by Dr. Nur Hayati)</td>
-                                <td><a href="https://umy.ac.id" target="_blank" rel="noopener" class="acad-link-btn">umy.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
-                            </tr>
+                <!-- BRIN -->
+                <div class="acad-partner-card" data-partner="brin" title="BRIN - Badan Riset dan Inovasi Nasional">
+                    <div class="acad-partner-logo-wrap">
+                        <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/images/partners/logo-brin.png" alt="BRIN" loading="lazy">
+                    </div>
+                </div>
 
-                            <!-- Unram -->
-                            <tr data-type="public">
-                                <td>
-                                    <span class="acad-inst-name">Universitas Mataram (Unram)</span>
-                                    <span class="acad-inst-badge badge-public">State University (PTN)</span>
-                                </td>
-                                <td><span class="acad-year-pill">2026</span></td>
-                                <td>Campus TTIS for Nusa Tenggara Barat (NTB) regional network</td>
-                                <td>Small Dedicated Team</td>
-                                <td><a href="https://unram.ac.id" target="_blank" rel="noopener" class="acad-link-btn">unram.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
-                            </tr>
+                <!-- BSSN -->
+                <div class="acad-partner-card" data-partner="bssn" title="BSSN - Badan Siber dan Sandi Negara">
+                    <div class="acad-partner-logo-wrap">
+                        <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/images/partners/logo-bssn.png" alt="BSSN" loading="lazy">
+                    </div>
+                </div>
 
-                            <!-- UK Maranatha -->
-                            <tr data-type="private">
-                                <td>
-                                    <span class="acad-inst-name">Universitas Kristen Maranatha (Bandung)</span>
-                                    <span class="acad-inst-badge badge-private">Private University (PTS)</span>
-                                </td>
-                                <td><span class="acad-year-pill">2022</span></td>
-                                <td>Campus CSIRT, academic incident mitigation & summit host</td>
-                                <td>Faculty of IT Operational Team</td>
-                                <td><a href="https://csirt.maranatha.edu" target="_blank" rel="noopener" class="acad-link-btn">csirt.maranatha.edu <i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
-                            </tr>
-
-                            <!-- Unika Atma Jaya -->
-                            <tr data-type="private">
-                                <td>
-                                    <span class="acad-inst-name">Unika Atma Jaya (Jakarta)</span>
-                                    <span class="acad-inst-badge badge-private">Private University (PTS)</span>
-                                </td>
-                                <td><span class="acad-year-pill">2025</span></td>
-                                <td>Campus CSIRT & academic data defense (Catholic university)</td>
-                                <td>Institutional Response Unit</td>
-                                <td><a href="https://atmajaya.ac.id" target="_blank" rel="noopener" class="acad-link-btn">atmajaya.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
-                            </tr>
-
-                            <!-- STT-Nurul Fikri -->
-                            <tr data-type="private">
-                                <td>
-                                    <span class="acad-inst-name">STT-Nurul Fikri (Jakarta) / NF-CERT</span>
-                                    <span class="acad-inst-badge badge-private">Technical College</span>
-                                </td>
-                                <td><span class="acad-year-pill">2019</span></td>
-                                <td>Campus incident response & technical training</td>
-                                <td>Specialist Security Staff</td>
-                                <td><a href="https://nurulfikri.ac.id" target="_blank" rel="noopener" class="acad-link-btn">nurulfikri.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
-                            </tr>
-
-                            <!-- ACAD-CSIRT Network -->
-                            <tr data-type="network">
-                                <td>
-                                    <span class="acad-inst-name">ID-ACAD-CSIRT / ACAD-CSIRT Consortium</span>
-                                    <span class="acad-inst-badge badge-network">National Consortium</span>
-                                </td>
-                                <td><span class="acad-year-pill">~2011 / 2022</span></td>
-                                <td>National academic CSIRT network, mentoring & capacity building</td>
-                                <td>11–50 Personnel (Prof. Richardus E. Indrajit, Chair)</td>
-                                <td><a href="https://acad-csirt.org" target="_blank" rel="noopener" class="acad-link-btn">acad-csirt.org <i class="fa-solid fa-arrow-up-right-from-square"></i></a></td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <!-- IHP -->
+                <div class="acad-partner-card" data-partner="ihp" title="IHP - Indonesia Honeynet Project">
+                    <div class="acad-partner-logo-wrap">
+                        <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/images/partners/logo-ihp.png" alt="Indonesia Honeynet Project" loading="lazy">
+                    </div>
                 </div>
             </div>
         </div>

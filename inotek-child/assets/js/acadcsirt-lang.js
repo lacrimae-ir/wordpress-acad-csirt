@@ -238,6 +238,9 @@
       { id: "Kembali ke Daftar Publikasi", en: "Back to Publications" },
       { id: "Kembali ke Berita", en: "Back to News" },
       { id: "Belum Ada Publikasi", en: "No Publications Yet" },
+      { id: "Mitra Terpercaya", en: "Trusted Partners" },
+      { id: "Organisasi mitra strategis yang bersinergi memperkuat pertahanan siber akademik", en: "Organizations we're proud to work with" },
+      { id: "Jejaring Kolaborasi", en: "Our Network" },
       { id: "Tidak ada artikel yang cocok dengan filter atau kata kunci pencarian Anda.", en: "No articles match your filter or search keywords." },
       { id: "Lihat Kategori Lainnya", en: "Load More Categories" },
       { id: "Lihat Lebih Sedikit", en: "Show Less" },
@@ -1015,61 +1018,21 @@
       en: 'Talent Pipeline'
     },
 
-    // Section 4: Comparative Table
+    // Section 4: Trusted Partners
     {
-      selector: '#table .acad-section-heading h2',
-      id: 'Tabel Komparatif CSIRT Perguruan Tinggi Utama',
-      en: 'Comparative Table of Major Academic CSIRTs'
+      selector: '#partners .acad-section-heading h2',
+      id: 'Mitra Terpercaya',
+      en: 'Trusted Partners'
     },
     {
-      selector: '#table .acad-section-heading p',
-      id: 'Perbandingan terstruktur tim tanggap insiden siber kampus resmi di Indonesia, ruang lingkup operasional, dan kanal kontak koordinasi.',
-      en: 'Structured comparison of recognized Indonesian academic incident response teams, operational scope, and official points of contact.'
+      selector: '#partners .acad-section-heading p',
+      id: 'Organisasi mitra strategis yang bersinergi memperkuat pertahanan siber akademik',
+      en: "Organizations we're proud to work with"
     },
     {
-      selector: '.acad-table-toolbar .acad-filter-btn[data-filter="all"]',
-      id: 'Semua Institusi (7)',
-      en: 'All Institutions (7)'
-    },
-    {
-      selector: '.acad-table-toolbar .acad-filter-btn[data-filter="public"]',
-      id: 'Perguruan Tinggi Negeri (PTN)',
-      en: 'State Universities (PTN)'
-    },
-    {
-      selector: '.acad-table-toolbar .acad-filter-btn[data-filter="private"]',
-      id: 'Perguruan Tinggi Swasta (PTS)',
-      en: 'Private Universities (PTS)'
-    },
-    {
-      selector: '.acad-table-toolbar .acad-filter-btn[data-filter="network"]',
-      id: 'Konsorsium / Jejaring',
-      en: 'Consortium / Network'
-    },
-    {
-      selector: '.acad-custom-table th:nth-child(1)',
-      id: 'Institusi',
-      en: 'Institution'
-    },
-    {
-      selector: '.acad-custom-table th:nth-child(2)',
-      id: 'Didirikan / STR',
-      en: 'Founded'
-    },
-    {
-      selector: '.acad-custom-table th:nth-child(3)',
-      id: 'Ruang Lingkup Operasional',
-      en: 'Operational Scope'
-    },
-    {
-      selector: '.acad-custom-table th:nth-child(4)',
-      id: 'Struktur Personel',
-      en: 'Personnel Structure'
-    },
-    {
-      selector: '.acad-custom-table th:nth-child(5)',
-      id: 'Kanal Resmi / Website',
-      en: 'Official Channel / Website'
+      selector: '#partners .acad-section-badge span[data-lang-key]',
+      id: 'Jejaring Kolaborasi',
+      en: 'Our Network'
     },
 
     // Section 5: Call to Action
