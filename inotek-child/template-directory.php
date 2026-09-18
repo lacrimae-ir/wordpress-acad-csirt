@@ -61,13 +61,301 @@ wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsi
 })();
 </script>
 
-<style>
-/* Page-Specific Styling for Campus Directory Page */
+<style id="acad-directory-styles">
+/* =========================================================
+   ACAD Island Floating Navbar – Identical to template-history
+   ========================================================= */
+.acad-island-navbar {
+    position: fixed !important;
+    top: 16px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 9999999 !important;
+    width: calc(100% - 40px) !important;
+    max-width: 1140px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    display: block !important;
+    margin: 0 auto !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@media (min-width: 1440px) {
+    .acad-island-navbar { max-width: 1140px !important; }
+}
+
+.acad-island-navbar .island-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    background: #000000 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 9999px !important;
+    padding: 6px 20px 6px 20px !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+}
+
+.acad-island-navbar.island-compact .island-inner {
+    background: #000000 !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
+    padding: 5px 18px 5px 18px !important;
+}
+
+.acad-island-navbar .island-right-group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.acad-island-navbar .island-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-decoration: none !important;
+    flex-shrink: 0 !important;
+}
+
+.acad-island-navbar .island-logo-circle {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    background: #FFFFFF !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #B85035 !important;
+    font-size: 1.05rem !important;
+    flex-shrink: 0 !important;
+    box-shadow: none !important;
+    transition: transform 0.2s ease !important;
+}
+
+.acad-island-navbar .island-brand:hover .island-logo-circle {
+    transform: scale(1.06) !important;
+}
+
+.acad-island-navbar .island-logo-text {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em !important;
+    display: flex !important;
+    align-items: center !important;
+    line-height: 1 !important;
+}
+
+.acad-island-navbar .logo-acad {
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+    transition: color 0.2s ease !important;
+}
+
+.acad-island-navbar .logo-csirt {
+    color: #E06341 !important;
+    text-shadow: none !important;
+    margin-left: 5px !important;
+    transition: color 0.2s ease !important;
+}
+
+.acad-island-navbar .island-nav-menu {
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+}
+
+.acad-island-navbar .island-link {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    color: #94A3B8 !important;
+    text-decoration: none !important;
+    padding: 7px 13px !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    border: 1px solid transparent !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.acad-island-navbar .island-link:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.acad-island-navbar .island-link.active {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: none !important;
+}
+
+.acad-island-navbar .island-cta-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+/* Language Tab */
+.island-lang-tab {
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    background: rgba(255,255,255,0.06) !important;
+    border: 1px solid rgba(255,255,255,0.12) !important;
+    border-radius: 9999px !important;
+    padding: 3px !important;
+}
+.lang-tab-btn {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    padding: 3px 9px !important;
+    border-radius: 9999px !important;
+    border: none !important;
+    background: transparent !important;
+    color: #94A3B8 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+.lang-tab-btn.active {
+    background: #E06341 !important;
+    color: #FFFFFF !important;
+}
+
+.acad-island-navbar .island-theme-toggle {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #FDE047 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    font-size: 0.90rem !important;
+    flex-shrink: 0 !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.acad-island-navbar .island-theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    transform: rotate(15deg) !important;
+}
+
+.acad-island-navbar .island-theme-toggle .icon-moon { display: none !important; }
+.acad-island-navbar .island-theme-toggle .icon-sun  { display: inline-block !important; }
+
+.acad-island-navbar .island-mobile-toggle {
+    display: none !important;
+    background: transparent !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    font-size: 1.1rem !important;
+    cursor: pointer !important;
+    padding: 6px 10px !important;
+}
+
+.acad-island-navbar .island-mobile-drawer {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 12px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: #000000 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 20px !important;
+    padding: 12px !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+
+.acad-island-navbar .island-mobile-drawer.active { display: flex !important; }
+
+.acad-island-navbar .island-mobile-drawer .island-drawer-link {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    color: #CBD5E1 !important;
+    padding: 10px 14px !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.island-drawer-divider {
+    border: none !important;
+    border-top: 1px solid rgba(255,255,255,0.1) !important;
+    margin: 4px 0 !important;
+}
+
+@media (max-width: 1080px) {
+    .acad-island-navbar .island-nav-menu { display: none !important; }
+    .acad-island-navbar .island-mobile-toggle { display: inline-flex !important; }
+}
+
+/* Light Mode Navbar */
+html[data-theme="light"] .acad-island-navbar .island-inner {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+}
+html[data-theme="light"] .acad-island-navbar .island-logo-circle {
+    background: #0F172A !important;
+    color: #FFFFFF !important;
+}
+html[data-theme="light"] .acad-island-navbar .logo-acad  { color: #0F172A !important; }
+html[data-theme="light"] .acad-island-navbar .logo-csirt { color: #B85035 !important; }
+html[data-theme="light"] .acad-island-navbar .island-link { color: #475569 !important; }
+html[data-theme="light"] .acad-island-navbar .island-link:hover {
+    color: #0F172A !important;
+    background: rgba(15, 23, 42, 0.05) !important;
+}
+html[data-theme="light"] .acad-island-navbar .island-link.active {
+    color: #0F172A !important;
+    background: rgba(15, 23, 42, 0.08) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html[data-theme="light"] .island-lang-tab {
+    background: rgba(15,23,42,0.06) !important;
+    border-color: rgba(15,23,42,0.12) !important;
+}
+html[data-theme="light"] .lang-tab-btn { color: #64748B !important; }
+html[data-theme="light"] .lang-tab-btn.active {
+    background: #E06341 !important;
+    color: #FFFFFF !important;
+}
+html[data-theme="light"] .acad-island-navbar .island-theme-toggle {
+    border-color: rgba(15, 23, 42, 0.14) !important;
+    background: rgba(15, 23, 42, 0.05) !important;
+    color: #0F172A !important;
+}
+html[data-theme="light"] .acad-island-navbar .island-theme-toggle .icon-sun { display: none !important; }
+html[data-theme="light"] .acad-island-navbar .island-theme-toggle .icon-moon { display: inline-block !important; }
+html[data-theme="light"] .acad-island-navbar .island-mobile-toggle { color: #0F172A !important; }
+html[data-theme="light"] .acad-island-navbar .island-mobile-drawer {
+    background: #FFFFFF !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html[data-theme="light"] .acad-island-navbar .island-mobile-drawer .island-drawer-link { color: #1E293B !important; }
+
+/* =========================================================
+   Page-Specific Styling for Campus Directory Page
+   ========================================================= */
 .directory-page-wrapper {
     background: var(--bg-dark, #070B14);
     color: var(--text-main, #E2E8F0);
     min-height: 100vh;
-    padding-top: 100px;
+    padding-top: 90px; /* same navbar clearance as homepage */
 }
 
 html[data-theme="light"] .directory-page-wrapper {
@@ -75,8 +363,24 @@ html[data-theme="light"] .directory-page-wrapper {
     color: #1E293B;
 }
 
+/* Match homepage container exactly (same as .acad-home-wrapper .container) */
+.directory-page-wrapper .container {
+    width: 100% !important;
+    max-width: 1140px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box;
+}
+@media (min-width: 1440px) {
+    .directory-page-wrapper .container {
+        max-width: 1140px !important;
+    }
+}
+
 .dir-hero-header {
-    padding: 30px 0 20px;
+    padding: 36px 0 24px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     background: radial-gradient(circle at 50% 0%, rgba(224, 99, 65, 0.12) 0%, transparent 70%);
 }
@@ -157,17 +461,9 @@ html[data-theme="light"] .dir-stat-badge {
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
 
-.dir-stat-badge i {
-    color: var(--csirt-orange, #E06341);
-}
-
-.dir-stat-badge strong {
-    color: #FFFFFF;
-}
-
-html[data-theme="light"] .dir-stat-badge strong {
-    color: #0F172A;
-}
+.dir-stat-badge i { color: var(--csirt-orange, #E06341); }
+.dir-stat-badge strong { color: #FFFFFF; }
+html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
 
 .dir-main-content-section {
     padding: 30px 0 60px;
@@ -188,39 +484,36 @@ html[data-theme="light"] .dir-stat-badge strong {
          ========================================================================== -->
     <header class="acad-island-navbar" id="acadNavbar" role="banner">
         <div class="island-inner">
-            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-brand" aria-label="Beranda ACAD-CSIRT Indonesia">
-                <div class="island-logo-circle">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <div class="island-logo-text">
-                    <span class="logo-acad">ACAD</span><span class="logo-csirt">CSIRT</span>
-                </div>
+            <!-- Brand / Identity with Logo Image (same as homepage) -->
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-brand" title="Beranda Resmi ACAD-CSIRT Indonesia">
+                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img" />
             </a>
 
+            <!-- Right Group: Nav Links + Language + Theme Toggle -->
             <div class="island-right-group">
                 <nav class="island-nav-menu" role="navigation">
-                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-link">Home</a>
                     <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link">About</a>
                     <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-link active">Community</a>
                     <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-link">Capability</a>
                     <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-link">Incident Response</a>
                     <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Research</a>
-                    <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>" class="island-link">Sejarah</a>
-                    <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-link">Blog</a>
+                    <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-link">Events</a>
+                    <a href="<?php echo esc_url( home_url( '/#knowledge' ) ); ?>" class="island-link">Knowledge</a>
                 </nav>
 
                 <div class="island-cta-wrap">
-                    <div class="island-lang-tab" id="acadLangTab" role="group" aria-label="Ganti Bahasa">
-                        <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage('id')">ID</button>
-                        <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage('en')">EN</button>
+                    <!-- Language Switcher Tab [ ID | EN ] -->
+                    <div class="island-lang-tab" id="acadLangTabDir" role="group" aria-label="Ganti Bahasa / Switch Language">
+                        <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
+                        <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage('en')" aria-label="English">EN</button>
                     </div>
 
-                    <button type="button" class="island-theme-toggle" id="acadThemeToggle" onclick="__toggleAcadTheme()" aria-label="Ganti Mode Tampilan (Dark/Light)" title="Ganti Mode Tampilan (Dark/Light)">
+                    <button type="button" class="island-theme-toggle" id="acadThemeToggleDir" onclick="__toggleAcadTheme()" aria-label="Ganti Tema (Dark/Light)" title="Ganti Mode Tampilan (Dark/Light)">
                         <i class="fa-solid fa-sun icon-sun"></i>
                         <i class="fa-solid fa-moon icon-moon"></i>
                     </button>
 
-                    <button type="button" class="island-mobile-toggle" id="dirMobileToggle" aria-label="Buka Menu Navigasi" onclick="document.getElementById('dirMobileDrawer').classList.toggle('active')">
+                    <button type="button" class="island-mobile-toggle" id="dirMobileToggle" aria-label="Buka Menu" onclick="document.getElementById('dirMobileDrawer').classList.toggle('open')">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
@@ -229,18 +522,24 @@ html[data-theme="light"] .dir-stat-badge strong {
 
         <!-- Mobile Drawer Navigation -->
         <div class="island-mobile-drawer" id="dirMobileDrawer">
-            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-drawer-link">Home</a>
             <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link">About</a>
-            <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-drawer-link active">Direktori Kampus</a>
+            <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-drawer-link">Community</a>
             <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-drawer-link">Capability</a>
             <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-drawer-link">Incident Response</a>
             <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link">Research</a>
-            <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>" class="island-drawer-link">Sejarah</a>
-            <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-drawer-link">Blog</a>
+            <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-drawer-link">Events</a>
+            <a href="<?php echo esc_url( home_url( '/#knowledge' ) ); ?>" class="island-drawer-link">Knowledge</a>
             <hr class="island-drawer-divider">
             <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
-                <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Mode Tampilan:</span>
-                <button type="button" class="island-theme-toggle" onclick="__toggleAcadTheme()" style="position: static; margin: 0;">
+                <span style="font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Bahasa / Language:</span>
+                <div class="island-lang-tab" role="group" aria-label="Ganti Bahasa / Switch Language">
+                    <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage('id')">ID</button>
+                    <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage('en')">EN</button>
+                </div>
+            </div>
+            <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Mode Tampilan:</span>
+                <button type="button" class="island-theme-toggle" onclick="__toggleAcadTheme()" aria-label="Ganti Tema">
                     <i class="fa-solid fa-sun icon-sun"></i>
                     <i class="fa-solid fa-moon icon-moon"></i>
                 </button>
