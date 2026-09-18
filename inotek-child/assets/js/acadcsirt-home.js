@@ -1706,7 +1706,24 @@ document.addEventListener("DOMContentLoaded", function () {
     // 6. Update vertical stats
     updateVerticalStats(regionKey);
 
-    // 7. Filter directory cards & table
+    // 7. Dynamically update Explore Directory button href with active region
+    const btnExp = document.getElementById("btnExploreDirectory");
+    if (btnExp) {
+      let baseUrl = btnExp.getAttribute("data-base-url");
+      if (!baseUrl) {
+        baseUrl = btnExp.getAttribute("href") ? btnExp.getAttribute("href").split("?")[0] : "";
+        btnExp.setAttribute("data-base-url", baseUrl);
+      }
+      if (baseUrl) {
+        if (regionKey && regionKey !== "all") {
+          btnExp.setAttribute("href", baseUrl + "?region=" + encodeURIComponent(regionKey));
+        } else {
+          btnExp.setAttribute("href", baseUrl);
+        }
+      }
+    }
+
+    // 8. Filter directory cards & table
     filterDirectory();
   }
 
@@ -1969,14 +1986,15 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // "VIEW INTERACTIVE MAP" button smooth scrolling
+  // "VIEW INTERACTIVE MAP / DIREKTORI" button handler
   if (btnExplore) {
     btnExplore.addEventListener("click", function (e) {
-      e.preventDefault();
       const target = document.getElementById("campusDirectoryGrid");
       if (target) {
+        e.preventDefault();
         target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
+      // If campusDirectoryGrid is not on this page, let normal link navigation proceed
     });
   }
 

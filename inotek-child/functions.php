@@ -10,10 +10,10 @@ if ( ! function_exists( 'inotek_preloader' ) ) {
     }
 }
 
-// Disable parent theme header on ACAD-CSIRT portal pages (front page, history, blog, archive, search, single)
+// Disable parent theme header on ACAD-CSIRT portal pages (front page, history, blog, archive, search, single, directory)
 if ( ! function_exists( 'inotek_nav_area' ) ) {
     function inotek_nav_area() {
-        if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) ) {
+        if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page( 'direktori-kampus' ) ) {
             return;
         }
     }
@@ -38,6 +38,13 @@ function bentol_enqueue_style() {
         wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadcsirt-history.js', array( 'jquery', 'gsap', 'gsap-scroll-trigger' ), $ver, true );
     }
 
+    // Enqueue directory assets
+    if ( is_page_template( 'template-directory.php' ) || is_page( 'direktori-kampus' ) ) {
+        $theme_assets_uri = get_stylesheet_directory_uri();
+        $ver = '3.0.' . time();
+        wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsirt-home.css', array(), $ver );
+    }
+
     // Enqueue blog assets (home/posts index, archive, search, single post)
     if ( is_home() || is_archive() || is_search() || is_singular('post') ) {
         $theme_assets_uri = get_stylesheet_directory_uri();
@@ -55,28 +62,28 @@ add_action( 'wp_enqueue_scripts', 'bentol_enqueue_style', 20 );
 
 // ACAD-CSIRT: Disable HFE templates on custom portal pages
 add_filter( 'enable_hfe_render_footer', function( $enable ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page( 'direktori-kampus' ) ) {
         return false;
     }
     return $enable;
 }, 999 );
 
 add_filter( 'hfe_footer_enabled', function( $enabled ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page( 'direktori-kampus' ) ) {
         return false;
     }
     return $enabled;
 }, 999 );
 
 add_filter( 'enable_hfe_render_header', function( $enable ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page( 'direktori-kampus' ) ) {
         return false;
     }
     return $enable;
 }, 999 );
 
 add_filter( 'hfe_header_enabled', function( $enabled ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page( 'direktori-kampus' ) ) {
         return false;
     }
     return $enabled;
@@ -91,6 +98,23 @@ add_action( 'wp_footer', function() {
     }
 }, 50 );
 
+
+// ACAD-CSIRT: Auto-create Direktori Kampus page if it does not exist
+add_action( 'init', function() {
+    if ( ! get_page_by_path( 'direktori-kampus' ) ) {
+        $page_id = wp_insert_post( array(
+            'post_title'     => 'Direktori Jejaring CSIRT Perguruan Tinggi Indonesia',
+            'post_name'      => 'direktori-kampus',
+            'post_status'    => 'publish',
+            'post_type'      => 'page',
+            'post_content'   => '',
+            'comment_status' => 'closed',
+        ) );
+        if ( $page_id && ! is_wp_error( $page_id ) ) {
+            update_post_meta( $page_id, '_wp_page_template', 'template-directory.php' );
+        }
+    }
+} );
 
 
 // ACAD-CSIRT: Redirect legacy Inotek /contact/ page to modern Join Us registration portal
