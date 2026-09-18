@@ -265,6 +265,20 @@
       { id: "Wakil 3 (Kerjasama & Hubungan Masyarakat)", en: "Deputy 3 (Cooperation & Public Relation)" },
       { id: "Deputy 3 (Cooperation & Public Relation)", en: "Deputy 3 (Cooperation & Public Relation)" },
 
+      // Leadership & Guidance Documents (Section 5)
+      { id: '"Kedaulatan Riset Bangsa Berakar pada Integritas Keamanan Siber Kampus"', en: '"National Research Sovereignty is Rooted in Campus Cyber Security Integrity"' },
+      { id: 'Kedaulatan Riset Bangsa Berakar pada Integritas Keamanan Siber Kampus', en: 'National Research Sovereignty is Rooted in Campus Cyber Security Integrity' },
+      { id: 'Perguruan tinggi menyimpan karya intelektual, basis data sivitas akademika, dan riset-riset strategis masa depan bangsa. ACAD-CSIRT hadir bukan hanya sebagai pemadam kebakaran saat terjadi peretasan, melainkan sebagai wadah gotong royong nasional agar setiap kampus memiliki kapasitas pertahanan siber yang mandiri, tanggap, dan terstandarisasi.', en: 'Higher education institutions harbor intellectual property, academic community databases, and strategic research for the nation\'s future. ACAD-CSIRT exists not merely as a firefighter during breaches, but as a national mutual-cooperation consortium ensuring every campus possesses an autonomous, responsive, and standardized cyber defense capability.' },
+      { id: 'Ketua Umum ACAD-CSIRT Indonesia • Guru Besar Ilmu Komputer', en: 'Chairman of ACAD-CSIRT Indonesia • Professor of Computer Science' },
+      { id: 'Dokumen Acuan & Standar Resmi', en: 'Official Guidance Documents & Standards' },
+      { id: 'Pedoman teknis pembentukan CSIRT, format pelaporan insiden, dan regulasi pemerintah yang dapat diunduh gratis oleh pengelola IT kampus.', en: 'Technical guidelines for CSIRT establishment, incident reporting formats, and government regulations available for campus IT administrators.' },
+      { id: 'Template Dokumen RFC 2350 Kampus', en: 'Campus RFC 2350 Document Template' },
+      { id: 'Standar Deskripsi CSIRT Institusi', en: 'Institutional CSIRT Description Standard' },
+      { id: 'Peraturan BSSN No. 10/2020 (TTIS)', en: 'BSSN Regulation No. 10/2020 (TTIS)' },
+      { id: 'Regulasi Registrasi & Standar CSIRT', en: 'Registration Regulation & CSIRT Standard' },
+      { id: 'Format Formulir Laporan Insiden', en: 'Incident Report Form Template' },
+      { id: 'Standard Incident Intake Template', en: 'Standard Incident Intake Template' },
+
       // Blog Post Titles
       { id: "Web Defacement: Cuma Pamer Hingga Mau Jadi ‘Pahlawan’", en: "Web Defacement: Mere Showing Off to Becoming a 'Hero'" },
       { id: "“Journey To Munas” Audiensi Dengan Pihak BSSN", en: "“Journey To Munas” Audience with BSSN Leadership" },
@@ -764,6 +778,63 @@
       selector: '.acad-team-card[data-member="nina-kurnia"] .acad-team-role',
       id: 'Wakil 3 (Kerjasama & Hubungan Masyarakat)',
       en: 'Deputy 3 (Cooperation & Public Relation)'
+    },
+
+    // 9C. Section 5: Leadership Quote & Guidance Documents (#leadership)
+    {
+      selector: '.leadership-heading',
+      id: '"Kedaulatan Riset Bangsa Berakar pada Integritas Keamanan Siber Kampus"',
+      en: '"National Research Sovereignty is Rooted in Campus Cyber Security Integrity"'
+    },
+    {
+      selector: '.leadership-quote p',
+      id: 'Perguruan tinggi menyimpan karya intelektual, basis data sivitas akademika, dan riset-riset strategis masa depan bangsa. ACAD-CSIRT hadir bukan hanya sebagai pemadam kebakaran saat terjadi peretasan, melainkan sebagai wadah gotong royong nasional agar setiap kampus memiliki kapasitas pertahanan siber yang mandiri, tanggap, dan terstandarisasi.',
+      en: 'Higher education institutions harbor intellectual property, academic community databases, and strategic research for the nation\'s future. ACAD-CSIRT exists not merely as a firefighter during breaches, but as a national mutual-cooperation consortium ensuring every campus possesses an autonomous, responsive, and standardized cyber defense capability.'
+    },
+    {
+      selector: '.leadership-quote footer span',
+      id: 'Ketua Umum ACAD-CSIRT Indonesia • Guru Besar Ilmu Komputer',
+      en: 'Chairman of ACAD-CSIRT Indonesia • Professor of Computer Science'
+    },
+    {
+      selector: '.guidance-box .guidance-header h4',
+      id: 'Dokumen Acuan & Standar Resmi',
+      en: 'Official Guidance Documents & Standards'
+    },
+    {
+      selector: '.guidance-desc',
+      id: 'Pedoman teknis pembentukan CSIRT, format pelaporan insiden, dan regulasi pemerintah yang dapat diunduh gratis oleh pengelola IT kampus.',
+      en: 'Technical guidelines for CSIRT establishment, incident reporting formats, and government regulations available for campus IT administrators.'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(1) .g-title',
+      id: 'Template Dokumen RFC 2350 Kampus',
+      en: 'Campus RFC 2350 Document Template'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(1) .g-sub',
+      id: 'Standar Deskripsi CSIRT Institusi',
+      en: 'Institutional CSIRT Description Standard'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(2) .g-title',
+      id: 'Peraturan BSSN No. 10/2020 (TTIS)',
+      en: 'BSSN Regulation No. 10/2020 (TTIS)'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(2) .g-sub',
+      id: 'Regulasi Registrasi & Standar CSIRT',
+      en: 'Registration Regulation & CSIRT Standard'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(3) .g-title',
+      id: 'Format Formulir Laporan Insiden',
+      en: 'Incident Report Form Template'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(3) .g-sub',
+      id: 'Standard Incident Intake Template',
+      en: 'Standard Incident Intake Template'
     },
 
     // 10. Footer Section

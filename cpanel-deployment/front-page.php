@@ -1773,45 +1773,45 @@ body.dark-mode .acad-team-title {
     color: #f8fafc !important;
 }
 
-/* 3-Column Centered Flex Grid */
+/* 4-Column Centered Flex Grid */
 .acad-team-grid {
     display: flex !important;
     flex-wrap: wrap !important;
     justify-content: center !important;
-    gap: 26px !important;
+    gap: 20px !important;
     width: 100% !important;
     margin: 0 auto !important;
 }
 
-/* Card Styling: Pure White, Rounded, Soft Shadow */
+/* Card Styling: 4 per row, Pure White, Rounded, Soft Shadow */
 .acad-team-card {
     background: #ffffff !important;
-    border-radius: 22px !important;
+    border-radius: 20px !important;
     border: 1px solid rgba(0, 0, 0, 0.07) !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
-    padding: 16px 16px 22px !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+    padding: 14px 14px 18px !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     text-align: center !important;
-    flex: 0 1 calc(33.333% - 20px) !important;
-    max-width: 360px !important;
-    min-width: 280px !important;
+    flex: 0 1 calc(25% - 16px) !important;
+    max-width: 285px !important;
+    min-width: 220px !important;
     box-sizing: border-box !important;
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
     position: relative !important;
 }
 .acad-team-card:hover {
     transform: translateY(-6px) !important;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08) !important;
     border-color: rgba(184, 80, 53, 0.35) !important;
 }
 
 /* Photo Wrapper */
 .acad-team-photo-wrap {
     width: 100% !important;
-    height: 270px !important;
-    border-radius: 16px !important;
+    height: 235px !important;
+    border-radius: 14px !important;
     overflow: hidden !important;
     background: #f1f5f9 !important;
     display: flex !important;
@@ -1834,7 +1834,7 @@ body.dark-mode .acad-team-title {
 /* Info: Name & Role */
 .acad-team-info {
     width: 100% !important;
-    padding-top: 14px !important;
+    padding-top: 12px !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -1843,24 +1843,24 @@ body.dark-mode .acad-team-title {
 }
 .acad-team-name {
     font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif) !important;
-    font-size: 1.08rem !important;
+    font-size: 1.02rem !important;
     font-weight: 700 !important;
     color: #0f172a !important;
-    margin: 0 0 6px 0 !important;
-    line-height: 1.35 !important;
-    min-height: 2.7rem !important;
+    margin: 0 0 5px 0 !important;
+    line-height: 1.3 !important;
+    min-height: 2.6rem !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
 }
 .acad-team-role {
-    font-size: 0.88rem !important;
+    font-size: 0.84rem !important;
     font-weight: 600 !important;
     color: #b85035 !important;
     margin: 0 !important;
-    line-height: 1.35 !important;
-    min-height: 2.4rem !important;
+    line-height: 1.3 !important;
+    min-height: 2.2rem !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -1943,15 +1943,16 @@ body.dark-mode .acad-team-photo-wrap {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 991px) {
+@media (max-width: 1100px) {
     .acad-team-card {
-        flex: 0 1 calc(50% - 20px) !important;
+        flex: 0 1 calc(50% - 16px) !important;
+        max-width: 320px !important;
     }
 }
-@media (max-width: 640px) {
+@media (max-width: 576px) {
     .acad-team-card {
         flex: 0 1 100% !important;
-        max-width: 360px !important;
+        max-width: 340px !important;
     }
     .acad-team-title {
         font-size: 1.6rem !important;
@@ -5193,7 +5194,7 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-7">
-                    <h2 class="leadership-heading">
+                    <h2 class="leadership-heading" data-lang-key="leadership_heading">
                         "Kedaulatan Riset Bangsa Berakar pada Integritas Keamanan Siber Kampus"
                     </h2>
                     <!-- Leadership Photo Banner: Clean Placement Above Quote Without Shadow -->
@@ -5202,12 +5203,12 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                     </div>
 
                     <blockquote class="leadership-quote">
-                        <p>
+                        <p data-lang-key="leadership_quote">
                             Perguruan tinggi menyimpan karya intelektual, basis data sivitas akademika, dan riset-riset strategis masa depan bangsa. ACAD-CSIRT hadir bukan hanya sebagai pemadam kebakaran saat terjadi peretasan, melainkan sebagai wadah gotong royong nasional agar setiap kampus memiliki kapasitas pertahanan siber yang mandiri, tanggap, dan terstandarisasi.
                         </p>
                         <footer>
                             <strong>Prof. Richardus Eko Indrajit</strong>
-                            <span>Ketua Umum ACAD-CSIRT Indonesia • Guru Besar Ilmu Komputer</span>
+                            <span data-lang-key="leadership_role">Ketua Umum ACAD-CSIRT Indonesia • Guru Besar Ilmu Komputer</span>
                         </footer>
                     </blockquote>
                 </div>
@@ -5216,29 +5217,29 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                 <div class="col-lg-5">
                     <div class="guidance-box">
                         <div class="guidance-header">
-                            <h4>Dokumen Acuan & Standar Resmi</h4>
+                            <h4 data-lang-key="guidance_header">Dokumen Acuan & Standar Resmi</h4>
                         </div>
-                        <p class="guidance-desc">Pedoman teknis pembentukan CSIRT, format pelaporan insiden, dan regulasi pemerintah yang dapat diunduh gratis oleh pengelola IT kampus.</p>
+                        <p class="guidance-desc" data-lang-key="guidance_desc">Pedoman teknis pembentukan CSIRT, format pelaporan insiden, dan regulasi pemerintah yang dapat diunduh gratis oleh pengelola IT kampus.</p>
 
                         <div class="guidance-list">
                             <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>" class="guidance-item">
                                 <div class="g-info">
-                                    <span class="g-title">Template Dokumen RFC 2350 Kampus</span>
-                                    <span class="g-sub">Standar Deskripsi CSIRT Institusi</span>
+                                    <span class="g-title" data-lang-key="guidance_item_1_title">Template Dokumen RFC 2350 Kampus</span>
+                                    <span class="g-sub" data-lang-key="guidance_item_1_sub">Standar Deskripsi CSIRT Institusi</span>
                                 </div>
                             </a>
 
                             <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>" class="guidance-item">
                                 <div class="g-info">
-                                    <span class="g-title">Peraturan BSSN No. 10/2020 (TTIS)</span>
-                                    <span class="g-sub">Regulasi Registrasi & Standar CSIRT</span>
+                                    <span class="g-title" data-lang-key="guidance_item_2_title">Peraturan BSSN No. 10/2020 (TTIS)</span>
+                                    <span class="g-sub" data-lang-key="guidance_item_2_sub">Regulasi Registrasi & Standar CSIRT</span>
                                 </div>
                             </a>
 
                             <a href="<?php echo esc_url( home_url( '/history/' ) ); ?>" class="guidance-item">
                                 <div class="g-info">
-                                    <span class="g-title">Format Formulir Laporan Insiden</span>
-                                    <span class="g-sub">Standard Incident Intake Template</span>
+                                    <span class="g-title" data-lang-key="guidance_item_3_title">Format Formulir Laporan Insiden</span>
+                                    <span class="g-sub" data-lang-key="guidance_item_3_sub">Standard Incident Intake Template</span>
                                 </div>
                             </a>
                         </div>
@@ -5289,7 +5290,7 @@ html[data-theme="light"] .reader-footer-close-btn:hover {
                     </div>
 
                     <!-- 4. Muhammad Ainur Rony, M.T.I. -->
-                    <div class="acad-team-card acad-team-extra" data-member="ainur-rony">
+                    <div class="acad-team-card" data-member="ainur-rony">
                         <div class="acad-team-photo-wrap">
                             <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/team/ainur-rony.jpg' ); ?>" alt="Muhammad Ainur Rony, M.T.I." loading="lazy">
                         </div>
