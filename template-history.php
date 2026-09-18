@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Template Name: History of Academic CSIRTs
  * Template Post Type: page
@@ -70,8 +70,8 @@ wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadc
     left: 50% !important;
     transform: translateX(-50%) !important;
     z-index: 9999999 !important;
-    width: calc(100% - 48px) !important;
-    max-width: 1092px !important;
+    width: calc(100% - 40px) !important;
+    max-width: 1140px !important;
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
@@ -82,7 +82,7 @@ wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadc
 
 @media (min-width: 1440px) {
     .acad-island-navbar {
-        max-width: 1132px !important;
+        max-width: 1140px !important;
     }
 }
 
@@ -776,13 +776,13 @@ html[data-theme="light"] .acad-cta-btn-group .btn-style-one:hover {
     max-width: 1140px !important;
     margin-left: auto !important;
     margin-right: auto !important;
-    padding-left: 24px !important;
-    padding-right: 24px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
 }
 @media (min-width: 1440px) {
     .acad-home-wrapper .container,
     .acad-history-wrapper .container {
-        max-width: 1180px !important;
+        max-width: 1140px !important;
     }
 }
 
@@ -866,6 +866,12 @@ html[data-theme="light"] .acad-card-icon {
             </nav>
 
             <div class="island-cta-wrap">
+                <!-- Language Switcher Tab [ ID | EN ] -->
+                <div class="island-lang-tab" id="acadLangTab" role="group" aria-label="Ganti Bahasa / Switch Language">
+                    <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
+                    <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage('en')" aria-label="English">EN</button>
+                </div>
+
                 <button type="button" class="island-theme-toggle" id="acadThemeToggle" onclick="__toggleAcadTheme(event)" aria-label="Ganti Tema (Dark/Light)" title="Ganti Mode Tampilan (Dark/Light)">
                     <i class="fa-solid fa-sun icon-sun"></i>
                     <i class="fa-solid fa-moon icon-moon"></i>
@@ -884,6 +890,13 @@ html[data-theme="light"] .acad-card-icon {
         <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-drawer-link">Services</a>
         <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-drawer-link">News</a>
         <hr class="island-drawer-divider">
+        <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Bahasa / Language:</span>
+            <div class="island-lang-tab" role="group" aria-label="Ganti Bahasa / Switch Language">
+                <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage('id')">ID</button>
+                <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage('en')">EN</button>
+            </div>
+        </div>
         <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
             <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Mode Tampilan:</span>
             <button type="button" class="island-theme-toggle" id="acadMobileThemeToggle" onclick="__toggleAcadTheme(event)" aria-label="Ganti Tema">
@@ -907,11 +920,6 @@ html[data-theme="light"] .acad-card-icon {
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
-                    <div class="acad-badge-pill">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        1998 – 2026 • 28 Years of Academic Cybersecurity Response
-                    </div>
-                    
                     <h1 class="acad-hero-title">
                         History of <span>Academic CSIRTs</span> in Indonesia
                     </h1>
@@ -964,9 +972,6 @@ html[data-theme="light"] .acad-card-icon {
     <section class="acad-timeline-section" id="timeline">
         <div class="container">
             <div class="acad-section-heading">
-                <div class="acad-badge-pill">
-                    <i class="fa-solid fa-timeline"></i> Chronological Timeline
-                </div>
                 <h2>Milestones of Academic Incident Response</h2>
                 <p>Key regulatory decisions, team establishments, national summits, and BSSN certification milestones.</p>
             </div>
@@ -1057,9 +1062,6 @@ html[data-theme="light"] .acad-card-icon {
     <section class="acad-analysis-section" id="analysis">
         <div class="container">
             <div class="acad-section-heading">
-                <div class="acad-badge-pill">
-                    <i class="fa-solid fa-microscope"></i> In-Depth Analysis
-                </div>
                 <h2>Analysis of Key Developments</h2>
                 <p>An examination of institutional policies, structural evolutions, threat patterns, and collaborative mechanisms in Indonesian higher education cyber response.</p>
             </div>
@@ -1186,9 +1188,6 @@ html[data-theme="light"] .acad-card-icon {
     <section class="acad-table-section" id="table">
         <div class="container">
             <div class="acad-section-heading">
-                <div class="acad-badge-pill">
-                    <i class="fa-solid fa-table-list"></i> Institutional Roster
-                </div>
                 <h2>Comparative Table of Major Academic CSIRTs</h2>
                 <p>Structured comparison of recognized Indonesian academic incident response teams, operational scope, and official points of contact.</p>
             </div>
@@ -1317,9 +1316,6 @@ html[data-theme="light"] .acad-card-icon {
     <section class="acad-cta-section" id="consortium">
         <div class="container">
             <div class="acad-cta-card">
-                <div class="acad-badge-pill" style="margin-bottom: 20px;">
-                    <i class="fa-solid fa-shield-virus"></i> National Security Synergy
-                </div>
                 <h2>Strengthen Your Higher Education Cyber Defense</h2>
                 <p>
                     Connect with the ACAD-CSIRT national consortium, access standard operating incident response templates, and align your institution with BSSN TTIS certification standards.

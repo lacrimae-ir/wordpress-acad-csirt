@@ -1,165 +1,133 @@
-# Panduan Lengkap: Menjalankan Theme Inotek di Lokal & Deployment ke cPanel WordPress
+# Panduan Lengkap: Deployment Website ACAD-CSIRT (Inotek) ke cPanel Hosting
 
-Dokumen ini berisi panduan lengkap penggunaan tema **Inotek - IT Solutions & Business Technology WordPress Theme** di komputer lokal Anda dan langkah demi langkah melakukan deploy ke cPanel hosting Anda dengan aman, cepat, dan 100% siap produksi.
-
----
-
-## 1. Informasi Lingkungan Lokal (Sudah Aktif 100%)
-
-Situs WordPress lokal Anda telah terpasang dan berhasil diuji coba di komputer lokal menggunakan stack XAMPP.
-
-| Parameter | Detail |
-| :--- | :--- |
-| **URL Website (Frontend)** | [http://localhost/inotek](http://localhost/inotek) |
-| **URL Admin Dashboard** | [http://localhost/inotek/wp-admin](http://localhost/inotek/wp-admin) |
-| **Username Admin** | `admin` |
-| **Password Admin** | `InotekAdmin2026!` |
-| **Email Admin** | `admin@localhost.test` |
-| **Direktori Berkas** | `C:\xampp\htdocs\inotek` |
-| **Nama Database** | `inotek_db` (MariaDB / MySQL Port 3306) |
-| **Web Server** | Apache 2.4 (Port 80) |
-| **PHP Version** | PHP 8.2.12 (Ekstensi `gd`, `zip`, `intl` aktif, `memory_limit` 512M) |
-
-### Cara Menjalankan & Menghentikan Server Lokal Kapan Saja
-Di dalam folder proyek ini telah disediakan skrip otomatis:
-- **`start_inotek_local.bat`**: Klik dua kali file ini untuk otomatis menyalakan MySQL, Apache, dan membuka website Inotek di browser.
-- **`stop_inotek_local.bat`**: Klik dua kali file ini untuk menghentikan MySQL dan Apache secara bersih saat selesai bekerja.
+Dokumen ini berisi panduan lengkap dan berkas siap pakai untuk mempublikasikan website **ACAD-CSIRT Indonesia (berbasis tema Inotek WordPress)** dari lingkungan lokal ke hosting cPanel Anda secara cepat, aman, dan 100% presisi.
 
 ---
 
-## 2. Berkas Siap Deploy (Folder `cpanel-deployment/`)
+## 📦 Paket Berkas Siap Deploy (Folder `cpanel-deployment/`)
 
-Folder `cpanel-deployment/` telah disiapkan secara khusus dengan berkas-berkas produksi yang siap diunggah ke cPanel:
+Seluruh berkas produksi telah dirapikan dan disiapkan di dalam folder [`cpanel-deployment/`](file:///c:/Users/bunga/Downloads/themeforest-93W52bdh-inotek-it-solution-wordpress-theme/inotek-it-solution-wordpress-theme/cpanel-deployment):
 
-1. **`inotek.zip`**: Berkas induk tema Inotek resmi yang siap diunggah melalui menu *Appearance > Themes* di WordPress cPanel.
-2. **`inotek-child.zip`**: Berkas child theme (sangat dianjurkan untuk modifikasi kode kustom agar tidak hilang saat update tema).
-3. **`inotek-toolkit.zip`**: Plugin inti Inotek Toolkit resmi yang menyediakan widget Elementor, custom post types, dan fungsi importer.
-4. **`inotek_database_export.sql`**: Ekspor database lengkap (13+ MB) berisi seluruh halaman demo, pengaturan tema, dan data produk/layanan.
-5. **`cpanel_migration_helper.php`**: Skrip bantu migrasi cerdas yang dapat mengupdate seluruh URL database (termasuk serialized string JSON Elementor) dari `http://localhost/inotek` ke nama domain cPanel Anda secara otomatis.
-
----
-
-## 3. Persyaratan Hosting cPanel (Server Requirements)
-
-Sebelum melakukan instalasi di cPanel, pastikan pengaturan PHP hosting Anda telah disesuaikan agar proses import dan build halaman Elementor berjalan lancar tanpa kendala:
-
-### A. Versi PHP & Ekstensi
-Masuk ke cPanel Anda, cari menu **Select PHP Version** (atau **MultiPHP Manager**):
-- **PHP Version**: Pilih PHP **8.1**, **8.2**, atau **8.3**
-- Pastikan ekstensi berikut tercentang / aktif:
-  - `gd` atau `imagick` (pengolahan gambar & thumbnail)
-  - `zip` (ekstraksi tema & plugin)
-  - `intl` (internasionalisasi)
-  - `curl` (komunikasi API WordPress)
-  - `mbstring`, `xml`, `openssl`, `pdo_mysql`
-
-### B. Opsi / Limitasi PHP (PHP Options)
-Pada tab **Options** di menu *Select PHP Version* (atau buka menu **MultiPHP INI Editor** di cPanel), sesuaikan nilai berikut:
-```ini
-max_execution_time = 300
-max_input_time = 300
-max_input_vars = 5000
-memory_limit = 512M
-post_max_size = 128M
-upload_max_filesize = 128M
-```
+| Nama Berkas | Ukuran | Fungsi & Peruntukan |
+| :--- | :---: | :--- |
+| **`inotek.zip`** | ~11.3 MB | Master tema induk (Parent Theme) Inotek resmi. |
+| **`inotek-child.zip`** | ~6.0 MB | **Child theme mutakhir ACAD-CSIRT** berisi seluruh template halaman (`front-page.php`, `template-history.php`, `home.php`, `single.php`), styling CSS, modul pendaftaran, dan skrip interaktif peta wilayah Indonesia (bebas galat sintaks). |
+| **`inotek-toolkit.zip`** | ~7.7 MB | Plugin inti tema pendukung elemen dan widget. |
+| **`uploads.zip`** | ~12.7 MB | Berkas media & aset gambar (`wp-content/uploads/`) yang digunakan pada beranda, banner kegiatan, dan logo institusi. |
+| **`inotek_database_export.sql`** | ~8.0 MB | Dump basis data MySQL mutakhir dari sistem lokal yang mencakup seluruh postingan, halaman, menu, dan pengaturan sistem. |
+| **`cpanel_migration_helper.php`** | ~8.5 KB | Skrip bantu otomatis untuk memperbarui URL dari `http://localhost/inotek` ke nama domain hosting live Anda (aman terhadap *PHP serialized data* & JSON Elementor). |
 
 ---
 
-## 4. Metode Deployment ke cPanel (Pilih Salah Satu)
+## ⚙️ Persyaratan Hosting cPanel (PHP Requirements)
 
-Terdapat 2 cara untuk mempublikasikan tema Inotek ke cPanel Anda:
+Sebelum memulai, pastikan pengaturan PHP pada cPanel Anda memenuhi kriteria berikut agar impor Elementor dan tema berjalan lancar tanpa batas memori:
+
+1. **Versi PHP**: Buka menu **Select PHP Version** atau **MultiPHP Manager**, pilih PHP **8.1**, **8.2**, atau **8.3**.
+2. **Ekstensi PHP Wajib Aktif**:
+   - `gd` atau `imagick`
+   - `zip`
+   - `intl`
+   - `curl`
+   - `mbstring`
+   - `xml`
+   - `pdo_mysql`
+3. **Limitasi PHP (MultiPHP INI Editor / PHP Options)**:
+   ```ini
+   max_execution_time = 300
+   max_input_time = 300
+   max_input_vars = 5000
+   memory_limit = 512M
+   post_max_size = 128M
+   upload_max_filesize = 128M
+   ```
 
 ---
 
-### METODE A (Sangat Direkomendasikan & Paling Bersih): Instalasi Bersih via Softaculous + Upload Tema & Demo
+## 🚀 Langkah Demi Langkah Deployment ke cPanel
 
-Metode ini sangat cocok jika Anda ingin website online yang fresh, cepat, dan menggunakan installer bawaan hosting.
+Berikut adalah alur deployment yang paling mudah, aman, dan direkomendasikan:
 
-#### Langkah 1: Pasang WordPress di cPanel
-1. Login ke dashboard cPanel hosting Anda (`https://domainanda.com:2083`).
-2. Masuk ke menu **WordPress Manager by Softaculous** (atau **Softaculous Apps Installer**).
+### Langkah 1: Pasang WordPress Standar via Softaculous di cPanel
+1. Masuk ke cPanel hosting Anda (`https://domainanda.com:2083`).
+2. Cari dan buka menu **WordPress Manager by Softaculous** (atau **Softaculous Apps Installer**).
 3. Klik tombol **Install**.
-4. Pilih domain Anda (gunakan protokol `https://`).
-5. Isi judul situs, admin username, password yang kuat, dan email admin Anda.
-6. Klik **Install** di bagian bawah dan tunggu sampai selesai.
-
-#### Langkah 2: Upload & Aktifkan Tema Inotek
-1. Login ke dashboard WP-Admin situs cPanel Anda (`https://domainanda.com/wp-admin`).
-2. Buka menu **Appearance (Tampilan) > Themes (Tema)**.
-3. Klik tombol **Add New Theme (Tambah Tema Baru)** di bagian atas, lalu klik **Upload Theme (Unggah Tema)**.
-4. Klik **Choose File (Pilih Berkas)**, pilih file `cpanel-deployment/inotek.zip`, lalu klik **Install Now**.
-5. Setelah instalasi selesai, klik tautan **Activate (Aktifkan)**.
-6. *(Opsional)* Lakukan hal yang sama untuk `inotek-child.zip` dan aktifkan child theme tersebut.
-
-#### Langkah 3: Upload & Pasang Plugin Pendukung
-1. Masuk ke menu **Plugins > Add New Plugin (Tambah Plugin Baru)** > klik **Upload Plugin**.
-2. Pilih file `cpanel-deployment/inotek-toolkit.zip`, klik **Install Now**, lalu klik **Activate Plugin**.
-3. Di bagian atas dashboard akan muncul notifikasi: *"This theme requires the following plugins..."*.
-4. Klik **Begin installing plugins**.
-5. Centang seluruh plugin (Elementor, Redux Framework, ACF, Contact Form 7, Elementor Header & Footer Builder, One Click Demo Import, WooCommerce).
-6. Pada dropdown *Bulk Actions*, pilih **Install** lalu klik **Apply**.
-7. Setelah selesai, kembali ke halaman instalasi plugin, centang semua plugin, pilih **Activate** lalu klik **Apply**.
-
-#### Langkah 4: Impor Demo Data
-1. Buka menu **Appearance (Tampilan) > Import Demo Data**.
-2. Anda akan melihat halaman status sistem dan pilihan demo Inotek.
-3. Klik tombol **Import Demo** pada demo yang diinginkan (misal: *Inotek Demo*).
-4. Klik **Continue & Import** dan tunggu beberapa menit hingga proses selesai.
-5. Selesai! Website Anda di cPanel sekarang telah 100% tampil seperti versi demo resmi.
+4. Pilih protokol: `https://` dan pilih domain/subdomain yang diinginkan.
+5. Catat nama database yang otomatis dibuat oleh Softaculous (dapat dilihat di bagian *Advanced Options*).
+6. Klik tombol **Install** di bagian paling bawah dan tunggu sampai instalasi dasar selesai (sekitar 1-2 menit).
 
 ---
 
-### METODE B (Migrasi Penuh 1:1): Duplikasi Langsung Hasil Lokal ke cPanel
+### Langkah 2: Unggah Tema `inotek.zip` & `inotek-child.zip`
+1. Masuk ke dashboard WP-Admin situs cPanel Anda (`https://domainanda.com/wp-admin`).
+2. Masuk ke menu **Appearance (Tampilan) > Themes (Tema)**.
+3. Klik tombol **Add New Theme (Tambah Tema Baru)** > lalu klik **Upload Theme (Unggah Tema)**.
+4. Klik **Choose File**, pilih file `cpanel-deployment/inotek.zip`, klik **Install Now**, lalu klik **Activate**.
+5. Ulangi langkah di atas untuk file **`cpanel-deployment/inotek-child.zip`**, lalu klik **Activate** pada tema child tersebut.
 
-Gunakan metode ini jika Anda telah memodifikasi teks, gambar, halaman, atau pengaturan di localhost Anda dan ingin memindahkan seluruh hasil lokal secara langsung tanpa mengulang dari awal.
+---
 
-#### Langkah 1: Buat Database di cPanel
-1. Di cPanel, buka menu **MySQL Databases**.
-2. Buat database baru (misal: `namahost_inotek`).
-3. Buat user database baru beserta password yang kuat.
-4. Tambahkan user tersebut ke database dengan memberikan centang pada **ALL PRIVILEGES**.
+### Langkah 3: Unggah Plugin Pendukung & Plugin Wajib
+1. Masuk ke menu **Plugins > Add New Plugin** > klik **Upload Plugin**.
+2. Unggah file **`cpanel-deployment/inotek-toolkit.zip`**, klik **Install Now**, lalu **Activate**.
+3. Di bagian atas dashboard akan muncul notifikasi untuk menginstal plugin bawaan (*Elementor, Redux Framework, Advanced Custom Fields, Contact Form 7, Elementor Header & Footer Builder, WooCommerce*).
+4. Klik **Begin installing plugins**, centang semua plugin, pilih tindakan **Install**, lalu klik **Apply**.
+5. Setelah terinstal, centang kembali semua plugin tersebut dan pilih **Activate**.
 
-#### Langkah 2: Impor Database Lokal
+---
+
+### Langkah 4: Unggah Berkas Media (`uploads.zip`) via File Manager
+Agar seluruh gambar dokumentasi, logo kampus, dan foto pimpinan tampil sempurna tanpa broken image:
+1. Di cPanel, buka menu **File Manager**.
+2. Buka folder instalasi website Anda: `public_html/wp-content/`.
+3. Klik menu **Upload** di bagian atas bilah alat cPanel, lalu unggah file **`cpanel-deployment/uploads.zip`**.
+4. Setelah proses upload mencapai 100% (berwarna hijau), kembali ke File Manager.
+5. Klik kanan pada `uploads.zip`, pilih **Extract**, lalu ekstrak ke direktori `wp-content/` (sehingga folder `uploads/` terisi otomatis).
+6. Anda dapat menghapus file `uploads.zip` setelah diekstrak demi menghemat ruang penyimpanan hosting.
+
+---
+
+### Langkah 5: Impor Database Mutakhir (`inotek_database_export.sql`)
 1. Di cPanel, buka menu **phpMyAdmin**.
-2. Pilih nama database yang baru saja Anda buat di panel sebelah kiri.
-3. Klik tab **Import (Impor)** di menu atas.
-4. Klik **Choose File**, pilih file `cpanel-deployment/inotek_database_export.sql`, lalu klik tombol **Import** di bagian paling bawah.
+2. Pada panel navigasi di sebelah kiri, klik nama database WordPress Anda.
+3. Centang seluruh tabel yang ada, lalu pilih tindakan **Drop** (Hapus) agar database dalam keadaan bersih dan tidak terjadi duplikasi tabel `wp_`.
+4. Klik tab **Import (Impor)** di bagian menu atas phpMyAdmin.
+5. Klik **Choose File (Pilih Berkas)**, pilih file **`cpanel-deployment/inotek_database_export.sql`**.
+6. Pastikan format terpilih adalah **SQL**, lalu gulir ke bawah dan klik tombol **Import**.
+7. Tunggu hingga muncul pesan hijau sukses: *"Import has been successfully finished"*.
 
-#### Langkah 3: Kompres & Upload Berkas Website
-1. Di komputer lokal Anda, buka folder `C:\xampp\htdocs\inotek`.
-2. Pilih seluruh file dan folder di dalamnya, klik kanan, lalu kompres ke format ZIP (misal: `inotek_files.zip`).
-3. Buka **File Manager** di cPanel Anda, masuk ke folder root website Anda (biasanya `public_html`).
-4. Klik menu **Upload**, unggah file `inotek_files.zip`.
-5. Setelah terunggah, klik kanan file tersebut di File Manager cPanel lalu pilih **Extract**.
+---
 
-#### Langkah 4: Sesuaikan Konfigurasi `wp-config.php`
-1. Di File Manager cPanel, cari file `wp-config.php`, klik kanan dan pilih **Edit**.
-2. Sesuaikan baris koneksi database dengan kredensial cPanel yang Anda buat pada Langkah 1:
-   ```php
-   define( 'DB_NAME', 'namahost_inotek' );
-   define( 'DB_USER', 'namahost_userinotek' );
-   define( 'DB_PASSWORD', 'PasswordDatabaseAnda!' );
-   define( 'DB_HOST', 'localhost' );
-   ```
-3. Klik **Save Changes**.
-
-#### Langkah 5: Jalankan Migrasi URL Otomatis
-1. Buka folder `cpanel-deployment/` di komputer Anda, salin file **`cpanel_migration_helper.php`**.
-2. Unggah file `cpanel_migration_helper.php` ke dalam folder `public_html` di cPanel via File Manager.
-3. Buka browser Anda dan akses:
-   ```
+### Langkah 6: Jalankan Migrasi URL Otomatis (`cpanel_migration_helper.php`)
+Setelah database diimpor, URL di dalam database masih mengarah ke `http://localhost/inotek`. Skrip migrasi ini akan otomatis menyesuaikannya ke domain hosting Anda secara aman:
+1. Di **File Manager** cPanel, masuk ke folder root website Anda (biasanya `public_html/`).
+2. Klik **Upload**, lalu unggah file **`cpanel-deployment/cpanel_migration_helper.php`**.
+3. Buka peramban (browser) Anda dan akses alamat berikut:
+   ```text
    https://domainanda.com/cpanel_migration_helper.php
    ```
-4. Masukkan URL lama (`http://localhost/inotek`) dan URL baru domain Anda (`https://domainanda.com`).
-5. Klik **Jalankan Migrasi URL Sekarang**.
-6. Skrip akan memperbarui seluruh referensi URL di database, data Elementor, dan otomatis menghapus dirinya sendiri demi keamanan.
+4. Anda akan melihat halaman antarmuka **Inotek cPanel Migration Helper**:
+   - **URL Lama (Lokal)**: Terisi otomatis `http://localhost/inotek`
+   - **URL Baru (Domain Live)**: Terdeteksi otomatis sesuai nama domain hosting Anda (misal: `https://domainanda.com` atau `https://sub.domainanda.com`)
+   - Centang opsi: *"Hapus file helper ini otomatis setelah migrasi selesai"* demi alasan keamanan.
+5. Klik tombol **Jalankan Migrasi URL Sekarang**.
+6. Skrip akan memperbarui data `wp_options`, `wp_posts`, `wp_postmeta`, struktur serialized PHP, data JSON Elementor, serta membersihkan cache Elementor.
 
 ---
 
-## 5. Tips & Pemeliharaan Pasca-Deploy di cPanel
+### Langkah 7: Login & Verifikasi Akhir
+1. Buka halaman utama website: `https://domainanda.com/`
+2. Kredensial Administrator setelah impor database lokal:
+   - **URL Login**: `https://domainanda.com/wp-admin/`
+   - **Username**: `admin`
+   - **Password**: `InotekAdmin2026!`
+   *(Sangat disarankan untuk segera mengubah password ini di menu Users > Profile setelah login berhasil)*.
+3. Masuk ke **Settings > Permalinks**, pastikan opsi **Post name** aktif, lalu klik **Save Changes**.
+4. Masuk ke **Elementor > Tools > Regenerate Files & Data**, klik tombol **Regenerate Files**.
 
-1. **Struktur Permalink**: Masuk ke WP-Admin cPanel > *Settings > Permalinks*, pastikan opsi **Post name** terpilih, lalu klik **Save Changes**.
-2. **Clear Cache Elementor**: Masuk ke *Elementor > Tools > Regenerate Files & Data* lalu klik tombol *Regenerate Files*.
-3. **SSL / HTTPS**: Pastikan SSL aktif di cPanel (menu *SSL/TLS Status* -> klik *Run AutoSSL*).
-4. **Child Theme**: Selalu aktifkan `inotek-child` jika Anda berencana menambahkan CSS kustom atau mengedit kode PHP tema.
+---
+
+## 🔒 Tips Keamanan Pasca-Deploy
+- Pastikan sertifikat SSL telah aktif di cPanel (menu **SSL/TLS Status** > klik **Run AutoSSL**).
+- Ganti alamat email admin di menu **Settings > General** ke email resmi institusi Anda.
+- Pastikan file `cpanel_migration_helper.php` sudah terhapus dari folder `public_html/`.

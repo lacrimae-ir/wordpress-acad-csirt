@@ -249,28 +249,12 @@ a:hover, .header-contact-info i, .hero-subtitle, .section-subtitle,
     }
 }
 
-/* Hero Badge Pill - Crisp White Text and Clear Spacing */
-.tv-hero-section .hero-inner .hero-slider .hero-area .hero-content01 .sub-title {
-    display: inline-flex !important;
-    align-items: center !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.8px !important;
-    text-transform: uppercase !important;
-    color: #FFFFFF !important;
-    background-color: #B85035 !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
-    padding: 7px 22px 7px 16px !important;
-    border-radius: 30px !important;
-    margin-bottom: 22px !important;
-    box-shadow: 0 4px 18px rgba(184, 80, 53, 0.35) !important;
-}
-
-.tv-hero-section .hero-inner .hero-slider .hero-area .hero-content01 .sub-title img {
-    margin-right: 8px !important;
-    width: 16px !important;
-    height: 16px !important;
-    filter: brightness(0) invert(1) !important;
+/* Hero Badge Pill - Crisp Removal */
+.tv-hero-section .hero-inner .hero-slider .hero-area .hero-content01 .sub-title,
+.hero-kicker-badge,
+.acad-badge-pill,
+.section-badge-chip {
+    display: none !important;
 }
 
 /* Header 8-Item Robust 1-Row Layout */

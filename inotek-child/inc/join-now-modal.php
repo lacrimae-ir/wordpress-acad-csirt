@@ -909,9 +909,18 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
             }, { passive: false });
         }
 
-        // 2. Attach All Join Triggers (Floating Tab, Bottom CTA Button, Hash Links)
+        // 2. Attach All Join Triggers (Floating Tab, Bottom CTA Button, Hash Links, Gabung CSIRT buttons)
         document.addEventListener('click', function(e) {
-            var trigger = e.target.closest('#acadcsirtJoinFloatingTab, .acadcsirt-join-floating-wrapper, .acad-join-cta-trigger, [data-acad-join-trigger], a[href$="#registration-form"]');
+            var trigger = e.target.closest('#acadcsirtJoinFloatingTab, .acadcsirt-join-floating-wrapper, .acad-join-cta-trigger, .island-btn-join, .hero-btn-join, [data-acad-join-trigger], a[href$="#registration-form"]');
+            if (!trigger) {
+                var candidate = e.target.closest('button, a, [role="button"]');
+                if (candidate) {
+                    var txt = (candidate.textContent || '').trim().toLowerCase();
+                    if (txt.includes('gabung csirt') || txt.includes('join csirt')) {
+                        trigger = candidate;
+                    }
+                }
+            }
             if (trigger) {
                 e.preventDefault();
                 openAcadcsirtModal();

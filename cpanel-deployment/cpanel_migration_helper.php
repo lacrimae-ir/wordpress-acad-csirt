@@ -33,11 +33,55 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['run_migration'] ) )
     } else {
         global $wpdb;
 
+        // Serialization-safe recursive replacement helper
+        if ( ! function_exists( 'acad_safe_replace' ) ) {
+            function acad_safe_replace( $from, $to, $data ) {
+                if ( is_string( $data ) ) {
+                    $unserialized = @unserialize( $data );
+                    if ( $unserialized !== false || $data === 'b:0;' ) {
+                        return serialize( acad_safe_replace( $from, $to, $unserialized ) );
+                    }
+                    return str_replace( $from, $to, $data );
+                }
+                if ( is_array( $data ) ) {
+                    $res = array();
+                    foreach ( $data as $k => $v ) {
+                        $res[ $k ] = acad_safe_replace( $from, $to, $v );
+                    }
+                    return $res;
+                }
+                if ( is_object( $data ) ) {
+                    $props = get_object_vars( $data );
+                    foreach ( $props as $k => $v ) {
+                        $data->$k = acad_safe_replace( $from, $to, $v );
+                    }
+                    return $data;
+                }
+                return $data;
+            }
+        }
+
         // 1. Update wp_options (siteurl & home)
         update_option( 'siteurl', $new_url );
         update_option( 'home', $new_url );
 
-        // 2. Update post_content & post_excerpt
+        // 2. Safe update on wp_options (handling serialized data like widgets & customizer)
+        $options = $wpdb->get_results( $wpdb->prepare(
+            "SELECT option_id, option_name, option_value FROM {$wpdb->options} WHERE option_value LIKE %s AND option_name NOT IN ('siteurl', 'home')",
+            '%' . $wpdb->esc_like( $old_url ) . '%'
+        ) );
+        if ( ! empty( $options ) ) {
+            foreach ( $options as $opt ) {
+                $updated_val = acad_safe_replace( $old_url, $new_url, $opt->option_value );
+                $wpdb->update(
+                    $wpdb->options,
+                    array( 'option_value' => $updated_val ),
+                    array( 'option_id' => $opt->option_id )
+                );
+            }
+        }
+
+        // 3. Update wp_posts (post_content, post_excerpt, guid)
         $wpdb->query( $wpdb->prepare(
             "UPDATE {$wpdb->posts} SET post_content = REPLACE(post_content, %s, %s), post_excerpt = REPLACE(post_excerpt, %s, %s), guid = REPLACE(guid, %s, %s)",
             $old_url, $new_url,
@@ -45,27 +89,32 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['run_migration'] ) )
             $old_url, $new_url
         ) );
 
-        // 3. Update postmeta
-        $wpdb->query( $wpdb->prepare(
-            "UPDATE {$wpdb->postmeta} SET meta_value = REPLACE(meta_value, %s, %s)",
-            $old_url, $new_url
+        // 4. Safe update on wp_postmeta (handling standard & serialized meta)
+        $postmetas = $wpdb->get_results( $wpdb->prepare(
+            "SELECT meta_id, meta_key, meta_value FROM {$wpdb->postmeta} WHERE meta_value LIKE %s",
+            '%' . $wpdb->esc_like( $old_url ) . '%'
         ) );
+        if ( ! empty( $postmetas ) ) {
+            foreach ( $postmetas as $pm ) {
+                $updated_val = acad_safe_replace( $old_url, $new_url, $pm->meta_value );
+                $wpdb->update(
+                    $wpdb->postmeta,
+                    array( 'meta_value' => $updated_val ),
+                    array( 'meta_id' => $pm->meta_id )
+                );
+            }
+        }
 
-        // 4. Update Elementor Data (escaped slashes in JSON)
+        // 5. Update Elementor Data (escaped slashes in JSON strings: http:\/\/localhost\/inotek -> https:\/\/domain.com)
         $old_escaped = str_replace( '/', '\/', $old_url );
         $new_escaped = str_replace( '/', '\/', $new_url );
         $wpdb->query( $wpdb->prepare(
-            "UPDATE {$wpdb->postmeta} SET meta_value = REPLACE(meta_value, %s, %s) WHERE meta_key = '_elementor_data'",
-            $old_escaped, $new_escaped
+            "UPDATE {$wpdb->postmeta} SET meta_value = REPLACE(meta_value, %s, %s) WHERE meta_key = '_elementor_data' AND meta_value LIKE %s",
+            $old_escaped, $new_escaped,
+            '%' . $wpdb->esc_like( $old_escaped ) . '%'
         ) );
 
-        // 5. Update options table for any serialized/plain urls
-        $wpdb->query( $wpdb->prepare(
-            "UPDATE {$wpdb->options} SET option_value = REPLACE(option_value, %s, %s) WHERE option_name != 'siteurl' AND option_name != 'home'",
-            $old_url, $new_url
-        ) );
-
-        // 6. Clear Elementor Cache if available
+        // 6. Clear Elementor Cache & CSS files if Elementor is present
         if ( class_exists( '\Elementor\Plugin' ) ) {
             \Elementor\Plugin::$instance->files_manager->clear_cache();
             delete_transient( 'elementor_remote_info_library' );

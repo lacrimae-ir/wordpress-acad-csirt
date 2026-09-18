@@ -1,0 +1,205 @@
+<?php
+/**
+ * Single Article Template - ACAD-CSIRT Indonesia
+ * Academic Computer Security Incident Response Team
+ *
+ * @package Inotek
+ */
+
+get_header();
+
+$theme_assets_uri = get_stylesheet_directory_uri();
+$asset_ver = '3.0.' . time();
+?>
+
+<!-- Early Theme Detection Script -->
+<script>
+(function() {
+    try {
+        var urlParams = new URLSearchParams(window.location.search);
+        var paramTheme = urlParams.get('theme');
+        var savedTheme = paramTheme || localStorage.getItem('acad_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            if (paramTheme) localStorage.setItem('acad_theme', paramTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    } catch(e) {}
+})();
+</script>
+
+<!-- Google Fonts Preconnect -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+<!-- Dynamic Island Floating Header Navigation -->
+<header class="acad-island-navbar" id="dynamicIslandHome">
+    <div class="island-inner">
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-brand" title="Beranda Resmi ACAD-CSIRT Indonesia">
+            <img src="<?php echo esc_url( $theme_assets_uri ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img" />
+        </a>
+
+        <div class="island-right-group">
+            <nav class="island-nav-menu">
+                <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link">About</a>
+                <a href="<?php echo esc_url( home_url( '/#community' ) ); ?>" class="island-link">Community</a>
+                <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-link">Capability</a>
+                <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-link">Incident Response</a>
+                <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Research</a>
+                <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-link">Events</a>
+                <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-link active">Publikasi</a>
+            </nav>
+
+            <div class="island-cta-wrap">
+                <!-- Language Switcher Tab [ ID | EN ] -->
+                <div class="island-lang-tab" id="acadLangTab" role="group" aria-label="Ganti Bahasa / Switch Language">
+                    <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
+                    <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage('en')" aria-label="English">EN</button>
+                </div>
+
+                <button type="button" class="island-theme-toggle" id="acadThemeToggle" onclick="__toggleAcadTheme(event)" aria-label="Ganti Tema (Dark/Light)">
+                    <i class="fa-solid fa-sun icon-sun"></i>
+                    <i class="fa-solid fa-moon icon-moon"></i>
+                </button>
+                <button type="button" class="island-mobile-toggle" id="homeMobileToggle" aria-label="Buka Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="island-mobile-drawer" id="homeMobileDrawer">
+        <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link">About</a>
+        <a href="<?php echo esc_url( home_url( '/#community' ) ); ?>" class="island-drawer-link">Community</a>
+        <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-drawer-link">Capability</a>
+        <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-drawer-link">Incident Response</a>
+        <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link">Research</a>
+        <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-drawer-link">Events</a>
+        <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-drawer-link active">Publikasi</a>
+        <hr class="island-drawer-divider">
+        <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Bahasa / Language:</span>
+            <div class="island-lang-tab" role="group" aria-label="Ganti Bahasa / Switch Language">
+                <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage('id')">ID</button>
+                <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage('en')">EN</button>
+            </div>
+        </div>
+        <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Mode Tampilan:</span>
+            <button type="button" class="island-theme-toggle" id="acadMobileThemeToggle" onclick="__toggleAcadTheme(event)" aria-label="Ganti Tema">
+                <i class="fa-solid fa-sun icon-sun"></i>
+                <i class="fa-solid fa-moon icon-moon"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="acad-blog-page-wrapper">
+    <?php while ( have_posts() ) : the_post(); 
+        $post_id = get_the_ID();
+        $post_title = get_the_title();
+        $post_lower = strtolower( $post_title );
+        $post_date = get_the_date( 'd F Y' );
+        $post_cats = wp_get_post_categories( $post_id, array( 'fields' => 'all' ) );
+        $cat_label = !empty( $post_cats ) ? $post_cats[0]->name : 'Warta Siber';
+
+        $thumb_url = '';
+        if ( has_post_thumbnail() ) {
+            $thumb_url = get_the_post_thumbnail_url( $post_id, 'full' );
+        } else {
+            $upload_dir = home_url( '/wp-content/uploads/acadcsirt/' );
+            if ( strpos( $post_lower, 'indosat' ) !== false ) $thumb_url = $upload_dir . 'news-indosat-gathering.jpg';
+            elseif ( strpos( $post_lower, 'defacement' ) !== false ) $thumb_url = $upload_dir . 'news-defacement.jpg';
+            elseif ( strpos( $post_lower, 'audiensi' ) !== false || strpos( $post_lower, 'bssn' ) !== false ) $thumb_url = $upload_dir . 'news-audiensi-bssn.jpg';
+            elseif ( strpos( $post_lower, 'maranatha' ) !== false ) $thumb_url = $upload_dir . 'news-munas-maranatha.jpg';
+            elseif ( strpos( $post_lower, 'munas' ) !== false ) $thumb_url = $upload_dir . 'news-munas-poster.jpg';
+            elseif ( strpos( $post_lower, 'pengurus' ) !== false || strpos( $post_lower, 'kepengurusan' ) !== false ) $thumb_url = $upload_dir . 'news-pengurus-sk.jpg';
+            elseif ( strpos( $post_lower, 'bahaya' ) !== false ) $thumb_url = $upload_dir . 'news-kampus-bahaya-siber.jpg';
+            elseif ( strpos( $post_lower, 'quantum' ) !== false ) $thumb_url = $upload_dir . 'kegiatan-soc-dashboard.png';
+            elseif ( strpos( $post_lower, 'ai framework' ) !== false ) $thumb_url = $upload_dir . 'kegiatan-soc-lab.png';
+            elseif ( strpos( $post_lower, 'ipv6' ) !== false ) $thumb_url = $upload_dir . 'gallery-1.jpg';
+        }
+    ?>
+        <article class="acad-single-article">
+            <div style="margin-bottom: 24px;">
+                <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="acad-read-link">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Publikasi
+                </a>
+            </div>
+
+            <header class="acad-single-header">
+                <h1 class="acad-single-title"><?php the_title(); ?></h1>
+                <div class="acad-card-meta" style="justify-content: center; gap: 20px;">
+                    <span><i class="fa-regular fa-calendar"></i> <?php echo esc_html( $post_date ); ?></span>
+                    <span><i class="fa-solid fa-shield"></i> ACAD-CSIRT Indonesia</span>
+                    <span><i class="fa-regular fa-clock"></i> 3 Menit Baca</span>
+                </div>
+            </header>
+
+            <?php if ( !empty( $thumb_url ) ) : ?>
+                <div style="text-align: center; margin-bottom: 36px;">
+                    <img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo esc_attr( $post_title ); ?>" class="acad-single-featured-img">
+                </div>
+            <?php endif; ?>
+
+            <div class="acad-single-content">
+                <?php the_content(); ?>
+            </div>
+
+            <div style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--csirt-card-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                <div>
+                    <span style="font-family: var(--font-heading); font-size: 0.90rem; font-weight: 700; color: var(--csirt-text-muted);">Bagikan Artikel:</span>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo urlencode( get_permalink() ); ?>" target="_blank" rel="noopener" style="margin-left: 10px; color: var(--csirt-terracotta-bright); font-size: 1.2rem;"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://twitter.com/intent/tweet?url=<?php echo urlencode( get_permalink() ); ?>&text=<?php echo urlencode( get_the_title() ); ?>" target="_blank" rel="noopener" style="margin-left: 10px; color: var(--csirt-terracotta-bright); font-size: 1.2rem;"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+                <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="acad-filter-pill">
+                    <i class="fa-solid fa-list"></i> Lihat Publikasi Lainnya
+                </a>
+            </div>
+        </article>
+    <?php endwhile; ?>
+
+    <!-- Official ACAD-CSIRT 4-Column Footer -->
+    <footer class="acad-home-footer">
+        <div class="acad-footer-container">
+            <div class="acad-footer-grid">
+                <div class="acad-footer-col">
+                    <div class="acad-footer-logo-wrap">
+                        <img src="<?php echo esc_url( $theme_assets_uri ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="acad-footer-logo-img">
+                    </div>
+                    <p>ACAD-CSIRT adalah konsorsium koordinasi pertahanan dan tanggap insiden siber perguruan tinggi di Indonesia.</p>
+                </div>
+                <div class="acad-footer-col">
+                    <h4>Navigasi</h4>
+                    <ul class="acad-footer-links">
+                        <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Beranda</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Semua Publikasi</a></li>
+                    </ul>
+                </div>
+                <div class="acad-footer-col">
+                    <h4>Sekretariat</h4>
+                    <p>Gedung Rektorat & Pusat Riset Siber, Indonesia.<br>sekretariat@acad-csirt.id</p>
+                </div>
+                <div class="acad-footer-col">
+                    <h4>Kepatuhan</h4>
+                    <p>RFC 2350 Profile Compliant • BSSN TTIS Guidelines • UU No. 27/2022 (PDP)</p>
+                </div>
+            </div>
+            <div class="acad-footer-bottom-row">
+                <div class="acad-footer-copy">&copy; <?php echo date('Y'); ?> ACAD-CSIRT Indonesia.</div>
+                <div class="acad-footer-compliance">RFC 2350 Profile Compliant</div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<?php
+add_filter( 'enable_hfe_render_footer', '__return_false', 999 );
+add_filter( 'hfe_footer_enabled', '__return_false', 999 );
+get_footer();
+?>

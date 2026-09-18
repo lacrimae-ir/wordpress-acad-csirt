@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    ACAD CSIRT - History Page Styles (Modern Dynamic Island & Perfecto Typography)
    Cybersecurity Incident Response Ecosystem - Indonesia
    ========================================================================== */
@@ -478,23 +478,7 @@ html {
 
 /* Badge Pill */
 .acad-badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(184, 80, 53, 0.14);
-  border: 1px solid rgba(224, 99, 65, 0.45);
-  color: #FFA385;
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-weight: 600;
-  padding: 6px 16px;
-  border-radius: 50px;
-  margin-bottom: 22px;
-  letter-spacing: 0.04em;
-  box-shadow: 0 0 20px rgba(184, 80, 53, 0.25);
-}
-.acad-badge-pill i {
-  color: var(--csirt-terracotta-bright);
+  display: none !important;
 }
 
 /* Hero Title - PERFECTO TYPOGRAPHY */
