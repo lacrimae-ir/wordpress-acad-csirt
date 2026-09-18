@@ -1561,15 +1561,15 @@ html[data-theme="light"] .island-logo-text .logo-csirt {
 }
 
 .acad-partner-card {
-  background: #F8C793 !important;
-  border: 1px solid #EFA862 !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
   border-radius: 18px !important;
   padding: 24px 20px !important;
   min-height: 120px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  box-shadow: 0 4px 16px rgba(224, 99, 65, 0.1) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
   cursor: default;
   box-sizing: border-box !important;
@@ -1577,8 +1577,8 @@ html[data-theme="light"] .island-logo-text .logo-csirt {
 
 .acad-partner-card:hover {
   transform: translateY(-5px) !important;
-  box-shadow: 0 12px 28px rgba(224, 99, 65, 0.24) !important;
-  border-color: #E06341 !important;
+  box-shadow: 0 12px 30px rgba(224, 99, 65, 0.16) !important;
+  border-color: rgba(224, 99, 65, 0.45) !important;
 }
 
 .acad-partner-logo-wrap {
@@ -1611,14 +1611,14 @@ html[data-theme="light"] .island-logo-text .logo-csirt {
 
 /* Dark Mode Harmonization */
 html[data-theme="dark"] .acad-partner-card {
-  background: #F8C793 !important;
-  border: 1px solid rgba(248, 199, 147, 0.55) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(248, 199, 147, 0.15) !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4) !important;
 }
 
 html[data-theme="dark"] .acad-partner-card:hover {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 26px rgba(248, 199, 147, 0.28) !important;
-  border-color: #F8C793 !important;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(224, 99, 65, 0.25) !important;
+  border-color: #E06341 !important;
 }
 
 /* Responsive */
