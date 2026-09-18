@@ -775,7 +775,7 @@
       en: 'BSSN Certification Era'
     },
 
-    // Section 2: Timeline Milestones (2009 - 2026)
+    // Section 2: Timeline Milestones (Condensed into 4 Core Historical Eras)
     {
       selector: '#timeline .acad-section-heading h2',
       id: 'Linimasa Sejarah & Tonggak Tanggap Insiden Akademik (2009–2026)',
@@ -787,246 +787,92 @@
       en: 'The definitive chronological history of Academic CSIRTs in Indonesia from community inception at SGU to nationwide cyber-resilience maturity.'
     },
 
-    // 2009
+    // Era 1: 2009–2011 (Inception & Founding)
     {
-      selector: '.acad-timeline-item[data-year="2009"] .acad-status-badge',
-      id: 'Awal Mula',
-      en: 'Beginning'
+      selector: '.acad-timeline-item[data-year="era-1"] .acad-status-badge',
+      id: 'Inisiasi & Pendirian',
+      en: 'Inception & Founding'
     },
     {
-      selector: '.acad-timeline-item[data-year="2009"] .acad-item-title',
-      id: 'Awal Mula Komunitas CSIRT Akademik',
-      en: 'Beginning of Academic CSIRT Community'
+      selector: '.acad-timeline-item[data-year="era-1"] .acad-item-title',
+      id: 'Awal Mula Komunitas & Pendirian Formal di SGU',
+      en: 'Beginning & Formal Establishment at SGU'
     },
     {
-      selector: '.acad-timeline-item[data-year="2009"] .acad-item-desc',
-      id: 'Dokumentasi resmi ACAD-CSIRT mencatat tahun 2009 sebagai titik awal komunitas CSIRT Akademik di Indonesia, menandai lahirnya kolaborasi keamanan siber di kalangan sivitas akademika perintis.',
-      en: 'ACAD-CSIRT\'s own later documentation identifies 2009 as the beginning of the Academic CSIRT community in Indonesia, marking the nascent spark of mutual cybersecurity collaboration among academic pioneers.'
+      selector: '.acad-timeline-item[data-year="era-1"] .acad-item-desc',
+      id: 'Berakar dari inisiatif komunitas tahun 2009 dan penguatan kapabilitas teknis 2010, sivitas akademika di Swiss German University (SGU) secara formal mendirikan ACAD-CSIRT pada 2011, meletakkan fondasi institusional pertama bagi penanganan insiden siber pendidikan tinggi di Indonesia.',
+      en: 'From initial community inception in 2009 and capability-building in 2010, the cybersecurity academic group at Swiss German University (SGU) formally established ACAD-CSIRT in 2011, laying the foundational cornerstone for higher education incident response in Indonesia.'
     },
     {
-      selector: '.acad-timeline-item[data-year="2009"] .acad-item-meta',
-      id: '<i class="fa-solid fa-users"></i> Pihak Utama: <span>Perintis Keamanan Siber & Peneliti Akademik</span>',
-      en: '<i class="fa-solid fa-users"></i> Key Actors: <span>Academic Cybersecurity Pioneers & Researchers</span>'
-    },
-
-    // 2010
-    {
-      selector: '.acad-timeline-item[data-year="2010"] .acad-status-badge',
-      id: 'Pembentukan Fondasi',
-      en: 'Foundation-building'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2010"] .acad-item-title',
-      id: 'Pembentukan Fondasi & Kapabilitas Teknis',
-      en: 'Foundation-Building & Technical Capabilities'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2010"] .acad-item-desc',
-      id: 'Komunitas yang sedang berkembang memperkuat riset, kesadaran keamanan informasi, dan kapabilitas teknis, termasuk berbagai inisiatif awal bersama Swiss German University (SGU).',
-      en: 'The emerging community develops its research, security-awareness, and technical capabilities, including foundational activities closely associated with Swiss German University (SGU).'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2010"] .acad-item-meta',
-      id: '<i class="fa-solid fa-microchip"></i> Pihak Utama: <span>Komunitas Berkembang, Kelompok Akademik SGU</span>',
-      en: '<i class="fa-solid fa-microchip"></i> Key Actors: <span>Emerging Community, SGU Academic Group</span>'
+      selector: '.acad-timeline-item[data-year="era-1"] .acad-item-meta',
+      id: '<i class="fa-solid fa-building-columns"></i> Pihak Utama: <span>Swiss German University (SGU) & Perintis Siber Akademik</span>',
+      en: '<i class="fa-solid fa-building-columns"></i> Key Actors: <span>Swiss German University (SGU) & Academic Pioneers</span>'
     },
 
-    // 2011
+    // Era 2: 2012–2020 (Expansion & Research)
     {
-      selector: '.acad-timeline-item[data-year="2011"] .acad-status-badge',
-      id: 'Pendirian Formal',
-      en: 'Formal Establishment'
+      selector: '.acad-timeline-item[data-year="era-2"] .acad-status-badge',
+      id: 'Ekspansi & Riset',
+      en: 'Expansion & Research'
     },
     {
-      selector: '.acad-timeline-item[data-year="2011"] .acad-item-title',
-      id: 'Pendirian Formal ACAD-CSIRT di SGU',
-      en: 'Formal Establishment of ACAD-CSIRT at SGU'
+      selector: '.acad-timeline-item[data-year="era-2"] .acad-item-title',
+      id: 'Perluasan Multi-Kampus, Standar ISO 27001 & Riset Honeynet',
+      en: 'Cross-Campus Expansion, ISO 27001 & Honeynet Telemetry'
     },
     {
-      selector: '.acad-timeline-item[data-year="2011"] .acad-item-desc',
-      id: 'Komunitas keamanan siber di Swiss German University secara formal mendirikan ACAD-CSIRT. Tonggak sejarah penting ini meletakkan fondasi institusional bagi penanganan insiden keamanan komputer perguruan tinggi di Indonesia.',
-      en: 'The academic cybersecurity community at Swiss German University formally established ACAD-CSIRT. This definitive milestone established the institutional roots of higher-education computer security incident response in Indonesia.'
+      selector: '.acad-timeline-item[data-year="era-2"] .acad-item-desc',
+      id: 'Konsorsium meluas ke berbagai perguruan tinggi melalui pelatihan penanganan insiden, standarisasi metodologi IR dan ISO 27001 (2015–2018), serta pertukaran telemetri intelijen ancaman nasional bersama Indonesia Honeynet Project (2019–2020).',
+      en: 'The consortium expanded across Indonesian universities through cybersecurity education, incident handling workshops, ISO 27001/IR methodology standardization (2015–2018), and threat telemetry exchange with the Indonesia Honeynet Project (2019–2020).'
     },
     {
-      selector: '.acad-timeline-item[data-year="2011"] .acad-item-meta',
-      id: '<i class="fa-solid fa-building-columns"></i> Pihak Utama: <span>Swiss German University (SGU), Para Pendiri ACAD-CSIRT</span>',
-      en: '<i class="fa-solid fa-building-columns"></i> Key Actors: <span>Swiss German University (SGU), ACAD-CSIRT Founders</span>'
-    },
-
-    // 2012-2014
-    {
-      selector: '.acad-timeline-item[data-year="2012-2014"] .acad-status-badge',
-      id: 'Perluasan Jangkauan',
-      en: 'Expansion'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2012-2014"] .acad-item-title',
-      id: 'Perluasan Edukasi & Jangkauan Antar-Kampus',
-      en: 'Expansion into Education & Outreach'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2012-2014"] .acad-item-desc',
-      id: 'Organisasi berkembang dari komunitas pendiri menuju edukasi keamanan siber universitas yang lebih luas, pelatihan teknis, lokakarya penanganan insiden, dan sosialisasi antar-kampus.',
-      en: 'The organization moves from its founding community into broader university cybersecurity education, technical training, incident handling workshops, and multi-campus outreach.'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2012-2014"] .acad-item-meta',
-      id: '<i class="fa-solid fa-graduation-cap"></i> Pihak Utama: <span>ACAD-CSIRT, Jaringan Perguruan Tinggi Anggota yang Berkembang</span>',
-      en: '<i class="fa-solid fa-graduation-cap"></i> Key Actors: <span>ACAD-CSIRT, Expanding Network of Member Universities</span>'
+      selector: '.acad-timeline-item[data-year="era-2"] .acad-item-meta',
+      id: '<i class="fa-solid fa-network-wired"></i> Pihak Utama: <span>Jejaring ACAD-CSIRT, Kampus Anggota & Indonesia Honeynet Project</span>',
+      en: '<i class="fa-solid fa-network-wired"></i> Key Actors: <span>ACAD-CSIRT Network, University Members & Indonesia Honeynet Project</span>'
     },
 
-    // 2015-2018
+    // Era 3: 2021–2023 (Operational Transformation)
     {
-      selector: '.acad-timeline-item[data-year="2015-2018"] .acad-status-badge',
-      id: 'Profesionalisasi',
-      en: 'Professionalization'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2015-2018"] .acad-item-title',
-      id: 'Profesionalisasi, Metodologi IR & ISO 27001',
-      en: 'Professionalization, IR Methodology & ISO 27001'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2015-2018"] .acad-item-desc',
-      id: 'Metodologi tanggap insiden, kerangka kerja asesmen keamanan informasi, penyelarasan ISO 27001, inisiatif riset, dan kompetensi keamanan siber profesional menjadi semakin terstruktur.',
-      en: 'Incident-response methodology, security assessment frameworks, ISO 27001 alignment, research initiatives, and professional cybersecurity competency become increasingly prominent and structured.'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2015-2018"] .acad-item-meta',
-      id: '<i class="fa-solid fa-certificate"></i> Pihak Utama: <span>Tim Teknis ACAD-CSIRT, Auditor Keamanan, Praktisi</span>',
-      en: '<i class="fa-solid fa-certificate"></i> Key Actors: <span>ACAD-CSIRT Technical Officers, Security Auditors, Practitioners</span>'
-    },
-
-    // 2019-2020
-    {
-      selector: '.acad-timeline-item[data-year="2019-2020"] .acad-status-badge',
-      id: 'Riset & Koordinasi',
-      en: 'Research & Coordination'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2019-2020"] .acad-item-title',
-      id: 'Honeynet, Intelijen Ancaman & Koordinasi Akademik',
-      en: 'Honeynet, Threat Intel & Academic Coordination'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2019-2020"] .acad-item-desc',
-      id: 'Telemetri honeynet, pertukaran intelijen ancaman, asesmen kerentanan kampus, dan riset keamanan siber pendidikan tinggi menjadi aktivitas utama ACAD-CSIRT di tingkat nasional.',
-      en: 'Honeynet telemetry, threat intelligence exchange, university vulnerability assessments, and higher-education security research become major ACAD-CSIRT national activities.'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2019-2020"] .acad-item-meta',
-      id: '<i class="fa-solid fa-network-wired"></i> Pihak Utama: <span>Indonesia Honeynet Project, Analis ACAD-CSIRT</span>',
-      en: '<i class="fa-solid fa-network-wired"></i> Key Actors: <span>Indonesian Honeynet Project, ACAD-CSIRT Analysts</span>'
-    },
-
-    // 2021-2022
-    {
-      selector: '.acad-timeline-item[data-year="2021-2022"] .acad-status-badge',
-      id: 'Institusionalisasi',
-      en: 'Institutionalization'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2021-2022"] .acad-item-title',
-      id: 'Institusionalisasi & Revitalisasi Munas II',
-      en: 'Institutionalization & Munas II Revitalization'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2021-2022"] .acad-item-desc',
-      id: 'Komunitas CSIRT akademik memperkuat struktur organisasi dan koordinasi nasional, berpuncak pada Munas II di Bandung yang memilih Prof. Richardus Eko Indrajit bersama 74 pimpinan perguruan tinggi.',
-      en: 'The academic CSIRT community develops a stronger organizational and national coordination structure, culminating in Munas II in Bandung, electing Prof. Richardus Eko Indrajit with 74 university leaders.'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2021-2022"] .acad-item-meta',
-      id: '<i class="fa-solid fa-landmark"></i> Pihak Utama: <span>Prof. Richardus Eko Indrajit, UK Maranatha, BSSN, APNIC</span>',
-      en: '<i class="fa-solid fa-landmark"></i> Key Actors: <span>Prof. Richardus Eko Indrajit, UK Maranatha, BSSN, APNIC</span>'
-    },
-
-    // 2023
-    {
-      selector: '.acad-timeline-item[data-year="2023"] .acad-status-badge',
+      selector: '.acad-timeline-item[data-year="era-3"] .acad-status-badge',
       id: 'Transformasi Operasional',
       en: 'Operational Transformation'
     },
     {
-      selector: '.acad-timeline-item[data-year="2023"] .acad-item-title',
-      id: 'Transformasi Operasional & Pusat SGU SOC',
-      en: 'Operational Transformation & SGU SOC Center'
+      selector: '.acad-timeline-item[data-year="era-3"] .acad-item-title',
+      id: 'Revitalisasi Munas II, Kepatuhan BSSN & Peluncuran SGU SOC',
+      en: 'Munas II Revitalization, BSSN Alignment & SGU SOC Launch'
     },
     {
-      selector: '.acad-timeline-item[data-year="2023"] .acad-item-desc',
-      id: 'SGU SOC menjadi wujud operasional nyata ekosistem ACAD-CSIRT. SGU memfungsikan SOC ini sebagai laboratorium pembelajaran sekaligus pusat koordinasi penanganan insiden siber nasional yang dilaporkan ke ACAD-CSIRT.',
-      en: 'The SGU SOC becomes a major physical/operational manifestation of the ACAD-CSIRT ecosystem. SGU describes the SOC as both a learning environment and a national incident-response coordination center for incidents reported to ACAD-CSIRT.'
+      selector: '.acad-timeline-item[data-year="era-3"] .acad-item-desc',
+      id: 'Konsolidasi nasional berpuncak pada Munas II di UK Maranatha Bandung yang memilih Prof. Richardus Eko Indrajit bersama 74 pimpinan kampus, implementasi Peraturan BSSN No. 10/2020, serta peresmian SGU SOC sebagai pusat operasional dan koordinasi insiden nasional.',
+      en: 'National consolidation culminated in Munas II at UK Maranatha Bandung electing Prof. Richardus Eko Indrajit with 74 university leaders, alignment with BSSN Reg 10/2020, and the launch of the SGU SOC as a learning environment and national operational response hub.'
     },
     {
-      selector: '.acad-timeline-item[data-year="2023"] .acad-item-meta',
-      id: '<i class="fa-solid fa-display"></i> Pihak Utama: <span>Swiss German University (SGU), SGU SOC, ACAD-CSIRT</span>',
-      en: '<i class="fa-solid fa-display"></i> Key Actors: <span>Swiss German University (SGU), SGU SOC, ACAD-CSIRT</span>'
-    },
-
-    // 2024
-    {
-      selector: '.acad-timeline-item[data-year="2024"] .acad-status-badge',
-      id: 'Integrasi SOC–CSIRT',
-      en: 'SOC–CSIRT Integration'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2024"] .acad-item-title',
-      id: 'Integrasi Komprehensif SOC–CSIRT',
-      en: 'Comprehensive SOC–CSIRT Integration'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2024"] .acad-item-desc',
-      id: 'Fokus berkembang dari sekadar pembentukan CSIRT menjadi integrasi pemantauan SOC + penanganan insiden CSIRT + koordinasi regulator (BSSN) + riset akademik dalam satu rantai kerja yang solid.',
-      en: 'The focus expands from simply having a CSIRT to integrating SOC monitoring + CSIRT incident response + government coordination (BSSN) + academic research into a seamless pipeline.'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2024"] .acad-item-meta',
-      id: '<i class="fa-solid fa-arrows-split-up-and-left"></i> Pihak Utama: <span>BSSN, ACAD-CSIRT, Tim SOC Kampus, Peneliti Akademik</span>',
-      en: '<i class="fa-solid fa-arrows-split-up-and-left"></i> Key Actors: <span>BSSN, ACAD-CSIRT, Campus SOC Teams, Academic Researchers</span>'
+      selector: '.acad-timeline-item[data-year="era-3"] .acad-item-meta',
+      id: '<i class="fa-solid fa-landmark"></i> Pihak Utama: <span>Prof. Richardus Eko Indrajit, UK Maranatha, SGU SOC & BSSN</span>',
+      en: '<i class="fa-solid fa-landmark"></i> Key Actors: <span>Prof. Richardus Eko Indrajit, UK Maranatha, SGU SOC & BSSN</span>'
     },
 
-    // 2025
+    // Era 4: 2024–2026+ (Ecosystem Maturity)
     {
-      selector: '.acad-timeline-item[data-year="2025"] .acad-status-badge',
-      id: 'Peningkatan Skala Nasional',
-      en: 'National Scaling'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2025"] .acad-item-title',
-      id: 'Peningkatan Skala Nasional & Percepatan STR BSSN',
-      en: 'National Scaling & BSSN STR Certification Drive'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2025"] .acad-item-desc',
-      id: 'ACAD-CSIRT dan BSSN mendorong akselerasi pembentukan dan registrasi CSIRT perguruan tinggi secara nasional, memperluas kepemilikan Surat Tanda Registrasi (STR) BSSN (UGM, UK Maranatha, Atma Jaya, UMY, Unram).',
-      en: 'ACAD-CSIRT and BSSN begin explicitly driving the formation and registration of university CSIRTs at national scale, accelerating STR certifications (UGM, UK Maranatha, Atma Jaya, UMY, Unram).'
-    },
-    {
-      selector: '.acad-timeline-item[data-year="2025"] .acad-item-meta',
-      id: '<i class="fa-solid fa-stamp"></i> Pihak Utama: <span>BSSN, Konsorsium ACAD-CSIRT, PTN & PTS se-Indonesia</span>',
-      en: '<i class="fa-solid fa-stamp"></i> Key Actors: <span>BSSN, ACAD-CSIRT Consortium, PTN & PTS Nationwide</span>'
-    },
-
-    // 2026
-    {
-      selector: '.acad-timeline-item[data-year="2026"] .acad-status-badge',
+      selector: '.acad-timeline-item[data-year="era-4"] .acad-status-badge',
       id: 'Kematangan Ekosistem',
       en: 'Ecosystem Maturity'
     },
     {
-      selector: '.acad-timeline-item[data-year="2026"] .acad-item-title',
-      id: 'Kematangan Ekosistem & Ketahanan Siber Akademik Nasional',
-      en: 'Ecosystem Maturity & National Academic Cyber Resilience'
+      selector: '.acad-timeline-item[data-year="era-4"] .acad-item-title',
+      id: 'Integrasi SOC–CSIRT, Akselerasi STR BSSN & Ketahanan Siber Nasional',
+      en: 'SOC–CSIRT Integration, Nationwide BSSN STR & Cyber Resilience'
     },
     {
-      selector: '.acad-timeline-item[data-year="2026"] .acad-item-desc',
-      id: 'ACAD-CSIRT kini matang sebagai ekosistem ketahanan siber akademik terpadu yang memadukan: CSIRT Perguruan Tinggi → SOC → Tanggap Insiden → Intelijen Ancaman → Riset Honeynet → Pendidikan Siber → Pelatihan Profesional → Koordinasi BSSN → Kemitraan Industri → Ketahanan Siber Akademik Nasional.',
-      en: 'ACAD-CSIRT is best characterized as an academic cyber-resilience ecosystem, combining: University CSIRTs → SOCs → Incident Response → Threat Intelligence → Honeynet/Honeypot Research → Cybersecurity Education → Professional Training → Government Coordination → Industry Collaboration → National Academic Cyber Resilience.'
+      selector: '.acad-timeline-item[data-year="era-4"] .acad-item-desc',
+      id: 'ACAD-CSIRT mencapai kematangan ekosistem penuh: memadukan pemantauan SOC kampus, tanggap insiden cepat, riset pertahanan, kepatuhan UU PDP No. 27/2022, serta percepatan sertifikasi Surat Tanda Registrasi (STR) BSSN bagi PTN dan PTS di seluruh Indonesia (UGM, Maranatha, Atma Jaya, UMY, Unram).',
+      en: 'ACAD-CSIRT achieved full ecosystem maturity: integrating campus SOCs, incident response, honeynet research, PDP Law compliance, and nationwide BSSN STR certification scaling for universities (UGM, UK Maranatha, Atma Jaya, UMY, Unram) to safeguard Indonesia\'s higher education.'
     },
     {
-      selector: '.acad-timeline-item[data-year="2026"] .acad-item-meta',
-      id: '<i class="fa-solid fa-shield-halved"></i> Pihak Utama: <span>Ekosistem Nasional ACAD-CSIRT, BSSN, Sektor Pendidikan Tinggi</span>',
-      en: '<i class="fa-solid fa-shield-halved"></i> Key Actors: <span>National ACAD-CSIRT Ecosystem, BSSN, Higher Education Sector</span>'
+      selector: '.acad-timeline-item[data-year="era-4"] .acad-item-meta',
+      id: '<i class="fa-solid fa-shield-halved"></i> Pihak Utama: <span>BSSN, Konsorsium ACAD-CSIRT & Kampus Tersertifikasi se-Indonesia</span>',
+      en: '<i class="fa-solid fa-shield-halved"></i> Key Actors: <span>BSSN, ACAD-CSIRT Consortium & Certified Campuses Nationwide</span>'
     },
 
     // Section 3: Analysis of Key Developments (8 Modules)
