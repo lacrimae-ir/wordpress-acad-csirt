@@ -94,7 +94,7 @@ wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadc
     background: #000000 !important; /* Pure Sleek Solid Dark - Reference Image 2 */
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
     border-radius: 9999px !important;
-    padding: 6px 14px 6px 8px !important;
+    padding: 6px 20px 6px 20px !important;
     box-shadow: none !important; /* Zero shadow */
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
@@ -103,7 +103,7 @@ wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadc
 .acad-island-navbar.island-compact .island-inner {
     background: #000000 !important;
     border-color: rgba(255, 255, 255, 0.24) !important;
-    padding: 5px 12px 5px 6px !important;
+    padding: 5px 18px 5px 18px !important;
     box-shadow: none !important;
 }
 
@@ -296,6 +296,37 @@ wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadc
     gap: 8px !important;
 }
 
+/* Language Tab */
+.island-lang-tab {
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 9999px !important;
+    padding: 3px !important;
+}
+.lang-tab-btn {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    padding: 3px 9px !important;
+    border-radius: 9999px !important;
+    border: none !important;
+    background: transparent !important;
+    color: #94A3B8 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+.lang-tab-btn:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+.lang-tab-btn.active {
+    background: #E06341 !important;
+    color: #FFFFFF !important;
+}
+
 .acad-island-navbar .island-pill-btn {
     font-family: 'Outfit', sans-serif !important;
     font-size: 0.82rem !important;
@@ -440,6 +471,19 @@ html[data-theme="light"] .acad-island-navbar .island-dropdown-toggle {
 html[data-theme="light"] .acad-island-navbar .island-dropdown-toggle:hover {
     color: #0F172A !important;
     background: rgba(15, 23, 42, 0.05) !important;
+}
+html[data-theme="light"] .island-lang-tab {
+    background: rgba(15, 23, 42, 0.06) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html[data-theme="light"] .lang-tab-btn { color: #64748B !important; }
+html[data-theme="light"] .lang-tab-btn:hover {
+    color: #0F172A !important;
+    background: rgba(15, 23, 42, 0.05) !important;
+}
+html[data-theme="light"] .lang-tab-btn.active {
+    background: #E06341 !important;
+    color: #FFFFFF !important;
 }
 html[data-theme="light"] .acad-island-navbar .island-dropdown-content {
     background: #FFFFFF !important;
@@ -887,18 +931,21 @@ html[data-theme="light"] .acad-card-icon {
             <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img" />
         </a>
 
-        <!-- Right Group: Nav Links + Theme Toggle aligned to the right (matching Image 1) -->
+        <!-- Right Group: Nav Links + Language + Theme Toggle -->
         <div class="island-right-group">
-            <nav class="island-nav-menu">
-                <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-link">Home</a>
-                <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link">About Us</a>
-                <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-link">Services</a>
-                <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-link">News</a>
+            <nav class="island-nav-menu" role="navigation">
+                <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link active">About</a>
+                <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-link">Community</a>
+                <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-link">Capability</a>
+                <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-link">Incident Response</a>
+                <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Research</a>
+                <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-link">Events</a>
+                <a href="<?php echo esc_url( home_url( '/#knowledge' ) ); ?>" class="island-link">Knowledge</a>
             </nav>
 
             <div class="island-cta-wrap">
                 <!-- Language Switcher Tab [ ID | EN ] -->
-                <div class="island-lang-tab" id="acadLangTab" role="group" aria-label="Ganti Bahasa / Switch Language">
+                <div class="island-lang-tab" id="acadLangTabHist" role="group" aria-label="Ganti Bahasa / Switch Language">
                     <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
                     <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage('en')" aria-label="English">EN</button>
                 </div>
@@ -916,10 +963,13 @@ html[data-theme="light"] .acad-card-icon {
 
     <!-- Mobile Drawer Navigation -->
     <div class="island-mobile-drawer" id="islandMobileDrawer">
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-drawer-link">Home</a>
-        <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link">About Us</a>
-        <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-drawer-link">Services</a>
-        <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-drawer-link">News</a>
+        <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link active">About</a>
+        <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-drawer-link">Community</a>
+        <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-drawer-link">Capability</a>
+        <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-drawer-link">Incident Response</a>
+        <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link">Research</a>
+        <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-drawer-link">Events</a>
+        <a href="<?php echo esc_url( home_url( '/#knowledge' ) ); ?>" class="island-drawer-link">Knowledge</a>
         <hr class="island-drawer-divider">
         <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
             <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Bahasa / Language:</span>
