@@ -515,11 +515,16 @@ window.filterDirectory = function() {
     var matchSearch = !query || cardText.includes(query);
 
     if (matchRegion && matchType && matchStatus && matchSearch) {
+      card.classList.remove("is-hidden");
+      card.setAttribute("data-hidden", "false");
+      card.style.removeProperty("display");
       card.style.display = "";
       card.style.opacity = "1";
       matchCards++;
     } else {
-      card.style.display = "none";
+      card.classList.add("is-hidden");
+      card.setAttribute("data-hidden", "true");
+      card.style.setProperty("display", "none", "important");
     }
   });
 
@@ -537,10 +542,15 @@ window.filterDirectory = function() {
     var matchSearch = !query || rowText.includes(query);
 
     if (matchRegion && matchType && matchStatus && matchSearch) {
+      row.classList.remove("is-hidden");
+      row.setAttribute("data-hidden", "false");
+      row.style.removeProperty("display");
       row.style.display = "";
       matchRows++;
     } else {
-      row.style.display = "none";
+      row.classList.add("is-hidden");
+      row.setAttribute("data-hidden", "true");
+      row.style.setProperty("display", "none", "important");
     }
   });
 
@@ -551,20 +561,22 @@ window.filterDirectory = function() {
 
   if (totalMatches === 0) {
     if (emptyState) emptyState.style.display = "block";
-    if (cardsWrap) cardsWrap.style.display = "none";
-    if (tableWrap) tableWrap.style.display = "none";
+    if (cardsWrap) cardsWrap.style.setProperty("display", "none", "important");
+    if (tableWrap) tableWrap.style.setProperty("display", "none", "important");
   } else {
     if (emptyState) emptyState.style.display = "none";
     if (isTableView) {
-      if (cardsWrap) cardsWrap.style.display = "none";
+      if (cardsWrap) cardsWrap.style.setProperty("display", "none", "important");
       if (tableWrap) {
+        tableWrap.style.removeProperty("display");
         tableWrap.style.display = "block";
         tableWrap.style.visibility = "visible";
         tableWrap.style.opacity = "1";
       }
     } else {
       if (cardsWrap) {
-        cardsWrap.style.display = "grid";
+        cardsWrap.style.removeProperty("display");
+        cardsWrap.style.display = "";
         cardsWrap.style.visibility = "visible";
         cardsWrap.style.opacity = "1";
       }
@@ -1569,11 +1581,14 @@ html[data-theme="light"] .core-pillar-card .pillar-feature-list {
 }
 
 /* Campus Directory Cards Equal Height & Pinned Baseline */
-.network-campus-grid {
+.network-campus-grid,
+#campusCardsContainer {
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important;
     gap: 24px !important;
     align-items: stretch !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
 }
 .campus-card {
     display: flex !important;
@@ -1582,6 +1597,77 @@ html[data-theme="light"] .core-pillar-card .pillar-feature-list {
     justify-content: space-between !important;
     padding: 24px !important;
     box-sizing: border-box !important;
+}
+/* Strict Filter Hiding */
+.campus-card.is-hidden,
+.campus-card[data-hidden="true"],
+.campus-card[style*="display: none"] {
+    display: none !important;
+}
+
+@media (max-width: 1024px) {
+    .network-campus-grid,
+    #campusCardsContainer {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 18px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .network-campus-grid,
+    #campusCardsContainer {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+    }
+    .campus-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        flex: 0 0 100% !important;
+        box-sizing: border-box !important;
+        margin: 0 0 16px 0 !important;
+        padding: 20px 18px !important;
+        border-radius: 16px !important;
+    }
+    .campus-card-inner {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+    .campus-name {
+        font-size: 1.08rem !important;
+        min-height: auto !important;
+    }
+    .campus-desc {
+        min-height: auto !important;
+    }
+}
+
+html[data-client-device="mobile"] .network-campus-grid,
+html[data-client-device="mobile"] #campusCardsContainer {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+html[data-client-device="mobile"] .campus-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    flex: 0 0 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 0 16px 0 !important;
+    padding: 20px 18px !important;
+    border-radius: 16px !important;
 }
 .campus-card-inner {
     display: flex !important;

@@ -408,6 +408,182 @@ html[data-theme="light"] .cp-csirt-link:hover {
 }
 
 /* =========================================================
+   Campus Directory Grid: 3-Col Desktop -> 2-Col Tablet -> 1-Col Mobile
+   ========================================================= */
+.network-campus-grid,
+#campusCardsContainer {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 24px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.campus-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    justify-content: space-between !important;
+    padding: 24px !important;
+    box-sizing: border-box !important;
+    border-radius: 18px !important;
+    background: rgba(18, 26, 43, 0.85);
+    border: 1px solid var(--csirt-card-border, rgba(255, 255, 255, 0.12));
+    transition: all 0.3s ease;
+}
+
+html[data-theme="light"] .campus-card {
+    background: #FFFFFF !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Strict Hide for Filtered Cards */
+.campus-card.is-hidden,
+.campus-card[data-hidden="true"],
+.campus-card[style*="display: none"] {
+    display: none !important;
+}
+
+@media (max-width: 1024px) {
+    .network-campus-grid,
+    #campusCardsContainer {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 18px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .network-campus-grid,
+    #campusCardsContainer {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+    }
+    .campus-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        margin: 0 0 16px 0 !important;
+        padding: 20px 18px !important;
+        border-radius: 16px !important;
+    }
+    .campus-card-inner {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+    .campus-name {
+        font-size: 1.08rem !important;
+        min-height: auto !important;
+    }
+    .campus-desc {
+        min-height: auto !important;
+    }
+
+    /* Mobile Filter Suite Layout */
+    .dir-filter-suite {
+        padding: 12px !important;
+        gap: 10px !important;
+    }
+    .dir-search-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+    .dir-search-box-wrap {
+        width: 100% !important;
+        min-width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+    .dir-search-input {
+        height: 40px !important;
+        font-size: 0.88rem !important;
+        padding-left: 36px !important;
+    }
+    .dir-search-icon {
+        left: 12px !important;
+        font-size: 0.9rem !important;
+    }
+    .dir-quick-filters {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+    }
+    .dir-select-wrap {
+        flex: 1 1 50% !important;
+        min-width: 0 !important;
+        height: 38px !important;
+        padding: 0 8px !important;
+        justify-content: space-between !important;
+        box-sizing: border-box !important;
+    }
+    .dir-select-label {
+        font-size: 0.74rem !important;
+    }
+    .dir-select-pill {
+        font-size: 0.78rem !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: calc(100% - 55px) !important;
+    }
+    .dir-region-pills-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+    .dir-region-left-group {
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 4px !important;
+    }
+    .dir-region-pills-scroll {
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+    }
+    .dir-pill-btn {
+        padding: 6px 12px !important;
+        font-size: 0.78rem !important;
+        flex-shrink: 0 !important;
+    }
+    .dir-results-summary-row {
+        width: 100% !important;
+        justify-content: space-between !important;
+        margin-left: 0 !important;
+        padding-top: 4px !important;
+    }
+}
+
+html[data-client-device="mobile"] .network-campus-grid,
+html[data-client-device="mobile"] #campusCardsContainer {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+html[data-client-device="mobile"] .campus-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    margin: 0 0 16px 0 !important;
+    padding: 20px 18px !important;
+    border-radius: 16px !important;
+}
+
+/* =========================================================
    Page-Specific Styling for Campus Directory Page
    ========================================================= */
 .directory-page-wrapper {
@@ -1709,9 +1885,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         var visibleCount = 0;
+        var cards = document.querySelectorAll("#campusCardsContainer .campus-card");
 
         // Filter cards
-        campusCards.forEach(function (card) {
+        cards.forEach(function (card) {
             var cardType = card.getAttribute("data-type") || "";
             var cardRegion = card.getAttribute("data-region") || "";
             var cardStatus = card.getAttribute("data-status") || "";
@@ -1723,10 +1900,15 @@ document.addEventListener("DOMContentLoaded", function () {
             var matchRegion = currentFilter.region === "all" || cardRegion === currentFilter.region;
 
             if (matchSearch && matchStatus && matchType && matchRegion) {
+                card.classList.remove("is-hidden");
+                card.setAttribute("data-hidden", "false");
+                card.style.removeProperty("display");
                 card.style.display = "";
                 visibleCount++;
             } else {
-                card.style.display = "none";
+                card.classList.add("is-hidden");
+                card.setAttribute("data-hidden", "true");
+                card.style.setProperty("display", "none", "important");
             }
         });
 
@@ -1743,10 +1925,13 @@ document.addEventListener("DOMContentLoaded", function () {
         // Empty state visibility
         if (visibleCount === 0) {
             if (emptyState) emptyState.style.display = "block";
-            if (cardsWrap) cardsWrap.style.display = "none";
+            if (cardsWrap) cardsWrap.style.setProperty("display", "none", "important");
         } else {
             if (emptyState) emptyState.style.display = "none";
-            if (cardsWrap) cardsWrap.style.display = "grid";
+            if (cardsWrap) {
+                cardsWrap.style.removeProperty("display");
+                cardsWrap.style.display = "";
+            }
         }
     };
 
@@ -1789,6 +1974,35 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         filterDirectory();
     };
+
+    // 7b. Attach Explicit Event Listeners for Filters
+    var dirSearchEl = document.getElementById("dirLiveSearchInput");
+    if (dirSearchEl) {
+        dirSearchEl.addEventListener("input", filterDirectory);
+        dirSearchEl.addEventListener("keyup", function(e) {
+            if (e.key === "Escape") {
+                clearDirectorySearch();
+            } else {
+                filterDirectory();
+            }
+        });
+    }
+    var dirStatusEl = document.getElementById("dirStatusSelect");
+    if (dirStatusEl) {
+        dirStatusEl.addEventListener("change", filterDirectory);
+    }
+    var dirTypeEl = document.getElementById("dirTypeSelect");
+    if (dirTypeEl) {
+        dirTypeEl.addEventListener("change", filterDirectory);
+    }
+    var dirResetEl = document.getElementById("dirResetFiltersBtn");
+    if (dirResetEl) {
+        dirResetEl.addEventListener("click", resetDirectoryFilters);
+    }
+    var dirEmptyResetEl = document.getElementById("dirEmptyResetBtn");
+    if (dirEmptyResetEl) {
+        dirEmptyResetEl.addEventListener("click", resetDirectoryFilters);
+    }
 
     // 8. Open Campus Profile Modal
     window.openCampusModal = function (campusId) {

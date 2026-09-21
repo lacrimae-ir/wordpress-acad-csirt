@@ -329,6 +329,9 @@ document.addEventListener("DOMContentLoaded", function () {
       campusCards.forEach(function (card) {
         const cat = card.getAttribute("data-category");
         if (filter === "all" || cat === filter) {
+          card.classList.remove("is-hidden");
+          card.setAttribute("data-hidden", "false");
+          card.style.removeProperty("display");
           card.style.display = "";
           if (hasGsap) {
             gsap.fromTo(card, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.35 });
@@ -336,7 +339,9 @@ document.addEventListener("DOMContentLoaded", function () {
             card.style.opacity = "1";
           }
         } else {
-          card.style.display = "none";
+          card.classList.add("is-hidden");
+          card.setAttribute("data-hidden", "true");
+          card.style.setProperty("display", "none", "important");
         }
       });
     });
@@ -1687,11 +1692,16 @@ document.addEventListener("DOMContentLoaded", function () {
       const matchSearch = !query || cardText.includes(query);
 
       if (matchRegion && matchType && matchStatus && matchSearch) {
+        card.classList.remove("is-hidden");
+        card.setAttribute("data-hidden", "false");
+        card.style.removeProperty("display");
         card.style.display = "";
         card.style.opacity = "1";
         matchCards++;
       } else {
-        card.style.display = "none";
+        card.classList.add("is-hidden");
+        card.setAttribute("data-hidden", "true");
+        card.style.setProperty("display", "none", "important");
       }
     });
 
@@ -1710,10 +1720,15 @@ document.addEventListener("DOMContentLoaded", function () {
       const matchSearch = !query || rowText.includes(query);
 
       if (matchRegion && matchType && matchStatus && matchSearch) {
+        row.classList.remove("is-hidden");
+        row.setAttribute("data-hidden", "false");
+        row.style.removeProperty("display");
         row.style.display = "";
         matchRows++;
       } else {
-        row.style.display = "none";
+        row.classList.add("is-hidden");
+        row.setAttribute("data-hidden", "true");
+        row.style.setProperty("display", "none", "important");
       }
     });
 
@@ -1726,16 +1741,22 @@ document.addEventListener("DOMContentLoaded", function () {
     // 6. Handle empty state vs normal display
     if (totalMatches === 0) {
       if (emptyState) emptyState.style.display = "block";
-      if (cardsWrap) cardsWrap.style.display = "none";
-      if (tableWrap) tableWrap.style.display = "none";
+      if (cardsWrap) cardsWrap.style.setProperty("display", "none", "important");
+      if (tableWrap) tableWrap.style.setProperty("display", "none", "important");
     } else {
       if (emptyState) emptyState.style.display = "none";
       if (isTableView) {
-        if (cardsWrap) cardsWrap.style.display = "none";
-        if (tableWrap) tableWrap.style.display = "block";
+        if (cardsWrap) cardsWrap.style.setProperty("display", "none", "important");
+        if (tableWrap) {
+          tableWrap.style.removeProperty("display");
+          tableWrap.style.display = "block";
+        }
       } else {
-        if (cardsWrap) cardsWrap.style.display = "";
-        if (tableWrap) tableWrap.style.display = "none";
+        if (cardsWrap) {
+          cardsWrap.style.removeProperty("display");
+          cardsWrap.style.display = "";
+        }
+        if (tableWrap) tableWrap.style.setProperty("display", "none", "important");
       }
     }
   }
