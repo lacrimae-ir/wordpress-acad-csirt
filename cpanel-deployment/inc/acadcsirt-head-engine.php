@@ -1,0 +1,135 @@
+<?php
+/**
+ * ACAD-CSIRT Early Client Fingerprinting & UI Mode Auto-Correction Engine
+ * Runs synchronously in <head> at priority 1 to detect client characteristics,
+ * automatically synchronize with device/OS Dark or Light mode, and prevent FOUC.
+ */
+?>
+<!-- ACAD-CSIRT Early Client Fingerprinting & UI Auto-Correction Engine -->
+<script id="acadcsirt-early-fingerprint-engine">
+(function() {
+    'use strict';
+    try {
+        var doc = document.documentElement;
+        var nav = navigator || {};
+        var win = window;
+        var ua = nav.userAgent || '';
+        var platform = nav.platform || (nav.userAgentData && nav.userAgentData.platform) || '';
+
+        // 1. Device Client Categorization Fingerprinting
+        var w = win.innerWidth || (doc && doc.clientWidth) || 1280;
+        var h = win.innerHeight || (doc && doc.clientHeight) || 800;
+        var touchCapable = ('ontouchstart' in win) || (nav.maxTouchPoints > 0);
+        var isMobileUA = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+        var isTabletUA = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (platform === 'MacIntel' && nav.maxTouchPoints > 1);
+
+        var deviceType = 'desktop';
+        if (isTabletUA || (touchCapable && w > 768 && w <= 1024)) {
+            deviceType = 'tablet';
+        } else if (isMobileUA || w <= 768) {
+            deviceType = 'mobile';
+        }
+
+        // 2. Client Operating System Fingerprinting
+        var os = 'unknown';
+        if (/Win/i.test(ua) || /Win/i.test(platform)) os = 'windows';
+        else if (/iPhone|iPad|iPod/i.test(ua)) os = 'ios';
+        else if (/Mac/i.test(ua) || /Mac/i.test(platform)) os = 'macos';
+        else if (/Android/i.test(ua)) os = 'android';
+        else if (/CrOS/i.test(ua)) os = 'chromeos';
+        else if (/Linux/i.test(ua) || /Linux/i.test(platform)) os = 'linux';
+
+        // 3. Client Browser Engine Fingerprinting
+        var browser = 'unknown';
+        if (/Edg/i.test(ua)) browser = 'edge';
+        else if (/OPR|Opera/i.test(ua)) browser = 'opera';
+        else if (/Chrome|CriOS/i.test(ua)) browser = 'chrome';
+        else if (/Firefox|FxiOS/i.test(ua)) browser = 'firefox';
+        else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) browser = 'safari';
+
+        // 4. Client System UI Mode Preference Detection (Dark / Light)
+        var hasMatchMedia = typeof win.matchMedia === 'function';
+        var isDarkPreferred = hasMatchMedia ? win.matchMedia('(prefers-color-scheme: dark)').matches : false;
+        var isLightPreferred = hasMatchMedia ? win.matchMedia('(prefers-color-scheme: light)').matches : false;
+
+        // Modern institutional cyber portal defaults to Dark Mode; follows OS preference directly
+        var systemScheme = isDarkPreferred ? 'dark' : (isLightPreferred ? 'light' : 'dark');
+
+        var highContrast = hasMatchMedia && (win.matchMedia('(forced-colors: active)').matches || win.matchMedia('(prefers-contrast: more)').matches);
+        var reducedMotion = hasMatchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 5. Automatic Mode & Stale Storage Auto-Correction
+        var urlParams = new URLSearchParams(win.location.search || '');
+        var paramTheme = urlParams.get('theme'); // ?theme=dark / light
+
+        // Auto-correct / purge any stale 'light' overrides from previous tests if system prefers dark
+        var storedTheme = localStorage.getItem('acad_theme');
+        var storedThemeMode = localStorage.getItem('acad_theme_mode');
+
+        if (isDarkPreferred && storedTheme === 'light') {
+            try {
+                localStorage.removeItem('acad_theme');
+                localStorage.removeItem('acad_theme_home');
+                localStorage.setItem('acad_theme_mode', 'auto');
+                storedTheme = null;
+            } catch(e) {}
+        }
+
+        var effectiveTheme = systemScheme;
+        var effectiveMode = 'auto';
+
+        if (paramTheme === 'dark' || paramTheme === 'light') {
+            effectiveTheme = paramTheme;
+            effectiveMode = 'manual';
+            try {
+                localStorage.setItem('acad_theme', paramTheme);
+                localStorage.setItem('acad_theme_mode', 'manual');
+            } catch(e) {}
+        } else if (storedThemeMode === 'manual' && (storedTheme === 'dark' || storedTheme === 'light') && !isDarkPreferred) {
+            effectiveTheme = storedTheme;
+            effectiveMode = 'manual';
+        } else {
+            // Default & Recommended: Automatic sync with client device & OS
+            effectiveTheme = systemScheme;
+            effectiveMode = 'auto';
+            try {
+                localStorage.setItem('acad_theme', effectiveTheme);
+                localStorage.setItem('acad_theme_mode', 'auto');
+            } catch(e) {}
+        }
+
+        // 6. Synchronously apply comprehensive client attributes on <html> element
+        doc.setAttribute('data-theme', effectiveTheme);
+        doc.setAttribute('data-theme-mode', effectiveMode);
+        doc.setAttribute('data-client-device', deviceType);
+        doc.setAttribute('data-client-os', os);
+        doc.setAttribute('data-client-browser', browser);
+        doc.setAttribute('data-client-screen', w + 'x' + h);
+        doc.setAttribute('data-client-orientation', (w > h) ? 'landscape' : 'portrait');
+        doc.setAttribute('data-client-touch', touchCapable ? 'true' : 'false');
+        doc.setAttribute('data-client-dpr', (win.devicePixelRatio || 1).toString());
+        doc.setAttribute('data-system-scheme', systemScheme);
+        doc.setAttribute('data-contrast-mode', highContrast ? 'high' : 'normal');
+        doc.setAttribute('data-reduced-motion', reducedMotion ? 'true' : 'false');
+
+        // Store early telemetry signature for background engine
+        win.__acadEarlyFingerprint = {
+            deviceType: deviceType,
+            os: os,
+            browser: browser,
+            systemScheme: systemScheme,
+            appliedTheme: effectiveTheme,
+            mode: effectiveMode,
+            screenWidth: w,
+            screenHeight: h,
+            touchCapable: touchCapable,
+            pixelRatio: win.devicePixelRatio || 1,
+            initTime: Date.now()
+        };
+    } catch(err) {
+        // High-resilience fallback: institutional dark mode
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+})();
+</script>
+

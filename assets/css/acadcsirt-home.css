@@ -261,7 +261,7 @@ html {
   color: #FFFFFF !important;
   background: linear-gradient(135deg, #B85035 0%, #E06341 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.45) !important;
-  box-shadow: 0 4px 16px rgba(224, 99, 65, 0.75) !important;
+  box-shadow: none !important;
 }
 
 .island-link.active i {
@@ -789,6 +789,13 @@ html[data-theme="dark"] .hero-btn-explore:hover {
 }
 
 /* 6. Callout Badges & Interactive Linkages */
+.hero-callout-anchor {
+  display: inline;
+  text-decoration: none !important;
+  cursor: pointer;
+  outline: none;
+}
+
 .hero-callout-badge {
   cursor: pointer;
   pointer-events: all;
@@ -1734,6 +1741,22 @@ html[data-theme="dark"] .hero-callout-lines .leader-signal-flow {
   border-radius: 4px;
 }
 
+.cp-csirt-link {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #38BDF8 !important;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+.cp-csirt-link:hover {
+  color: #7DD3FC !important;
+  text-decoration: underline;
+}
+
 /* Directory Header Controls & View Toggle */
 .dir-header-controls {
   display: flex;
@@ -2535,95 +2558,245 @@ html[data-theme="dark"] .hero-callout-lines .leader-signal-flow {
 }
 
 /* ==========================================================================
-   11. Section 9: Footer Kelembagaan Resmi
+   11. Section 9: Footer Kelembagaan Resmi (2-Column ADIGSI Style)
    ========================================================================== */
-.acad-cyber-footer {
+.acad-cyber-footer,
+.acad-home-footer,
+.acad-adigsi-footer {
   background: #04060A;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 75px 0 30px 0;
+  padding: 72px 0 32px 0;
   position: relative;
   z-index: 2;
 }
 
-.footer-top-row {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.5fr;
-  gap: 35px;
+html[data-theme="light"] .acad-cyber-footer,
+html[data-theme="light"] .acad-home-footer,
+html[data-theme="light"] .acad-adigsi-footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E2E8F0 !important;
+}
+
+.acad-adigsi-footer .container,
+.acad-adigsi-footer .acad-footer-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.acad-adigsi-footer-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 50px;
   margin-bottom: 50px;
 }
 
-.footer-col h4 {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
+.acad-footer-brand-col {
+  flex: 1 1 52%;
+  max-width: 580px;
+}
+
+.acad-footer-logo-wrap {
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.acad-footer-brand-logo {
+  height: 30px !important;
+  max-height: 30px !important;
+  width: auto !important;
+  max-width: 130px !important;
+  object-fit: contain !important;
+  display: inline-block !important;
+  background: #FFFFFF;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease;
+}
+
+html[data-theme="light"] .acad-footer-brand-logo {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.acad-footer-brand-logo:hover {
+  transform: scale(1.02);
+}
+
+.acad-footer-brand-desc {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: #94A3B8;
+  margin: 0;
+}
+
+html[data-theme="light"] .acad-footer-brand-desc {
+  color: #475569 !important;
+}
+
+.acad-footer-divider {
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+html[data-theme="light"] .acad-footer-divider {
+  background-color: #E2E8F0 !important;
+}
+
+.acad-footer-contact-col {
+  flex: 1 1 48%;
+  max-width: 520px;
+}
+
+.acad-footer-contact-title {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.35rem;
   font-weight: 700;
   color: #FFFFFF;
-  margin-bottom: 18px;
+  margin: 0 0 24px 0;
   letter-spacing: -0.015em;
 }
 
-.footer-col p {
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  line-height: 1.75;
-  color: var(--csirt-text-muted);
+html[data-theme="light"] .acad-footer-contact-title {
+  color: #0F172A !important;
 }
 
-.footer-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.acad-footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
-.footer-links li {
-  margin-bottom: 10px;
+
+.acad-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
 }
-.footer-links li a {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--csirt-text-muted);
-  text-decoration: none;
-  transition: all 0.2s ease;
-  display: inline-flex;
+
+.acad-contact-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
   align-items: center;
-  gap: 6px;
-}
-.footer-links li a:hover {
-  color: var(--csirt-terracotta-bright);
-  padding-left: 4px;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  color: #CBD5E1;
+  font-size: 1.05rem;
+  transition: all 0.25s ease;
+  margin-top: 2px;
 }
 
-.pgp-box {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  padding: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+html[data-theme="light"] .acad-contact-icon-box {
+  border-color: #E2E8F0 !important;
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+.acad-contact-item:hover .acad-contact-icon-box {
+  border-color: var(--csirt-terracotta-bright, #E06341);
+  background: rgba(224, 99, 65, 0.12);
+  color: var(--csirt-terracotta-bright, #E06341);
+  transform: translateY(-2px);
+}
+
+.acad-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.acad-contact-label {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+html[data-theme="light"] .acad-contact-label {
+  color: #0F172A !important;
+}
+
+.acad-contact-val {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.6;
   color: #94A3B8;
-  word-break: break-all;
-  line-height: 1.5;
-  margin-top: 12px;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
+html[data-theme="light"] .acad-contact-val {
+  color: #475569 !important;
+}
+
+a.acad-contact-val:hover {
+  color: var(--csirt-terracotta-bright, #E06341) !important;
+  text-decoration: underline;
+}
+
+.acad-footer-bottom-row,
 .footer-bottom-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 15px;
-}
-
-.footer-copy {
-  font-family: var(--font-body);
   font-size: 0.85rem;
-  color: var(--csirt-text-muted);
+  color: #94A3B8;
 }
 
+html[data-theme="light"] .acad-footer-bottom-row,
+html[data-theme="light"] .footer-bottom-row {
+  border-top-color: #E2E8F0 !important;
+  color: #64748B !important;
+}
+
+.acad-footer-copy strong,
+.footer-copy strong {
+  color: #FFFFFF;
+}
+
+html[data-theme="light"] .acad-footer-copy strong,
+html[data-theme="light"] .footer-copy strong {
+  color: #0F172A !important;
+}
+
+.acad-footer-compliance,
 .footer-compliance {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.76rem;
   color: #64748B;
+}
+
+@media (max-width: 991px) {
+  .acad-adigsi-footer-row {
+    flex-direction: column;
+    gap: 36px;
+  }
+  .acad-footer-divider {
+    width: 100%;
+    height: 1px;
+  }
+  .acad-footer-brand-col,
+  .acad-footer-contact-col {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
 }
 
 /* ==========================================================================
@@ -3630,6 +3803,12 @@ html[data-theme="light"] .cp-svc-tag {
   background: #F1F5F9 !important;
   color: #475569 !important;
   border-color: #CBD5E1 !important;
+}
+html[data-theme="light"] .cp-csirt-link {
+  color: #0284C7 !important;
+}
+html[data-theme="light"] .cp-csirt-link:hover {
+  color: #0369A1 !important;
 }
 html[data-theme="light"] .dir-view-toggle {
   background: #F1F5F9 !important;
@@ -5507,7 +5686,7 @@ html[data-theme="light"] .campus-footer {
   }
 }
 
-/* Research Cards Equal Height */
+/* Research Cards Equal Height & Responsive Mobile 1-Column */
 .research-areas-grid {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
@@ -5543,8 +5722,45 @@ html[data-theme="light"] .campus-footer {
 html[data-theme="light"] .research-card-footer {
   border-top-color: rgba(15, 23, 42, 0.08) !important;
 }
+@media (max-width: 991px) {
+  .research-areas-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+  }
+}
+@media (max-width: 768px) {
+  .research-areas-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .research-card {
+    padding: 24px 20px !important;
+    height: auto !important;
+  }
+  .research-card .research-card-title {
+    min-height: auto !important;
+    font-size: 1.25rem !important;
+    line-height: 1.35 !important;
+  }
+  .research-card .research-card-desc {
+    min-height: auto !important;
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+  }
+  .research-card-footer {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+  .research-status-pill {
+    white-space: nowrap !important;
+  }
+}
 
-/* Workflow Cards Equal Height */
+/* Workflow Cards Equal Height & Responsive Mobile 1-Column */
 .workflow-steps-grid {
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
@@ -5571,6 +5787,31 @@ html[data-theme="light"] .research-card-footer {
   font-size: 0.86rem !important;
   line-height: 1.6 !important;
   margin-bottom: 0 !important;
+}
+@media (max-width: 1080px) {
+  .workflow-steps-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+  }
+}
+@media (max-width: 768px) {
+  .workflow-steps-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  .workflow-card {
+    padding: 24px 20px !important;
+    height: auto !important;
+  }
+  .workflow-card h4 {
+    min-height: auto !important;
+    font-size: 1.2rem !important;
+    line-height: 1.35 !important;
+  }
+  .workflow-card p {
+    font-size: 0.94rem !important;
+    line-height: 1.65 !important;
+  }
 }
 
 /* Mini Timeline Card Equal Height */
@@ -5638,7 +5879,7 @@ html[data-theme="light"] .research-card-footer {
   }
 }
 
-/* Consortium Blog & News Cards Equal Height & Baseline */
+/* Consortium Blog & News Cards Equal Height & Responsive Mobile 1-Column */
 .expanded-posts-grid {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
@@ -5681,23 +5922,265 @@ html[data-theme="light"] .research-card-footer {
   margin-top: auto !important;
   padding-top: 12px !important;
 }
-
-/* Functional Leadership Grouping Cards Equal Height */
-.functional-leadership-grid {
-  display: grid !important;
-  grid-template-columns: repeat(3, 1fr) !important;
-  gap: 22px !important;
-  align-items: stretch !important;
+@media (max-width: 991px) {
+  .expanded-posts-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+  }
 }
-.func-group-card {
+@media (max-width: 768px) {
+  .expanded-posts-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  .expanded-posts-grid .acad-blog-card {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .expanded-posts-grid .blog-card-thumb {
+    height: 220px !important;
+  }
+  .expanded-posts-grid .blog-card-thumb img {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover !important;
+  }
+  .expanded-posts-grid .blog-card-title {
+    min-height: auto !important;
+    font-size: 1.2rem !important;
+    line-height: 1.45 !important;
+    -webkit-line-clamp: 3 !important;
+  }
+  .expanded-posts-grid .blog-card-excerpt {
+    min-height: auto !important;
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+    -webkit-line-clamp: 3 !important;
+  }
+  .expanded-posts-grid .blog-card-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 14px !important;
+    font-size: 0.84rem !important;
+  }
+  .expanded-posts-grid .blog-read-btn {
+    width: 100% !important;
+    justify-content: space-between !important;
+    font-size: 0.92rem !important;
+  }
+}
+
+/* ==========================================================================
+   Expert Team Powering Goals & Ambitions (Interactive 8-Member Grid)
+   ========================================================================== */
+.acad-expert-team-container {
+  margin-top: 55px !important;
+  padding-top: 20px !important;
+  width: 100% !important;
+}
+.acad-team-header {
+  margin-bottom: 36px !important;
+  text-align: center !important;
+}
+.acad-team-title {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 2.1rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+[data-theme="dark"] .acad-team-title,
+body.dark-mode .acad-team-title {
+  color: #f8fafc !important;
+}
+
+/* 4-Column Centered Flex Grid */
+.acad-team-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 20px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+/* Card Styling: 4 per row, Pure White, Rounded, Soft Shadow */
+.acad-team-card {
+  background: #ffffff !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+  padding: 14px 14px 18px !important;
   display: flex !important;
   flex-direction: column !important;
-  height: 100% !important;
+  align-items: center !important;
+  text-align: center !important;
+  flex: 0 1 calc(25% - 16px) !important;
+  max-width: 285px !important;
+  min-width: 220px !important;
   box-sizing: border-box !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
+  position: relative !important;
 }
-.func-group-title {
+.acad-team-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(184, 80, 53, 0.35) !important;
+}
+
+/* Photo Wrapper */
+.acad-team-photo-wrap {
+  width: 100% !important;
+  height: 235px !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  background: #f1f5f9 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+.acad-team-photo-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  display: block !important;
+  transition: transform 0.4s ease !important;
+}
+.acad-team-card:hover .acad-team-photo-wrap img {
+  transform: scale(1.03) !important;
+}
+
+/* Info: Name & Role */
+.acad-team-info {
+  width: 100% !important;
+  padding-top: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex: 1 !important;
+}
+.acad-team-name {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin: 0 0 5px 0 !important;
+  line-height: 1.3 !important;
   min-height: 2.6rem !important;
   display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+.acad-team-role {
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  color: #b85035 !important;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+  min-height: 2.2rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* Extra cards (4-8) initially hidden */
+.acad-team-card.acad-team-extra {
+  display: none !important;
+}
+
+/* When expanded: show extra cards with smooth fade */
+.acad-team-grid.is-expanded .acad-team-card.acad-team-extra {
+  display: flex !important;
+  animation: acadTeamFadeIn 0.4s ease forwards !important;
+}
+
+@keyframes acadTeamFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Load More Button */
+.acad-team-action {
+  margin-top: 36px !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+.acad-team-btn {
+  background: #b85035 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 12px 38px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 4px 14px rgba(184, 80, 53, 0.3) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  outline: none !important;
+  text-decoration: none !important;
+}
+.acad-team-btn:hover {
+  background: #a04028 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(184, 80, 53, 0.4) !important;
+  color: #ffffff !important;
+}
+.acad-team-btn:active {
+  transform: translateY(0) !important;
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] .acad-team-card,
+body.dark-mode .acad-team-card {
+  background: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+[data-theme="dark"] .acad-team-name,
+body.dark-mode .acad-team-name {
+  color: #f8fafc !important;
+}
+[data-theme="dark"] .acad-team-role,
+body.dark-mode .acad-team-role {
+  color: #f97316 !important;
+}
+[data-theme="dark"] .acad-team-photo-wrap,
+body.dark-mode .acad-team-photo-wrap {
+  background: #0f172a !important;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .acad-team-card {
+    flex: 0 1 calc(50% - 16px) !important;
+    max-width: 320px !important;
+  }
+}
+@media (max-width: 576px) {
+  .acad-team-card {
+    flex: 0 1 100% !important;
+    max-width: 340px !important;
+  }
+  .acad-team-title {
+    font-size: 1.6rem !important;
+  }
+}
   align-items: center !important;
   gap: 8px !important;
 }
@@ -6525,6 +7008,27 @@ html[data-theme="light"] .cm-alert-box {
   color: #0369A1 !important;
 }
 
+/* ==========================================================================
+   ACAD-CSIRT Headless Client Device & Layout Auto-Correction Rules
+   ========================================================================== */
+/* Mobile Device Client Auto-Correction */
+html[data-client-device="mobile"] .research-areas-grid,
+html[data-client-device="mobile"] .workflow-steps-grid,
+html[data-client-device="mobile"] .expanded-posts-grid,
+html[data-client-device="mobile"] .acad-posts-grid {
+  grid-template-columns: 1fr !important;
+}
 
+/* Touch Ergonomics Auto-Correction */
+html[data-client-touch="true"] .island-link,
+html[data-client-touch="true"] .acad-link-btn,
+html[data-client-touch="true"] .island-theme-toggle {
+  min-height: 44px;
+}
 
+/* Viewport Overflow Protection */
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
 

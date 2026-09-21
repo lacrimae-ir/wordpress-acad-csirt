@@ -510,6 +510,71 @@ html[data-theme="light"] .acad-blog-hero {
   transform: translateY(-1px);
 }
 
+/* Hero Tag Filter Bar */
+.acad-blog-tag-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 1100px;
+  margin: 16px auto 0;
+  padding: 10px 18px;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid var(--csirt-card-border);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+html[data-theme="light"] .acad-blog-tag-filter-bar {
+  background: rgba(241, 245, 249, 0.85);
+}
+
+.acad-tags-bar-label {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--csirt-terracotta-bright);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+}
+
+.acad-tag-filter-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.acad-tag-filter-pill {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--csirt-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.acad-tag-filter-pill:hover {
+  background: rgba(224, 99, 65, 0.12);
+  border-color: rgba(224, 99, 65, 0.3);
+  color: var(--csirt-terracotta-bright);
+}
+
+.acad-tag-filter-pill.active {
+  background: var(--csirt-terracotta);
+  border-color: var(--csirt-terracotta-bright);
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px var(--csirt-terracotta-glow);
+}
+
 .acad-blog-search-form {
   position: relative;
   min-width: 280px;
@@ -556,36 +621,99 @@ html[data-theme="light"] .acad-blog-hero {
    Main Blog Layout: Content Grid & Sidebar
    ========================================================================== */
 .acad-blog-container {
-  max-width: 1140px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 20px 80px;
+  padding: 0 24px 80px;
 }
 
 .acad-blog-layout {
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 36px;
-  align-items: start;
+  display: block;
+  width: 100%;
+}
+
+/* Posts Grid - Kotak-kotak 3 Kolom Seperti Sebelumnya */
+.acad-posts-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 28px !important;
+  align-items: stretch !important;
 }
 
 @media (max-width: 1024px) {
-  .acad-blog-layout {
-    grid-template-columns: 1fr;
-    gap: 48px;
+  .acad-posts-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
   }
-}
-
-/* Posts Grid */
-.acad-posts-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 28px;
 }
 
 @media (max-width: 768px) {
   .acad-posts-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
   }
+  .acad-blog-card {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .acad-card-thumb-wrap {
+    height: 220px !important;
+  }
+  .acad-card-thumb-img {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover !important;
+  }
+  .acad-card-title {
+    min-height: auto !important;
+    font-size: 1.2rem !important;
+    line-height: 1.45 !important;
+  }
+  .acad-card-excerpt {
+    min-height: auto !important;
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+  }
+  .acad-card-meta {
+    flex-wrap: wrap !important;
+    gap: 14px !important;
+  }
+}
+
+/* Hero Live Search Wrap */
+.acad-hero-search-wrap {
+  max-width: 580px;
+  margin: 0 auto 28px;
+  position: relative;
+}
+
+.acad-hero-search-wrap .acad-search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--csirt-terracotta-bright);
+  font-size: 1.05rem;
+  pointer-events: none;
+}
+
+.acad-hero-search-wrap .acad-blog-search-input {
+  width: 100%;
+  padding: 14px 24px 14px 52px;
+  border-radius: 999px;
+  border: 1px solid var(--csirt-card-border);
+  background: var(--csirt-card-bg);
+  color: var(--csirt-text-light);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  outline: none;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+.acad-hero-search-wrap .acad-blog-search-input:focus {
+  border-color: var(--csirt-terracotta-bright);
+  box-shadow: 0 0 0 3px rgba(224, 99, 65, 0.2);
 }
 
 /* Modern Card */
@@ -599,6 +727,10 @@ html[data-theme="light"] .acad-blog-hero {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
   position: relative;
+}
+
+.acad-blog-card[style*="display: none"] {
+  display: none !important;
 }
 
 .acad-blog-card:hover {
@@ -679,16 +811,17 @@ html[data-theme="light"] .acad-blog-card:hover {
   text-transform: uppercase;
 }
 
-/* Category Pill on Image */
-.acad-card-badge {
+/* Category Pill on Image (Authentic Dark Pill Matching Screenshot) */
+.acad-card-badge,
+.blog-card-cat-pill {
   position: absolute;
   top: 14px;
   left: 14px;
-  background: rgba(8, 12, 20, 0.85);
+  background: rgba(15, 23, 42, 0.88) !important;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
   font-family: var(--font-heading);
   font-size: 0.74rem;
   font-weight: 700;
@@ -698,6 +831,74 @@ html[data-theme="light"] .acad-blog-card:hover {
   border-radius: 9999px;
   z-index: 2;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Category Badge Variants on Thumbnails */
+.acad-badge-event-munas {
+  background: rgba(224, 99, 65, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+.acad-badge-kemitraan-bssn {
+  background: rgba(30, 95, 225, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+.acad-badge-riset-inovasi {
+  background: rgba(16, 185, 129, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+.acad-badge-teknologi-soc {
+  background: rgba(8, 145, 178, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+.acad-badge-warta-konsorsium {
+  background: rgba(124, 58, 237, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+/* Research Portal Specific Category Badges */
+.acad-badge-honeypot {
+  background: rgba(2, 132, 199, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+.acad-badge-soc {
+  background: rgba(37, 99, 235, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+.acad-badge-dfir {
+  background: rgba(13, 148, 136, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+.acad-badge-cti {
+  background: rgba(124, 58, 237, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+.acad-badge-ai-cybersecurity {
+  background: rgba(5, 150, 105, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+}
+
+.acad-badge-kolaborasi-riset {
+  background: rgba(234, 88, 12, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
 }
 
 /* Card Body Content */
@@ -730,10 +931,15 @@ html[data-theme="light"] .acad-blog-card:hover {
 
 .acad-card-title {
   font-family: var(--font-heading);
-  font-size: 1.22rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--csirt-text-light);
-  line-height: 1.38;
+  line-height: 1.4;
+  min-height: 3.1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   margin: 0 0 12px;
   letter-spacing: -0.01em;
 }
@@ -749,14 +955,160 @@ html[data-theme="light"] .acad-blog-card:hover {
 }
 
 .acad-card-excerpt {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--csirt-text-muted);
-  line-height: 1.65;
-  margin: 0 0 20px;
+  line-height: 1.6;
+  min-height: 4.2rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0 0 16px;
   flex-grow: 1;
 }
 
+/* Card Taxonomies (Category + Tags) */
+.acad-card-taxonomies {
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--csirt-card-border);
+  border-radius: 12px;
+}
+
+html[data-theme="light"] .acad-card-taxonomies {
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.acad-card-tax-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.acad-tax-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--csirt-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.acad-tax-title i {
+  color: var(--csirt-terracotta-bright);
+}
+
+.acad-cat-pill-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.acad-cat-pill-link {
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.acad-pill-event-munas {
+  background: rgba(224, 99, 65, 0.15);
+  color: #F97316;
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+.acad-pill-event-munas:hover {
+  background: #F97316;
+  color: #FFFFFF;
+}
+
+.acad-pill-kemitraan-bssn {
+  background: rgba(37, 99, 235, 0.15);
+  color: #3B82F6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+.acad-pill-kemitraan-bssn:hover {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.acad-pill-riset-inovasi {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.acad-pill-riset-inovasi:hover {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.acad-pill-teknologi-soc {
+  background: rgba(6, 182, 212, 0.15);
+  color: #06B6D4;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+.acad-pill-teknologi-soc:hover {
+  background: #06B6D4;
+  color: #FFFFFF;
+}
+
+.acad-pill-warta-konsorsium {
+  background: rgba(139, 92, 246, 0.15);
+  color: #A855F7;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+.acad-pill-warta-konsorsium:hover {
+  background: #8B5CF6;
+  color: #FFFFFF;
+}
+
+/* Card Tags Wrap & Interactive Tag Chips */
+.acad-card-tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.acad-card-tag-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--csirt-card-border);
+  color: var(--csirt-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1.4;
+}
+
+html[data-theme="light"] .acad-card-tag-pill {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+  color: #475569;
+}
+
+.acad-card-tag-pill:hover,
+.acad-card-tag-pill.active {
+  background: rgba(224, 99, 65, 0.15);
+  border-color: var(--csirt-terracotta-bright);
+  color: var(--csirt-terracotta-bright);
+  transform: translateY(-1px);
+}
+
 .acad-card-footer {
+  margin-top: auto;
   border-top: 1px solid var(--csirt-card-border);
   padding-top: 16px;
   display: flex;
@@ -1165,115 +1517,257 @@ html[data-theme="light"] .acad-sidebar-cta {
 /* ==========================================================================
    ACAD-CSIRT Official 4-Column Footer (Identical to Home)
    ========================================================================== */
-.acad-home-footer {
-  background-color: var(--csirt-dark-bg);
-  border-top: 1px solid var(--csirt-card-border);
-  padding: 60px 0 30px;
-  margin-top: 60px;
+/* ==========================================================================
+   ACAD-CSIRT Official 2-Column Institutional Footer (ADIGSI Style)
+   ========================================================================== */
+.acad-cyber-footer,
+.acad-home-footer,
+.acad-adigsi-footer {
+  background: #04060A;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 72px 0 32px 0;
   position: relative;
+  z-index: 2;
 }
 
-html[data-theme="light"] .acad-home-footer {
-  background-color: #FFFFFF;
+html[data-theme="light"] .acad-cyber-footer,
+html[data-theme="light"] .acad-home-footer,
+html[data-theme="light"] .acad-adigsi-footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E2E8F0 !important;
 }
 
-.acad-footer-container {
-  max-width: 1280px;
+.acad-adigsi-footer .container,
+.acad-adigsi-footer .acad-footer-container {
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-.acad-footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1.2fr 1.2fr;
-  gap: 40px;
-  margin-bottom: 40px;
+.acad-adigsi-footer-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 50px;
+  margin-bottom: 50px;
 }
 
-@media (max-width: 991px) {
-  .acad-footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-  }
-}
-
-@media (max-width: 576px) {
-  .acad-footer-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-}
-
-.acad-footer-col h4 {
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--csirt-text-light);
-  margin: 0 0 18px;
-  letter-spacing: -0.01em;
-}
-
-.acad-footer-col p {
-  font-size: 0.88rem;
-  line-height: 1.65;
-  color: var(--csirt-text-muted);
-  margin: 0 0 16px;
+.acad-footer-brand-col {
+  flex: 1 1 52%;
+  max-width: 580px;
 }
 
 .acad-footer-logo-wrap {
+  margin-bottom: 22px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
 }
 
-.acad-footer-logo-img {
-  height: 36px;
-  width: auto;
-  object-fit: contain;
+.acad-footer-brand-logo {
+  height: 30px !important;
+  max-height: 30px !important;
+  width: auto !important;
+  max-width: 130px !important;
+  object-fit: contain !important;
+  display: inline-block !important;
+  background: #FFFFFF;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease;
 }
 
-.acad-footer-links {
-  list-style: none;
-  padding: 0;
+html[data-theme="light"] .acad-footer-brand-logo {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.acad-footer-brand-logo:hover {
+  transform: scale(1.02);
+}
+
+.acad-footer-brand-desc {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: #94A3B8;
   margin: 0;
+}
+
+html[data-theme="light"] .acad-footer-brand-desc {
+  color: #475569 !important;
+}
+
+.acad-footer-divider {
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+html[data-theme="light"] .acad-footer-divider {
+  background-color: #E2E8F0 !important;
+}
+
+.acad-footer-contact-col {
+  flex: 1 1 48%;
+  max-width: 520px;
+}
+
+.acad-footer-contact-title {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.015em;
+}
+
+html[data-theme="light"] .acad-footer-contact-title {
+  color: #0F172A !important;
+}
+
+.acad-footer-contact-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 22px;
 }
 
-.acad-footer-links li a {
-  font-size: 0.86rem;
-  color: var(--csirt-text-muted);
-  text-decoration: none;
-  transition: all 0.2s ease;
-  display: inline-flex;
+.acad-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.acad-contact-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  color: #CBD5E1;
+  font-size: 1.05rem;
+  transition: all 0.25s ease;
+  margin-top: 2px;
 }
 
-.acad-footer-links li a:hover {
-  color: var(--csirt-terracotta-bright);
-  transform: translateX(3px);
+html[data-theme="light"] .acad-contact-icon-box {
+  border-color: #E2E8F0 !important;
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
 }
 
-.acad-footer-bottom-row {
-  border-top: 1px solid var(--csirt-card-border);
-  padding-top: 24px;
+.acad-contact-item:hover .acad-contact-icon-box {
+  border-color: var(--csirt-terracotta-bright, #E06341);
+  background: rgba(224, 99, 65, 0.12);
+  color: var(--csirt-terracotta-bright, #E06341);
+  transform: translateY(-2px);
+}
+
+.acad-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.acad-contact-label {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+html[data-theme="light"] .acad-contact-label {
+  color: #0F172A !important;
+}
+
+.acad-contact-val {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #94A3B8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+html[data-theme="light"] .acad-contact-val {
+  color: #475569 !important;
+}
+
+a.acad-contact-val:hover {
+  color: var(--csirt-terracotta-bright, #E06341) !important;
+  text-decoration: underline;
+}
+
+.acad-footer-bottom-row,
+.footer-bottom-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px;
-  font-size: 0.80rem;
-  color: var(--csirt-text-muted);
+  gap: 15px;
+  font-size: 0.85rem;
+  color: #94A3B8;
 }
 
-.acad-footer-copy strong {
-  color: var(--csirt-text-light);
+html[data-theme="light"] .acad-footer-bottom-row,
+html[data-theme="light"] .footer-bottom-row {
+  border-top-color: #E2E8F0 !important;
+  color: #64748B !important;
 }
 
-.acad-footer-compliance {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+.acad-footer-copy strong,
+.footer-copy strong {
+  color: #FFFFFF;
 }
+
+html[data-theme="light"] .acad-footer-copy strong,
+html[data-theme="light"] .footer-copy strong {
+  color: #0F172A !important;
+}
+
+.acad-footer-compliance,
+.footer-compliance {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.76rem;
+  color: #64748B;
+}
+
+@media (max-width: 991px) {
+  .acad-adigsi-footer-row {
+    flex-direction: column;
+    gap: 36px;
+  }
+  .acad-footer-divider {
+    width: 100%;
+    height: 1px;
+  }
+  .acad-footer-brand-col,
+  .acad-footer-contact-col {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+}
+
+/* ==========================================================================
+   ACAD-CSIRT Headless Client Device & Layout Auto-Correction Rules
+   ========================================================================== */
+html[data-client-device="mobile"] .acad-posts-grid {
+  grid-template-columns: 1fr !important;
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+

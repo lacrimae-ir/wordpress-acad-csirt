@@ -184,31 +184,11 @@ $asset_ver = '3.0.' . time();
                     </div>
                 <?php endif; ?>
             </div>
-
-            <!-- Sidebar -->
-            <aside class="acad-blog-sidebar">
-                <div class="acad-sidebar-widget">
-                    <h4 class="acad-widget-title"><i class="fa-solid fa-magnifying-glass"></i> Cari Ulang</h4>
-                    <form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" style="position: relative;">
-                        <input type="search" name="s" class="acad-blog-search-input" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Ketik kata kunci..." style="padding-right: 44px;" required>
-                        <button type="submit" class="acad-blog-search-btn" aria-label="Cari">
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </form>
-                </div>
-            </aside>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="acad-home-footer">
-        <div class="acad-footer-container">
-            <div class="acad-footer-bottom-row">
-                <div class="acad-footer-copy">&copy; <?php echo date('Y'); ?> ACAD-CSIRT Indonesia.</div>
-                <div class="acad-footer-compliance">RFC 2350 Profile Compliant</div>
-            </div>
-        </div>
-    </footer>
+    <?php get_template_part( 'inc/acadcsirt-footer' ); ?>
 </div>
 
 <?php

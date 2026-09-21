@@ -1658,56 +1658,64 @@
     <circle cx="630" cy="412" r="2.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2" />
   </g>
   <!-- Callout Badge 1: University CSIRTs -->
-  <g class="hero-callout-badge" id="badgeUniv" data-hub="univ" transform="translate(100, 70)" role="button" tabindex="0">
-    <rect x="0" y="0" width="200" height="44" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#heroShadow)" />
-    <circle cx="22" cy="22" r="16" fill="#034B82" />
-    <!-- Cap Icon -->
-    <path d="M 22 14.5 L 30 18 L 22 21.5 L 14 18 Z" fill="#FFFFFF" />
-    <path d="M 17 20.5 L 17 23.5 C 17 25.5 27 25.5 27 23.5 L 27 20.5" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
-    <path d="M 28 19 L 28 23.5" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" />
-    <text x="46" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">University CSIRTs</text>
-    <!-- Static Status LED -->
-    <circle cx="182" cy="22" r="3.5" fill="#10B981" />
-  </g>
+  <a href="#community" class="hero-callout-anchor" aria-label="University CSIRTs Community">
+    <g class="hero-callout-badge" id="badgeUniv" data-hub="univ" data-target="community" transform="translate(100, 70)" role="button" tabindex="0">
+      <rect x="0" y="0" width="200" height="44" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#heroShadow)" />
+      <circle cx="22" cy="22" r="16" fill="#034B82" />
+      <!-- Cap Icon -->
+      <path d="M 22 14.5 L 30 18 L 22 21.5 L 14 18 Z" fill="#FFFFFF" />
+      <path d="M 17 20.5 L 17 23.5 C 17 25.5 27 25.5 27 23.5 L 27 20.5" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
+      <path d="M 28 19 L 28 23.5" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" />
+      <text x="46" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">University CSIRTs</text>
+      <!-- Static Status LED -->
+      <circle cx="182" cy="22" r="3.5" fill="#10B981" />
+    </g>
+  </a>
 
   <!-- Callout Badge 2: SOC -->
-  <g class="hero-callout-badge" id="badgeSoc" data-hub="soc" transform="translate(110, 380)" role="button" tabindex="0">
-    <rect x="0" y="0" width="135" height="44" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#heroShadow)" />
-    <circle cx="22" cy="22" r="16" fill="#034B82" />
-    <!-- Shield Security Icon -->
-    <path d="M 22 13.5 L 28 16 L 28 20.5 C 28 24 22 27 22 27 C 22 27 16 24 16 20.5 L 16 16 Z" fill="none" stroke="#FFFFFF" stroke-width="1.3" />
-    <path d="M 22.5 17 L 20 21.5 L 23.5 21.5 L 21.5 25" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-    <text x="46" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">SOC</text>
-    <!-- Static Status LED -->
-    <circle cx="118" cy="22" r="3.5" fill="#10B981" />
-  </g>
+  <a href="#capability" class="hero-callout-anchor" aria-label="SOC Defense Capability">
+    <g class="hero-callout-badge" id="badgeSoc" data-hub="soc" data-target="capability" transform="translate(110, 380)" role="button" tabindex="0">
+      <rect x="0" y="0" width="135" height="44" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#heroShadow)" />
+      <circle cx="22" cy="22" r="16" fill="#034B82" />
+      <!-- Shield Security Icon -->
+      <path d="M 22 13.5 L 28 16 L 28 20.5 C 28 24 22 27 22 27 C 22 27 16 24 16 20.5 L 16 16 Z" fill="none" stroke="#FFFFFF" stroke-width="1.3" />
+      <path d="M 22.5 17 L 20 21.5 L 23.5 21.5 L 21.5 25" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <text x="46" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">SOC</text>
+      <!-- Static Status LED -->
+      <circle cx="118" cy="22" r="3.5" fill="#10B981" />
+    </g>
+  </a>
 
   <!-- Callout Badge 3: Research -->
-  <g class="hero-callout-badge" id="badgeResearch" data-hub="research" transform="translate(850, 90)" role="button" tabindex="0">
-    <rect x="0" y="0" width="155" height="44" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#heroShadow)" />
-    <circle cx="22" cy="22" r="16" fill="#034B82" />
-    <!-- Microscope Icon -->
-    <line x1="25" y1="13.5" x2="21" y2="19" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
-    <line x1="24" y1="12.5" x2="27" y2="14.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
-    <circle cx="20" cy="20" r="1.3" fill="#FFFFFF" />
-    <line x1="16" y1="23.5" x2="24" y2="23.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
-    <path d="M 23 17.5 C 26.5 19 26.5 25 23 26" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
-    <path d="M 17 27 L 26 27" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
-    <text x="46" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Research</text>
-    <!-- Static Status LED -->
-    <circle cx="138" cy="22" r="3.5" fill="#10B981" />
-  </g>
+  <a href="#research" class="hero-callout-anchor" aria-label="Campus Cyber Research">
+    <g class="hero-callout-badge" id="badgeResearch" data-hub="research" data-target="research" transform="translate(850, 90)" role="button" tabindex="0">
+      <rect x="0" y="0" width="155" height="44" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#heroShadow)" />
+      <circle cx="22" cy="22" r="16" fill="#034B82" />
+      <!-- Microscope Icon -->
+      <line x1="25" y1="13.5" x2="21" y2="19" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="24" y1="12.5" x2="27" y2="14.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
+      <circle cx="20" cy="20" r="1.3" fill="#FFFFFF" />
+      <line x1="16" y1="23.5" x2="24" y2="23.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
+      <path d="M 23 17.5 C 26.5 19 26.5 25 23 26" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
+      <path d="M 17 27 L 26 27" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+      <text x="46" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Research</text>
+      <!-- Static Status LED -->
+      <circle cx="138" cy="22" r="3.5" fill="#10B981" />
+    </g>
+  </a>
 
   <!-- Callout Badge 4: Incident Response -->
-  <g class="hero-callout-badge" id="badgeIR" data-hub="ir" transform="translate(820, 390)" role="button" tabindex="0">
-    <rect x="0" y="0" width="205" height="44" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#heroShadow)" />
-    <circle cx="22" cy="22" r="16" fill="#034B82" />
-    <!-- Shield Alert Icon -->
-    <path d="M 22 13.5 L 28 16 L 28 20.5 C 28 24 22 27 22 27 C 22 27 16 24 16 20.5 L 16 16 Z" fill="none" stroke="#FFFFFF" stroke-width="1.3" />
-    <line x1="22" y1="17" x2="22" y2="21.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
-    <circle cx="22" cy="24" r="0.9" fill="#FFFFFF" />
-    <text x="46" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Incident Response</text>
-    <!-- Static Status LED -->
-    <circle cx="188" cy="22" r="3.5" fill="#10B981" />
-  </g>
+  <a href="#incident" class="hero-callout-anchor" aria-label="Incident Response Handling Workflow">
+    <g class="hero-callout-badge" id="badgeIR" data-hub="ir" data-target="incident" transform="translate(820, 390)" role="button" tabindex="0">
+      <rect x="0" y="0" width="205" height="44" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#heroShadow)" />
+      <circle cx="22" cy="22" r="16" fill="#034B82" />
+      <!-- Shield Alert Icon -->
+      <path d="M 22 13.5 L 28 16 L 28 20.5 C 28 24 22 27 22 27 C 22 27 16 24 16 20.5 L 16 16 Z" fill="none" stroke="#FFFFFF" stroke-width="1.3" />
+      <line x1="22" y1="17" x2="22" y2="21.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <circle cx="22" cy="24" r="0.9" fill="#FFFFFF" />
+      <text x="46" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Incident Response</text>
+      <!-- Static Status LED -->
+      <circle cx="188" cy="22" r="3.5" fill="#10B981" />
+    </g>
+  </a>
 </svg>

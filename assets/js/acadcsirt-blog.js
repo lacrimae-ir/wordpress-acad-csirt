@@ -59,68 +59,94 @@
       }
     });
 
-    // 3. Client-side Category Filter Pills
-    var $filterPills = $('.acad-filter-pill');
+    // 3. Category & Real-Time Search Filtering
+    var $catPills = $('.acad-filter-pill');
     var $cards = $('.acad-blog-card');
-
-    $filterPills.on('click', function(e) {
-      var filterValue = $(this).data('filter');
-      
-      // If it's a link to a full category page and user holds Ctrl, allow default
-      if (filterValue === undefined) return;
-      
-      e.preventDefault();
-      $filterPills.removeClass('active');
-      $(this).addClass('active');
-
-      if (filterValue === 'all') {
-        $cards.stop().fadeIn(250);
-      } else {
-        $cards.each(function() {
-          var cardCats = ($(this).data('category') || '').toString().toLowerCase();
-          if (cardCats.indexOf(filterValue.toLowerCase()) !== -1) {
-            $(this).stop().fadeIn(250);
-          } else {
-            $(this).stop().fadeOut(200);
-          }
-        });
-      }
-    });
-
-    // 4. Client-side Real-time Search Filtering
     var $searchInput = $('#acadBlogSearchInput');
-    if ($searchInput.length) {
-      $searchInput.on('input', function() {
-        var query = $(this).val().toLowerCase().trim();
-        if (!query) {
-          // Reset to current active filter pill
-          var currentFilter = $('.acad-filter-pill.active').data('filter') || 'all';
-          if (currentFilter === 'all') {
-            $cards.stop().fadeIn(200);
-          } else {
-            $cards.each(function() {
-              var cardCats = ($(this).data('category') || '').toString().toLowerCase();
-              if (cardCats.indexOf(currentFilter.toLowerCase()) !== -1) {
-                $(this).stop().fadeIn(200);
-              } else {
-                $(this).stop().fadeOut(200);
-              }
-            });
-          }
-          return;
-        }
 
-        $cards.each(function() {
-          var title = $(this).find('.acad-card-title').text().toLowerCase();
-          var excerpt = $(this).find('.acad-card-excerpt').text().toLowerCase();
-          if (title.indexOf(query) !== -1 || excerpt.indexOf(query) !== -1) {
-            $(this).stop().fadeIn(200);
-          } else {
-            $(this).stop().fadeOut(200);
-          }
-        });
+    var currentCat = 'all';
+    var currentQuery = '';
+
+    function applyFilters() {
+      $cards.each(function() {
+        var $c = $(this);
+        var cardCats = ($c.data('category') || '').toString().toLowerCase();
+        var cardTitle = $c.find('.acad-card-title').text().toLowerCase();
+        var cardExcerpt = $c.find('.acad-card-excerpt').text().toLowerCase();
+
+        var matchCat = (currentCat === 'all') || (cardCats.indexOf(currentCat) !== -1);
+        var matchSearch = !currentQuery || 
+                          (cardTitle.indexOf(currentQuery) !== -1) || 
+                          (cardExcerpt.indexOf(currentQuery) !== -1) || 
+                          (cardCats.indexOf(currentQuery) !== -1);
+
+        if (matchCat && matchSearch) {
+          $c.stop().fadeIn(200);
+        } else {
+          $c.stop().fadeOut(150);
+        }
       });
     }
+
+    // Category pill click
+    $catPills.on('click', function(e) {
+      var val = $(this).data('filter');
+      if (val === undefined) return;
+      e.preventDefault();
+      $catPills.removeClass('active');
+      $(this).addClass('active');
+      currentCat = val.toString().toLowerCase();
+      applyFilters();
+    });
+
+    // Real-time search
+    if ($searchInput.length) {
+      $searchInput.on('input', function() {
+        currentQuery = $(this).val().toLowerCase().trim();
+        applyFilters();
+      });
+    }
+
+    // Read category from URL parameter ?cat=... (e.g. from Section 6 "Publikasi" card links)
+    try {
+      var urlParams = new URLSearchParams(window.location.search);
+      var paramCat = urlParams.get('cat');
+      if (paramCat) {
+        paramCat = paramCat.toLowerCase().trim();
+        var $targetPill = $catPills.filter(function() {
+          var pillVal = ($(this).data('filter') || '').toString().toLowerCase();
+          return pillVal === paramCat || pillVal.indexOf(paramCat) !== -1 || paramCat.indexOf(pillVal) !== -1;
+        });
+        if ($targetPill.length) {
+          $catPills.removeClass('active');
+          $targetPill.first().addClass('active');
+          currentCat = ($targetPill.first().data('filter') || paramCat).toString().toLowerCase();
+          applyFilters();
+        }
+      }
+    } catch(err) {}
+
+    // 5. Category Sidebar Load More Toggle
+    $(document).on('click', '.acad-cat-load-more-btn', function(e) {
+      e.preventDefault();
+      var $btn = $(this);
+      var $widget = $btn.closest('.acad-sidebar-widget');
+      var $extraItems = $widget.find('.acad-cat-item-extra');
+      var isExpanded = $btn.hasClass('expanded');
+      var currentLang = document.documentElement.getAttribute('data-lang') || 'id';
+
+      if (isExpanded) {
+        $extraItems.stop().slideUp(200);
+        $btn.removeClass('expanded');
+        var text = (currentLang === 'en') ? 'Load More Categories' : 'Lihat Kategori Lainnya';
+        $btn.find('.cat-load-text').text(text);
+      } else {
+        $extraItems.stop().slideDown(200);
+        $btn.addClass('expanded');
+        var text = (currentLang === 'en') ? 'Show Less' : 'Lihat Lebih Sedikit';
+        $btn.find('.cat-load-text').text(text);
+      }
+    });
   });
 
 })(jQuery);

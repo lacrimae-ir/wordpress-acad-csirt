@@ -183,6 +183,7 @@ $asset_ver = '3.0.' . time();
                         <?php endwhile; ?>
                     </div>
 
+                    <!-- Modern Pagination -->
                     <?php if ( paginate_links() ) : ?>
                         <div class="acad-pagination-wrap">
                             <?php
@@ -202,82 +203,11 @@ $asset_ver = '3.0.' . time();
                     </div>
                 <?php endif; ?>
             </div>
-
-            <!-- Sidebar -->
-            <aside class="acad-blog-sidebar">
-                <div class="acad-sidebar-widget">
-                    <h4 class="acad-widget-title"><i class="fa-solid fa-magnifying-glass"></i> Cari Publikasi</h4>
-                    <form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" style="position: relative;">
-                        <input type="search" name="s" class="acad-blog-search-input" placeholder="Ketik kata kunci..." style="padding-right: 44px;" required>
-                        <button type="submit" class="acad-blog-search-btn" aria-label="Cari">
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </form>
-                </div>
-
-                <div class="acad-sidebar-widget">
-                    <h4 class="acad-widget-title"><i class="fa-solid fa-folder-open"></i> Kategori Publikasi</h4>
-                    <ul class="acad-cat-list" id="acadCatListArchive">
-                        <?php
-                        $categories = get_categories( array( 'orderby' => 'count', 'order' => 'DESC', 'hide_empty' => 0 ) );
-                        $cat_counter = 0;
-                        foreach ( $categories as $category ) :
-                            $cat_counter++;
-                            $is_extra = ($cat_counter > 4);
-                        ?>
-                            <li class="acad-cat-item<?php echo $is_extra ? ' acad-cat-item-extra' : ''; ?>"<?php echo $is_extra ? ' style="display: none;"' : ''; ?>>
-                                <a href="<?php echo esc_url( get_category_link( $category->term_id ) ); ?>">
-                                    <span><?php echo esc_html( $category->name ); ?></span>
-                                    <span class="acad-cat-count"><?php echo esc_html( $category->count ); ?></span>
-                                </a>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                    <?php if ( count( $categories ) > 4 ) : ?>
-                        <div class="acad-cat-load-more-wrap">
-                            <button type="button" class="acad-cat-load-more-btn" aria-label="Lihat Kategori Lainnya">
-                                <span class="cat-load-text">Lihat Kategori Lainnya</span>
-                                <i class="fa-solid fa-chevron-down"></i>
-                            </button>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            </aside>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="acad-home-footer">
-        <div class="acad-footer-container">
-            <div class="acad-footer-grid">
-                <div class="acad-footer-col">
-                    <div class="acad-footer-logo-wrap">
-                        <img src="<?php echo esc_url( $theme_assets_uri ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="acad-footer-logo-img">
-                    </div>
-                    <p>ACAD-CSIRT adalah konsorsium koordinasi pertahanan dan tanggap insiden siber perguruan tinggi di Indonesia.</p>
-                </div>
-                <div class="acad-footer-col">
-                    <h4>Navigasi</h4>
-                    <ul class="acad-footer-links">
-                        <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Beranda</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Semua Publikasi</a></li>
-                    </ul>
-                </div>
-                <div class="acad-footer-col">
-                    <h4>Sekretariat</h4>
-                    <p>Gedung Rektorat & Pusat Riset Siber, Indonesia.<br>sekretariat@acad-csirt.id</p>
-                </div>
-                <div class="acad-footer-col">
-                    <h4>Kepatuhan</h4>
-                    <p>RFC 2350 Profile Compliant • BSSN TTIS Guidelines • UU No. 27/2022 (PDP)</p>
-                </div>
-            </div>
-            <div class="acad-footer-bottom-row">
-                <div class="acad-footer-copy">&copy; <?php echo date('Y'); ?> ACAD-CSIRT Indonesia.</div>
-                <div class="acad-footer-compliance">RFC 2350 Profile Compliant</div>
-            </div>
-        </div>
-    </footer>
+    <?php get_template_part( 'inc/acadcsirt-footer' ); ?>
 </div>
 
 <?php

@@ -108,24 +108,46 @@ $asset_ver = '3.0.' . time();
         $post_cats = wp_get_post_categories( $post_id, array( 'fields' => 'all' ) );
         $cat_label = !empty( $post_cats ) ? $post_cats[0]->name : 'Warta Siber';
 
+        $is_upcoming = ( strpos( $post_lower, 'ke-3' ) !== false || strpos( $post_lower, 'mendatang' ) !== false );
+
         $thumb_url = '';
-        if ( has_post_thumbnail() ) {
-            $thumb_url = get_the_post_thumbnail_url( $post_id, 'full' );
-        } else {
-            $upload_dir = home_url( '/wp-content/uploads/acadcsirt/' );
-            if ( strpos( $post_lower, 'indosat' ) !== false ) $thumb_url = $upload_dir . 'news-indosat-gathering.jpg';
-            elseif ( strpos( $post_lower, 'defacement' ) !== false ) $thumb_url = $upload_dir . 'news-defacement.jpg';
-            elseif ( strpos( $post_lower, 'audiensi' ) !== false || strpos( $post_lower, 'bssn' ) !== false ) $thumb_url = $upload_dir . 'news-audiensi-bssn.jpg';
-            elseif ( strpos( $post_lower, 'maranatha' ) !== false ) $thumb_url = $upload_dir . 'news-munas-maranatha.jpg';
-            elseif ( strpos( $post_lower, 'munas' ) !== false ) $thumb_url = $upload_dir . 'news-munas-poster.jpg';
-            elseif ( strpos( $post_lower, 'pengurus' ) !== false || strpos( $post_lower, 'kepengurusan' ) !== false ) $thumb_url = $upload_dir . 'news-pengurus-sk.jpg';
-            elseif ( strpos( $post_lower, 'bahaya' ) !== false ) $thumb_url = $upload_dir . 'news-kampus-bahaya-siber.jpg';
-            elseif ( strpos( $post_lower, 'quantum' ) !== false ) $thumb_url = $upload_dir . 'kegiatan-soc-dashboard.png';
-            elseif ( strpos( $post_lower, 'ai framework' ) !== false ) $thumb_url = $upload_dir . 'kegiatan-soc-lab.png';
-            elseif ( strpos( $post_lower, 'ipv6' ) !== false ) $thumb_url = $upload_dir . 'gallery-1.jpg';
+        if ( ! $is_upcoming ) {
+            if ( has_post_thumbnail() ) {
+                $thumb_url = get_the_post_thumbnail_url( $post_id, 'full' );
+            } else {
+                $upload_dir = home_url( '/wp-content/uploads/acadcsirt/' );
+                if ( strpos( $post_lower, 'indosat' ) !== false ) $thumb_url = $upload_dir . 'news-indosat-gathering.jpg';
+                elseif ( strpos( $post_lower, 'defacement' ) !== false ) $thumb_url = $upload_dir . 'news-defacement.jpg';
+                elseif ( strpos( $post_lower, 'audiensi' ) !== false || strpos( $post_lower, 'bssn' ) !== false ) $thumb_url = $upload_dir . 'news-audiensi-bssn.jpg';
+                elseif ( strpos( $post_lower, 'maranatha' ) !== false ) $thumb_url = $upload_dir . 'news-munas-maranatha.jpg';
+                elseif ( strpos( $post_lower, 'munas' ) !== false ) $thumb_url = $upload_dir . 'news-munas-poster.jpg';
+                elseif ( strpos( $post_lower, 'pengurus' ) !== false || strpos( $post_lower, 'kepengurusan' ) !== false ) $thumb_url = $upload_dir . 'news-pengurus-sk.jpg';
+                elseif ( strpos( $post_lower, 'bahaya' ) !== false ) $thumb_url = $upload_dir . 'news-kampus-bahaya-siber.jpg';
+                elseif ( strpos( $post_lower, 'quantum' ) !== false ) $thumb_url = $upload_dir . 'kegiatan-soc-dashboard.png';
+                elseif ( strpos( $post_lower, 'ai framework' ) !== false ) $thumb_url = $upload_dir . 'kegiatan-soc-lab.png';
+                elseif ( strpos( $post_lower, 'ipv6' ) !== false ) $thumb_url = $upload_dir . 'gallery-1.jpg';
+            }
         }
+        $post_slug = get_post_field( 'post_name', $post_id );
+        $story_id_map = array(
+            4093 => 'post-141',
+            4094 => 'post-108',
+            4095 => 'post-103',
+            4096 => 'post-100',
+            4097 => 'post-93',
+            4098 => 'post-85',
+            4099 => 'post-71',
+            4100 => 'post-12',
+            4101 => 'post-13',
+            4102 => 'post-14',
+            4103 => 'post-15',
+            4104 => 'post-16',
+            4105 => 'post-17',
+            4109 => 'post-4109',
+        );
+        $assigned_story_id = isset( $story_id_map[$post_id] ) ? $story_id_map[$post_id] : 'post-' . $post_id;
     ?>
-        <article class="acad-single-article">
+        <article class="acad-single-article" data-story-id="<?php echo esc_attr( $assigned_story_id ); ?>" data-post-id="<?php echo esc_attr( $post_id ); ?>" data-post-slug="<?php echo esc_attr( $post_slug ); ?>">
             <div style="margin-bottom: 24px;">
                 <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="acad-read-link">
                     <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Publikasi
@@ -133,11 +155,27 @@ $asset_ver = '3.0.' . time();
             </div>
 
             <header class="acad-single-header">
+                <div style="margin-bottom: 12px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <?php if ( $is_upcoming ) : ?>
+                        <span style="display: inline-flex; align-items: center; gap: 6px; background: #E06341; color: #FFFFFF; font-family: var(--font-heading); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 5px 14px; border-radius: 9999px;">
+                            <i class="fa-solid fa-calendar-check"></i> Acara Mendatang
+                        </span>
+                    <?php endif; ?>
+                    <?php if ( !empty( $post_cats ) ) : ?>
+                        <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="acad-cat-pill-link acad-pill-<?php echo esc_attr( strtolower( $post_cats[0]->slug ) ); ?>" style="font-size: 0.82rem; padding: 5px 14px; text-decoration: none;">
+                            <i class="fa-solid fa-folder-open"></i> <?php echo esc_html( $post_cats[0]->name ); ?>
+                        </a>
+                    <?php endif; ?>
+                </div>
                 <h1 class="acad-single-title"><?php the_title(); ?></h1>
                 <div class="acad-card-meta" style="justify-content: center; gap: 20px;">
-                    <span><i class="fa-regular fa-calendar"></i> <?php echo esc_html( $post_date ); ?></span>
-                    <span><i class="fa-solid fa-shield"></i> ACAD-CSIRT Indonesia</span>
-                    <span><i class="fa-regular fa-clock"></i> 3 Menit Baca</span>
+                    <?php if ( $is_upcoming ) : ?>
+                        <span style="font-size: 1.15rem; font-weight: 700; color: #E06341;"><i class="fa-regular fa-calendar-days"></i> Tanggal Mulai: 24 Oktober 2026</span>
+                    <?php else : ?>
+                        <span><i class="fa-regular fa-calendar"></i> <?php echo esc_html( $post_date ); ?></span>
+                        <span><i class="fa-solid fa-shield"></i> ACAD-CSIRT Indonesia</span>
+                        <span><i class="fa-regular fa-clock"></i> 3 Menit Baca</span>
+                    <?php endif; ?>
                 </div>
             </header>
 
@@ -147,11 +185,29 @@ $asset_ver = '3.0.' . time();
                 </div>
             <?php endif; ?>
 
+            <?php if ( ! $is_upcoming ) : ?>
             <div class="acad-single-content">
                 <?php the_content(); ?>
             </div>
+            <?php endif; ?>
 
-            <div style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--csirt-card-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <?php
+            $post_tags = get_the_tags( $post_id );
+            if ( !empty( $post_tags ) && !is_wp_error( $post_tags ) ) :
+            ?>
+            <div style="margin: 36px 0 20px; padding: 14px 18px; background: rgba(0, 0, 0, 0.15); border-radius: 12px; border: 1px solid var(--csirt-card-border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span style="font-family: var(--font-heading); font-size: 0.85rem; font-weight: 700; color: var(--csirt-text-muted);"><i class="fa-solid fa-tags" style="color: var(--csirt-terracotta-bright);"></i> Tag Artikel:</span>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <?php foreach ( $post_tags as $t ) : ?>
+                        <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="acad-card-tag-pill" style="text-decoration: none;">
+                            #<?php echo esc_html( $t->name ); ?>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <?php endif; ?>
+
+            <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--csirt-card-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                 <div>
                     <span style="font-family: var(--font-heading); font-size: 0.90rem; font-weight: 700; color: var(--csirt-text-muted);">Bagikan Artikel:</span>
                     <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo urlencode( get_permalink() ); ?>" target="_blank" rel="noopener" style="margin-left: 10px; color: var(--csirt-terracotta-bright); font-size: 1.2rem;"><i class="fa-brands fa-linkedin"></i></a>
@@ -164,38 +220,8 @@ $asset_ver = '3.0.' . time();
         </article>
     <?php endwhile; ?>
 
-    <!-- Official ACAD-CSIRT 4-Column Footer -->
-    <footer class="acad-home-footer">
-        <div class="acad-footer-container">
-            <div class="acad-footer-grid">
-                <div class="acad-footer-col">
-                    <div class="acad-footer-logo-wrap">
-                        <img src="<?php echo esc_url( $theme_assets_uri ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="acad-footer-logo-img">
-                    </div>
-                    <p>ACAD-CSIRT adalah konsorsium koordinasi pertahanan dan tanggap insiden siber perguruan tinggi di Indonesia.</p>
-                </div>
-                <div class="acad-footer-col">
-                    <h4>Navigasi</h4>
-                    <ul class="acad-footer-links">
-                        <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Beranda</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Semua Publikasi</a></li>
-                    </ul>
-                </div>
-                <div class="acad-footer-col">
-                    <h4>Sekretariat</h4>
-                    <p>Gedung Rektorat & Pusat Riset Siber, Indonesia.<br>sekretariat@acad-csirt.id</p>
-                </div>
-                <div class="acad-footer-col">
-                    <h4>Kepatuhan</h4>
-                    <p>RFC 2350 Profile Compliant • BSSN TTIS Guidelines • UU No. 27/2022 (PDP)</p>
-                </div>
-            </div>
-            <div class="acad-footer-bottom-row">
-                <div class="acad-footer-copy">&copy; <?php echo date('Y'); ?> ACAD-CSIRT Indonesia.</div>
-                <div class="acad-footer-compliance">RFC 2350 Profile Compliant</div>
-            </div>
-        </div>
-    </footer>
+    <!-- Official ACAD-CSIRT 2-Column ADIGSI-Style Footer -->
+    <?php get_template_part( 'inc/acadcsirt-footer' ); ?>
 </div>
 
 <?php

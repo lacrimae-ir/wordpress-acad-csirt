@@ -23,6 +23,7 @@ wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsi
 <!-- Early Theme Detection Script (Zero-Flicker & Instant Switcher) -->
 <script>
 (function() {
+    if (window.__acadEarlyFingerprint) return;
     try {
         var urlParams = new URLSearchParams(window.location.search);
         var paramTheme = urlParams.get('theme');
@@ -348,6 +349,36 @@ html[data-theme="light"] .acad-island-navbar .island-mobile-drawer {
 }
 html[data-theme="light"] .acad-island-navbar .island-mobile-drawer .island-drawer-link { color: #1E293B !important; }
 
+.campus-point-row .cp-val { min-width: 0; }
+.cp-csirt-link {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #38BDF8 !important;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+.cp-csirt-link:hover {
+    color: #7DD3FC !important;
+    text-decoration: underline;
+}
+html[data-theme="light"] .cp-csirt-link {
+    color: #0284C7 !important;
+}
+html[data-theme="light"] .cp-csirt-link:hover {
+    color: #0369A1 !important;
+}
+.campus-card .campus-desc {
+    margin-bottom: 0 !important;
+}
+
 /* =========================================================
    Page-Specific Styling for Campus Directory Page
    ========================================================= */
@@ -572,19 +603,19 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                 <div class="dir-stats-summary-bar">
                     <div class="dir-stat-badge">
                         <i class="fa-solid fa-graduation-cap"></i>
-                        <span>Total Anggota: <strong>40+ Kampus</strong></span>
+                        <span>Total Anggota: <strong>13 Kampus Terverifikasi</strong></span>
                     </div>
                     <div class="dir-stat-badge">
                         <i class="fa-solid fa-certificate"></i>
-                        <span>Sertifikasi BSSN: <strong>20+ CSIRT STR</strong></span>
+                        <span>Sertifikasi BSSN: <strong>13 CSIRT STR</strong></span>
                     </div>
                     <div class="dir-stat-badge">
                         <i class="fa-solid fa-map-location-dot"></i>
-                        <span>Cakupan: <strong>38 Provinsi</strong></span>
+                        <span>Cakupan: <strong>Jawa &amp; Sumatera</strong></span>
                     </div>
                     <div class="dir-stat-badge">
                         <i class="fa-solid fa-shield-halved"></i>
-                        <span>Koordinasi: <strong>Pusopskamsinas BSSN</strong></span>
+                        <span>Status Operasional: <strong>100% Aktif</strong></span>
                     </div>
                 </div>
             </div>
@@ -592,7 +623,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
     </section>
 
     <!-- ==========================================================================
-         Main Content: Filter Suite, Cards Grid & Table View
+         Main Content: Filter Suite & Cards Grid
          ========================================================================== -->
     <main class="dir-main-content-section">
         <div class="container">
@@ -600,7 +631,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
             <div class="directory-section-header" id="campusDirectoryGrid">
                 <!-- Ultra-Compact 2-Row Executive Filter Suite -->
                 <div class="dir-filter-suite" id="dirFilterSuite">
-                    <!-- Row 1: Search + Status + Type + View Switcher -->
+                    <!-- Row 1: Search + Status + Type -->
                     <div class="dir-search-row">
                         <div class="dir-search-box-wrap">
                             <i class="fa-solid fa-magnifying-glass dir-search-icon"></i>
@@ -616,7 +647,6 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                                 <select id="dirStatusSelect" class="dir-select-pill" onchange="filterDirectory()">
                                     <option value="all">Semua Status</option>
                                     <option value="active">Aktif (STR BSSN)</option>
-                                    <option value="dev">Tahap Pembentukan</option>
                                 </select>
                             </div>
                             <div class="dir-select-wrap">
@@ -625,18 +655,8 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                                     <option value="all">Semua Tipe</option>
                                     <option value="ptn">PTN (Negeri)</option>
                                     <option value="pts">PTS (Swasta)</option>
-                                    <option value="nasional">Nasional</option>
                                 </select>
                             </div>
-                        </div>
-
-                        <div class="dir-view-toggle">
-                            <button type="button" class="dir-toggle-btn active" id="btnViewCards" onclick="switchDirectoryView('cards')" title="Tampilan Kartu">
-                                <i class="fa-solid fa-grip"></i> <span>Kartu</span>
-                            </button>
-                            <button type="button" class="dir-toggle-btn" id="btnViewTable" onclick="switchDirectoryView('table')" title="Tampilan Tabel Direktori">
-                                <i class="fa-solid fa-table-list"></i> <span>Tabel</span>
-                            </button>
                         </div>
                     </div>
 
@@ -646,32 +666,20 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             <span class="dir-region-label"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</span>
                             <div class="dir-region-pills-scroll" id="dirRegionPills">
                                 <button type="button" class="dir-pill-btn active" data-region="all" onclick="activateRegion('all')">
-                                    <i class="fa-solid fa-globe"></i> Semua <span class="pill-count">9</span>
+                                    <i class="fa-solid fa-globe"></i> Semua <span class="pill-count">13</span>
                                 </button>
                                 <button type="button" class="dir-pill-btn" data-region="jawa" onclick="activateRegion('jawa')">
-                                    <i class="fa-solid fa-mountain-city"></i> Jawa <span class="pill-count">4</span>
+                                    <i class="fa-solid fa-mountain-city"></i> Jawa <span class="pill-count">12</span>
                                 </button>
                                 <button type="button" class="dir-pill-btn" data-region="sumatera" onclick="activateRegion('sumatera')">
                                     <i class="fa-solid fa-tree"></i> Sumatera <span class="pill-count">1</span>
-                                </button>
-                                <button type="button" class="dir-pill-btn" data-region="kalimantan" onclick="activateRegion('kalimantan')">
-                                    <i class="fa-solid fa-compass"></i> Kalimantan <span class="pill-count">1</span>
-                                </button>
-                                <button type="button" class="dir-pill-btn" data-region="sulawesi" onclick="activateRegion('sulawesi')">
-                                    <i class="fa-solid fa-water"></i> Sulawesi <span class="pill-count">1</span>
-                                </button>
-                                <button type="button" class="dir-pill-btn" data-region="bali-nusra" onclick="activateRegion('bali-nusra')">
-                                    <i class="fa-solid fa-sun"></i> Bali-Nusra <span class="pill-count">1</span>
-                                </button>
-                                <button type="button" class="dir-pill-btn" data-region="nasional" onclick="activateRegion('nasional')">
-                                    <i class="fa-solid fa-shield-halved"></i> Nasional <span class="pill-count">1</span>
                                 </button>
                             </div>
                         </div>
 
                         <div class="dir-results-summary-row">
                             <div class="dir-result-counter">
-                                <i class="fa-solid fa-circle-check" style="color: #10B981;"></i> <strong id="dirFilteredCount">9</strong> CSIRT
+                                <i class="fa-solid fa-circle-check" style="color: #10B981;"></i> <strong id="dirFilteredCount">13</strong> CSIRT
                             </div>
                             <button type="button" id="dirResetFiltersBtn" class="dir-reset-btn" onclick="resetDirectoryFilters()" style="display: none;">
                                 <i class="fa-solid fa-rotate-left"></i> Reset
@@ -681,417 +689,533 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                 </div>
             </div>
 
-            <!-- Card View: 5 Structured Points (University | Province | CSIRT | Status | Services) -->
+                        <!-- Card View: 4 Structured Points (Capabilities | Status | Active | Link CSIRT) -->
+
             <div class="network-campus-grid" id="campusCardsContainer">
-                <!-- UGM (Jawa) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ugm')" data-campus-id="ugm" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UGM-CSIRT">
+
+                <!-- Universitas Muhammadiyah Malang (UMM) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('umm')" data-campus-id="umm" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UMM-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ugm.png?v=20260916" alt="Logo Universitas Gadjah Mada" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umm.svg?v=20260919" alt="Logo Universitas Muhammadiyah Malang (UMM)" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
-                        <h4 class="campus-name">Universitas Gadjah Mada (UGM)</h4>
+                        <h4 class="campus-name">Universitas Muhammadiyah Malang (UMM)</h4>
                         
-                        <!-- 5 Structured Points -->
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Universitas Gadjah Mada</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">D.I. Yogyakarta</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">UGM-CSIRT</span>
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span>
+                                    <span class="cp-svc-tag">Koordinasi Penanganan Insiden</span>
+                                    <span class="cp-svc-tag">Pemantauan Jaringan</span>
+                                    <span class="cp-svc-tag">Edukasi & Imbauan</span>
+                                    <span class="cp-svc-tag">Pemulihan Sistem Elektronik</span>
+                                </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 040/2023</span>
+                                <span class="cp-val">STR01 ACAD / Terdaftar Resmi BSSN</span>
                             </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Riset Siber</span>
-                                    <span class="cp-svc-tag">Edukasi</span>
-                                </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.umm.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.umm.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc">PTN pertama di Indonesia yang meraih Surat Tanda Registrasi (STR) CSIRT resmi dari BSSN di bawah kepemimpinan Dit. DSSDI UGM.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <button type="button" class="acad-link-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('ugm')" data-campus-id="ugm">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></button>
+                        <p class="campus-desc">Malang, Jawa Timur. Unit tanggap insiden siber resmi perguruan tinggi pertama di ACAD-CSIRT yang telah meraih registrasi STR BSSN.</p>
                     </div>
                 </div>
 
-                <!-- UK Maranatha (Jawa) -->
+                <!-- Universitas Nusa Mandiri (UNM) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('nusamandiri')" data-campus-id="nusamandiri" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNM-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unm.png?v=20260919_user" alt="Logo Universitas Nusa Mandiri (UNM)" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name">Universitas Nusa Mandiri (UNM)</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response 24/7</span>
+                                    <span class="cp-svc-tag">Forensik Digital</span>
+                                    <span class="cp-svc-tag">Monitoring & Analisis Ancaman</span>
+                                    <span class="cp-svc-tag">Pelatihan Keamanan Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.nusamandiri.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.nusamandiri.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc">Jakarta. Siaga 24/7 dalam respons insiden siber, investigasi forensik digital, monitoring ancaman, dan pelatihan sivitas akademika.</p>
+                    </div>
+                </div>
+
+                <!-- Univ. Buana Perjuangan Karawang (UBP) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ubpkarawang')" data-campus-id="ubpkarawang" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UBP-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubpkarawang.png?v=20260919" alt="Logo Univ. Buana Perjuangan Karawang (UBP)" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name">Univ. Buana Perjuangan Karawang (UBP)</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Pengelolaan SIAKAD Internal</span>
+                                    <span class="cp-svc-tag">Penanganan Insiden Siber</span>
+                                    <span class="cp-svc-tag">Pemeliharaan Keandalan IT</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span style="color: #94A3B8; font-style: italic; font-size: 0.82rem;">Unavailable</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc">Karawang, Jawa Barat. Fokus pada keandalan sistem informasi akademik internal serta koordinasi penanganan insiden siber kampus.</p>
+                    </div>
+                </div>
+
+                <!-- STMIK IKMI Cirebon -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ikmi')" data-campus-id="ikmi" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi IKMI-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ikmi.png?v=20260919" alt="Logo STMIK IKMI Cirebon" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name">STMIK IKMI Cirebon</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Triage Laporan Insiden</span>
+                                    <span class="cp-svc-tag">Anti-Malware</span>
+                                    <span class="cp-svc-tag">Ransomware Mitigation</span>
+                                    <span class="cp-svc-tag">Anti-Phishing</span>
+                                    <span class="cp-svc-tag">Social Engineering Defense</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://acad-csirt.ikmi.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">acad-csirt.ikmi.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc">Cirebon, Jawa Barat. Menangani dan meninjau laporan insiden siber, proteksi malware, ransomware, serta serangan rekayasa sosial.</p>
+                    </div>
+                </div>
+
+                <!-- Politeknik Siber dan Sandi Negara (Poltek SSN) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('poltekssn')" data-campus-id="poltekssn" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi PoltekSSN-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-poltekssn.png?v=20260919" alt="Logo Politeknik Siber dan Sandi Negara (Poltek SSN)" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name">Politeknik Siber dan Sandi Negara (Poltek SSN)</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Digital Forensics</span>
+                                    <span class="cp-svc-tag">Investigasi Insiden Siber</span>
+                                    <span class="cp-svc-tag">Audit Keamanan Siber</span>
+                                    <span class="cp-svc-tag">Mitigasi Ancaman</span>
+                                    <span class="cp-svc-tag">Riset Pertahanan Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.poltekssn.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.poltekssn.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc">Bogor, Jawa Barat. Lembaga pendidikan kedinasan BSSN dengan kapabilitas digital forensics, audit keamanan, dan riset pertahanan siber.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Kristen Maranatha -->
                 <div class="campus-card clickable-campus-card" onclick="openCampusModal('maranatha')" data-campus-id="maranatha" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi Maranatha-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-maranatha.png?v=20260916" alt="Logo Universitas Kristen Maranatha" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-maranatha.png?v=20260919" alt="Logo Universitas Kristen Maranatha" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
                         <h4 class="campus-name">Universitas Kristen Maranatha</h4>
                         
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Universitas Kristen Maranatha</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Jawa Barat</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">Maranatha-CSIRT</span>
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Penanganan Insiden Internal</span>
+                                    <span class="cp-svc-tag">Infrastruktur IT</span>
+                                    <span class="cp-svc-tag">Pemantauan Jaringan</span>
+                                </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 054/2023</span>
+                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
                             </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Edukasi</span>
-                                </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span style="color: #94A3B8; font-style: italic; font-size: 0.82rem;">Unavailable</span></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc">Tuan rumah Munas II ACAD-CSIRT (2022) dan ACAD-CSIRT Summit 2025. Terdaftar resmi di BSSN melalui Fakultas Teknologi Informasi.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <button type="button" class="acad-link-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('maranatha')" data-campus-id="maranatha">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></button>
+                        <p class="campus-desc">Bandung, Jawa Barat. Tuan rumah Munas II ACAD-CSIRT dengan fokus mitigasi insiden siber internal dan pemantauan operasional jaringan.</p>
                     </div>
                 </div>
 
-                <!-- UMY (Jawa) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('umy')" data-campus-id="umy" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UMY-CSIRT">
+                <!-- Universitas Budi Luhur (UBL) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('budiluhur')" data-campus-id="budiluhur" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UBL-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umy.png?v=20260916" alt="Logo Univ. Muhammadiyah Yogyakarta" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-budiluhur.png?v=20260919" alt="Logo Universitas Budi Luhur (UBL)" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
-                        <h4 class="campus-name">Univ. Muhammadiyah Yogyakarta</h4>
+                        <h4 class="campus-name">Universitas Budi Luhur (UBL)</h4>
                         
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Univ. Muhammadiyah Yogyakarta</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">D.I. Yogyakarta</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">UMY-CSIRT</span>
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Respon Insiden Siber</span>
+                                    <span class="cp-svc-tag">Pengelolaan Jaringan</span>
+                                    <span class="cp-svc-tag">Pemantauan Keamanan Data</span>
+                                </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 004/2026</span>
+                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
                             </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Edukasi</span>
-                                </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span style="color: #94A3B8; font-style: italic; font-size: 0.82rem;">Unavailable</span></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc">Institusi Muhammadiyah/Aisyiyah ke-3 yang tersertifikasi CSIRT oleh BSSN. Dipimpin Dr. Nur Hayati dengan kesiapsiagaan mitigasi insiden terpadu.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <button type="button" class="acad-link-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('umy')" data-campus-id="umy">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></button>
+                        <p class="campus-desc">Jakarta Selatan, DKI Jakarta. Pengelolaan jaringan aman, monitoring data internal kampus, dan kesiapsiagaan respon insiden siber.</p>
                     </div>
                 </div>
 
-                <!-- Unram (Bali-Nusra) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('unram')" data-campus-id="unram" data-type="ptn" data-region="bali-nusra" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNRAM-CSIRT">
+                <!-- Universitas Bina Sarana Informatika (UBSI) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('bsi')" data-campus-id="bsi" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UBSI-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unram.png?v=20260916" alt="Logo Universitas Mataram" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-bsi.png?v=20260919" alt="Logo Universitas Bina Sarana Informatika (UBSI)" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
-                        <h4 class="campus-name">Universitas Mataram (Unram)</h4>
+                        <h4 class="campus-name">Universitas Bina Sarana Informatika (UBSI)</h4>
                         
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Universitas Mataram</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Nusa Tenggara Barat</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">UNRAM-CSIRT</span>
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Defense (AI & ML)</span>
+                                    <span class="cp-svc-tag">SOC 24/7 Monitoring</span>
+                                    <span class="cp-svc-tag">Incident Response & Forensik</span>
+                                    <span class="cp-svc-tag">Threat Intelligence</span>
+                                    <span class="cp-svc-tag">Vulnerability Assessment</span>
+                                    <span class="cp-svc-tag">Audit Compliance</span>
+                                </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 021/2026</span>
+                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
                             </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Edukasi</span>
-                                </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.bsi.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.bsi.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc">Node strategis wilayah Nusa Tenggara Barat yang telah berstatus STR BSSN untuk memperkuat pertahanan siber kawasan Indonesia Tengah.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <button type="button" class="acad-link-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('unram')" data-campus-id="unram">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></button>
+                        <p class="campus-desc">Jakarta Timur, DKI Jakarta. Pertahanan siber mutakhir berbasis AI & ML, pengawasan 24/7 SOC, forensik digital, dan audit kepatuhan.</p>
                     </div>
                 </div>
 
-                <!-- UNAND (Sumatera) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('unand')" data-campus-id="unand" data-type="ptn" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNAND-CSIRT">
+                <!-- Universitas Bina Bangsa Getsempena (UBBG) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ubbg')" data-campus-id="ubbg" data-type="pts" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UBBG-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <div class="univ-placeholder-badge" style="background:#0F172A; color:#EB5E28; font-weight:800; width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(235,94,40,0.35);">UA</div>
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubbg.png?v=20260919" alt="Logo Universitas Bina Bangsa Getsempena (UBBG)" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
-                        <h4 class="campus-name">Universitas Andalas (UNAND)</h4>
+                        <h4 class="campus-name">Universitas Bina Bangsa Getsempena (UBBG)</h4>
                         
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Universitas Andalas</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Sumatera Barat</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">UNAND-CSIRT</span>
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Penanganan Insiden Siber</span>
+                                    <span class="cp-svc-tag">Pencegahan Ancaman</span>
+                                    <span class="cp-svc-tag">Pemantauan Sistem Informasi</span>
+                                    <span class="cp-svc-tag">Imbauan Keamanan Siber</span>
+                                </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 035/2024</span>
+                                <span class="cp-val">Terdaftar Resmi di BSSN</span>
                             </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Riset</span>
-                                </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.bbg.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.bbg.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc">Tim tanggap insiden siber perguruan tinggi perintis di pulau Sumatera dengan pembinaan berkelanjutan dari BSSN dan ACAD-CSIRT.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <button type="button" class="acad-link-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('unand')" data-campus-id="unand">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></button>
+                        <p class="campus-desc">Banda Aceh, Aceh. Simpul pertahanan siber akademik ujung barat Indonesia terdaftar di BSSN untuk penanganan dan pencegahan insiden.</p>
                     </div>
                 </div>
 
-                <!-- ITK (Kalimantan) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('itk')" data-campus-id="itk" data-type="ptn" data-region="kalimantan" data-status="dev" role="button" tabindex="0" title="Klik untuk melihat profil persiapan ITK-CSIRT">
+                <!-- IAIN Madura (UIN Madura) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('iainmadura')" data-campus-id="iainmadura" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi IAINMadura-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <div class="univ-placeholder-badge" style="background:#0F172A; color:#0D9488; font-weight:800; width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(13,148,136,0.35);">ITK</div>
-                            </div>
-                            <span class="campus-status-pill status-dev"><i class="fa-solid fa-clock"></i> Tahap Pembentukan</span>
-                        </div>
-                        <h4 class="campus-name">Institut Teknologi Kalimantan (ITK)</h4>
-                        
-                        <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Institut Teknologi Kalimantan</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Kalimantan Timur</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">ITK-CSIRT</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-dev">Proses Registrasi TTIS BSSN</span>
-                            </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">Riset Siber</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc">Node strategis di Kalimantan Timur dalam pendampingan pembentukan TTIS oleh ACAD-CSIRT dan BSSN menyongsong kesiapan siber IKN.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <button type="button" class="acad-link-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('itk')" data-campus-id="itk">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></button>
-                    </div>
-                </div>
-
-                <!-- UNHAS (Sulawesi) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('unhas')" data-campus-id="unhas" data-type="ptn" data-region="sulawesi" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNHAS-CSIRT">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <div class="univ-placeholder-badge" style="background:#0F172A; color:#EB5E28; font-weight:800; width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(235,94,40,0.35);">UH</div>
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-iainmadura.png?v=20260919" alt="Logo IAIN Madura (UIN Madura)" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
-                        <h4 class="campus-name">Universitas Hasanuddin (UNHAS)</h4>
+                        <h4 class="campus-name">IAIN Madura (UIN Madura)</h4>
                         
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Universitas Hasanuddin</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Sulawesi Selatan</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">UNHAS-CSIRT</span>
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Tanggap Insiden Siber Internal</span>
+                                    <span class="cp-svc-tag">Pengelolaan Infrastruktur TI</span>
+                                    <span class="cp-svc-tag">Mitigasi Risiko Ancaman Data</span>
+                                </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 018/2024</span>
+                                <span class="cp-val">Terdaftar Direktori CSIRT BSSN</span>
                             </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Riset</span>
-                                </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.or.id/member/2b54234a-b669-4860-9aef-18e0ddd75d4a" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.or.id/iainmadura <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc">Node pertahanan siber utama di Sulawesi dan Kawasan Timur Indonesia (KTI) yang telah teregistrasi resmi di BSSN.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <button type="button" class="acad-link-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('unhas')" data-campus-id="unhas">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></button>
+                        <p class="campus-desc">Pamekasan, Madura, Jawa Timur. Terdaftar resmi direktori CSIRT BSSN untuk perlindungan aset digital dan mitigasi risiko ancaman data.</p>
                     </div>
                 </div>
 
-                <!-- Unika Atma Jaya Jakarta (Jawa) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('atmajaya')" data-campus-id="atmajaya" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi AtmaJaya-CSIRT">
+                <!-- Universitas Islam Indonesia (UII) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uii')" data-campus-id="uii" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UII-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-atmajaya.png?v=20260916" alt="Logo Unika Atma Jaya Jakarta" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uii.png?v=20260919_user" alt="Logo Universitas Islam Indonesia (UII)" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
-                        <h4 class="campus-name">Unika Atma Jaya Jakarta</h4>
+                        <h4 class="campus-name">Universitas Islam Indonesia (UII)</h4>
                         
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">Unika Atma Jaya Jakarta</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">DKI Jakarta</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">AtmaJaya-CSIRT</span>
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Security Operation Center (SOC) 24/7</span>
+                                    <span class="cp-svc-tag">Respons Insiden Siber</span>
+                                    <span class="cp-svc-tag">Analisis Kerentanan</span>
+                                    <span class="cp-svc-tag">Investigasi Insiden</span>
+                                    <span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Aktif • STR BSSN No. 043/2025</span>
+                                <span class="cp-val">Terdaftar Resmi di BSSN</span>
                             </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Edukasi</span>
-                                </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://soc.uii.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">soc.uii.id / bsi.uii.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc">Diresmikan oleh Kepala BSSN pada Juli 2025 sebagai bagian dari 43 unit CSIRT terpadu untuk penguatan ketahanan siber kampus ibu kota.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <button type="button" class="acad-link-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('atmajaya')" data-campus-id="atmajaya">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></button>
+                        <p class="campus-desc">Sleman, D.I. Yogyakarta. Operasional SOC 24/7 di bawah BSI UII untuk deteksi anomali, respons insiden siber, dan analisis kerentanan.</p>
                     </div>
                 </div>
 
-                <!-- ACAD-CSIRT Konsorsium Nasional -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('acadcsirt')" data-campus-id="acadcsirt" data-type="nasional" data-region="nasional" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi ACAD-CSIRT Indonesia">
+                <!-- Universitas Kuningan (UNIKU) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uniku')" data-campus-id="uniku" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNIKU-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-acadcsirt.png?v=20260916" alt="Logo ACAD-CSIRT Indonesia" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uniku.png?v=20260919" alt="Logo Universitas Kuningan (UNIKU)" class="campus-univ-logo" loading="lazy" />
                             </div>
-                            <span class="campus-status-pill status-active"><i class="fa-solid fa-shield"></i> Terdaftar Nasional</span>
+                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
-                        <h4 class="campus-name">ACAD-CSIRT Indonesia</h4>
+                        <h4 class="campus-name">Universitas Kuningan (UNIKU)</h4>
                         
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-building-columns"></i> University:</span>
-                                <span class="cp-val">ACAD-CSIRT Indonesia (Konsorsium)</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-location-dot"></i> Province:</span>
-                                <span class="cp-val">Nasional (Pusat Koordinasi)</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-shield-halved"></i> CSIRT:</span>
-                                <span class="cp-val cp-highlight">ACAD-CSIRT Pusat</span>
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Penanganan & Penanggulangan Insiden</span>
+                                    <span class="cp-svc-tag">Analisis Potensi Ancaman</span>
+                                    <span class="cp-svc-tag">Bantuan Teknis Mitigasi Sistem</span>
+                                </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val cp-status-active">Koordinator Nasional • Sektor Pendidikan</span>
+                                <span class="cp-val">Terdaftar Resmi di BSSN</span>
                             </div>
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Services:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">SOC Ops</span>
-                                    <span class="cp-svc-tag">Riset</span>
-                                    <span class="cp-svc-tag">Advokasi</span>
-                                </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.uniku.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.uniku.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc">Entitas koordinasi nirlaba nasional dipimpin Prof. Richardus Eko Indrajit yang memayungi pembinaan, pelatihan, dan advokasi keamanan siber pendidikan tinggi.</p>
-                    </div>
-                    <div class="campus-footer">
-                        <button type="button" class="acad-link-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('acadcsirt')" data-campus-id="acadcsirt">Lihat Profil CSIRT <i class="fa-solid fa-arrow-right"></i></button>
+                        <p class="campus-desc">Kuningan, Jawa Barat. Unit tanggap insiden resmi terdaftar di BSSN untuk analisis potensi ancaman dan mitigasi teknis sistem kampus.</p>
                     </div>
                 </div>
+
+                <!-- Univ. Bhayangkara Jakarta Raya (UBHARA) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ubharajaya')" data-campus-id="ubharajaya" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UBHARA-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubharajaya.png?v=20260919" alt="Logo Univ. Bhayangkara Jakarta Raya (UBHARA)" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name">Univ. Bhayangkara Jakarta Raya (UBHARA)</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Penanganan Insiden Siber</span>
+                                    <span class="cp-svc-tag">Koordinasi Penanggulangan BSSN</span>
+                                    <span class="cp-svc-tag">Audit & Mitigasi Infrastruktur TI</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">393/CSIRT.01.05/BSSN/08/2024</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.ubharajaya.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.ubharajaya.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc">Bekasi & Jakarta Selatan. Terverifikasi resmi BSSN No: 393/CSIRT.01.05/BSSN/08/2024 dengan koordinasi penanggulangan dan audit TI.</p>
+                    </div>
+                </div>
+
             </div>
 
-            <!-- Empty State for Search & Filter (Cards & Table) -->
+            <!-- Empty State for Search & Filter (Cards) -->
             <div class="dir-empty-state" id="dirEmptyState" style="display: none;">
                 <div class="dir-empty-icon"><i class="fa-solid fa-magnifying-glass-minus"></i></div>
                 <h4>Tidak Ada Institusi CSIRT yang Cocok</h4>
@@ -1099,242 +1223,6 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                 <button type="button" class="btn-org-secondary" id="btnEmptyReset" onclick="resetDirectoryFilters()">
                     <i class="fa-solid fa-rotate-left"></i> Setel Ulang Filter
                 </button>
-            </div>
-
-            <!-- Table View: Exact 5 Columns matching Supervisor Example (University | Province | CSIRT | Status | Services) -->
-            <div class="network-directory-table-wrap" id="campusDirectoryTableWrap" style="display: none;">
-                <div class="table-responsive">
-                    <table class="csirt-directory-table" id="csirtDirectoryTable">
-                        <thead>
-                            <tr>
-                                <th><i class="fa-solid fa-building-columns"></i> University</th>
-                                <th><i class="fa-solid fa-location-dot"></i> Province</th>
-                                <th><i class="fa-solid fa-shield-halved"></i> CSIRT</th>
-                                <th><i class="fa-solid fa-circle-check"></i> Status</th>
-                                <th><i class="fa-solid fa-layer-group"></i> Services</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- UGM -->
-                            <tr class="clickable-csirt-row" onclick="openCampusModal('ugm')" data-campus-id="ugm" data-region="jawa" data-type="ptn" data-status="active" role="button" tabindex="0" title="Klik baris untuk melihat profil resmi UGM-CSIRT">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ugm.png?v=20260916" alt="UGM" class="tbl-univ-logo" />
-                                        <div>
-                                            <strong>Universitas Gadjah Mada (UGM)</strong>
-                                            <span class="tbl-sub-type">PTN • D.I. Yogyakarta</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>D.I. Yogyakarta</td>
-                                <td><span class="tbl-csirt-tag">UGM-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Riset</span>
-                                        <span class="chip-mini">Edukasi</span>
-                                    </div>
-                                </td>
-                                <td><button type="button" class="tbl-action-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('ugm')" data-campus-id="ugm"><i class="fa-solid fa-id-badge"></i> Profil CSIRT</button></td>
-                            </tr>
-
-                            <!-- UK Maranatha -->
-                            <tr class="clickable-csirt-row" onclick="openCampusModal('maranatha')" data-campus-id="maranatha" data-region="jawa" data-type="pts" data-status="active" role="button" tabindex="0" title="Klik baris untuk melihat profil resmi Maranatha-CSIRT">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-maranatha.png?v=20260916" alt="Maranatha" class="tbl-univ-logo" />
-                                        <div>
-                                            <strong>Universitas Kristen Maranatha</strong>
-                                            <span class="tbl-sub-type">PTS • Jawa Barat</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Jawa Barat</td>
-                                <td><span class="tbl-csirt-tag">Maranatha-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Edukasi</span>
-                                    </div>
-                                </td>
-                                <td><button type="button" class="tbl-action-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('maranatha')" data-campus-id="maranatha"><i class="fa-solid fa-id-badge"></i> Profil CSIRT</button></td>
-                            </tr>
-
-                            <!-- UMY -->
-                            <tr class="clickable-csirt-row" onclick="openCampusModal('umy')" data-campus-id="umy" data-region="jawa" data-type="pts" data-status="active" role="button" tabindex="0" title="Klik baris untuk melihat profil resmi UMY-CSIRT">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umy.png?v=20260916" alt="UMY" class="tbl-univ-logo" />
-                                        <div>
-                                            <strong>Univ. Muhammadiyah Yogyakarta</strong>
-                                            <span class="tbl-sub-type">PTS • D.I. Yogyakarta</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>D.I. Yogyakarta</td>
-                                <td><span class="tbl-csirt-tag">UMY-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Edukasi</span>
-                                    </div>
-                                </td>
-                                <td><button type="button" class="tbl-action-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('umy')" data-campus-id="umy"><i class="fa-solid fa-id-badge"></i> Profil CSIRT</button></td>
-                            </tr>
-
-                            <!-- Unram -->
-                            <tr class="clickable-csirt-row" onclick="openCampusModal('unram')" data-campus-id="unram" data-region="bali-nusra" data-type="ptn" data-status="active" role="button" tabindex="0" title="Klik baris untuk melihat profil resmi UNRAM-CSIRT">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unram.png?v=20260916" alt="Unram" class="tbl-univ-logo" />
-                                        <div>
-                                            <strong>Universitas Mataram (Unram)</strong>
-                                            <span class="tbl-sub-type">PTN • NTB</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Nusa Tenggara Barat</td>
-                                <td><span class="tbl-csirt-tag">UNRAM-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Edukasi</span>
-                                    </div>
-                                </td>
-                                <td><button type="button" class="tbl-action-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('unram')" data-campus-id="unram"><i class="fa-solid fa-id-badge"></i> Profil CSIRT</button></td>
-                            </tr>
-
-                            <!-- UNAND -->
-                            <tr class="clickable-csirt-row" onclick="openCampusModal('unand')" data-campus-id="unand" data-region="sumatera" data-type="ptn" data-status="active" role="button" tabindex="0" title="Klik baris untuk melihat profil resmi UNAND-CSIRT">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <div class="tbl-univ-initials" style="background:#0F172A; color:#EB5E28;">UA</div>
-                                        <div>
-                                            <strong>Universitas Andalas (UNAND)</strong>
-                                            <span class="tbl-sub-type">PTN • Sumatera Barat</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Sumatera Barat</td>
-                                <td><span class="tbl-csirt-tag">UNAND-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Riset</span>
-                                    </div>
-                                </td>
-                                <td><button type="button" class="tbl-action-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('unand')" data-campus-id="unand"><i class="fa-solid fa-id-badge"></i> Profil CSIRT</button></td>
-                            </tr>
-
-                            <!-- ITK -->
-                            <tr class="clickable-csirt-row" onclick="openCampusModal('itk')" data-campus-id="itk" data-region="kalimantan" data-type="ptn" data-status="dev" role="button" tabindex="0" title="Klik baris untuk melihat profil persiapan ITK-CSIRT">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <div class="tbl-univ-initials" style="background:#0F172A; color:#0D9488;">ITK</div>
-                                        <div>
-                                            <strong>Institut Teknologi Kalimantan</strong>
-                                            <span class="tbl-sub-type">PTN • Kalimantan Timur</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Kalimantan Timur</td>
-                                <td><span class="tbl-csirt-tag">ITK-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-dev"><i class="fa-solid fa-clock"></i> Tahap Pembentukan</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">Riset</span>
-                                    </div>
-                                </td>
-                                <td><button type="button" class="tbl-action-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('itk')" data-campus-id="itk"><i class="fa-solid fa-id-badge"></i> Profil CSIRT</button></td>
-                            </tr>
-
-                            <!-- UNHAS -->
-                            <tr class="clickable-csirt-row" onclick="openCampusModal('unhas')" data-campus-id="unhas" data-region="sulawesi" data-type="ptn" data-status="active" role="button" tabindex="0" title="Klik baris untuk melihat profil resmi UNHAS-CSIRT">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <div class="tbl-univ-initials" style="background:#0F172A; color:#EB5E28;">UH</div>
-                                        <div>
-                                            <strong>Universitas Hasanuddin (UNHAS)</strong>
-                                            <span class="tbl-sub-type">PTN • Sulawesi Selatan</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Sulawesi Selatan</td>
-                                <td><span class="tbl-csirt-tag">UNHAS-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Riset</span>
-                                    </div>
-                                </td>
-                                <td><button type="button" class="tbl-action-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('unhas')" data-campus-id="unhas"><i class="fa-solid fa-id-badge"></i> Profil CSIRT</button></td>
-                            </tr>
-
-                            <!-- Atma Jaya -->
-                            <tr class="clickable-csirt-row" onclick="openCampusModal('atmajaya')" data-campus-id="atmajaya" data-region="jawa" data-type="pts" data-status="active" role="button" tabindex="0" title="Klik baris untuk melihat profil resmi AtmaJaya-CSIRT">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-atmajaya.png?v=20260916" alt="Atma Jaya" class="tbl-univ-logo" />
-                                        <div>
-                                            <strong>Unika Atma Jaya Jakarta</strong>
-                                            <span class="tbl-sub-type">PTS • DKI Jakarta</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>DKI Jakarta</td>
-                                <td><span class="tbl-csirt-tag">AtmaJaya-CSIRT</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Edukasi</span>
-                                    </div>
-                                </td>
-                                <td><button type="button" class="tbl-action-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('atmajaya')" data-campus-id="atmajaya"><i class="fa-solid fa-id-badge"></i> Profil CSIRT</button></td>
-                            </tr>
-
-                            <!-- ACAD-CSIRT -->
-                            <tr class="clickable-csirt-row" onclick="openCampusModal('acadcsirt')" data-campus-id="acadcsirt" data-region="nasional" data-type="nasional" data-status="active" role="button" tabindex="0" title="Klik baris untuk melihat profil resmi ACAD-CSIRT Indonesia">
-                                <td>
-                                    <div class="tbl-univ-cell">
-                                        <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-acadcsirt.png?v=20260916" alt="ACAD-CSIRT" class="tbl-univ-logo" />
-                                        <div>
-                                            <strong>ACAD-CSIRT Indonesia</strong>
-                                            <span class="tbl-sub-type">Konsorsium Nasional Sektoral</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Nasional (Pusat Koordinasi)</td>
-                                <td><span class="tbl-csirt-tag">ACAD-CSIRT Pusat</span></td>
-                                <td><span class="tbl-status-badge status-active"><i class="fa-solid fa-shield"></i> Terdaftar Nasional</span></td>
-                                <td>
-                                    <div class="tbl-services-chips">
-                                        <span class="chip-mini">IR</span>
-                                        <span class="chip-mini">SOC</span>
-                                        <span class="chip-mini">Riset</span>
-                                        <span class="chip-mini">Advokasi</span>
-                                    </div>
-                                </td>
-                                <td><button type="button" class="tbl-action-btn btn-open-campus-modal" onclick="event.stopPropagation(); openCampusModal('acadcsirt')" data-campus-id="acadcsirt"><i class="fa-solid fa-id-badge"></i> Profil CSIRT</button></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
             </div>
         </div>
     </main>
@@ -1450,73 +1338,9 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
     </div>
 
     <!-- ==========================================================================
-         Institutional Cybersecurity Footer
+         Institutional Cybersecurity Footer (2-Column ADIGSI Style)
          ========================================================================== -->
-    <footer class="acad-cyber-footer">
-        <div class="container">
-            <div class="footer-top-row">
-                <div class="footer-col">
-                    <div class="island-logo" style="margin-bottom: 16px;">
-                        <span class="logo-acad">ACAD</span><span class="logo-csirt">CSIRT</span>
-                    </div>
-                    <p>
-                        Academic Computer Security Incident Response Team (ACAD-CSIRT) Indonesia adalah konsorsium koordinasi nirlaba pertahanan dan tanggap insiden siber perguruan tinggi negeri dan swasta se-Indonesia dalam koordinasi bersama Badan Siber dan Sandi Negara (BSSN).
-                    </p>
-                    <div class="pgp-box">
-                        <strong>PGP FINGERPRINT (RFC 2350):</strong><br>
-                        8A4C 910E 33FD B850 35E0 6341 721A 902F 4A8C 9E21
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Pilar Ekosistem</h4>
-                    <ul class="footer-links">
-                        <li><a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>"><i class="fa-solid fa-chevron-right"></i> Triage Insiden Darurat 24/7</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>"><i class="fa-solid fa-chevron-right"></i> 4-Tier Learning Paths</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>"><i class="fa-solid fa-chevron-right"></i> Direktori CSIRT BSSN</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/#research' ) ); ?>"><i class="fa-solid fa-chevron-right"></i> Riset Honeynet &amp; SOC</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>"><i class="fa-solid fa-chevron-right"></i> Agenda &amp; Dokumentasi Kegiatan</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Navigasi Portal</h4>
-                    <ul class="footer-links">
-                        <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><i class="fa-solid fa-chevron-right"></i> About ACAD-CSIRT</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>"><i class="fa-solid fa-chevron-right"></i> Direktori CSIRT Kampus</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/history/' ) ); ?>"><i class="fa-solid fa-chevron-right"></i> Sejarah CSIRT (1998–2026)</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><i class="fa-solid fa-chevron-right"></i> Blog &amp; Buletin Kerentanan</a></li>
-                        <li><a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>"><i class="fa-solid fa-chevron-right"></i> Protokol Tanggap Insiden</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Sekretariat Nasional</h4>
-                    <p style="margin-bottom: 10px;">
-                        <i class="fa-solid fa-location-dot" style="color: var(--csirt-terracotta-bright, #E06341); margin-right: 6px;"></i>
-                        Gedung Rektorat &amp; Pusat Riset Siber, Banten / DKI Jakarta, Indonesia.
-                    </p>
-                    <p style="margin-bottom: 10px;">
-                        <i class="fa-solid fa-envelope" style="color: var(--csirt-terracotta-bright, #E06341); margin-right: 6px;"></i>
-                        sekretariat@acad-csirt.id
-                    </p>
-                    <p>
-                        <i class="fa-solid fa-globe" style="color: var(--csirt-terracotta-bright, #E06341); margin-right: 6px;"></i>
-                        www.acad-csirt.org
-                    </p>
-                </div>
-            </div>
-
-            <div class="footer-bottom-row">
-                <div class="footer-copy">
-                    &copy; <?php echo date('Y'); ?> <strong>ACAD-CSIRT Indonesia</strong> • Academic Computer Security Incident Response Team. Hak Cipta Dilindungi.
-                </div>
-                <div class="footer-compliance">
-                    RFC 2350 Profile Compliant • BSSN TTIS Guidelines • Kepatuhan UU No. 27/2022 (PDP)
-                </div>
-            </div>
-        </div>
-    </footer>
+    <?php get_template_part( 'inc/acadcsirt-footer' ); ?>
 </div>
 
 <!-- ==========================================================================
@@ -1525,173 +1349,307 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     // 1. Campus Data Registry for Modal
-    window.campusDataRegistry = {
-        ugm: {
-            univName: "Universitas Gadjah Mada (UGM)",
-            csirtName: "UGM-CSIRT",
-            type: "PTN",
-            regionBadge: "D.I. Yogyakarta",
-            statusText: "Aktif (STR BSSN)",
-            statusClass: "status-active",
-            leadDept: "Direktorat Teknologi Informasi (DTI) UGM",
-            strNumber: "044/CSIRT.01.01/BSSN/09/2021",
-            date: "23 September 2021",
-            rfcCompliance: "RFC 2350 Terdaftar & Terverifikasi BSSN",
-            province: "D.I. Yogyakarta (Jawa & DIY)",
-            email: "csirt@ugm.ac.id",
-            web: "https://csirt.ugm.ac.id",
-            fullDesc: "UGM-CSIRT merupakan Computer Security Incident Response Team resmi di lingkungan Universitas Gadjah Mada yang bertugas melakukan pencegahan, mitigasi, deteksi, tanggap insiden darurat, serta investigasi forensik digital terhadap ancaman keamanan siber pada seluruh aset informasi dan sistem layanan akademik UGM.",
-            scope: "Seluruh sivitas akademika UGM, infrastruktur jaringan terpadu backbone, sistem Simaster, cloud datacenter, dan portal riset.",
-            services: ["Incident Response 24/7", "Security Advisory", "Vulnerability Assessment", "Digital Forensics", "Simulasi Phishing"]
+        window.campusDataRegistry = {
+        "umm": {
+                "univName": "Universitas Muhammadiyah Malang (UMM)",
+                "csirtName": "UMM-CSIRT",
+                "type": "PTS",
+                "regionBadge": "Jawa Timur",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Biro Informasi & Komunikasi (INFOKOM) UMM",
+                "strNumber": "STR01 ACAD / Terdaftar Resmi BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+                "province": "Malang, Jawa Timur",
+                "email": "csirt@umm.ac.id",
+                "web": "https://csirt.umm.ac.id",
+                "fullDesc": "Unit tanggap insiden siber resmi Universitas Muhammadiyah Malang yang telah meraih Surat Tanda Registrasi (STR01 ACAD) dari BSSN, berdedikasi menjaga ketahanan sistem informasi dan privasi data sivitas akademika.",
+                "scope": "Seluruh civitas akademika UMM, portal SIAKAD, datacenter kampus Malang, dan repositori riset.",
+                "services": [
+                        "Incident Response",
+                        "Koordinasi Penanganan Insiden",
+                        "Pemantauan Jaringan",
+                        "Edukasi & Imbauan",
+                        "Pemulihan Sistem Elektronik"
+                ]
         },
-        maranatha: {
-            univName: "Universitas Kristen Maranatha",
-            csirtName: "Maranatha-CSIRT",
-            type: "PTS",
-            regionBadge: "Jawa Barat",
-            statusText: "Aktif (STR BSSN)",
-            statusClass: "status-active",
-            leadDept: "Direktorat Sistem & Sumber Daya Informasi (DSSDI)",
-            strNumber: "078/CSIRT.01.01/BSSN/11/2022",
-            date: "10 November 2022",
-            rfcCompliance: "RFC 2350 Terdaftar & Terpublikasi",
-            province: "Jawa Barat (Jawa & DIY)",
-            email: "csirt@maranatha.edu",
-            web: "https://csirt.maranatha.edu",
-            fullDesc: "Maranatha-CSIRT merupakan salah satu pelopor CSIRT Perguruan Tinggi Swasta di Jawa Barat yang meraih Surat Tanda Registrasi resmi BSSN. Bertindak sebagai garda pertahanan digital sivitas akademika UK Maranatha serta mitra aktif pertukaran ancaman siber ACAD-CSIRT.",
-            scope: "Seluruh domain maranatha.edu, sistem informasi akademik Morning, datacenter kampus Bandung, dan jaringan nirkabel sivitas.",
-            services: ["Incident Triage & Containment", "Web Vulnerability Assessment", "Security Advisory", "Audit Tata Kelola", "Cybersecurity Awareness"]
+        "nusamandiri": {
+                "univName": "Universitas Nusa Mandiri (UNM)",
+                "csirtName": "UNM-CSIRT",
+                "type": "PTS",
+                "regionBadge": "DKI Jakarta",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Pusat Teknologi Informasi UNM",
+                "strNumber": "STR ACAD / Terdaftar BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "RFC 2350 Terverifikasi",
+                "province": "Jakarta, DKI Jakarta",
+                "email": "csirt@nusamandiri.ac.id",
+                "web": "https://csirt.nusamandiri.ac.id",
+                "fullDesc": "UNM-CSIRT beroperasi dengan kesiagaan 24/7 dalam respons insiden siber, analisis kerentanan sistem, investigasi forensik digital, serta pelatihan keamanan siber berkelanjutan.",
+                "scope": "Infrastruktur akademik digital UNM, sistem e-learning, portal mahasiswa, dan server riset.",
+                "services": [
+                        "Incident Response 24/7",
+                        "Forensik Digital",
+                        "Monitoring & Analisis Ancaman",
+                        "Pelatihan Keamanan Siber"
+                ]
         },
-        umy: {
-            univName: "Univ. Muhammadiyah Yogyakarta",
-            csirtName: "UMY-CSIRT",
-            type: "PTS",
-            regionBadge: "D.I. Yogyakarta",
-            statusText: "Aktif (STR BSSN)",
-            statusClass: "status-active",
-            leadDept: "Lembaga Sistem Informasi (LSI) UMY",
-            strNumber: "004/CSIRT.01.01/BSSN/01/2026",
-            date: "14 Januari 2026",
-            rfcCompliance: "RFC 2350 Terpublikasi Resmi",
-            province: "D.I. Yogyakarta (Jawa & DIY)",
-            email: "csirt@umy.ac.id",
-            web: "https://csirt.umy.ac.id",
-            fullDesc: "UMY-CSIRT diresmikan sebagai entitas tanggap insiden terpadu Perguruan Tinggi Muhammadiyah dan 'Aisyiyah (PTMA) dengan standar nasional BSSN. Mengawal ketahanan infrastruktur akademik, ujian online, dan portal riset sivitas.",
-            scope: "SIAKAD UMY, repositori perpustakaan, pusat data kampus terpadu Tamantirto, serta jaringan riset mahasiswa.",
-            services: ["Mitigasi Serangan Web", "Malware Containment", "Cyber Drill Mahasiswa", "Edukasi Keamanan Informasi"]
+        "ubpkarawang": {
+                "univName": "Univ. Buana Perjuangan Karawang (UBP)",
+                "csirtName": "UBP-CSIRT",
+                "type": "PTS",
+                "regionBadge": "Jawa Barat",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Direktorat Sistem Informasi & Komunikasi UBP",
+                "strNumber": "STR ACAD / Terdaftar BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "Protokol RFC 2350 Internal",
+                "province": "Karawang, Jawa Barat",
+                "email": "csirt@ubpkarawang.ac.id",
+                "web": "https://ubpkarawang.ac.id",
+                "fullDesc": "UBP-CSIRT mengelola keandalan sistem informasi akademik internal serta menangani mitigasi dan penanganan insiden siber lingkungan kampus Buana Perjuangan Karawang.",
+                "scope": "Sistem informasi akademik, portal pendaftaran mahasiswa, dan jaringan intranet kampus Karawang.",
+                "services": [
+                        "Pengelolaan SIAKAD Internal",
+                        "Penanganan Insiden Siber",
+                        "Pemeliharaan Keandalan IT"
+                ]
         },
-        unram: {
-            univName: "Universitas Mataram (Unram)",
-            csirtName: "UNRAM-CSIRT",
-            type: "PTN",
-            regionBadge: "Nusa Tenggara Barat",
-            statusText: "Aktif (STR BSSN)",
-            statusClass: "status-active",
-            leadDept: "UPT Pusat Komunikasi & Informasi (PUSKOM) Unram",
-            strNumber: "021/CSIRT.01.01/BSSN/03/2026",
-            date: "5 Maret 2026",
-            rfcCompliance: "RFC 2350 Terdaftar BSSN",
-            province: "Nusa Tenggara Barat (Bali & Nusra)",
-            email: "csirt@unram.ac.id",
-            web: "https://csirt.unram.ac.id",
-            fullDesc: "UNRAM-CSIRT bertindak sebagai sentra koordinasi insiden siber wilayah Nusa Tenggara Barat dan Indonesia Tengah, memberikan layanan tangkal dini terhadap peretasan dan asistensi forensik kampus.",
-            scope: "Jaringan intranet kampus Gomong & Majapahit, portal akademik, dan sistem pembayaran SPP terpadu.",
-            services: ["Incident Response", "Vulnerability Scanning", "Network Traffic Monitoring", "Pelatihan Cyber Hygiene"]
+        "ikmi": {
+                "univName": "STMIK IKMI Cirebon",
+                "csirtName": "IKMI-CSIRT",
+                "type": "PTS",
+                "regionBadge": "Jawa Barat",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Pusat Data & Siber STMIK IKMI",
+                "strNumber": "STR ACAD / Terdaftar BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+                "province": "Cirebon, Jawa Barat",
+                "email": "csirt@ikmi.ac.id",
+                "web": "https://acad-csirt.ikmi.ac.id",
+                "fullDesc": "IKMI-CSIRT menerima, meninjau, dan menanggapi laporan insiden siber secara proaktif dengan fokus penanganan malware, ransomware, pencegahan phishing, dan social engineering.",
+                "scope": "Jaringan akademik STMIK IKMI Cirebon, server praktikum siber, dan sistem layanan kampus digital.",
+                "services": [
+                        "Triage Laporan Insiden",
+                        "Anti-Malware",
+                        "Ransomware Mitigation",
+                        "Anti-Phishing",
+                        "Social Engineering Defense"
+                ]
         },
-        unand: {
-            univName: "Universitas Andalas (UNAND)",
-            csirtName: "UNAND-CSIRT",
-            type: "PTN",
-            regionBadge: "Sumatera Barat",
-            statusText: "Aktif (STR BSSN)",
-            statusClass: "status-active",
-            monogram: "UA",
-            leadDept: "Lembaga Pengembangan TIK (LPTIK) UNAND",
-            strNumber: "062/CSIRT.01.01/BSSN/05/2022",
-            date: "18 Mei 2022",
-            rfcCompliance: "RFC 2350 Terdaftar BSSN",
-            province: "Sumatera Barat (Sumatera)",
-            email: "csirt@unand.ac.id",
-            web: "https://csirt.unand.ac.id",
-            fullDesc: "UNAND-CSIRT mengoordinasikan penanganan kerentanan dan insiden siber pada seluruh fakultas, lembaga riset, dan unit kerja Universitas Andalas. Menjadi simpul koordinasi pertahanan siber strategis untuk perguruan tinggi di wilayah Sumatera Barat.",
-            scope: "Jaringan Intranet & Backbone Kampus Limau Manis, portal akademik, repositori riset, dan kluster server institusi.",
-            services: ["Mitigasi DDoS & Web Defacement", "Incident Handling & Rekomendasi", "Asesmen Keamanan Sistem", "Edukasi Sivitas Kampus"]
+        "poltekssn": {
+                "univName": "Politeknik Siber dan Sandi Negara (Poltek SSN)",
+                "csirtName": "PoltekSSN-CSIRT",
+                "type": "PTN",
+                "regionBadge": "Jawa Barat",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Unit Siber Kedinasan Poltek SSN - BSSN",
+                "strNumber": "STR ACAD / Terdaftar BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "RFC 2350 Standar Nasional BSSN",
+                "province": "Bogor, Jawa Barat",
+                "email": "csirt@poltekssn.ac.id",
+                "web": "https://csirt.poltekssn.ac.id",
+                "fullDesc": "Institusi pendidikan tinggi kedinasan di bawah Badan Siber dan Sandi Negara (BSSN) dengan kapabilitas mutakhir di bidang digital forensics, audit keamanan siber, mitigasi ancaman, dan riset pertahanan siber nasional.",
+                "scope": "Infrastruktur sandi negara, laboratorium cyber warfare, jaringan riset pertahanan, dan fasilitas pendidikan siber.",
+                "services": [
+                        "Digital Forensics",
+                        "Investigasi Insiden Siber",
+                        "Audit Keamanan Siber",
+                        "Mitigasi Ancaman",
+                        "Riset Pertahanan Siber"
+                ]
         },
-        itk: {
-            univName: "Institut Teknologi Kalimantan (ITK)",
-            csirtName: "ITK-CSIRT",
-            type: "PTN",
-            regionBadge: "Kalimantan Timur",
-            statusText: "Tahap Pembentukan",
-            statusClass: "status-forming",
-            monogram: "ITK",
-            leadDept: "Pusat Teknologi Informasi dan Komunikasi (PTIK) ITK",
-            strNumber: "Proses Asistensi Registrasi BSSN",
-            date: "Persiapan Peluncuran 2026",
-            rfcCompliance: "Penyusunan Profil RFC 2350",
-            province: "Kalimantan Timur (Kalimantan)",
-            email: "csirt@itk.ac.id",
-            web: "https://itk.ac.id",
-            fullDesc: "ITK-CSIRT dibentuk untuk memperkuat kesiapan pertahanan siber kampus teknologi Kalimantan Timur dalam rangka menyambut transformasi digital ekosistem Ibu Kota Nusantara (IKN).",
-            scope: "Laboratorium komputasi awan, infrastruktur IoT kampus Karang Joang, dan portal akademik terpadu.",
-            services: ["Early Warning System Serangan", "Pendampingan Tata Kelola Keamanan", "Audit Server & Jaringan", "Bootcamp Mahasiswa Cyber"]
+        "maranatha": {
+                "univName": "Universitas Kristen Maranatha",
+                "csirtName": "Maranatha-CSIRT",
+                "type": "PTS",
+                "regionBadge": "Jawa Barat",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Direktorat Sistem Informasi & Teknologi Maranatha",
+                "strNumber": "STR ACAD / Terdaftar BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "RFC 2350 Terpublikasi",
+                "province": "Bandung, Jawa Barat",
+                "email": "csirt@maranatha.edu",
+                "web": "https://maranatha.edu",
+                "fullDesc": "Tuan rumah Munas II ACAD-CSIRT dengan fokus dukungan penanganan insiden siber internal, pengawasan infrastruktur IT, dan pemantauan operasional jaringan kampus.",
+                "scope": "Seluruh domain maranatha.edu, sistem informasi akademik Morning, datacenter kampus Bandung, dan jaringan kampus.",
+                "services": [
+                        "Penanganan Insiden Internal",
+                        "Infrastruktur IT",
+                        "Pemantauan Jaringan"
+                ]
         },
-        unhas: {
-            univName: "Universitas Hasanuddin (UNHAS)",
-            csirtName: "UNHAS-CSIRT",
-            type: "PTN",
-            regionBadge: "Sulawesi Selatan",
-            statusText: "Aktif (STR BSSN)",
-            statusClass: "status-active",
-            monogram: "UH",
-            leadDept: "Direktorat Transformasi Digital (DTD) UNHAS",
-            strNumber: "018/CSIRT.01.01/BSSN/02/2024",
-            date: "28 Februari 2024",
-            rfcCompliance: "RFC 2350 Terdaftar BSSN",
-            province: "Sulawesi Selatan (Sulawesi)",
-            email: "csirt@unhas.ac.id",
-            web: "https://csirt.unhas.ac.id",
-            fullDesc: "UNHAS-CSIRT merupakan hub koordinasi tanggap insiden pertahanan siber utama untuk kawasan Indonesia Timur. Aktif dalam penanganan insiden web defacement, ransomware, serta riset pertahanan siber maritim.",
-            scope: "Infrastruktur jaringan Kampus Tamalanrea dan Gowa, portal Neosia, kluster server riset, dan sistem smart campus.",
-            services: ["Penanganan Insiden Serangan", "Forensik Digital Server", "Threat Intelligence Sharing", "Pelatihan Cyber Security"]
+        "budiluhur": {
+                "univName": "Universitas Budi Luhur (UBL)",
+                "csirtName": "UBL-CSIRT",
+                "type": "PTS",
+                "regionBadge": "DKI Jakarta",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Direktorat Teknologi Informasi Universitas Budi Luhur",
+                "strNumber": "STR ACAD / Terdaftar BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "RFC 2350 Terdaftar",
+                "province": "Jakarta Selatan, DKI Jakarta",
+                "email": "csirt@budiluhur.ac.id",
+                "web": "https://budiluhur.ac.id",
+                "fullDesc": "UBL-CSIRT mengawal ketahanan digital civitas akademika melalui respon insiden siber, tata kelola jaringan yang tangguh, dan pemantauan keamanan data internal kampus.",
+                "scope": "Infrastruktur jaringan kampus Petukangan, portal SIAKAD Budi Luhur, dan sistem riset mahasiswa.",
+                "services": [
+                        "Respon Insiden Siber",
+                        "Pengelolaan Jaringan",
+                        "Pemantauan Keamanan Data"
+                ]
         },
-        atmajaya: {
-            univName: "Unika Atma Jaya Jakarta",
-            csirtName: "AtmaJaya-CSIRT",
-            type: "PTS",
-            regionBadge: "DKI Jakarta",
-            statusText: "Aktif (STR BSSN)",
-            statusClass: "status-active",
-            leadDept: "Biro Pengembangan dan Pengelolaan TIK (BP2TIK)",
-            strNumber: "043/CSIRT.01.01/BSSN/07/2025",
-            date: "22 Juli 2025",
-            rfcCompliance: "RFC 2350 Terpublikasi",
-            province: "DKI Jakarta (Jawa & DIY)",
-            email: "csirt@atmajaya.ac.id",
-            web: "https://csirt.atmajaya.ac.id",
-            fullDesc: "AtmaJaya-CSIRT diresmikan oleh Kepala BSSN sebagai bagian dari kluster CSIRT terpadu perguruan tinggi ibu kota, menjaga integritas layanan perbankan pendidikan, smart classroom, dan privasi data sivitas.",
-            scope: "Kampus Semanggi, Pluit, dan BSD, sistem e-learning Moodle, serta basis data administrasi mahasiswa.",
-            services: ["Penanganan Kebocoran Data (PDP)", "Penetration Testing Web", "Monitoring Trafik Siber", "Seminar Kesadaran Keamanan"]
+        "bsi": {
+                "univName": "Universitas Bina Sarana Informatika (UBSI)",
+                "csirtName": "UBSI-CSIRT",
+                "type": "PTS",
+                "regionBadge": "DKI Jakarta",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Biro Teknologi Informasi UBSI",
+                "strNumber": "STR ACAD / Terdaftar BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "RFC 2350 Terdaftar & Terverifikasi",
+                "province": "Jakarta Timur, DKI Jakarta",
+                "email": "csirt@bsi.ac.id",
+                "web": "https://csirt.bsi.ac.id",
+                "fullDesc": "UBSI-CSIRT menghadirkan Advanced Cyber Defense bertenaga AI & ML, pengawasan 24/7 Security Operations Center (SOC), respons insiden & forensik, threat intelligence, dan audit kepatuhan regulasi.",
+                "scope": "Jejaring multi-kampus UBSI, datacenter terdistribusi, sistem akademik digital, dan repositori riset.",
+                "services": [
+                        "Defense (AI & ML)",
+                        "SOC 24/7 Monitoring",
+                        "Incident Response & Forensik",
+                        "Threat Intelligence",
+                        "Vulnerability Assessment",
+                        "Audit Compliance"
+                ]
         },
-        acadcsirt: {
-            univName: "ACAD-CSIRT Indonesia",
-            csirtName: "ACAD-CSIRT Pusat",
-            type: "Nasional",
-            regionBadge: "Pusat Koordinasi",
-            statusText: "Terdaftar Nasional",
-            statusClass: "status-active",
-            leadDept: "Presidium & Tim Triage Operasional ACAD-CSIRT",
-            strNumber: "Koordinator Sektor Pendidikan Nasional",
-            date: "Berdiri Sejak 2017",
-            rfcCompliance: "Profil RFC 2350 Konsorsium Lengkap",
-            province: "Nasional (Pusat Koordinasi)",
-            email: "sekretariat@acad-csirt.id",
-            web: "https://acad-csirt.org",
-            fullDesc: "ACAD-CSIRT Indonesia merupakan payung koordinasi nirlaba seluruh tim tanggap insiden keamanan siber perguruan tinggi se-Indonesia. Bekerja sama erat dengan Badan Siber dan Sandi Negara (BSSN) untuk kesiapsiagaan nasional.",
-            scope: "Seluruh perguruan tinggi negeri dan swasta anggota jaringan di 38 provinsi Republik Indonesia.",
-            services: ["Triage & Koordinasi Insiden Nasional", "Pendampingan STR BSSN & RFC 2350", "Penyelenggaraan Cyber Challenge (CTF)", "Publikasi Buletin Kerentanan Rutin"]
+        "ubbg": {
+                "univName": "Universitas Bina Bangsa Getsempena (UBBG)",
+                "csirtName": "UBBG-CSIRT",
+                "type": "PTS",
+                "regionBadge": "Aceh",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Unit TI & Cyber Security UBBG",
+                "strNumber": "Terdaftar Resmi di BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "RFC 2350 Terdaftar BSSN",
+                "province": "Banda Aceh, Aceh",
+                "email": "csirt@bbg.ac.id",
+                "web": "https://csirt.bbg.ac.id",
+                "fullDesc": "Node pertahanan siber perguruan tinggi terdepan di provinsi Aceh yang terdaftar resmi di BSSN, berfokus pada penanganan dan pencegahan insiden siber, monitoring sistem kampus, dan diseminasi imbauan keamanan.",
+                "scope": "Seluruh domain bbg.ac.id, sistem informasi akademik, dan jaringan kampus Banda Aceh.",
+                "services": [
+                        "Penanganan Insiden Siber",
+                        "Pencegahan Ancaman",
+                        "Pemantauan Sistem Informasi",
+                        "Imbauan Keamanan Siber"
+                ]
+        },
+        "iainmadura": {
+                "univName": "IAIN Madura (UIN Madura)",
+                "csirtName": "IAINMadura-CSIRT",
+                "type": "PTN",
+                "regionBadge": "Jawa Timur",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "UPT TIPD IAIN Madura",
+                "strNumber": "Terdaftar Direktori CSIRT BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "RFC 2350 Terdaftar Direktori BSSN",
+                "province": "Pamekasan, Madura, Jawa Timur",
+                "email": "csirt@iainmadura.ac.id",
+                "web": "https://csirt.or.id/member/2b54234a-b669-4860-9aef-18e0ddd75d4a",
+                "fullDesc": "Terdaftar resmi pada direktori CSIRT BSSN dengan spesialisasi tanggap insiden siber internal, tata kelola infrastruktur TI kampus, dan mitigasi risiko ancaman data akademik.",
+                "scope": "Infrastruktur teknologi informasi kampus Pamekasan Madura, sistem SIAKAD, dan repositori karya ilmiah.",
+                "services": [
+                        "Tanggap Insiden Siber Internal",
+                        "Pengelolaan Infrastruktur TI",
+                        "Mitigasi Risiko Ancaman Data"
+                ]
+        },
+        "uii": {
+                "univName": "Universitas Islam Indonesia (UII)",
+                "csirtName": "UII-CSIRT",
+                "type": "PTS",
+                "regionBadge": "D.I. Yogyakarta",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Badan Sistem Informasi (BSI) UII",
+                "strNumber": "Terdaftar Resmi di BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "RFC 2350 Terverifikasi BSSN",
+                "province": "Sleman, D.I. Yogyakarta",
+                "email": "csirt@uii.ac.id",
+                "web": "https://soc.uii.id",
+                "fullDesc": "Dioperasikan oleh Badan Sistem Informasi (BSI) UII dengan kapabilitas Security Operation Center (SOC) 24/7, respon insiden siber, analisis kerentanan, investigasi insiden, serta edukasi siber terpadu.",
+                "scope": "Datacenter UII terpadu, portal gateway UII, sistem perkuliahan online, dan jaringan riset internasional.",
+                "services": [
+                        "Security Operation Center (SOC) 24/7",
+                        "Respons Insiden Siber",
+                        "Analisis Kerentanan",
+                        "Investigasi Insiden",
+                        "Edukasi Siber"
+                ]
+        },
+        "uniku": {
+                "univName": "Universitas Kuningan (UNIKU)",
+                "csirtName": "UNIKU-CSIRT",
+                "type": "PTS",
+                "regionBadge": "Jawa Barat",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Pusat Teknologi Informasi & Komunikasi UNIKU",
+                "strNumber": "Terdaftar Resmi di BSSN",
+                "date": "STR Terdaftar Resmi",
+                "rfcCompliance": "RFC 2350 Terdaftar BSSN",
+                "province": "Kuningan, Jawa Barat",
+                "email": "csirt@uniku.ac.id",
+                "web": "https://csirt.uniku.ac.id",
+                "fullDesc": "Terdaftar resmi di BSSN untuk penanganan dan penanggulangan insiden siber, analisis potensi ancaman, serta pemberian bantuan teknis mitigasi sistem informasi sivitas akademika Universitas Kuningan.",
+                "scope": "Jaringan intranet kampus UNIKU, portal akademik mahasiswa, dan layanan sistem informasi digital.",
+                "services": [
+                        "Penanganan & Penanggulangan Insiden",
+                        "Analisis Potensi Ancaman",
+                        "Bantuan Teknis Mitigasi Sistem"
+                ]
+        },
+        "ubharajaya": {
+                "univName": "Univ. Bhayangkara Jakarta Raya (UBHARA)",
+                "csirtName": "UBHARA-CSIRT",
+                "type": "PTS",
+                "regionBadge": "Jawa Barat & DKI Jakarta",
+                "statusText": "Aktif (STR BSSN)",
+                "statusClass": "status-active",
+                "leadDept": "Lembaga Pengembangan TI & Siber UBHARA Jaya",
+                "strNumber": "393/CSIRT.01.05/BSSN/08/2024",
+                "date": "Agustus 2024",
+                "rfcCompliance": "RFC 2350 Terdaftar & Terverifikasi Resmi BSSN",
+                "province": "Bekasi, Jawa Barat & Jakarta Selatan",
+                "email": "csirt@ubharajaya.ac.id",
+                "web": "https://csirt.ubharajaya.ac.id",
+                "fullDesc": "Terdaftar dan terverifikasi resmi BSSN No: 393/CSIRT.01.05/BSSN/08/2024. Melaksanakan penanganan insiden siber, koordinasi penanggulangan bersama BSSN, serta audit dan mitigasi infrastruktur teknologi informasi kampus.",
+                "scope": "Kampus I Bekasi, Kampus II Jakarta Selatan, portal akademik, dan infrastruktur sistem informasi Ubhara Jaya.",
+                "services": [
+                        "Penanganan Insiden Siber",
+                        "Koordinasi Penanggulangan BSSN",
+                        "Audit & Mitigasi Infrastruktur TI"
+                ]
         }
-    };
+};
 
     // 2. Filter State
     var currentFilter = {
@@ -1702,15 +1660,13 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     var campusCards = document.querySelectorAll("#campusCardsContainer .campus-card");
-    var tableRows = document.querySelectorAll("#csirtDirectoryTable tbody tr");
     var filteredCounter = document.getElementById("dirFilteredCount");
     var emptyState = document.getElementById("dirEmptyState");
     var cardsWrap = document.getElementById("campusCardsContainer");
-    var tableWrap = document.getElementById("campusDirectoryTableWrap");
     var resetBtn = document.getElementById("dirResetFiltersBtn");
     var clearSearchBtn = document.getElementById("dirSearchClearBtn");
 
-    // 3. Core Filter Function
+    // 3. Core Filter Function (Card Grid)
     window.filterDirectory = function () {
         var searchInput = document.getElementById("dirLiveSearchInput");
         var statusSelect = document.getElementById("dirStatusSelect");
@@ -1746,25 +1702,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        // Filter table rows
-        tableRows.forEach(function (row) {
-            var rowType = row.getAttribute("data-type") || "";
-            var rowRegion = row.getAttribute("data-region") || "";
-            var rowStatus = row.getAttribute("data-status") || "";
-            var rowText = row.textContent.toLowerCase();
-
-            var matchSearch = !currentFilter.search || rowText.indexOf(currentFilter.search) !== -1;
-            var matchStatus = currentFilter.status === "all" || rowStatus === currentFilter.status;
-            var matchType = currentFilter.type === "all" || rowType === currentFilter.type;
-            var matchRegion = currentFilter.region === "all" || rowRegion === currentFilter.region;
-
-            if (matchSearch && matchStatus && matchType && matchRegion) {
-                row.style.display = "";
-            } else {
-                row.style.display = "none";
-            }
-        });
-
         if (filteredCounter) {
             filteredCounter.textContent = visibleCount;
         }
@@ -1779,17 +1716,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (visibleCount === 0) {
             if (emptyState) emptyState.style.display = "block";
             if (cardsWrap) cardsWrap.style.display = "none";
-            if (tableWrap) tableWrap.style.display = "none";
         } else {
             if (emptyState) emptyState.style.display = "none";
-            var isTableView = document.getElementById("btnViewTable") && document.getElementById("btnViewTable").classList.contains("active");
-            if (isTableView) {
-                if (cardsWrap) cardsWrap.style.display = "none";
-                if (tableWrap) tableWrap.style.display = "block";
-            } else {
-                if (cardsWrap) cardsWrap.style.display = "grid";
-                if (tableWrap) tableWrap.style.display = "none";
-            }
+            if (cardsWrap) cardsWrap.style.display = "grid";
         }
     };
 
@@ -1808,21 +1737,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        filterDirectory();
-    };
-
-    // 5. View Switcher (Cards vs Table)
-    window.switchDirectoryView = function (view) {
-        var btnCards = document.getElementById("btnViewCards");
-        var btnTable = document.getElementById("btnViewTable");
-
-        if (view === "table") {
-            if (btnTable) btnTable.classList.add("active");
-            if (btnCards) btnCards.classList.remove("active");
-        } else {
-            if (btnCards) btnCards.classList.add("active");
-            if (btnTable) btnTable.classList.remove("active");
-        }
         filterDirectory();
     };
 
@@ -1937,15 +1851,36 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
+        modal.classList.add("open");
+        modal.classList.add("active");
         modal.style.display = "flex";
+        document.body.classList.add("modal-open");
         document.body.style.overflow = "hidden";
     };
 
     // 9. Close Modal Function
+        // Close modal on backdrop click or ESC key
+    var campusModalBackdrop = document.getElementById("acadCampusModal");
+    if (campusModalBackdrop) {
+        campusModalBackdrop.addEventListener("click", function (e) {
+            if (e.target === campusModalBackdrop) {
+                window.__closeCampusModal();
+            }
+        });
+    }
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" || e.key === "Esc") {
+            window.__closeCampusModal();
+        }
+    });
+    /* acadCampusModalBackdropClickAdded */
     window.__closeCampusModal = function () {
         var modal = document.getElementById("acadCampusModal");
         if (modal) {
+            modal.classList.remove("open");
+            modal.classList.remove("active");
             modal.style.display = "none";
+            document.body.classList.remove("modal-open");
             document.body.style.overflow = "";
         }
     };

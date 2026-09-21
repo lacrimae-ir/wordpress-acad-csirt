@@ -24,6 +24,7 @@ wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadc
 <!-- Early Theme Detection Script (Zero-Flicker & Instant Switcher) -->
 <script>
 (function() {
+    if (window.__acadEarlyFingerprint) return;
     try {
         var urlParams = new URLSearchParams(window.location.search);
         var paramTheme = urlParams.get('theme');
@@ -1443,13 +1444,11 @@ html[data-theme="dark"] .acad-partner-card:hover {
                             </i>
                         </span>
                     </a>
-                    <a href="https://acad-csirt.org" target="_blank" rel="noopener" class="btn-style-one" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 14px 28px; border-radius: 30px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Official Consortium Portal
-                    </a>
                 </div>
             </div>
         </div>
     </section>
+    <?php get_template_part( 'inc/acadcsirt-footer' ); ?>
 </div>
 
 <?php 

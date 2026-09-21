@@ -362,7 +362,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     bottom: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
-    background-color: #ebf0f6 !important; /* Soft cool slate-blue background */
+    background-color: #FFF6F0 !important; /* Soft warm light orange / peach-cream */
     z-index: 99999999 !important;
     opacity: 0 !important;
     visibility: hidden !important;
@@ -388,10 +388,10 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     z-index: 50 !important;
     width: 100% !important;
     background: #ffffff !important;
-    border-bottom: 1px solid #e2e8f0 !important;
+    border-bottom: 1px solid #FED7AA !important;
     padding: 12px 24px !important;
     box-sizing: border-box !important;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04) !important;
+    box-shadow: 0 1px 3px 0 rgba(184, 80, 53, 0.04) !important;
 }
 
 .adigsi-topbar-inner {
@@ -416,7 +416,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 
 /* Page Layout & Container */
 .registration-page-wrapper {
-    background-color: #ebf0f6 !important;
+    background-color: #FFF6F0 !important; /* Soft warm light orange / peach-cream */
     padding: 2.5rem 1rem 5rem !important;
     box-sizing: border-box !important;
     min-height: calc(100vh - 58px) !important;
@@ -438,7 +438,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     font-size: 2.15rem !important;
     font-weight: 800 !important;
-    color: #002868 !important; /* Deep Navy */
+    color: #0f172a !important; /* Deep Slate-Navy */
     line-height: 1.2 !important;
     margin: 0 0 0.6rem 0 !important;
     letter-spacing: -0.02em !important;
@@ -447,7 +447,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 .form-header-subtitle {
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     font-size: 0.9375rem !important;
-    color: #64748b !important;
+    color: #78716C !important;
     margin: 0 !important;
     line-height: 1.5 !important;
 }
@@ -455,11 +455,11 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 /* Card Container */
 .form-card {
     background-color: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #FED7AA !important;
     border-radius: 1rem !important; /* 16px */
     padding: 1.75rem 2rem !important;
     margin-bottom: 1.5rem !important;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04) !important;
+    box-shadow: 0 2px 8px -1px rgba(184, 80, 53, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.02) !important;
     box-sizing: border-box !important;
 }
 
@@ -474,7 +474,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 
 .card-divider {
     border: 0 !important;
-    border-top: 1px solid #e2e8f0 !important;
+    border-top: 1px solid #FEE2D5 !important;
     margin-top: 0.75rem !important;
     margin-bottom: 1.5rem !important;
 }
@@ -496,7 +496,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 
 .form-label-bilingual {
     font-weight: 400 !important;
-    color: #64748b !important;
+    color: #78716C !important;
 }
 
 .required-star {
@@ -507,18 +507,19 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 .form-helper-text {
     font-family: Inter, sans-serif !important;
     font-size: 0.8125rem !important;
-    color: #64748b !important;
+    color: #78716C !important;
     margin: 0 0 0.375rem 0 !important;
     line-height: 1.4 !important;
 }
 
-/* Email helper note */
+/* Email helper note - Light Orange Box with Terracotta Bar */
 .form-email-note {
     font-family: Inter, sans-serif !important;
     font-size: 0.8125rem !important;
-    color: #475569 !important;
-    background-color: #f8fafc !important;
-    border-left: 3px solid #B85035 !important;
+    color: #7C2D12 !important;
+    background-color: #FFF7ED !important;
+    border: 1px solid #FFEDD5 !important;
+    border-left: 3px solid #E06341 !important;
     padding: 6px 10px !important;
     margin: 0 0 8px 0 !important;
     border-radius: 0 6px 6px 0 !important;
@@ -526,7 +527,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 }
 
 .form-email-note i {
-    color: #B85035 !important;
+    color: #EA580C !important;
     margin-right: 4px !important;
 }
 
@@ -540,25 +541,31 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     font-size: 0.875rem !important;
     color: #0f172a !important;
     background-color: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #FED7AA !important;
     border-radius: 0.5rem !important;
     padding: 0.55rem 0.75rem !important;
     line-height: 1.5 !important;
     outline: none !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02) !important;
+    box-shadow: 0 1px 2px 0 rgba(184, 80, 53, 0.03) !important;
 }
 
 .form-input::placeholder,
 .form-textarea::placeholder {
-    color: #94a3b8 !important;
+    color: #A8A29E !important;
+}
+
+.form-input:hover,
+.form-select:hover,
+.form-textarea:hover {
+    border-color: #FDBA74 !important;
 }
 
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
-    border-color: #B85035 !important;
-    box-shadow: 0 0 0 3px rgba(184, 80, 53, 0.15) !important;
+    border-color: #E06341 !important;
+    box-shadow: 0 0 0 3px rgba(224, 99, 65, 0.18) !important;
     background-color: #ffffff !important;
 }
 
@@ -601,7 +608,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     right: 0.85rem !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
-    color: #94a3b8 !important;
+    color: #B85035 !important;
     pointer-events: none !important;
     font-size: 0.8rem !important;
 }
@@ -623,7 +630,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     height: 1.125rem !important;
     margin-top: 0.2rem !important;
     border-radius: 0.25rem !important;
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid #FED7AA !important;
     accent-color: #B85035 !important;
     cursor: pointer !important;
     flex-shrink: 0 !important;
@@ -648,7 +655,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     font-size: 0.8125rem !important;
     font-weight: 400 !important;
-    color: #64748b !important;
+    color: #78716C !important;
     line-height: 1.4 !important;
 }
 

@@ -1,0 +1,975 @@
+<?php
+/**
+ * Floating "JOIN NOW" Sticky Tab & Full-Screen Registration Portal
+ * ACAD-CSIRT (Academic Computer Security Incident Response Team Indonesia)
+ * Features:
+ * 1. Terracotta Orange Submit Button (#B85035) consistent with site theme
+ * 2. 100% ACAD CSIRT branding (all ADIGSI text replaced)
+ * 3. Strict institutional / business email validation (.ac.id, .edu, .go.id, etc., blocks Gmail/Yahoo)
+ * 4. Reliable mouse-wheel scrolling throughout contact form
+ * 5. Clean topbar without redundant "Kembali ke Portal" button
+ * 6. Native browser Back Arrow (←) integration via HTML5 History API & popstate
+ */
+
+$logo_url = get_stylesheet_directory_uri() . '/assets/images/acadcsirt-navbar-logo.jpg';
+if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navbar-logo.jpg' ) ) {
+    $logo_url = get_stylesheet_directory_uri() . '/assets/images/univ/logo-acadcsirt.png';
+}
+?>
+
+<!-- ==========================================================================
+     1. Sticky Floating "JOIN NOW" Side Tab (ACAD-CSIRT Terracotta Style)
+     ========================================================================== -->
+<div class="acadcsirt-join-floating-wrapper" id="acadcsirtJoinFloatingTab" role="button" tabindex="0" aria-label="Buka Formulir Pendaftaran Join Now" title="Join Now - Pendaftaran Anggota ACAD CSIRT">
+    <div class="acadcsirt-join-floating-tab">
+        <div class="acadcsirt-join-content-rotated">
+            <i class="fa-solid fa-user-plus acadcsirt-join-icon"></i>
+            <span class="acadcsirt-join-text">JOIN NOW</span>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     2. Full-Screen Registration Portal (ACAD CSIRT Member Registration)
+     ========================================================================== -->
+<div class="adigsi-fullscreen-page-overlay" id="acadcsirtRegistrationModal" aria-hidden="true">
+    
+    <!-- Top Minimal Navigation Bar (Clean Logo, No "Kembali ke Portal" Button) -->
+    <div class="adigsi-fullscreen-topbar">
+        <div class="adigsi-topbar-inner">
+            <div class="adigsi-topbar-left">
+                <a href="#" class="adigsi-topbar-brand" onclick="event.preventDefault(); window.history.back();" title="ACAD CSIRT Portal">
+                    <img src="<?php echo esc_url( $logo_url ); ?>" alt="ACAD CSIRT Logo" class="adigsi-topbar-logo" />
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Registration Page Content -->
+    <div class="registration-page-wrapper">
+        <div class="registration-container">
+            
+            <!-- Header (Exact Gambar 1 Layout, with ACAD CSIRT Content) -->
+            <div class="form-header">
+                <h1 class="form-header-title">Membership Registration Form</h1>
+                <p class="form-header-subtitle">
+                    Please fill in all the required fields to register your organization as a member of ACAD CSIRT.
+                </p>
+            </div>
+
+            <!-- Main Form -->
+            <form id="adigsiRegistrationForm" onsubmit="handleAcadcsirtSubmit(event)" novalidate>
+
+                <!-- ==========================================================
+                     CARD 1: Company Information
+                     ========================================================== -->
+                <div class="form-card">
+                    <h2 class="card-title">Company Information</h2>
+                    <hr class="card-divider" />
+
+                    <!-- Field 1: Organization Name -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_org_name">
+                            Organization Name <span class="form-label-bilingual">/ Nama Organisasi</span> <span class="required-star">*</span>
+                        </label>
+                        <input type="text" id="csirt_org_name" name="org_name" class="form-input" placeholder="Enter organization name" required />
+                    </div>
+
+                    <!-- Field 2: Type of Organization -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_org_type">
+                            Type of Organization <span class="form-label-bilingual">/ Jenis Organisasi</span> <span class="required-star">*</span>
+                        </label>
+                        <div class="form-select-wrapper">
+                            <select id="csirt_org_type" name="org_type" class="form-select" required>
+                                <option value="" disabled selected>Select type...</option>
+                                <option value="Perguruan Tinggi Negeri (PTN)">Perguruan Tinggi Negeri (PTN)</option>
+                                <option value="Perguruan Tinggi Swasta (PTS)">Perguruan Tinggi Swasta (PTS)</option>
+                                <option value="Institusi Pemerintah">Institusi Pemerintah</option>
+                                <option value="Organisasi Nirlaba / Komunitas">Organisasi Nirlaba / Komunitas</option>
+                                <option value="Perusahaan Swasta / Industri Keamanan Siber">Perusahaan Swasta / Industri Keamanan Siber</option>
+                                <option value="Lembaga Riset / Litbang">Lembaga Riset / Litbang</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down form-select-chevron"></i>
+                        </div>
+                    </div>
+
+                    <!-- Field 3: Registered Address -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_reg_address">
+                            Registered Address <span class="form-label-bilingual">/ Alamat Terdaftar</span> <span class="required-star">*</span>
+                        </label>
+                        <textarea id="csirt_reg_address" name="registered_address" class="form-textarea" placeholder="Enter registered address" required></textarea>
+                    </div>
+
+                    <!-- Field 4: Year Established -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_year_est">
+                            Year Established <span class="form-label-bilingual">/ Tahun Berdiri</span>
+                        </label>
+                        <input type="text" id="csirt_year_est" name="year_established" class="form-input" placeholder="e.g. 2010" />
+                    </div>
+
+                    <!-- Field 5: Primary Industry / Field of Work -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_industry">
+                            Primary Industry / Field of Work <span class="form-label-bilingual">/ Industri / Fokus Utama</span>
+                        </label>
+                        <input type="text" id="csirt_industry" name="primary_industry" class="form-input" placeholder="e.g. Cybersecurity, Digital Finance" />
+                    </div>
+
+                    <!-- Field 6: Brief Description of the Organization -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_org_desc">
+                            Brief Description of the Organization <span class="form-label-bilingual">/ Deskripsi Singkat Organisasi</span>
+                        </label>
+                        <textarea id="csirt_org_desc" name="org_description" class="form-textarea" placeholder="Briefly describe your organization"></textarea>
+                    </div>
+
+                    <!-- Field 7: Official Website -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_website">
+                            Official Website <span class="form-label-bilingual">/ Situs Web Resmi</span>
+                        </label>
+                        <input type="url" id="csirt_website" name="official_website" class="form-input" placeholder="https://example.com" />
+                    </div>
+                </div>
+
+                <!-- ==========================================================
+                     CARD 2: Contact Person
+                     ========================================================== -->
+                <div class="form-card">
+                    <h2 class="card-title">Contact Person</h2>
+                    <hr class="card-divider" />
+
+                    <!-- Field 1: Contact Person Name -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_contact_name">
+                            Contact Person Name <span class="form-label-bilingual">/ Nama Penanggung Jawab</span> <span class="required-star">*</span>
+                        </label>
+                        <input type="text" id="csirt_contact_name" name="contact_name" class="form-input" placeholder="Full name" required />
+                    </div>
+
+                    <!-- Field 2: Position of Contact Person -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_contact_pos">
+                            Position of Contact Person <span class="form-label-bilingual">/ Jabatan Penanggung Jawab</span> <span class="required-star">*</span>
+                        </label>
+                        <input type="text" id="csirt_contact_pos" name="contact_position" class="form-input" placeholder="e.g. Director, Manager" required />
+                    </div>
+
+                    <!-- Field 3: Contact Email Address (STRICT INSTITUTIONAL/BUSINESS DOMAIN ONLY) -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_contact_email">
+                            Contact Email Address <span class="form-label-bilingual">/ Alamat Email Penanggung Jawab</span> <span class="required-star">*</span>
+                        </label>
+                        <p class="form-email-note">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Wajib menggunakan email resmi institusi / bisnis (misal: <strong>.ac.id</strong>, <strong>.edu</strong>, <strong>.go.id</strong>, atau domain resmi instansi/perusahaan). Email pribadi seperti <em>Gmail, Yahoo, Hotmail, Outlook</em> tidak diperbolehkan.
+                        </p>
+                        <input type="email" id="csirt_contact_email" name="contact_email" class="form-input" placeholder="e.g. name@univ.ac.id, admin@company.co.id" required autocomplete="email" />
+                        <div id="emailErrorMsg" class="form-error-feedback" style="display: none;">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span id="emailErrorText">Email pribadi tidak diperkenankan. Harap gunakan email bisnis/institusi resmi (misal domain .ac.id).</span>
+                        </div>
+                    </div>
+
+                    <!-- Field 4: Contact Phone Number (WhatsApp) -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_contact_phone">
+                            Contact Phone Number (WhatsApp) <span class="form-label-bilingual">/ Nomor Telepon Penanggung Jawab</span> <span class="required-star">*</span>
+                        </label>
+                        <input type="tel" id="csirt_contact_phone" name="contact_phone" class="form-input" placeholder="+62..." required />
+                    </div>
+
+                    <!-- Field 5: Relevant Certifications or Credentials in Cybersecurity -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_certifications">
+                            Relevant Certifications or Credentials in Cybersecurity <span class="form-label-bilingual">/ Sertifikasi atau Kredensial Relevan dalam Keamanan Siber</span>
+                        </label>
+                        <textarea id="csirt_certifications" name="certifications" class="form-textarea" placeholder="List any relevant certifications (e.g. CISSP, ISO 27001, CEH)"></textarea>
+                    </div>
+
+                    <!-- Field 6: Previous Engagement or Contribution to Cybersecurity Initiatives -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_contributions">
+                            Previous Engagement or Contribution to Cybersecurity Initiatives (if any) <span class="form-label-bilingual">/ Keterlibatan atau Kontribusi Sebelumnya dalam Inisiatif Keamanan Siber (jika ada)</span>
+                        </label>
+                        <textarea id="csirt_contributions" name="contributions" class="form-textarea" placeholder="Describe any previous involvement in cybersecurity initiatives"></textarea>
+                    </div>
+
+                    <!-- Field 7: Reason for Joining ACAD CSIRT -->
+                    <div class="form-group">
+                        <label class="form-label" for="csirt_reason">
+                            Reason for Joining ACAD CSIRT <span class="form-label-bilingual">/ Alasan Bergabung dengan ACAD CSIRT</span> <span class="required-star">*</span>
+                        </label>
+                        <p class="form-helper-text">Please explain why your organization is interested in becoming a member of ACAD CSIRT.</p>
+                        <textarea id="csirt_reason" name="reason_joining" class="form-textarea" placeholder="Explain your reason for joining..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- ==========================================================
+                     CARD 3: Declarations (All ACAD CSIRT)
+                     ========================================================== -->
+                <div class="form-card">
+                    <h2 class="card-title">Declarations</h2>
+                    <hr class="card-divider" />
+
+                    <!-- Declaration Item 1 -->
+                    <div class="declaration-item">
+                        <input type="checkbox" id="decl_conduct" name="decl_conduct" class="declaration-checkbox" required />
+                        <label for="decl_conduct" class="declaration-content">
+                            <div class="declaration-text-primary">Agree to ACAD CSIRT's Code of Conduct and Membership Policies</div>
+                            <div class="declaration-text-secondary">Setuju dengan Kode Etik dan Kebijakan Keanggotaan ACAD CSIRT</div>
+                        </label>
+                    </div>
+
+                    <!-- Declaration Item 2 -->
+                    <div class="declaration-item">
+                        <input type="checkbox" id="decl_willing" name="decl_willing" class="declaration-checkbox" required />
+                        <label for="decl_willing" class="declaration-content">
+                            <div class="declaration-text-primary">
+                                I hereby declare that we are willing or interested in joining the Academic Computer Security Incident Response Team (ACAD CSIRT)
+                            </div>
+                            <div class="declaration-text-secondary">
+                                Dengan ini saya menyatakan bahwa kami bersedia atau tertarik untuk bergabung bersama Academic Computer Security Incident Response Team (ACAD CSIRT)
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Declaration Item 3 -->
+                    <div class="declaration-item">
+                        <input type="checkbox" id="decl_truthful" name="decl_truthful" class="declaration-checkbox" required />
+                        <label for="decl_truthful" class="declaration-content">
+                            <div class="declaration-text-primary">
+                                I hereby declare that all the information I have provided is true, in accordance with the facts, and I am willing to accept legal consequences should any discrepancies be found in the future.
+                            </div>
+                            <div class="declaration-text-secondary">
+                                Dengan ini saya menyatakan bahwa seluruh informasi yang saya berikan adalah benar, sesuai dengan kenyataan, dan saya bersedia menerima konsekuensi hukum apabila di kemudian hari ditemukan ketidaksesuaian.
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button Container (Orange / Terracotta Consistent with Portal Buttons) -->
+                <div class="submit-wrapper">
+                    <button type="submit" class="submit-button" id="adigsiSubmitBtn">Submit Registration</button>
+                </div>
+
+            </form>
+
+            <!-- Success Confirmation Screen -->
+            <div id="adigsiSuccessState" class="form-card form-success-card" style="display: none;">
+                <div class="success-icon-wrapper">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2 class="card-title" style="text-align: center; margin-bottom: 0.75rem;">Registration Submitted Successfully!</h2>
+                <p class="form-header-subtitle" style="text-align: center; max-width: 600px; margin: 0 auto 1.5rem;">
+                    Thank you for submitting your membership registration to <strong>ACAD CSIRT</strong>. Our team will review your organization's information and reach out to the registered institutional contact within 1-3 business days.
+                </p>
+                <div style="display: flex; justify-content: center;">
+                    <button type="button" class="submit-button" onclick="closeAcadcsirtModal()">
+                        Return to Portal
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     3. CSS Styles (Exact ADIGSI Form Layout + ACAD CSIRT Orange Brand Palette)
+     ========================================================================== -->
+<style id="adigsi-form-styles">
+/* Container Floating Right Edge - ACAD-CSIRT Terracotta Style */
+.acadcsirt-join-floating-wrapper {
+    position: fixed !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 999999 !important;
+    background: rgba(184, 80, 53, 0.18) !important;
+    border-radius: 16px 0 0 16px !important;
+    padding: 3px 0 3px 3px !important;
+    box-shadow: 0 8px 24px -2px rgba(184, 80, 53, 0.42) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease !important;
+}
+
+.acadcsirt-join-floating-wrapper:hover {
+    transform: translateY(-50%) translateX(-4px) !important;
+    background: rgba(184, 80, 53, 0.28) !important;
+    box-shadow: 0 12px 32px rgba(184, 80, 53, 0.6) !important;
+}
+
+.acadcsirt-join-floating-wrapper:active {
+    transform: translateY(-50%) translateX(-2px) scale(0.98) !important;
+}
+
+.acadcsirt-join-floating-tab {
+    background: linear-gradient(180deg, #B85035 0%, #D85D3B 48%, #933821 100%) !important;
+    border-radius: 13px 0 0 13px !important;
+    width: 36px !important;
+    height: 132px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    overflow: visible !important;
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.acadcsirt-join-content-rotated {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    transform: rotate(-90deg) !important;
+    white-space: nowrap !important;
+}
+
+.acadcsirt-join-icon {
+    color: #FFFFFF !important;
+    font-size: 0.85rem !important;
+    line-height: 1 !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)) !important;
+}
+
+.acadcsirt-join-text {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.14em !important;
+    color: #FFFFFF !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ==========================================================================
+   Full-Screen Dedicated Page Overlay (Native Mouse Wheel Scroll Friendly)
+   ========================================================================== */
+.adigsi-fullscreen-page-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: #FFF6F0 !important; /* Soft warm light orange / peach-cream */
+    z-index: 99999999 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.25s ease, visibility 0.25s ease !important;
+    overflow-y: scroll !important; /* Ensures mouse wheel triggers scroll reliably */
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+    display: block !important; /* Block layout prevents flexbox wheel capture bugs in browsers */
+}
+
+.adigsi-fullscreen-page-overlay.is-active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* Minimal Top Navigation Bar */
+.adigsi-fullscreen-topbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 50 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #FED7AA !important;
+    padding: 12px 24px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 1px 3px 0 rgba(184, 80, 53, 0.04) !important;
+}
+
+.adigsi-topbar-inner {
+    max-width: 48rem !important; /* 768px */
+    margin: 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+.adigsi-topbar-brand {
+    display: flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+}
+
+.adigsi-topbar-logo {
+    height: 32px !important;
+    width: auto !important;
+    object-fit: contain !important;
+}
+
+/* Page Layout & Container */
+.registration-page-wrapper {
+    background-color: #FFF6F0 !important; /* Soft warm light orange / peach-cream */
+    padding: 2.5rem 1rem 5rem !important;
+    box-sizing: border-box !important;
+    min-height: calc(100vh - 58px) !important;
+}
+
+.registration-container {
+    max-width: 48rem !important; /* 768px (max-w-3xl) */
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Header Section */
+.form-header {
+    text-align: center !important;
+    margin-bottom: 2rem !important;
+}
+
+.form-header-title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 2.15rem !important;
+    font-weight: 800 !important;
+    color: #0f172a !important; /* Deep Slate-Navy */
+    line-height: 1.2 !important;
+    margin: 0 0 0.6rem 0 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.form-header-subtitle {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 0.9375rem !important;
+    color: #78716C !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+}
+
+/* Card Container */
+.form-card {
+    background-color: #ffffff !important;
+    border: 1px solid #FED7AA !important;
+    border-radius: 1rem !important; /* 16px */
+    padding: 1.75rem 2rem !important;
+    margin-bottom: 1.5rem !important;
+    box-shadow: 0 2px 8px -1px rgba(184, 80, 53, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.02) !important;
+    box-sizing: border-box !important;
+}
+
+.card-title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin: 0 0 0.75rem 0 !important;
+    line-height: 1.3 !important;
+}
+
+.card-divider {
+    border: 0 !important;
+    border-top: 1px solid #FEE2D5 !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+/* Form Groups & Labels */
+.form-group {
+    margin-bottom: 1.25rem !important;
+}
+
+.form-label {
+    display: block !important;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    color: #0f172a !important;
+    margin-bottom: 0.375rem !important;
+    line-height: 1.4 !important;
+}
+
+.form-label-bilingual {
+    font-weight: 400 !important;
+    color: #78716C !important;
+}
+
+.required-star {
+    color: #B85035 !important;
+    font-weight: 700 !important;
+}
+
+.form-helper-text {
+    font-family: Inter, sans-serif !important;
+    font-size: 0.8125rem !important;
+    color: #78716C !important;
+    margin: 0 0 0.375rem 0 !important;
+    line-height: 1.4 !important;
+}
+
+/* Email helper note - Light Orange Box with Terracotta Bar */
+.form-email-note {
+    font-family: Inter, sans-serif !important;
+    font-size: 0.8125rem !important;
+    color: #7C2D12 !important;
+    background-color: #FFF7ED !important;
+    border: 1px solid #FFEDD5 !important;
+    border-left: 3px solid #E06341 !important;
+    padding: 6px 10px !important;
+    margin: 0 0 8px 0 !important;
+    border-radius: 0 6px 6px 0 !important;
+    line-height: 1.45 !important;
+}
+
+.form-email-note i {
+    color: #EA580C !important;
+    margin-right: 4px !important;
+}
+
+/* Inputs, Select, Textareas */
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 0.875rem !important;
+    color: #0f172a !important;
+    background-color: #ffffff !important;
+    border: 1px solid #FED7AA !important;
+    border-radius: 0.5rem !important;
+    padding: 0.55rem 0.75rem !important;
+    line-height: 1.5 !important;
+    outline: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+    box-shadow: 0 1px 2px 0 rgba(184, 80, 53, 0.03) !important;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: #A8A29E !important;
+}
+
+.form-input:hover,
+.form-select:hover,
+.form-textarea:hover {
+    border-color: #FDBA74 !important;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    border-color: #E06341 !important;
+    box-shadow: 0 0 0 3px rgba(224, 99, 65, 0.18) !important;
+    background-color: #ffffff !important;
+}
+
+.form-input.input-error {
+    border-color: #dc2626 !important;
+    background-color: #fef2f2 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18) !important;
+}
+
+.form-error-feedback {
+    color: #dc2626 !important;
+    font-family: Inter, sans-serif !important;
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+    margin-top: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.form-textarea {
+    min-height: 85px !important;
+    resize: vertical !important;
+}
+
+/* Select Chevron Wrapper */
+.form-select-wrapper {
+    position: relative !important;
+}
+
+.form-select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    padding-right: 2.5rem !important;
+    cursor: pointer !important;
+}
+
+.form-select-chevron {
+    position: absolute !important;
+    right: 0.85rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: #B85035 !important;
+    pointer-events: none !important;
+    font-size: 0.8rem !important;
+}
+
+/* Declarations Section */
+.declaration-item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 0.85rem !important;
+    margin-bottom: 1.25rem !important;
+}
+
+.declaration-item:last-child {
+    margin-bottom: 0 !important;
+}
+
+.declaration-checkbox {
+    width: 1.125rem !important;
+    height: 1.125rem !important;
+    margin-top: 0.2rem !important;
+    border-radius: 0.25rem !important;
+    border: 1px solid #FED7AA !important;
+    accent-color: #B85035 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+}
+
+.declaration-content {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.25rem !important;
+    cursor: pointer !important;
+}
+
+.declaration-text-primary {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    color: #0f172a !important;
+    line-height: 1.4 !important;
+}
+
+.declaration-text-secondary {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 0.8125rem !important;
+    font-weight: 400 !important;
+    color: #78716C !important;
+    line-height: 1.4 !important;
+}
+
+/* Submit Button & Wrapper (Orange / Terracotta Consistent with Portal Buttons) */
+.submit-wrapper {
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin-top: 1.5rem !important;
+}
+
+.submit-button {
+    background-color: #B85035 !important; /* ACAD-CSIRT Terracotta Orange */
+    color: #ffffff !important;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    padding: 0.625rem 1.65rem !important;
+    border-radius: 0.5rem !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease !important;
+    box-shadow: 0 2px 8px rgba(184, 80, 53, 0.32) !important;
+}
+
+.submit-button:hover {
+    background-color: #9A3E26 !important; /* Consistent darker hover */
+    box-shadow: 0 4px 14px rgba(184, 80, 53, 0.48) !important;
+    transform: translateY(-1px) !important;
+}
+
+.submit-button:active {
+    transform: translateY(0) !important;
+}
+
+/* Success Card */
+.form-success-card {
+    text-align: center !important;
+    padding: 3rem 2rem !important;
+}
+
+.success-icon-wrapper {
+    font-size: 3rem !important;
+    color: #10b981 !important;
+    margin-bottom: 1rem !important;
+}
+
+@media (max-width: 640px) {
+    .registration-page-wrapper {
+        padding: 1.5rem 0.75rem 3rem !important;
+    }
+    .form-card {
+        padding: 1.25rem 1rem !important;
+        border-radius: 0.75rem !important;
+    }
+    .form-header-title {
+        font-size: 1.75rem !important;
+    }
+    .submit-button {
+        width: 100% !important;
+    }
+}
+</style>
+
+<!-- ==========================================================================
+     4. JavaScript Open/Close, Mouse-Wheel Scroll & Browser Back Arrow Integration
+     ========================================================================== -->
+<script id="adigsi-form-scripts">
+(function() {
+    function getOverlay() {
+        return document.getElementById('acadcsirtRegistrationModal');
+    }
+
+    // List of personal free webmail domains to reject
+    var personalEmailDomains = [
+        'gmail.com', 'googlemail.com',
+        'yahoo.com', 'yahoo.co.id', 'yahoo.co.uk', 'yahoo.com.sg', 'ymail.com', 'rocketmail.com',
+        'hotmail.com', 'outlook.com', 'live.com', 'msn.com',
+        'icloud.com', 'me.com', 'mac.com',
+        'aol.com', 'mail.com', 'proton.me', 'protonmail.com',
+        'zoho.com', 'gmx.com', 'yandex.com', 'tutanota.com'
+    ];
+
+    function validateEmailDomain(email) {
+        if (!email || email.indexOf('@') === -1) {
+            return { valid: false, message: 'Harap masukkan alamat email yang valid.' };
+        }
+        var parts = email.trim().toLowerCase().split('@');
+        if (parts.length !== 2) {
+            return { valid: false, message: 'Format alamat email tidak valid.' };
+        }
+        var domain = parts[1];
+
+        // Check if domain is in blocked personal list
+        for (var i = 0; i < personalEmailDomains.length; i++) {
+            if (domain === personalEmailDomains[i] || domain.endsWith('.' + personalEmailDomains[i])) {
+                return {
+                    valid: false,
+                    message: 'Email pribadi (@' + domain + ') tidak diperbolehkan. Harap gunakan email bisnis / domain resmi institusi (misal: @univ.ac.id atau @instansi.go.id).'
+                };
+            }
+        }
+
+        // Domain must have at least one dot (e.g. ac.id, go.id, company.com)
+        if (domain.indexOf('.') === -1) {
+            return { valid: false, message: 'Domain email tidak valid.' };
+        }
+
+        return { valid: true, message: '' };
+    }
+
+    function checkEmailField() {
+        var emailInput = document.getElementById('csirt_contact_email');
+        var errorMsg = document.getElementById('emailErrorMsg');
+        var errorText = document.getElementById('emailErrorText');
+        if (!emailInput) return true;
+
+        var val = emailInput.value.trim();
+        if (!val) {
+            emailInput.classList.remove('input-error');
+            if (errorMsg) errorMsg.style.display = 'none';
+            return false;
+        }
+
+        var res = validateEmailDomain(val);
+        if (!res.valid) {
+            emailInput.classList.add('input-error');
+            if (errorMsg && errorText) {
+                errorText.textContent = res.message;
+                errorMsg.style.display = 'flex';
+            }
+            return false;
+        } else {
+            emailInput.classList.remove('input-error');
+            if (errorMsg) errorMsg.style.display = 'none';
+            return true;
+        }
+    }
+
+    window.openAcadcsirtModal = function(pushState) {
+        var overlay = getOverlay();
+        if (!overlay) return;
+        overlay.classList.add('is-active');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+
+        // Pause Lenis smooth scroll if active so it doesn't intercept mouse wheel
+        if (window.lenis && typeof window.lenis.stop === 'function') {
+            try { window.lenis.stop(); } catch(err) {}
+        }
+
+        // Push history state so browser's native Back Arrow (←) closes the form
+        if (pushState !== false && window.location.hash !== '#registration-form') {
+            try {
+                window.history.pushState({ acadcsirtModal: 'open' }, document.title, '#registration-form');
+            } catch(e) {}
+        }
+
+        overlay.scrollTop = 0;
+
+        setTimeout(function() {
+            var firstInput = document.getElementById('csirt_org_name');
+            if (firstInput) firstInput.focus();
+        }, 150);
+    };
+
+    window.closeAcadcsirtModal = function(popHistory) {
+        var overlay = getOverlay();
+        if (!overlay) return;
+        overlay.classList.remove('is-active');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+
+        // Resume Lenis smooth scroll
+        if (window.lenis && typeof window.lenis.start === 'function') {
+            try { window.lenis.start(); } catch(err) {}
+        }
+
+        // If closed via UI or submit and hash is present, update history
+        if (popHistory !== false && window.location.hash === '#registration-form') {
+            try {
+                window.history.back();
+            } catch(e) {}
+        }
+    };
+
+    // Native Browser Back / Forward Button (popstate listener)
+    window.addEventListener('popstate', function(e) {
+        var overlay = getOverlay();
+        if (overlay && overlay.classList.contains('is-active')) {
+            // Closed via browser back button (←)
+            closeAcadcsirtModal(false);
+        }
+    });
+
+    // Hashchange fallback listener
+    window.addEventListener('hashchange', function() {
+        var overlay = getOverlay();
+        if (window.location.hash === '#registration-form') {
+            if (overlay && !overlay.classList.contains('is-active')) {
+                openAcadcsirtModal(false);
+            }
+        } else {
+            if (overlay && overlay.classList.contains('is-active')) {
+                closeAcadcsirtModal(false);
+            }
+        }
+    });
+
+    window.handleAcadcsirtSubmit = function(e) {
+        e.preventDefault();
+
+        var isEmailValid = checkEmailField();
+        var emailInput = document.getElementById('csirt_contact_email');
+        if (!isEmailValid) {
+            if (emailInput) {
+                emailInput.focus();
+                emailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return false;
+        }
+
+        var form = document.getElementById('adigsiRegistrationForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return false;
+        }
+
+        var submitBtn = document.getElementById('adigsiSubmitBtn');
+        var successState = document.getElementById('adigsiSuccessState');
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...';
+        }
+
+        setTimeout(function() {
+            if (form) form.style.display = 'none';
+            if (successState) {
+                successState.style.display = 'block';
+                successState.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }, 800);
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var overlay = getOverlay();
+
+        // 1. Direct Mouse-Wheel Event Listener to guarantee smooth mouse scrolling
+        if (overlay) {
+            overlay.addEventListener('wheel', function(e) {
+                e.stopPropagation();
+                var delta = e.deltaY;
+                if (delta) {
+                    overlay.scrollTop += delta;
+                }
+            }, { passive: false });
+        }
+
+        // 2. Attach All Join Triggers (Floating Tab, Bottom CTA Button, Hash Links, Gabung CSIRT buttons)
+        document.addEventListener('click', function(e) {
+            var trigger = e.target.closest('#acadcsirtJoinFloatingTab, .acadcsirt-join-floating-wrapper, .acad-join-cta-trigger, .island-btn-join, .hero-btn-join, [data-acad-join-trigger], a[href$="#registration-form"]');
+            if (!trigger) {
+                var candidate = e.target.closest('button, a, [role="button"]');
+                if (candidate) {
+                    var txt = (candidate.textContent || '').trim().toLowerCase();
+                    if (txt.includes('gabung csirt') || txt.includes('join csirt')) {
+                        trigger = candidate;
+                    }
+                }
+            }
+            if (trigger) {
+                e.preventDefault();
+                openAcadcsirtModal();
+            }
+        });
+
+        var trigger = document.getElementById('acadcsirtJoinFloatingTab');
+        if (trigger) {
+            trigger.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openAcadcsirtModal();
+                }
+            });
+        }
+
+        // 3. Real-time email validation on blur & input
+        var emailInput = document.getElementById('csirt_contact_email');
+        if (emailInput) {
+            emailInput.addEventListener('blur', checkEmailField);
+            emailInput.addEventListener('input', function() {
+                var errorMsg = document.getElementById('emailErrorMsg');
+                if (errorMsg && errorMsg.style.display !== 'none') {
+                    checkEmailField();
+                }
+            });
+        }
+
+        // 4. Close on Escape Key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                var ov = getOverlay();
+                if (ov && ov.classList.contains('is-active')) {
+                    closeAcadcsirtModal();
+                }
+            }
+        });
+
+        // 5. Open immediately if URL has hash on load
+        if (window.location.hash === '#registration-form') {
+            openAcadcsirtModal(false);
+        }
+    });
+})();
+</script>
