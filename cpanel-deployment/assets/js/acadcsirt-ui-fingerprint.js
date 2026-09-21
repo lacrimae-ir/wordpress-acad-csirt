@@ -461,12 +461,15 @@
       localStorage.setItem('acad_theme_mode', 'manual');
     } catch(err) {}
 
-    // Micro-animation on toggle button
+    // Micro-animation on toggle button & icon (button stays perfectly circular without container tilt)
     var toggles = document.querySelectorAll('.island-theme-toggle');
     toggles.forEach(function(btn) {
-      btn.style.transform = 'scale(0.82) rotate(15deg)';
+      var icon = btn.querySelector('i');
+      btn.style.transform = 'scale(0.92)';
+      if (icon) icon.style.transform = 'rotate(25deg)';
       setTimeout(function() {
         btn.style.transform = '';
+        if (icon) icon.style.transform = '';
       }, 180);
     });
   };

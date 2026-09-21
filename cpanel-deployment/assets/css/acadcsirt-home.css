@@ -7021,9 +7021,53 @@ html[data-client-device="mobile"] .acad-posts-grid {
 
 /* Touch Ergonomics Auto-Correction */
 html[data-client-touch="true"] .island-link,
-html[data-client-touch="true"] .acad-link-btn,
-html[data-client-touch="true"] .island-theme-toggle {
+html[data-client-touch="true"] .acad-link-btn {
   min-height: 44px;
+}
+
+/* Island Theme Toggle Perfect Circle Lock */
+.acad-island-navbar .island-theme-toggle,
+.island-theme-toggle,
+html[data-client-touch="true"] .island-theme-toggle,
+html[data-client-device="mobile"] .island-theme-toggle {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  flex: 0 0 36px !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  line-height: 1 !important;
+  transform: none !important;
+}
+
+.acad-island-navbar .island-theme-toggle i,
+.island-theme-toggle i {
+  font-size: 0.90rem !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: transform 0.25s ease !important;
+}
+
+@media (hover: hover) {
+  .acad-island-navbar .island-theme-toggle:hover i,
+  .island-theme-toggle:hover i {
+    transform: rotate(15deg) !important;
+  }
 }
 
 /* Viewport Overflow Protection */

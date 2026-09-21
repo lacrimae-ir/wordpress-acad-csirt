@@ -232,6 +232,11 @@ body {
 .acad-island-navbar .island-theme-toggle {
   width: 36px !important;
   height: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  aspect-ratio: 1 / 1 !important;
   border-radius: 50% !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   background: rgba(255, 255, 255, 0.08) !important;
@@ -241,13 +246,36 @@ body {
   justify-content: center !important;
   cursor: pointer !important;
   font-size: 0.90rem !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  flex: 0 0 36px !important;
   flex-shrink: 0 !important;
-  transition: all 0.2s ease !important;
+  transition: background 0.2s ease, border-color 0.2s ease !important;
+  line-height: 1 !important;
+  transform: none !important;
+  overflow: hidden !important;
 }
 
 .acad-island-navbar .island-theme-toggle:hover {
   background: rgba(255, 255, 255, 0.16) !important;
-  transform: rotate(15deg) !important;
+  transform: none !important;
+}
+
+.acad-island-navbar .island-theme-toggle i {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: transform 0.25s ease !important;
+}
+
+@media (hover: hover) {
+  .acad-island-navbar .island-theme-toggle:hover i {
+    transform: rotate(15deg);
+  }
 }
 
 .acad-island-navbar .island-theme-toggle .icon-moon {
