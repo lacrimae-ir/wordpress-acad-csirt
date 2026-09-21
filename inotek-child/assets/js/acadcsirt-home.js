@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (href.startsWith("#")) {
       const targetId = link.getAttribute("data-target") || href.replace("#", "");
       let targetEl = document.getElementById(targetId);
-      if (targetId === "blog" || targetId === "news") {
+      if (targetId === "blog" || targetId === "news" || targetId === "knowledge" || targetId === "acadBlogDirectSection") {
         targetEl = document.getElementById("acadBlogDirectSection") || targetEl;
       }
 
@@ -145,7 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
     } else if (activeId === "activities") {
       targetNav = "activities";
     } else if (activeId === "knowledge" || activeId === "blog" || activeId === "news" || activeId === "acadBlogDirectSection") {
-      targetNav = "knowledge";
+      targetNav = "news";
     } else if (activeId === "leadership") {
       targetNav = "about";
     }
@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const href = item.getAttribute("href") || "";
       if (href.startsWith("#")) {
         const id = item.getAttribute("data-target") || href.replace("#", "");
-        if (id === targetNav || (targetNav === "knowledge" && (id === "knowledge" || id === "news" || id === "blog"))) {
+        if (id === targetNav || ((targetNav === "news" || targetNav === "knowledge") && (id === "knowledge" || id === "news" || id === "blog"))) {
           item.classList.add("active");
         } else {
           item.classList.remove("active");
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const href = item.getAttribute("href") || "";
       if (href.startsWith("#")) {
         const id = item.getAttribute("data-target") || href.replace("#", "");
-        if (id === targetNav || (targetNav === "knowledge" && (id === "knowledge" || id === "news" || id === "blog"))) {
+        if (id === targetNav || ((targetNav === "news" || targetNav === "knowledge") && (id === "knowledge" || id === "news" || id === "blog"))) {
           item.classList.add("active");
         } else {
           item.classList.remove("active");
@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Section ScrollSpy for 7 IA Pillars
-  const sectionsToWatch = ["hero", "about", "community", "capability", "incident", "research", "activities", "knowledge", "workflow", "services", "network", "leadership", "blog"];
+  const sectionsToWatch = ["hero", "about", "community", "capability", "incident", "research", "activities", "news", "acadBlogDirectSection", "knowledge", "workflow", "services", "network", "leadership", "blog"];
   const sectionElements = [];
 
   sectionsToWatch.forEach(function (id) {
@@ -199,6 +199,27 @@ document.addEventListener("DOMContentLoaded", function () {
     sectionElements.forEach(function (sec) {
       spyObserver.observe(sec);
     });
+  }
+
+  // Handle URL hash on initial load (e.g. #news, #knowledge, #incident)
+  if (window.location.hash) {
+    const hashTarget = window.location.hash.replace("#", "");
+    setTimeout(function () {
+      let targetEl = document.getElementById(hashTarget);
+      if (hashTarget === "blog" || hashTarget === "news" || hashTarget === "knowledge" || hashTarget === "acadBlogDirectSection") {
+        targetEl = document.getElementById("acadBlogDirectSection") || targetEl;
+      }
+      if (targetEl) {
+        const headerOffset = 85;
+        const elementPosition = targetEl.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth"
+        });
+        setActiveLink(hashTarget);
+      }
+    }, 350);
   }
 
   // ==========================================================================

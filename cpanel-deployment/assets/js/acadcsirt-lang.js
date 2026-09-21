@@ -1811,27 +1811,41 @@
     // 3. Navigation Links (Desktop Island & Mobile Drawer)
     $('a.island-link, a.island-drawer-link').each(function() {
       var $el = $(this);
-      var text = $el.text().trim();
+      var $icon = $el.find('i').clone();
+      var rawText = $el.clone().children().remove().end().text().trim();
+      var text = rawText || $el.text().trim();
+      var newText = null;
+
       if (lang === 'en') {
-        if (text === 'Publikasi') $el.text('Publications');
-        if (text === 'Beranda') $el.text('Home');
-        if (text === 'Tentang Kami') $el.text('About');
-        if (text === 'Komunitas') $el.text('Community');
-        if (text === 'Kapabilitas') $el.text('Capability');
-        if (text === 'Tanggap Insiden') $el.text('Incident Response');
-        if (text === 'Riset') $el.text('Research');
-        if (text === 'Agenda & Munas') $el.text('Events');
-        if (text === 'Warta & Edukasi' || text === 'Warta Siber') $el.text('Knowledge');
+        if (text === 'Publikasi') newText = 'Publications';
+        else if (text === 'Beranda') newText = 'Home';
+        else if (text === 'Tentang Kami') newText = 'About';
+        else if (text === 'Komunitas' || text === 'Komunitas Direktori') newText = (text === 'Komunitas Direktori' ? 'Directory Community' : 'Community');
+        else if (text === 'Kapabilitas') newText = 'Capability';
+        else if (text === 'Tanggap Insiden' || text === 'Lapor Insiden Siber') newText = (text === 'Lapor Insiden Siber' ? 'Cyber Incident Report' : 'Incident Response');
+        else if (text === 'Riset') newText = 'Research';
+        else if (text === 'Agenda & Munas') newText = 'Events';
+        else if (text === 'Warta & Edukasi' || text === 'Warta Siber' || text === 'Warta' || text === 'Knowledge') newText = 'News';
       } else {
-        if (text === 'Publications') $el.text('Publikasi');
-        if (text === 'Home') $el.text('Beranda');
-        if (text === 'About') $el.text('Tentang Kami');
-        if (text === 'Community') $el.text('Komunitas');
-        if (text === 'Capability') $el.text('Kapabilitas');
-        if (text === 'Incident Response') $el.text('Tanggap Insiden');
-        if (text === 'Research') $el.text('Riset');
-        if (text === 'Events') $el.text('Agenda & Munas');
-        if (text === 'Knowledge') $el.text('Warta & Edukasi');
+        if (text === 'Publications') newText = 'Publikasi';
+        else if (text === 'Home') newText = 'Beranda';
+        else if (text === 'About') newText = 'Tentang Kami';
+        else if (text === 'Community') newText = 'Komunitas';
+        else if (text === 'Directory Community') newText = 'Komunitas Direktori';
+        else if (text === 'Capability') newText = 'Kapabilitas';
+        else if (text === 'Incident Response') newText = 'Tanggap Insiden';
+        else if (text === 'Cyber Incident Report') newText = 'Lapor Insiden Siber';
+        else if (text === 'Research') newText = 'Riset';
+        else if (text === 'Events') newText = 'Agenda & Munas';
+        else if (text === 'Knowledge' || text === 'News') newText = 'Warta';
+      }
+
+      if (newText !== null) {
+        if ($icon.length) {
+          $el.empty().append($icon).append(' ' + newText);
+        } else {
+          $el.text(newText);
+        }
       }
     });
 

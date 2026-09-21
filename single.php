@@ -51,7 +51,7 @@ $asset_ver = '3.0.' . time();
                 <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-link">Incident Response</a>
                 <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Research</a>
                 <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-link">Events</a>
-                <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-link active">Publikasi</a>
+                <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-link active">News</a>
             </nav>
 
             <div class="island-cta-wrap">
@@ -80,7 +80,7 @@ $asset_ver = '3.0.' . time();
         <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-drawer-link">Incident Response</a>
         <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link">Research</a>
         <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-drawer-link">Events</a>
-        <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-drawer-link active">Publikasi</a>
+        <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-drawer-link active">News</a>
         <hr class="island-drawer-divider">
         <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
             <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Bahasa / Language:</span>

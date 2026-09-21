@@ -4221,7 +4221,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 <a href="#incident" class="island-link" data-target="incident">Incident Response</a>
                 <a href="#research" class="island-link" data-target="research">Research</a>
                 <a href="#activities" class="island-link" data-target="activities">Events</a>
-                <a href="#knowledge" class="island-link" data-target="knowledge">Knowledge</a>
+                <a href="#news" class="island-link" data-target="news">News</a>
             </nav>
 
             <div class="island-cta-wrap">
@@ -4250,7 +4250,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
         <a href="#incident" class="island-drawer-link" data-target="incident">Incident Response</a>
         <a href="#research" class="island-drawer-link" data-target="research">Research</a>
         <a href="#activities" class="island-drawer-link" data-target="activities">Events</a>
-        <a href="#knowledge" class="island-drawer-link" data-target="knowledge">Knowledge</a>
+        <a href="#news" class="island-drawer-link" data-target="news">News</a>
         <hr class="island-drawer-divider">
         <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
             <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Bahasa / Language:</span>
@@ -5188,6 +5188,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
             <div class="acad-blog-direct-section" id="acadBlogDirectSection" data-section="blog">
                 <span id="blog" style="position: relative; top: -100px; display: block; visibility: hidden;"></span>
                 <span id="news" style="position: relative; top: -100px; display: block; visibility: hidden;"></span>
+                <span id="knowledge" style="position: relative; top: -100px; display: block; visibility: hidden;"></span>
                 <div class="expand-header-row">
                     <div class="expand-header-left">
                         <h3 class="expand-heading">Warta & Pengumuman Resmi Konsorsium</h3>
@@ -5531,7 +5532,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         <a href="#incident" class="island-link" data-target="incident" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Incident Response</a>
                         <a href="#research" class="island-link" data-target="research" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Research</a>
                         <a href="#activities" class="island-link" data-target="activities" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Events</a>
-                        <a href="#knowledge" class="island-link active" data-target="knowledge" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Knowledge</a>
+                        <a href="#news" class="island-link active" data-target="news" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">News</a>
                     </nav>
 
                     <div class="island-cta-wrap">
@@ -5563,7 +5564,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 <a href="#incident" class="island-drawer-link" data-target="incident" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Incident Response</a>
                 <a href="#research" class="island-drawer-link" data-target="research" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Research</a>
                 <a href="#activities" class="island-drawer-link" data-target="activities" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Events</a>
-                <a href="#knowledge" class="island-drawer-link" data-target="knowledge" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Knowledge</a>
+                <a href="#news" class="island-drawer-link" data-target="news" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">News</a>
                 <hr class="island-drawer-divider">
                 <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
                     <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Bahasa / Language:</span>

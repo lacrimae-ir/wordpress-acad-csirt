@@ -806,7 +806,7 @@ html[data-theme="dark"] .incident-page-wrapper .inc-success-card {
                     <a href="<?php echo esc_url( home_url( '/lapor-insiden/' ) ); ?>" class="island-link active">Tanggap Insiden</a>
                     <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Riset</a>
                     <a href="<?php echo esc_url( home_url( '/#events' ) ); ?>" class="island-link">Agenda &amp; Munas</a>
-                    <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-link">Warta &amp; Edukasi</a>
+                    <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-link">Warta</a>
                 </nav>
 
                 <div class="island-cta-wrap">
@@ -835,7 +835,7 @@ html[data-theme="dark"] .incident-page-wrapper .inc-success-card {
             <a href="<?php echo esc_url( home_url( '/lapor-insiden/' ) ); ?>" class="island-drawer-link active" style="color: #EF4444;"><i class="fa-solid fa-file-shield"></i> Lapor Insiden Siber</a>
             <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-microscope"></i> Riset</a>
             <a href="<?php echo esc_url( home_url( '/#events' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-calendar-days"></i> Agenda &amp; Munas</a>
-            <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-newspaper"></i> Warta &amp; Edukasi</a>
+            <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-newspaper"></i> Warta</a>
         </div>
     </header>
 
