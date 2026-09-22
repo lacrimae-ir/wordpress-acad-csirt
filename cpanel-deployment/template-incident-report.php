@@ -816,6 +816,28 @@ html[data-theme="dark"] .incident-page-wrapper .inc-success-card {
     font-size: 0.95rem !important;
     margin-bottom: 12px !important;
 }
+
+.incident-page-wrapper .inc-receipt-title {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    color: #0F172A !important;
+    margin: 0 0 10px 0 !important;
+}
+
+html[data-theme="dark"] .incident-page-wrapper .inc-receipt-title {
+    color: #F8FAFC !important;
+}
+
+.incident-page-wrapper .inc-receipt-desc {
+    font-size: 0.92rem !important;
+    color: #475569 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 18px !important;
+}
+
+html[data-theme="dark"] .incident-page-wrapper .inc-receipt-desc {
+    color: #CBD5E1 !important;
+}
 </style>
 
 <div class="incident-page-wrapper">
@@ -1107,17 +1129,14 @@ html[data-theme="dark"] .incident-page-wrapper .inc-success-card {
                             <i class="fa-solid fa-circle-check"></i> Laporan Berhasil Terkirim via Email
                         </span>
                     </div>
-                    <h3 style="font-size: 1.25rem; font-weight: 700; color: #0F172A; margin: 0 0 10px 0;">
+                    <h3 class="inc-receipt-title">
                         Bukti Tanda Terima Laporan Insiden Siber
                     </h3>
-                    <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin-bottom: 18px;">
+                    <p class="inc-receipt-desc">
                         Terima kasih, <strong id="receiptReporterName">Pelapor</strong>. Laporan insiden Anda mengenai <strong id="receiptTitle">Judul Insiden</strong> telah tercatat pada sistem tanggap darurat ACAD-CSIRT Indonesia. Notifikasi resmi dan bukti laporan telah dikirimkan ke email resmi Anda (<strong id="receiptEmail">email</strong>) serta ke <strong style="color: #B85035;">info@acad-csirt.org</strong>. Tim analis siaga kami akan segera memverifikasi laporan dan berkoordinasi langsung melalui email tersebut.
                     </p>
-                    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
-                        <button type="button" onclick="window.print()" class="submit-button" style="width: auto; background-color: #B85035 !important; border: none; padding: 10px 22px; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
-                            <i class="fa-solid fa-print"></i> Cetak Tanda Terima
-                        </button>
-                        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn-captcha-refresh" style="padding: 10px 18px; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 20px;">
+                        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="submit-button" style="width: auto; background-color: #B85035 !important; color: #FFFFFF !important; text-decoration: none; padding: 10px 24px; font-size: 0.9rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600;">
                             <i class="fa-solid fa-house"></i> Kembali ke Beranda
                         </a>
                     </div>
