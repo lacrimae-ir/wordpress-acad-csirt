@@ -20,6 +20,7 @@ files_to_sync = [
     ('template-incident-report.php', 'template-incident-report.php'),
     (os.path.join('inc', 'acadcsirt-footer.php'), os.path.join('inc', 'acadcsirt-footer.php')),
     (os.path.join('inc', 'acadcsirt-head-engine.php'), os.path.join('inc', 'acadcsirt-head-engine.php')),
+    (os.path.join('inc', 'join-now-modal.php'), os.path.join('inc', 'join-now-modal.php')),
     (os.path.join('assets', 'css', 'acadcsirt-blog.css'), os.path.join('assets', 'css', 'acadcsirt-blog.css')),
     (os.path.join('assets', 'css', 'acadcsirt-home.css'), os.path.join('assets', 'css', 'acadcsirt-home.css')),
     (os.path.join('assets', 'css', 'acadcsirt-history.css'), os.path.join('assets', 'css', 'acadcsirt-history.css')),

@@ -639,6 +639,8 @@ html[data-theme="dark"] .incident-page-wrapper .form-textarea:focus {
 .incident-page-wrapper .form-select {
     appearance: none !important;
     -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-image: none !important;
     padding-right: 2.5rem !important;
     cursor: pointer !important;
 }
