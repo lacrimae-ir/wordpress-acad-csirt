@@ -210,7 +210,39 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
                 </div>
 
                 <!-- ==========================================================
-                     CARD 3: Declarations (All ACAD CSIRT)
+                     CARD 3: Security Verification (CAPTCHA)
+                     ========================================================== -->
+                <div class="form-card">
+                    <h2 class="card-title">Security Verification <span class="form-label-bilingual">/ Verifikasi Keamanan (CAPTCHA)</span></h2>
+                    <hr class="card-divider" />
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="membershipCaptchaInput">
+                            Security Verification Code <span class="form-label-bilingual">/ Masukkan Kode Verifikasi</span> <span class="required-star">*</span>
+                        </label>
+                        <p class="form-helper-text">Please enter the 6 characters displayed in the security box below to prevent automated spam registrations.</p>
+                        
+                        <div class="captcha-box-inner">
+                            <div class="captcha-canvas-wrap" title="Click to refresh verification code / Klik untuk mengganti kode" onclick="generateMembershipCaptcha()">
+                                <canvas id="membershipCaptchaCanvas" width="180" height="42"></canvas>
+                            </div>
+                            <button type="button" class="btn-captcha-refresh" onclick="generateMembershipCaptcha()" title="Refresh code / Ganti kode verifikasi">
+                                <i class="fa-solid fa-rotate-right" id="membershipRefreshIcon"></i>
+                                <span>Refresh Code</span>
+                            </button>
+                            <div style="flex: 1; min-width: 170px;">
+                                <input type="text" id="membershipCaptchaInput" name="captcha_code" class="form-input" placeholder="Enter 6 characters" maxlength="6" autocomplete="off" required style="font-family: monospace; font-size: 1rem; letter-spacing: 0.15em; text-transform: uppercase;" />
+                            </div>
+                        </div>
+
+                        <div id="membershipCaptchaError" class="form-error-feedback" style="display: none; margin-top: 8px;">
+                            <i class="fa-solid fa-circle-exclamation"></i> Security verification code is incorrect. Please try again. / Kode verifikasi tidak cocok.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==========================================================
+                     CARD 4: Declarations (All ACAD CSIRT)
                      ========================================================== -->
                 <div class="form-card">
                     <h2 class="card-title">Declarations</h2>
@@ -615,6 +647,67 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     font-size: 0.8rem !important;
 }
 
+/* CAPTCHA Card Styles */
+.captcha-box-inner {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+    margin-top: 8px !important;
+}
+
+.captcha-canvas-wrap {
+    border: 1px solid #FED7AA !important;
+    border-radius: 0.5rem !important;
+    overflow: hidden !important;
+    background: #FFF7ED !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 1px 2px 0 rgba(184, 80, 53, 0.03) !important;
+}
+
+#membershipCaptchaCanvas {
+    display: block !important;
+    cursor: pointer !important;
+}
+
+.btn-captcha-refresh {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 0.55rem 0.85rem !important;
+    background: #FFF7ED !important;
+    border: 1px solid #FED7AA !important;
+    border-radius: 0.5rem !important;
+    color: #9A3412 !important;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    height: 42px !important;
+    box-sizing: border-box !important;
+}
+
+.btn-captcha-refresh:hover {
+    background: #FED7AA !important;
+    color: #431407 !important;
+}
+
+@media (max-width: 576px) {
+    .captcha-box-inner {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+    .captcha-canvas-wrap {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+    .btn-captcha-refresh {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+}
+
 /* Declarations Section */
 .declaration-item {
     display: flex !important;
@@ -818,6 +911,11 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 
         overlay.scrollTop = 0;
 
+        // Generate fresh CAPTCHA code whenever form modal opens
+        if (typeof generateMembershipCaptcha === 'function') {
+            generateMembershipCaptcha();
+        }
+
         setTimeout(function() {
             var firstInput = document.getElementById('csirt_org_name');
             if (firstInput) firstInput.focus();
@@ -868,6 +966,78 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
         }
     });
 
+    // Dedicated CAPTCHA Generator for Membership Registration
+    var currentMembershipCaptcha = "";
+
+    function generateRandomMembershipCaptcha(length) {
+        var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        var result = "";
+        for (var i = 0; i < length; i++) {
+            result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return result;
+    }
+
+    window.generateMembershipCaptcha = function() {
+        var canvas = document.getElementById("membershipCaptchaCanvas");
+        if (!canvas) return;
+        var ctx = canvas.getContext("2d");
+        var width = canvas.width;
+        var height = canvas.height;
+
+        currentMembershipCaptcha = generateRandomMembershipCaptcha(6);
+
+        ctx.fillStyle = "#FFF7ED";
+        ctx.fillRect(0, 0, width, height);
+
+        // Distortion lines
+        for (var i = 0; i < 4; i++) {
+            ctx.beginPath();
+            ctx.moveTo(Math.random() * width, Math.random() * height);
+            ctx.lineTo(Math.random() * width, Math.random() * height);
+            ctx.strokeStyle = "rgba(184, 80, 53, 0.18)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+        }
+
+        // Noise dots
+        for (var j = 0; j < 30; j++) {
+            ctx.fillStyle = "rgba(184, 80, 53, 0.22)";
+            ctx.beginPath();
+            ctx.arc(Math.random() * width, Math.random() * height, 1, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        var colors = ["#9A3412", "#B85035", "#C2410C", "#7C2D12", "#EA580C", "#991B1B"];
+
+        ctx.font = "bold 22px 'Consolas', 'Courier New', monospace";
+        ctx.textBaseline = "middle";
+
+        for (var c = 0; c < currentMembershipCaptcha.length; c++) {
+            var char = currentMembershipCaptcha[c];
+            var charX = 14 + c * 26;
+            var charY = height / 2 + (Math.random() * 4 - 2);
+            var angle = (Math.random() * 20 - 10) * Math.PI / 180;
+
+            ctx.save();
+            ctx.translate(charX, charY);
+            ctx.rotate(angle);
+
+            ctx.fillStyle = colors[c % colors.length];
+            ctx.fillText(char, 0, 0);
+
+            ctx.restore();
+        }
+
+        var err = document.getElementById("membershipCaptchaError");
+        if (err) err.style.display = "none";
+        var input = document.getElementById("membershipCaptchaInput");
+        if (input) {
+            input.value = "";
+            input.classList.remove("input-error");
+        }
+    };
+
     window.handleAcadcsirtSubmit = function(e) {
         e.preventDefault();
 
@@ -879,6 +1049,24 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
                 emailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
             return false;
+        }
+
+        // CAPTCHA Validation Check
+        var captchaInputEl = document.getElementById('membershipCaptchaInput');
+        var captchaInput = (captchaInputEl ? captchaInputEl.value : '').trim().toUpperCase();
+        var captchaError = document.getElementById('membershipCaptchaError');
+
+        if (!captchaInput || captchaInput !== currentMembershipCaptcha) {
+            if (captchaError) captchaError.style.display = 'flex';
+            if (captchaInputEl) {
+                captchaInputEl.classList.add('input-error');
+                captchaInputEl.focus();
+                captchaInputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return false;
+        } else {
+            if (captchaError) captchaError.style.display = 'none';
+            if (captchaInputEl) captchaInputEl.classList.remove('input-error');
         }
 
         var form = document.getElementById('adigsiRegistrationForm');
@@ -968,7 +1156,22 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
             }
         });
 
-        // 5. Open immediately if URL has hash on load
+        // 5. Real-time CAPTCHA error clear on input
+        var captchaInputEl = document.getElementById('membershipCaptchaInput');
+        if (captchaInputEl) {
+            captchaInputEl.addEventListener('input', function() {
+                var err = document.getElementById('membershipCaptchaError');
+                if (err && err.style.display !== 'none') {
+                    err.style.display = 'none';
+                    captchaInputEl.classList.remove('input-error');
+                }
+            });
+        }
+
+        // 6. Initial CAPTCHA generation
+        generateMembershipCaptcha();
+
+        // 7. Open immediately if URL has hash on load
         if (window.location.hash === '#registration-form') {
             openAcadcsirtModal(false);
         }
