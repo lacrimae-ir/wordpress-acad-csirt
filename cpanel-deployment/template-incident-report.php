@@ -1104,22 +1104,22 @@ html[data-theme="dark"] .incident-page-wrapper .inc-success-card {
                     <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
                         <span class="inc-ticket-badge" id="receiptTicketId">ACAD-IR-2026-0000</span>
                         <span style="font-size: 0.84rem; font-weight: 700; color: #10B981; display: inline-flex; align-items: center; gap: 6px;">
-                            <i class="fa-solid fa-circle-check"></i> Laporan Berhasil Dikirim ke Tim Triage
+                            <i class="fa-solid fa-circle-check"></i> Laporan Berhasil Terkirim via Email
                         </span>
                     </div>
                     <h3 style="font-size: 1.25rem; font-weight: 700; color: #0F172A; margin: 0 0 10px 0;">
                         Bukti Tanda Terima Laporan Insiden Siber
                     </h3>
                     <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin-bottom: 18px;">
-                        Terima kasih, <strong id="receiptReporterName">Pelapor</strong>. Laporan insiden Anda mengenai <strong id="receiptTitle">Judul Insiden</strong> telah tercatat pada Pusat Komando Triage ACAD-CSIRT Indonesia. Tim analis siaga akan segera melakukan verifikasi dan menghubungi Anda melalui email bisnis (<strong id="receiptEmail">email</strong>) atau WhatsApp darurat.
+                        Terima kasih, <strong id="receiptReporterName">Pelapor</strong>. Laporan insiden Anda mengenai <strong id="receiptTitle">Judul Insiden</strong> telah tercatat pada sistem tanggap darurat ACAD-CSIRT Indonesia. Notifikasi resmi dan bukti laporan telah dikirimkan ke email resmi Anda (<strong id="receiptEmail">email</strong>) serta ke <strong style="color: #B85035;">info@acad-csirt.org</strong>. Tim analis siaga kami akan segera memverifikasi laporan dan berkoordinasi langsung melalui email tersebut.
                     </p>
-                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                        <a href="#" id="receiptWaBtn" target="_blank" rel="noopener" class="submit-button" style="width: auto; background-color: #25D366 !important; text-decoration: none; padding: 10px 18px; font-size: 0.88rem;">
-                            <i class="fa-brands fa-whatsapp"></i> Konfirmasi via WhatsApp Triage
-                        </a>
-                        <button type="button" onclick="window.print()" class="btn-captcha-refresh" style="padding: 10px 18px; font-size: 0.88rem;">
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                        <button type="button" onclick="window.print()" class="submit-button" style="width: auto; background-color: #B85035 !important; border: none; padding: 10px 22px; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
                             <i class="fa-solid fa-print"></i> Cetak Tanda Terima
                         </button>
+                        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="btn-captcha-refresh" style="padding: 10px 18px; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                            <i class="fa-solid fa-house"></i> Kembali ke Beranda
+                        </a>
                     </div>
                 </div>
             </div>
@@ -1264,20 +1264,6 @@ html[data-theme="dark"] .incident-page-wrapper .inc-success-card {
             document.getElementById("receiptReporterName").textContent = reporterName;
             document.getElementById("receiptTitle").textContent = incidentTitle;
             document.getElementById("receiptEmail").textContent = businessEmail;
-
-            var waMessage = encodeURIComponent(
-                "Halo Tim Triage ACAD-CSIRT Indonesia.\n" +
-                "Saya telah mengirim laporan insiden resmi melalui website.\n\n" +
-                "• Nomor Tiket: " + tNum + "\n" +
-                "• Nama Pelapor: " + reporterName + "\n" +
-                "• Email Bisnis: " + businessEmail + "\n" +
-                "• Judul Insiden: " + incidentTitle + "\n\n" +
-                "Mohon koordinasi dan asistensi tanggap darurat. Terima kasih."
-            );
-            var waBtn = document.getElementById("receiptWaBtn");
-            if (waBtn) {
-                waBtn.href = "https://wa.me/6281122232747?text=" + waMessage;
-            }
 
             if (form) form.style.display = "none";
             var receiptCard = document.getElementById("incSuccessReceipt");

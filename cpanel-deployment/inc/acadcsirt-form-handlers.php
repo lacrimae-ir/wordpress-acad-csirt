@@ -480,7 +480,7 @@ function acadcsirt_handle_incident_ajax() {
             'Status Tiket'        => 'DALAM ANTRIAN TRIAGE (IN-QUEUE)',
             'Waktu Masuk'         => current_time( 'd M Y, H:i' ) . ' WIB',
         ),
-        'Halo <strong>' . esc_html( $reporter_name ) . '</strong>,<br><br>Laporan insiden keamanan siber Anda telah berhasil dicatat ke dalam sistem tanggap darurat <strong>ACAD-CSIRT Indonesia</strong> dengan nomor tiket resmi <strong>' . esc_html( $ticket_number ) . '</strong>.<br><br>Tim Triage dan Tanggap Insiden kami sedang menganalisis data awal yang Anda sampaikan. Simpan nomor tiket ini untuk keperluan eskalasi lebih lanjut.<br><br>Jika memerlukan asistensi darurat seketika, Anda dapat langsung menghubungi Hotline Darurat WhatsApp Triage ACAD-CSIRT di: <strong>+62 811-2223-2747</strong>.'
+        'Halo <strong>' . esc_html( $reporter_name ) . '</strong>,<br><br>Laporan insiden keamanan siber Anda telah berhasil dicatat ke dalam sistem tanggap darurat <strong>ACAD-CSIRT Indonesia</strong> dengan nomor tiket resmi <strong>' . esc_html( $ticket_number ) . '</strong>.<br><br>Tim Triage dan Tanggap Insiden kami sedang menganalisis data awal yang Anda sampaikan. Simpan nomor tiket ini untuk keperluan eskalasi lebih lanjut.<br><br>Jika memerlukan asistensi atau ingin mengirimkan data tambahan terkait insiden ini, Anda dapat membalas email ini atau menghubungi Sekretariat ACAD-CSIRT di: <strong>info@acad-csirt.org</strong>.'
     );
     acadcsirt_send_html_mail( $reporter_email, $confirm_subject, $confirm_html );
 

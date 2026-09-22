@@ -56,4 +56,19 @@ for src_rel, dst_rel in files_to_sync:
         shutil.copy2(src_file, cpanel_target)
         print(f"Copied to cpanel-deployment: {cpanel_target}")
 
-print("Sync completed successfully!")
+import zipfile
+
+# 4. Re-generate inotek-child.zip and cpanel-deployment/inotek-child.zip
+def make_child_zip(zip_path):
+    with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+        for root, dirs, files in os.walk(child_dir):
+            for file in files:
+                file_path = os.path.join(root, file)
+                rel_path = os.path.relpath(file_path, os.path.dirname(child_dir))
+                zipf.write(file_path, rel_path)
+    print(f"Generated zip: {zip_path}")
+
+make_child_zip(os.path.join(repo_root, 'inotek-child.zip'))
+make_child_zip(os.path.join(cpanel_dir, 'inotek-child.zip'))
+
+print("Sync and zip completed successfully!")
