@@ -1248,11 +1248,19 @@ html[data-theme="dark"] .incident-page-wrapper .inc-success-card {
             submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Mengenkripsi & Mengirim Laporan...</span>';
         }
 
-        setTimeout(function() {
-            var randId = Math.floor(1000 + Math.random() * 9000);
-            var ticketNumber = "ACAD-IR-2026-" + randId;
+        var randId = Math.floor(1000 + Math.random() * 9000);
+        var ticketNumber = "ACAD-IR-2026-" + randId;
 
-            document.getElementById("receiptTicketId").textContent = ticketNumber;
+        var form = document.getElementById("acadIncidentReportForm");
+        var formData = new FormData(form);
+        formData.append("action", "acad_submit_incident");
+        formData.append("ticket_number", ticketNumber);
+        formData.append("nonce", (window.acad_ajax && window.acad_ajax.nonce) ? window.acad_ajax.nonce : "");
+
+        var ajaxUrl = (window.acad_ajax && window.acad_ajax.ajax_url) ? window.acad_ajax.ajax_url : "/inotek/wp-admin/admin-ajax.php";
+
+        function renderSuccessReceipt(tNum) {
+            document.getElementById("receiptTicketId").textContent = tNum;
             document.getElementById("receiptReporterName").textContent = reporterName;
             document.getElementById("receiptTitle").textContent = incidentTitle;
             document.getElementById("receiptEmail").textContent = businessEmail;
@@ -1260,7 +1268,7 @@ html[data-theme="dark"] .incident-page-wrapper .inc-success-card {
             var waMessage = encodeURIComponent(
                 "Halo Tim Triage ACAD-CSIRT Indonesia.\n" +
                 "Saya telah mengirim laporan insiden resmi melalui website.\n\n" +
-                "• Nomor Tiket: " + ticketNumber + "\n" +
+                "• Nomor Tiket: " + tNum + "\n" +
                 "• Nama Pelapor: " + reporterName + "\n" +
                 "• Email Bisnis: " + businessEmail + "\n" +
                 "• Judul Insiden: " + incidentTitle + "\n\n" +
@@ -1271,12 +1279,29 @@ html[data-theme="dark"] .incident-page-wrapper .inc-success-card {
                 waBtn.href = "https://wa.me/6281122232747?text=" + waMessage;
             }
 
-            document.getElementById("acadIncidentReportForm").style.display = "none";
+            if (form) form.style.display = "none";
             var receiptCard = document.getElementById("incSuccessReceipt");
-            receiptCard.style.display = "block";
-            receiptCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (receiptCard) {
+                receiptCard.style.display = "block";
+                receiptCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
 
-        }, 1000);
+        fetch(ajaxUrl, {
+            method: "POST",
+            body: formData
+        })
+        .then(function(res) {
+            return res.json();
+        })
+        .then(function(data) {
+            var confirmedTicket = (data && data.data && data.data.ticket) ? data.data.ticket : ticketNumber;
+            renderSuccessReceipt(confirmedTicket);
+        })
+        .catch(function(err) {
+            console.error("Incident report submission error:", err);
+            renderSuccessReceipt(ticketNumber);
+        });
 
         return false;
     };

@@ -149,3 +149,10 @@ add_action( 'template_redirect', function() {
         exit;
     }
 } );
+
+// ACAD-CSIRT: Form Submission Engine (Membership & Incident Report Email & DB Handlers)
+$form_handlers = get_stylesheet_directory() . '/inc/acadcsirt-form-handlers.php';
+if ( file_exists( $form_handlers ) ) {
+    require_once $form_handlers;
+}
+

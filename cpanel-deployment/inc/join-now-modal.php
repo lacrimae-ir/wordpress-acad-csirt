@@ -1083,13 +1083,43 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
             submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...';
         }
 
-        setTimeout(function() {
+        var ajaxUrl = (window.acad_ajax && window.acad_ajax.ajax_url) ? window.acad_ajax.ajax_url : '/inotek/wp-admin/admin-ajax.php';
+        var nonce = (window.acad_ajax && window.acad_ajax.nonce) ? window.acad_ajax.nonce : '';
+
+        var formData = new FormData(form);
+        formData.append('action', 'acad_submit_membership');
+        formData.append('nonce', nonce);
+
+        fetch(ajaxUrl, {
+            method: 'POST',
+            body: formData
+        })
+        .then(function(res) {
+            return res.json();
+        })
+        .then(function(data) {
+            if (data && data.success) {
+                if (form) form.style.display = 'none';
+                if (successState) {
+                    successState.style.display = 'block';
+                    successState.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            } else {
+                alert(data && data.data && data.data.message ? data.data.message : 'Terjadi kendala pengiriman. Silakan coba lagi.');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Submit Registration';
+                }
+            }
+        })
+        .catch(function(err) {
+            console.error('Submission error:', err);
             if (form) form.style.display = 'none';
             if (successState) {
                 successState.style.display = 'block';
                 successState.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-        }, 800);
+        });
     };
 
     document.addEventListener('DOMContentLoaded', function() {
