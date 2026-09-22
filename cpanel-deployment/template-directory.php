@@ -595,41 +595,48 @@ html[data-theme="light"] .campus-card {
     html[data-theme="light"] .dir-region-pills-row {
         border-top-color: rgba(15, 23, 42, 0.08) !important;
     }
+    .dir-region-pills-desktop {
+        display: none !important;
+    }
     .dir-region-left-group {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        display: block !important;
+        overflow: visible !important;
+        padding-bottom: 0 !important;
+    }
+    .dir-region-select-mobile {
         display: flex !important;
-        align-items: center !important;
-        gap: 8px !important;
         width: 100% !important;
         max-width: 100% !important;
         min-width: 0 !important;
         box-sizing: border-box !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        scrollbar-width: none !important;
-        padding-bottom: 2px !important;
-    }
-    .dir-region-left-group::-webkit-scrollbar {
-        display: none !important;
-    }
-    .dir-region-label {
-        font-size: 0.74rem !important;
-        font-weight: 700 !important;
-        white-space: nowrap !important;
-        flex-shrink: 0 !important;
-    }
-    .dir-region-pills-scroll {
-        display: flex !important;
+        height: 38px !important;
+        padding: 0 8px !important;
+        gap: 4px !important;
         align-items: center !important;
-        gap: 6px !important;
-        flex-wrap: nowrap !important;
-        flex-shrink: 0 !important;
+        overflow: hidden !important;
     }
-    .dir-pill-btn {
-        padding: 5px 10px !important;
-        font-size: 0.76rem !important;
-        white-space: nowrap !important;
+    .dir-region-select-mobile .dir-select-label {
+        font-size: 0.72rem !important;
         flex-shrink: 0 !important;
-        border-radius: 6px !important;
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 3px !important;
+    }
+    .dir-region-select-mobile .dir-select-pill {
+        font-size: 0.76rem !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        padding: 0 2px !important;
+        cursor: pointer !important;
     }
     .dir-results-summary-row {
         display: flex !important;
@@ -772,69 +779,136 @@ html[data-client-device="mobile"] .dir-select-pill {
     text-overflow: ellipsis !important;
     white-space: nowrap !important;
 }
-html[data-client-device="mobile"] .dir-region-pills-row {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 10px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-    padding-top: 8px !important;
+/* Mobile & small viewports: show dropdown, hide desktop pills */
+@media (max-width: 768px) {
+    .dir-region-pills-row,
+    html[data-client-device="mobile"] .dir-region-pills-row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+        padding-top: 8px !important;
+    }
+    .dir-region-pills-desktop,
+    html[data-client-device="mobile"] .dir-region-pills-desktop {
+        display: none !important;
+    }
+    .dir-region-left-group,
+    html[data-client-device="mobile"] .dir-region-left-group {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        display: block !important;
+        overflow: visible !important;
+        padding-bottom: 0 !important;
+    }
+    .dir-region-select-mobile,
+    html[data-client-device="mobile"] .dir-region-select-mobile {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        height: 38px !important;
+        padding: 0 8px !important;
+        gap: 4px !important;
+        align-items: center !important;
+        overflow: hidden !important;
+    }
+    .dir-region-select-mobile .dir-select-label,
+    html[data-client-device="mobile"] .dir-region-select-mobile .dir-select-label {
+        font-size: 0.72rem !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 3px !important;
+    }
+    .dir-region-select-mobile .dir-select-pill,
+    html[data-client-device="mobile"] .dir-region-select-mobile .dir-select-pill {
+        font-size: 0.76rem !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        padding: 0 2px !important;
+        cursor: pointer !important;
+    }
+    .dir-results-summary-row,
+    html[data-client-device="mobile"] .dir-results-summary-row {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        margin-left: 0 !important;
+        padding-top: 6px !important;
+        border-top: 1px dashed rgba(255, 255, 255, 0.08) !important;
+    }
+    .dir-result-counter,
+    html[data-client-device="mobile"] .dir-result-counter {
+        font-size: 0.74rem !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+    .dir-reset-btn,
+    html[data-client-device="mobile"] .dir-reset-btn {
+        font-size: 0.72rem !important;
+        padding: 4px 10px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        border-radius: 6px !important;
+    }
 }
-html[data-client-device="mobile"] .dir-region-left-group {
-    display: flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;
-    padding-bottom: 2px !important;
-}
-html[data-client-device="mobile"] .dir-region-left-group::-webkit-scrollbar {
-    display: none !important;
-}
-html[data-client-device="mobile"] .dir-region-pills-scroll {
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    flex-wrap: nowrap !important;
-    flex-shrink: 0 !important;
-}
-html[data-client-device="mobile"] .dir-pill-btn {
-    padding: 5px 10px !important;
-    font-size: 0.76rem !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-    border-radius: 6px !important;
-}
-html[data-client-device="mobile"] .dir-results-summary-row {
-    display: flex !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    margin-left: 0 !important;
-    padding-top: 6px !important;
-    border-top: 1px dashed rgba(255, 255, 255, 0.08) !important;
-}
-html[data-client-device="mobile"] .dir-result-counter {
-    font-size: 0.74rem !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-}
-html[data-client-device="mobile"] .dir-reset-btn {
-    font-size: 0.72rem !important;
-    padding: 4px 10px !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-    border-radius: 6px !important;
+
+/* Desktop & tablet viewports: show desktop pills, hide mobile dropdown */
+@media (min-width: 769px) {
+    .dir-region-pills-row,
+    html[data-client-device="mobile"] .dir-region-pills-row {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+        padding-top: 12px !important;
+    }
+    .dir-region-left-group,
+    html[data-client-device="mobile"] .dir-region-left-group {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: auto !important;
+    }
+    .dir-region-pills-desktop,
+    html[data-client-device="mobile"] .dir-region-pills-desktop,
+    html[data-client-device="desktop"] .dir-region-pills-desktop {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+    .dir-region-select-mobile,
+    html[data-client-device="mobile"] .dir-region-select-mobile,
+    html[data-client-device="desktop"] .dir-region-select-mobile {
+        display: none !important;
+    }
+    .dir-results-summary-row,
+    html[data-client-device="mobile"] .dir-results-summary-row {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        width: auto !important;
+        border-top: none !important;
+        padding-top: 0 !important;
+        margin-left: auto !important;
+    }
 }
 
 /* =========================================================
@@ -974,6 +1048,15 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
+}
+.dir-region-pills-desktop {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+.dir-region-select-mobile {
+    display: none !important;
 }
 </style>
 
@@ -1128,20 +1211,33 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                         </div>
                     </div>
 
-                    <!-- Row 2: Region Pills + Result Summary Info & Reset Button in ONE Line -->
+                    <!-- Row 2: Region Filter + Result Summary Info & Reset Button in ONE Line -->
                     <div class="dir-region-pills-row">
                         <div class="dir-region-left-group">
-                            <span class="dir-region-label"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</span>
-                            <div class="dir-region-pills-scroll" id="dirRegionPills">
-                                <button type="button" class="dir-pill-btn active" data-region="all" onclick="activateRegion('all')">
-                                    <i class="fa-solid fa-globe"></i> Semua <span class="pill-count">13</span>
-                                </button>
-                                <button type="button" class="dir-pill-btn" data-region="jawa" onclick="activateRegion('jawa')">
-                                    <i class="fa-solid fa-mountain-city"></i> Jawa <span class="pill-count">12</span>
-                                </button>
-                                <button type="button" class="dir-pill-btn" data-region="sumatera" onclick="activateRegion('sumatera')">
-                                    <i class="fa-solid fa-tree"></i> Sumatera <span class="pill-count">1</span>
-                                </button>
+                            <!-- Desktop Region Pills (Visible on Desktop / Tablet) -->
+                            <div class="dir-region-pills-desktop">
+                                <span class="dir-region-label"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</span>
+                                <div class="dir-region-pills-scroll" id="dirRegionPills">
+                                    <button type="button" class="dir-pill-btn active" data-region="all" onclick="activateRegion('all')">
+                                        <i class="fa-solid fa-globe"></i> Semua <span class="pill-count">13</span>
+                                    </button>
+                                    <button type="button" class="dir-pill-btn" data-region="jawa" onclick="activateRegion('jawa')">
+                                        <i class="fa-solid fa-mountain-city"></i> Jawa <span class="pill-count">12</span>
+                                    </button>
+                                    <button type="button" class="dir-pill-btn" data-region="sumatera" onclick="activateRegion('sumatera')">
+                                        <i class="fa-solid fa-tree"></i> Sumatera <span class="pill-count">1</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Mobile Region Dropdown (Visible on Mobile) -->
+                            <div class="dir-select-wrap dir-region-select-mobile">
+                                <label for="dirRegionSelect" class="dir-select-label"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</label>
+                                <select id="dirRegionSelect" class="dir-select-pill" onchange="activateRegion(this.value)">
+                                    <option value="all">Semua Wilayah (13)</option>
+                                    <option value="jawa">Jawa (12)</option>
+                                    <option value="sumatera">Sumatera (1)</option>
+                                </select>
                             </div>
                         </div>
 
@@ -2204,6 +2300,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!regKey) regKey = "all";
         currentFilter.region = regKey;
 
+        // Sync Desktop Pills
         var pills = document.querySelectorAll(".dir-pill-btn");
         pills.forEach(function (pill) {
             var pReg = pill.getAttribute("data-region") || "all";
@@ -2214,6 +2311,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
+        // Sync Mobile Select Dropdown
+        var regSelect = document.getElementById("dirRegionSelect");
+        if (regSelect && regSelect.value !== regKey) {
+            regSelect.value = regKey;
+        }
+
         filterDirectory();
     };
 
@@ -2222,10 +2325,12 @@ document.addEventListener("DOMContentLoaded", function () {
         var searchInput = document.getElementById("dirLiveSearchInput");
         var statusSelect = document.getElementById("dirStatusSelect");
         var typeSelect = document.getElementById("dirTypeSelect");
+        var regionSelect = document.getElementById("dirRegionSelect");
 
         if (searchInput) searchInput.value = "";
         if (statusSelect) statusSelect.value = "all";
         if (typeSelect) typeSelect.value = "all";
+        if (regionSelect) regionSelect.value = "all";
         activateRegion("all");
     };
 
@@ -2258,6 +2363,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var dirTypeEl = document.getElementById("dirTypeSelect");
     if (dirTypeEl) {
         dirTypeEl.addEventListener("change", filterDirectory);
+    }
+    var dirRegionEl = document.getElementById("dirRegionSelect");
+    if (dirRegionEl) {
+        dirRegionEl.addEventListener("change", function () {
+            activateRegion(this.value);
+        });
     }
     var dirResetEl = document.getElementById("dirResetFiltersBtn");
     if (dirResetEl) {
