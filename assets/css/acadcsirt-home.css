@@ -6255,9 +6255,6 @@ body.dark-mode .acad-team-photo-wrap {
     font-size: 1.6rem !important;
   }
 }
-  align-items: center !important;
-  gap: 8px !important;
-}
 
 /* Join & Onboarding Profile Cards Equal Height */
 .join-profiles-grid {
@@ -6345,6 +6342,9 @@ body.dark-mode .acad-team-photo-wrap {
   flex-direction: column;
   gap: 8px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
 }
 
 /* Row 1: Search + Quick Dropdowns + View Switcher in 1 Row */
@@ -6625,7 +6625,6 @@ body.dark-mode .acad-team-photo-wrap {
 .dir-reset-btn:hover {
   background: #EF4444;
   color: #FFFFFF;
-}
 }
 
 /* Empty State */

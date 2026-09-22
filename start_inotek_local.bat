@@ -13,7 +13,7 @@ REM Cek apakah MySQL sudah berjalan
 netstat -ano | findstr :3306 >nul
 if %ERRORLEVEL% NEQ 0 (
     echo [1/3] Menjalankan MySQL 8.4 Server...
-    start "" /B "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysqld.exe" --defaults-file="C:\laragon\bin\mysql\mysql-8.4.3-winx64\my.ini" --standalone
+    start "" /B "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysqld.exe" --defaults-file=C:\laragon\bin\mysql\mysql-8.4.3-winx64\my.ini --standalone
     timeout /t 2 /nobreak >nul
 ) else (
     echo [1/3] MySQL sudah aktif di port 3306.

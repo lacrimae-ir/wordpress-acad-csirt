@@ -489,24 +489,53 @@ html[data-theme="light"] .campus-card {
     }
 
     /* Mobile Filter Suite Layout */
+    .directory-page-wrapper .directory-section-header,
+    .directory-section-header {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+    }
     .dir-filter-suite {
-        padding: 12px !important;
-        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        margin-bottom: 20px !important;
+        padding: 14px 12px !important;
+        gap: 12px !important;
+        border-radius: 16px !important;
+        overflow: hidden !important;
     }
     .dir-search-row {
+        display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
         gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
     }
     .dir-search-box-wrap {
         width: 100% !important;
-        min-width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
         flex: 1 1 100% !important;
+        box-sizing: border-box !important;
     }
     .dir-search-input {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
         height: 40px !important;
         font-size: 0.88rem !important;
         padding-left: 36px !important;
+        padding-right: 32px !important;
     }
     .dir-search-icon {
         left: 12px !important;
@@ -514,52 +543,129 @@ html[data-theme="light"] .campus-card {
     }
     .dir-quick-filters {
         width: 100% !important;
-        display: flex !important;
-        flex-direction: row !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 8px !important;
     }
     .dir-select-wrap {
-        flex: 1 1 50% !important;
+        width: 100% !important;
         min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        align-items: center !important;
         height: 38px !important;
         padding: 0 8px !important;
-        justify-content: space-between !important;
-        box-sizing: border-box !important;
+        gap: 4px !important;
+        overflow: hidden !important;
     }
     .dir-select-label {
-        font-size: 0.74rem !important;
+        font-size: 0.72rem !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 3px !important;
     }
     .dir-select-pill {
-        font-size: 0.78rem !important;
+        font-size: 0.76rem !important;
         flex: 1 1 auto !important;
         min-width: 0 !important;
-        max-width: calc(100% - 55px) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        padding: 0 2px !important;
+        cursor: pointer !important;
     }
     .dir-region-pills-row {
+        display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
         gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+        padding-top: 8px !important;
+    }
+    html[data-theme="light"] .dir-region-pills-row {
+        border-top-color: rgba(15, 23, 42, 0.08) !important;
     }
     .dir-region-left-group {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
         width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch !important;
-        padding-bottom: 4px !important;
+        scrollbar-width: none !important;
+        padding-bottom: 2px !important;
     }
-    .dir-region-pills-scroll {
-        flex-wrap: nowrap !important;
-        gap: 6px !important;
+    .dir-region-left-group::-webkit-scrollbar {
+        display: none !important;
     }
-    .dir-pill-btn {
-        padding: 6px 12px !important;
-        font-size: 0.78rem !important;
+    .dir-region-label {
+        font-size: 0.74rem !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
         flex-shrink: 0 !important;
     }
+    .dir-region-pills-scroll {
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+    .dir-pill-btn {
+        padding: 5px 10px !important;
+        font-size: 0.76rem !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        border-radius: 6px !important;
+    }
     .dir-results-summary-row {
+        display: flex !important;
         width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
         justify-content: space-between !important;
+        align-items: center !important;
         margin-left: 0 !important;
-        padding-top: 4px !important;
+        padding-top: 6px !important;
+        border-top: 1px dashed rgba(255, 255, 255, 0.08) !important;
+    }
+    html[data-theme="light"] .dir-results-summary-row {
+        border-top-color: rgba(15, 23, 42, 0.08) !important;
+    }
+    .dir-result-counter {
+        font-size: 0.74rem !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+    .dir-reset-btn {
+        font-size: 0.72rem !important;
+        padding: 4px 10px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        border-radius: 6px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .dir-quick-filters {
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+    }
+    .dir-select-wrap {
+        justify-content: space-between !important;
     }
 }
 
@@ -581,6 +687,154 @@ html[data-client-device="mobile"] .campus-card {
     margin: 0 0 16px 0 !important;
     padding: 20px 18px !important;
     border-radius: 16px !important;
+}
+
+html[data-client-device="mobile"] .directory-page-wrapper .directory-section-header,
+html[data-client-device="mobile"] .directory-section-header {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+}
+html[data-client-device="mobile"] .dir-filter-suite {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 20px !important;
+    padding: 14px 12px !important;
+    gap: 12px !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+}
+html[data-client-device="mobile"] .dir-search-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+html[data-client-device="mobile"] .dir-search-box-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+    box-sizing: border-box !important;
+}
+html[data-client-device="mobile"] .dir-search-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    height: 40px !important;
+    font-size: 0.88rem !important;
+    padding-left: 36px !important;
+    padding-right: 32px !important;
+}
+html[data-client-device="mobile"] .dir-quick-filters {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+}
+html[data-client-device="mobile"] .dir-select-wrap {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 38px !important;
+    padding: 0 8px !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+}
+html[data-client-device="mobile"] .dir-select-label {
+    font-size: 0.72rem !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+}
+html[data-client-device="mobile"] .dir-select-pill {
+    font-size: 0.76rem !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+html[data-client-device="mobile"] .dir-region-pills-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding-top: 8px !important;
+}
+html[data-client-device="mobile"] .dir-region-left-group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    padding-bottom: 2px !important;
+}
+html[data-client-device="mobile"] .dir-region-left-group::-webkit-scrollbar {
+    display: none !important;
+}
+html[data-client-device="mobile"] .dir-region-pills-scroll {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+}
+html[data-client-device="mobile"] .dir-pill-btn {
+    padding: 5px 10px !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    border-radius: 6px !important;
+}
+html[data-client-device="mobile"] .dir-results-summary-row {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-left: 0 !important;
+    padding-top: 6px !important;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08) !important;
+}
+html[data-client-device="mobile"] .dir-result-counter {
+    font-size: 0.74rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+html[data-client-device="mobile"] .dir-reset-btn {
+    font-size: 0.72rem !important;
+    padding: 4px 10px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    border-radius: 6px !important;
 }
 
 /* =========================================================
@@ -704,12 +958,22 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
     padding: 30px 0 60px;
 }
 
-/* Ensure directory section header has clean spacing on standalone page */
+/* Ensure directory section header has clean spacing and 100% containment on standalone page */
 .directory-page-wrapper .directory-section-header {
-    margin-top: 0;
-    margin-bottom: 24px;
-    border-top: none;
-    padding-top: 0;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-top: 0 !important;
+    margin-bottom: 24px !important;
+    border: none !important;
+    padding: 0 !important;
+}
+.directory-page-wrapper .dir-filter-suite,
+.dir-filter-suite {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
 }
 </style>
 

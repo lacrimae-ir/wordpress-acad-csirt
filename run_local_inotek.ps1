@@ -9,7 +9,7 @@ $env:PATH = "$laragonPhp;$laragonMysql;" + [System.Environment]::GetEnvironmentV
 $mysqlRunning = Get-Process mysqld -ErrorAction SilentlyContinue
 if (-not $mysqlRunning) {
     Write-Host "Starting MySQL..."
-    Start-Process -FilePath "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysqld.exe" -ArgumentList '--defaults-file="C:\laragon\bin\mysql\mysql-8.4.3-winx64\my.ini" --standalone' -WindowStyle Hidden
+    Start-Process -FilePath "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysqld.exe" -ArgumentList '--defaults-file=C:\laragon\bin\mysql\mysql-8.4.3-winx64\my.ini --standalone' -WindowStyle Hidden
     Start-Sleep -Seconds 2
 } else {
     Write-Host "MySQL already running."
