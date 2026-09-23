@@ -9,9 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// Target notification email
+// Target notification email (TESTING MODE - ganti ke info@acad-csirt.org untuk produksi)
 if ( ! defined( 'ACAD_OFFICIAL_EMAIL' ) ) {
-    define( 'ACAD_OFFICIAL_EMAIL', 'info@acad-csirt.org' );
+    define( 'ACAD_OFFICIAL_EMAIL', 'bungacitra914@gmail.com' );
 }
 
 /**

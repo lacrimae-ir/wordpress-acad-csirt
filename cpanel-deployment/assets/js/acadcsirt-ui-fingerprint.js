@@ -43,6 +43,120 @@
     return ('0000000' + (hash >>> 0).toString(16)).substr(-8).toUpperCase();
   }
 
+  // Check if a function is a genuine browser native function
+  function isNativeFunction(fn) {
+    return typeof fn === 'function' && /\{\s*\[native code\]\s*\}/.test(Function.prototype.toString.call(fn));
+  }
+
+  /**
+   * Hardware WebGL GPU Extraction
+   */
+  function getWebGLHardwareInfo() {
+    var info = { vendor: 'generic', renderer: 'unknown' };
+    try {
+      var canvas = document.createElement('canvas');
+      var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      if (gl) {
+        var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        if (dbg) {
+          info.vendor = gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || 'generic';
+          info.renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || 'generic';
+        }
+      }
+    } catch(e) {}
+    return info;
+  }
+
+  /**
+   * Hardware-dependent Canvas 2D Graphic Hash
+   */
+  function generateCanvasFingerprint() {
+    try {
+      var canvas = document.createElement('canvas');
+      canvas.width = 240;
+      canvas.height = 60;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return 'no-canvas-2d';
+
+      ctx.textBaseline = 'top';
+      ctx.font = "14px 'Arial', 'Segoe UI', sans-serif";
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#b85035';
+      ctx.fillRect(125, 1, 62, 20);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('ACAD-CSIRT 🛡️ 2026', 4, 17);
+      ctx.fillStyle = 'rgba(184, 80, 53, 0.85)';
+      ctx.fillText('Tamper-Resistant Fingerprint', 4, 38);
+
+      ctx.beginPath();
+      ctx.arc(60, 48, 15, 0, Math.PI * 2, true);
+      ctx.closePath();
+      ctx.stroke();
+
+      return generateHash(canvas.toDataURL());
+    } catch(e) {
+      return 'canvas-restricted';
+    }
+  }
+
+  /**
+   * Anti-Tampering & Cross-Validation Anomaly Detector
+   */
+  function detectTamperingAndSpoofing(metrics) {
+    var flags = [];
+    var nav = navigator || {};
+    var win = window;
+
+    // 1. Automated / Headless Browser Detection
+    var isWebDriver = Boolean(nav.webdriver || win.__nightmare || win._phantom || win.callPhantom || win.__selenium_unwrapped);
+    if (isWebDriver) {
+      flags.push('webdriver_automation_detected');
+    }
+
+    // 2. Prototype Hooking Detection (Check if userAgent getter was overridden)
+    try {
+      var desc = Object.getOwnPropertyDescriptor(Navigator.prototype, 'userAgent');
+      if (desc && desc.get && !isNativeFunction(desc.get)) {
+        flags.push('navigator_useragent_getter_hooked');
+      }
+    } catch(e) {}
+
+    // 3. Platform vs Claimed OS Contradictions
+    var platform = metrics.platform || '';
+    if (metrics.os === 'windows' && !/Win/i.test(platform) && platform !== '') {
+      flags.push('os_platform_mismatch_windows');
+    }
+    if (metrics.os === 'macos' && !/Mac/i.test(platform) && platform !== '') {
+      flags.push('os_platform_mismatch_macos');
+    }
+    if (metrics.os === 'ios' && metrics.touchCapable === false) {
+      flags.push('ios_without_touch_contradiction');
+    }
+
+    // 4. Hardware GPU vs Claimed Mobile Device Contradictions
+    var gpu = metrics.gpuRenderer || '';
+    if ((metrics.os === 'ios' || metrics.os === 'android') && /NVIDIA|GeForce|Radeon|RTX|GTX/i.test(gpu)) {
+      flags.push('mobile_os_desktop_gpu_contradiction');
+    }
+
+    // 5. Chrome Object vs Claimed Chrome Browser
+    if (metrics.browser === 'chrome' && metrics.deviceType === 'desktop' && !win.chrome) {
+      flags.push('chrome_window_object_missing');
+    }
+
+    var isSpoofed = flags.length > 0;
+    var trustScore = Math.max(10, 100 - (flags.length * 25));
+    var trustStatus = (trustScore >= 75) ? 'verified' : 'suspicious';
+
+    return {
+      isSpoofed: isSpoofed,
+      trustScore: trustScore,
+      trustStatus: trustStatus,
+      tamperFlags: flags
+    };
+  }
+
   /**
    * 1 & 4. Client Fingerprinting & Device Client Detection Engine
    */
@@ -124,6 +238,20 @@
       browserVer = safariMatch[1];
     }
 
+    // Hardware WebGL GPU & Canvas 2D Extraction
+    var gpuInfo = getWebGLHardwareInfo();
+    var canvasHash = generateCanvasFingerprint();
+
+    // Anti-Spoofing & Tamper Evaluation
+    var tamperEvaluation = detectTamperingAndSpoofing({
+      os: os,
+      browser: browser,
+      platform: platform,
+      deviceType: deviceType,
+      touchCapable: touchCapable,
+      gpuRenderer: gpuInfo.renderer
+    });
+
     // 2. UI Mode & System Preferences
     var hasMatchMedia = typeof window.matchMedia === 'function';
     var isDarkPreferred = hasMatchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false;
@@ -139,11 +267,14 @@
     var hdrCapable = hasMatchMedia ? window.matchMedia('(dynamic-range: high)').matches : false;
     var colorGamut = hasMatchMedia ? (window.matchMedia('(color-gamut: p3)').matches ? 'P3' : 'sRGB') : 'sRGB';
 
-    // Generate Deterministic Fingerprint
+    // Generate Tamper-Resistant Deterministic Fingerprint
+    // Combines text metrics with hardware GPU, canvas rasterizer hash, and touch metrics
     var rawMetrics = [
       deviceType, os, osVersion, browser, browserVer,
       screenWidth, screenHeight, pixelRatio,
-      touchCapable, systemScheme
+      touchCapable, systemScheme,
+      gpuInfo.renderer, canvasHash,
+      tamperEvaluation.isSpoofed ? 'tampered' : 'authentic'
     ].join('||');
 
     var fingerprintId = 'ACAD-' + generateHash(rawMetrics);
@@ -155,6 +286,13 @@
       osVersion: osVersion,
       browser: browser,
       browserVer: browserVer,
+      gpuRenderer: gpuInfo.renderer,
+      gpuVendor: gpuInfo.vendor,
+      canvasHash: canvasHash,
+      isSpoofed: tamperEvaluation.isSpoofed,
+      trustScore: tamperEvaluation.trustScore,
+      trustStatus: tamperEvaluation.trustStatus,
+      tamperFlags: tamperEvaluation.tamperFlags,
       systemScheme: systemScheme,
       isDarkPreferred: isDarkPreferred,
       isLightPreferred: isLightPreferred,
@@ -212,22 +350,14 @@
       var storedTheme = localStorage.getItem('acad_theme');
       var storedMode = localStorage.getItem('acad_theme_mode') || 'auto';
 
-      // Auto-heal: If client device OS is in Dark Mode, purge any stale 'light' override
-      if (isDarkPreferred && storedTheme === 'light' && storedMode !== 'manual') {
-        try {
-          localStorage.removeItem('acad_theme');
-          localStorage.removeItem('acad_theme_home');
-          localStorage.setItem('acad_theme_mode', 'auto');
-          storedTheme = null;
-        } catch(e) {}
-      }
-
       var targetTheme = systemScheme;
 
-      if (storedMode === 'manual' && (storedTheme === 'dark' || storedTheme === 'light') && !isDarkPreferred) {
+      if (storedTheme === 'dark' || storedTheme === 'light') {
+        // User explicit selection always takes precedence across navigation
         targetTheme = storedTheme;
+        storedMode = (storedMode === 'auto') ? 'auto' : 'manual';
       } else {
-        // Automatic: Always follow client device preference
+        // Automatic: Follow client device preference
         targetTheme = systemScheme;
         storedMode = 'auto';
         try {
@@ -263,6 +393,11 @@
         doc.setAttribute('data-system-scheme', this.fingerprint.systemScheme);
         doc.setAttribute('data-contrast-mode', this.fingerprint.contrastPreference);
         doc.setAttribute('data-reduced-motion', this.fingerprint.reducedMotion ? 'true' : 'false');
+        doc.setAttribute('data-client-trust', this.fingerprint.trustStatus || 'verified');
+        doc.setAttribute('data-client-spoofed', this.fingerprint.isSpoofed ? 'true' : 'false');
+        if (this.fingerprint.gpuRenderer && this.fingerprint.gpuRenderer !== 'unknown') {
+          doc.setAttribute('data-client-gpu', this.fingerprint.gpuRenderer.substring(0, 80));
+        }
       }
 
       // Synchronize floating island navbar toggle state
@@ -361,6 +496,10 @@
       if (typeof window.matchMedia === 'function') {
         var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
         var handleSchemeChange = function(e) {
+          var curMode = localStorage.getItem('acad_theme_mode');
+          if (curMode === 'manual') {
+            return; // Preserve user's manual preference
+          }
           var newSystemTheme = e.matches ? 'dark' : 'light';
           recordAudit('os-scheme-changed', 'Device OS switched to ' + newSystemTheme + ' mode', 'system-listener');
 

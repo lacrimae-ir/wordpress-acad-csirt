@@ -71,6 +71,31 @@ add_action( 'wp_head', function() {
     }
 }, 1 );
 
+// ACAD-CSIRT: Intelligent Anti-Stuck Skeleton Loading System (Priority 1 in <body>)
+add_action( 'wp_body_open', function() {
+    $skeleton_loader = get_stylesheet_directory() . '/inc/acadcsirt-skeleton-loader.php';
+    if ( file_exists( $skeleton_loader ) ) {
+        include $skeleton_loader;
+    }
+}, 1 );
+
+// ACAD-CSIRT: Elementor frontend config stub to eliminate console reference errors on custom templates
+add_action( 'wp_head', function() {
+    ?>
+    <script>
+    if ( typeof window.elementorFrontendConfig === 'undefined' ) {
+        window.elementorFrontendConfig = {
+            environmentMode: { edit: false, wpPreview: false, isScriptDebug: false },
+            i18n: {},
+            is_rtl: false,
+            breakpoints: { xs: 0, sm: 480, md: 768, lg: 1025, xl: 1440, xxl: 1600 },
+            responsive: { breakpoints: { mobile: { value: 767 }, tablet: { value: 1024 } } }
+        };
+    }
+    </script>
+    <?php
+}, 2 );
+
 // ACAD-CSIRT: Disable HFE templates on custom portal pages
 add_filter( 'enable_hfe_render_footer', function( $enable ) {
     if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) ) {
@@ -156,3 +181,25 @@ if ( file_exists( $form_handlers ) ) {
     require_once $form_handlers;
 }
 
+/**
+ * ACAD-CSIRT: Gmail SMTP Override via phpmailer_init
+ * Aktif saat ACAD_SMTP_PASS didefinisikan di wp-config.php.
+ * Untuk testing lokal maupun produksi tanpa plugin tambahan.
+ *
+ * Tambahkan di wp-config.php (SEBELUM require wp-settings.php):
+ *   define('ACAD_SMTP_USER', 'bungacitra914@gmail.com');
+ *   define('ACAD_SMTP_PASS', 'xxxx xxxx xxxx xxxx');  // Gmail App Password
+ */
+if ( defined( 'ACAD_SMTP_PASS' ) && defined( 'ACAD_SMTP_USER' ) ) {
+    add_action( 'phpmailer_init', function( $phpmailer ) {
+        $phpmailer->isSMTP();
+        $phpmailer->Host       = 'smtp.gmail.com';
+        $phpmailer->SMTPAuth   = true;
+        $phpmailer->Port       = 587;
+        $phpmailer->SMTPSecure = 'tls';
+        $phpmailer->Username   = ACAD_SMTP_USER;
+        $phpmailer->Password   = ACAD_SMTP_PASS;
+        $phpmailer->From       = ACAD_SMTP_USER;
+        $phpmailer->FromName   = get_bloginfo( 'name' ) . ' - ACAD-CSIRT';
+    } );
+}

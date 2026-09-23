@@ -71,6 +71,31 @@ add_action( 'wp_head', function() {
     }
 }, 1 );
 
+// ACAD-CSIRT: Intelligent Anti-Stuck Skeleton Loading System (Priority 1 in <body>)
+add_action( 'wp_body_open', function() {
+    $skeleton_loader = get_stylesheet_directory() . '/inc/acadcsirt-skeleton-loader.php';
+    if ( file_exists( $skeleton_loader ) ) {
+        include $skeleton_loader;
+    }
+}, 1 );
+
+// ACAD-CSIRT: Elementor frontend config stub to eliminate console reference errors on custom templates
+add_action( 'wp_head', function() {
+    ?>
+    <script>
+    if ( typeof window.elementorFrontendConfig === 'undefined' ) {
+        window.elementorFrontendConfig = {
+            environmentMode: { edit: false, wpPreview: false, isScriptDebug: false },
+            i18n: {},
+            is_rtl: false,
+            breakpoints: { xs: 0, sm: 480, md: 768, lg: 1025, xl: 1440, xxl: 1600 },
+            responsive: { breakpoints: { mobile: { value: 767 }, tablet: { value: 1024 } } }
+        };
+    }
+    </script>
+    <?php
+}, 2 );
+
 // ACAD-CSIRT: Disable HFE templates on custom portal pages
 add_filter( 'enable_hfe_render_footer', function( $enable ) {
     if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) ) {

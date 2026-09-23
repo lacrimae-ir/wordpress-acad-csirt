@@ -20,6 +20,7 @@
     document.documentElement.setAttribute('data-theme', next);
     try {
       localStorage.setItem('acad_theme', next);
+      localStorage.setItem('acad_theme_mode', 'manual');
     } catch(err) {}
 
     var toggles = document.querySelectorAll('.island-theme-toggle');

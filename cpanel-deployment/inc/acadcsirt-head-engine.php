@@ -47,7 +47,46 @@
         else if (/Firefox|FxiOS/i.test(ua)) browser = 'firefox';
         else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) browser = 'safari';
 
-        // 4. Client System UI Mode Preference Detection (Dark / Light)
+        // 4. WebGL Hardware GPU Fingerprint Detection (Early)
+        var gpuRenderer = 'unknown';
+        var gpuVendor = 'unknown';
+        try {
+            var cgl = document.createElement('canvas');
+            var gl = cgl.getContext('webgl') || cgl.getContext('experimental-webgl');
+            if (gl) {
+                var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+                if (dbg) {
+                    gpuVendor = gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || 'generic';
+                    gpuRenderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || 'generic';
+                }
+            }
+        } catch(eGpu) {}
+
+        // 5. Anti-Spoofing & Cross-Validation Anomaly Detector
+        var tamperFlags = [];
+        var isWebDriver = Boolean(nav.webdriver || win.__nightmare || win._phantom || win.callPhantom || win.__selenium_unwrapped);
+        if (isWebDriver) tamperFlags.push('webdriver_automation_detected');
+
+        // Check platform vs claimed OS
+        if (os === 'windows' && !/Win/i.test(platform) && platform !== '') tamperFlags.push('os_platform_mismatch_windows');
+        if (os === 'macos' && !/Mac/i.test(platform) && platform !== '') tamperFlags.push('os_platform_mismatch_macos');
+        if (os === 'ios' && touchCapable === false) tamperFlags.push('ios_without_touch_contradiction');
+
+        // Check GPU vs Claimed Mobile OS
+        if ((os === 'ios' || os === 'android') && /NVIDIA|GeForce|Radeon|RTX|GTX/i.test(gpuRenderer)) {
+            tamperFlags.push('mobile_os_desktop_gpu_contradiction');
+        }
+
+        // Check Chrome window object
+        if (browser === 'chrome' && deviceType === 'desktop' && !win.chrome) {
+            tamperFlags.push('chrome_window_object_missing');
+        }
+
+        var isSpoofed = tamperFlags.length > 0;
+        var trustScore = Math.max(10, 100 - (tamperFlags.length * 25));
+        var trustStatus = (trustScore >= 75) ? 'verified' : 'suspicious';
+
+        // 6. Client System UI Mode Preference Detection (Dark / Light)
         var hasMatchMedia = typeof win.matchMedia === 'function';
         var isDarkPreferred = hasMatchMedia ? win.matchMedia('(prefers-color-scheme: dark)').matches : false;
         var isLightPreferred = hasMatchMedia ? win.matchMedia('(prefers-color-scheme: light)').matches : false;
@@ -58,22 +97,12 @@
         var highContrast = hasMatchMedia && (win.matchMedia('(forced-colors: active)').matches || win.matchMedia('(prefers-contrast: more)').matches);
         var reducedMotion = hasMatchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // 5. Automatic Mode & Stale Storage Auto-Correction
+        // 7. Theme Preference & Persistence (User Manual Choice > System Preference)
         var urlParams = new URLSearchParams(win.location.search || '');
         var paramTheme = urlParams.get('theme'); // ?theme=dark / light
 
-        // Auto-correct / purge any stale 'light' overrides from previous tests if system prefers dark
         var storedTheme = localStorage.getItem('acad_theme');
         var storedThemeMode = localStorage.getItem('acad_theme_mode');
-
-        if (isDarkPreferred && storedTheme === 'light') {
-            try {
-                localStorage.removeItem('acad_theme');
-                localStorage.removeItem('acad_theme_home');
-                localStorage.setItem('acad_theme_mode', 'auto');
-                storedTheme = null;
-            } catch(e) {}
-        }
 
         var effectiveTheme = systemScheme;
         var effectiveMode = 'auto';
@@ -85,11 +114,12 @@
                 localStorage.setItem('acad_theme', paramTheme);
                 localStorage.setItem('acad_theme_mode', 'manual');
             } catch(e) {}
-        } else if (storedThemeMode === 'manual' && (storedTheme === 'dark' || storedTheme === 'light') && !isDarkPreferred) {
+        } else if (storedTheme === 'dark' || storedTheme === 'light') {
+            // User explicitly chose a theme previously - ALWAYS RESPECT AND PRESERVE IT
             effectiveTheme = storedTheme;
-            effectiveMode = 'manual';
+            effectiveMode = (storedThemeMode === 'auto') ? 'auto' : 'manual';
         } else {
-            // Default & Recommended: Automatic sync with client device & OS
+            // Default: Synchronize with client device & OS preference
             effectiveTheme = systemScheme;
             effectiveMode = 'auto';
             try {
@@ -98,7 +128,7 @@
             } catch(e) {}
         }
 
-        // 6. Synchronously apply comprehensive client attributes on <html> element
+        // 8. Synchronously apply comprehensive client & anti-tamper attributes on <html> element
         doc.setAttribute('data-theme', effectiveTheme);
         doc.setAttribute('data-theme-mode', effectiveMode);
         doc.setAttribute('data-client-device', deviceType);
@@ -111,6 +141,11 @@
         doc.setAttribute('data-system-scheme', systemScheme);
         doc.setAttribute('data-contrast-mode', highContrast ? 'high' : 'normal');
         doc.setAttribute('data-reduced-motion', reducedMotion ? 'true' : 'false');
+        doc.setAttribute('data-client-trust', trustStatus);
+        doc.setAttribute('data-client-spoofed', isSpoofed ? 'true' : 'false');
+        if (gpuRenderer && gpuRenderer !== 'unknown') {
+            doc.setAttribute('data-client-gpu', gpuRenderer.substring(0, 80));
+        }
 
         // Store early telemetry signature for background engine
         win.__acadEarlyFingerprint = {
@@ -124,6 +159,11 @@
             screenHeight: h,
             touchCapable: touchCapable,
             pixelRatio: win.devicePixelRatio || 1,
+            gpuRenderer: gpuRenderer,
+            gpuVendor: gpuVendor,
+            isSpoofed: isSpoofed,
+            trustScore: trustScore,
+            tamperFlags: tamperFlags,
             initTime: Date.now()
         };
     } catch(err) {

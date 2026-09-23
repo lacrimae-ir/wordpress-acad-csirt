@@ -1506,15 +1506,33 @@ document.addEventListener("DOMContentLoaded", function () {
 };
 
   // ==========================================================================
-  // CAMPUS CSIRT DETAIL MODAL HANDLER
+  // CAMPUS CSIRT DETAIL MODAL HANDLER (Bilingual & Wheel-Scroll Enabled)
   // ==========================================================================
   window.openCampusModal = function (campusId) {
     if (!campusId) return;
-    const data = campusDataRegistry[campusId];
+    const data = (window.campusDataRegistry && window.campusDataRegistry[campusId]) || campusDataRegistry[campusId];
     if (!data) return;
 
     const modal = document.getElementById("acadCampusModal");
     if (!modal) return;
+
+    window.activeCampusModalId = campusId;
+
+    // Pause Lenis smooth scroll if active so it doesn't intercept mouse wheel
+    if (window.lenis && typeof window.lenis.stop === 'function') {
+      try { window.lenis.stop(); } catch(err) {}
+    }
+
+    const activeLang = (document.documentElement.getAttribute("data-lang") || localStorage.getItem("acad_lang") || "id").toLowerCase();
+    const isEn = (activeLang === "en");
+    const enRegistry = window.campusDataRegistryEn || {};
+    const enData = enRegistry[campusId] || {};
+
+    // Header Kicker
+    const elKicker = modal.querySelector(".campus-modal-kicker");
+    if (elKicker) {
+      elKicker.textContent = isEn ? "OFFICIAL CYBER INCIDENT RESPONSE TEAM (CSIRT) PROFILE" : "PROFIL RESMI TIM TANGGAP INSIDEN SIBER (TTIS)";
+    }
 
     // 1. Univ Name & CSIRT Name
     const elUnivName = document.getElementById("cmUnivName");
@@ -1528,15 +1546,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const elRegionBadge = document.getElementById("cmRegionBadge");
 
     if (elTypeBadge) {
-      elTypeBadge.innerHTML = '<i class="fa-solid fa-building-columns"></i> ' + data.type;
+      const typeText = isEn ? (data.type === "PTN" ? "Public (PTN)" : "Private (PTS)") : data.type;
+      elTypeBadge.innerHTML = '<i class="fa-solid fa-building-columns"></i> ' + typeText;
     }
     if (elStatusBadge) {
       const isAct = data.statusClass === "status-active";
       elStatusBadge.className = "cm-badge-status " + (isAct ? "status-active" : "status-forming");
-      elStatusBadge.innerHTML = (isAct ? '<i class="fa-solid fa-circle-check"></i> ' : '<i class="fa-solid fa-hourglass-half"></i> ') + data.statusText;
+      const statusText = isAct ? (isEn ? "Active (BSSN STR)" : "Aktif (STR BSSN)") : (isEn ? "In Formation" : "Dalam Pembentukan");
+      elStatusBadge.innerHTML = (isAct ? '<i class="fa-solid fa-circle-check"></i> ' : '<i class="fa-solid fa-hourglass-half"></i> ') + statusText;
     }
     if (elRegionBadge) {
-      elRegionBadge.innerHTML = '<i class="fa-solid fa-location-dot"></i> ' + data.regionBadge;
+      let regText = data.regionBadge;
+      if (isEn) {
+        if (regText.includes("Jawa Timur")) regText = regText.replace("Jawa Timur", "East Java");
+        if (regText.includes("Jawa Barat")) regText = regText.replace("Jawa Barat", "West Java");
+        if (regText.includes("Jawa Tengah")) regText = regText.replace("Jawa Tengah", "Central Java");
+        if (regText.includes("Sumatera")) regText = regText.replace("Sumatera", "Sumatra");
+      }
+      elRegionBadge.innerHTML = '<i class="fa-solid fa-location-dot"></i> ' + regText;
     }
 
     // 3. Logo handling (dynamic lookup or styled monogram badge)
@@ -1562,11 +1589,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const elRfcCompliance = document.getElementById("cmRfcCompliance");
     const elProvince = document.getElementById("cmProvince");
 
-    if (elLeadDept) elLeadDept.textContent = data.leadDept;
-    if (elStrNumber) elStrNumber.textContent = data.strNumber;
-    if (elDate) elDate.textContent = data.date;
-    if (elRfcCompliance) elRfcCompliance.textContent = data.rfcCompliance;
-    if (elProvince) elProvince.textContent = data.province;
+    if (elLeadDept) elLeadDept.textContent = (isEn && enData.leadDept) ? enData.leadDept : data.leadDept;
+    if (elStrNumber) elStrNumber.textContent = (isEn && enData.strNumber) ? enData.strNumber : data.strNumber;
+    if (elDate) elDate.textContent = (isEn && enData.date) ? enData.date : data.date;
+    if (elRfcCompliance) elRfcCompliance.textContent = (isEn && enData.rfcCompliance) ? enData.rfcCompliance : data.rfcCompliance;
+    if (elProvince) elProvince.textContent = (isEn && enData.province) ? enData.province : data.province;
 
     // 5. Contacts
     const elEmailLink = document.getElementById("cmEmailLink");
@@ -1589,14 +1616,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const elFullDesc = document.getElementById("cmFullDesc");
     const elScope = document.getElementById("cmScope");
 
-    if (elFullDesc) elFullDesc.textContent = data.fullDesc;
-    if (elScope) elScope.textContent = data.scope;
+    if (elFullDesc) elFullDesc.textContent = (isEn && enData.fullDesc) ? enData.fullDesc : data.fullDesc;
+    if (elScope) elScope.textContent = (isEn && enData.scope) ? enData.scope : data.scope;
 
     // 7. Services Chips
     const elServicesGrid = document.getElementById("cmServicesGrid");
+    const svcList = (isEn && enData.services) ? enData.services : (data.services || []);
     if (elServicesGrid) {
       elServicesGrid.innerHTML = "";
-      (data.services || []).forEach(function (svc) {
+      svcList.forEach(function (svc) {
         const tag = document.createElement("span");
         tag.className = "cm-service-tag";
         tag.innerHTML = '<i class="fa-solid fa-shield-check"></i> ' + svc;
@@ -1604,12 +1632,34 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
+    // Alert Box Text
+    const elAlertBox = document.getElementById("cmAlertBoxText");
+    if (elAlertBox) {
+      elAlertBox.innerHTML = isEn
+        ? "This unit actively coordinates with the National Cyber Security Operations Center (Pusopskamsinas) BSSN and the Sectoral Hub of <strong>ACAD-CSIRT Indonesia</strong>."
+        : "Unit ini berkoordinasi aktif dengan Pusat Operasi Keamanan Siber Nasional (Pusopskamsinas) BSSN dan Hub Sektoral <strong>ACAD-CSIRT Indonesia</strong>.";
+    }
+
+    // Footer Note & Action Buttons
+    const footerNote = modal.querySelector(".cm-footer-note");
+    if (footerNote) {
+      footerNote.innerHTML = '<i class="fa-solid fa-database"></i> ' + (isEn ? "Official Verified Higher Education CSIRT Database" : "Database Resmi TTIS Pendidikan Tinggi Terverifikasi");
+    }
+    const closeBtn = modal.querySelector(".cm-footer-btns .btn-org-secondary");
+    if (closeBtn) closeBtn.textContent = isEn ? "Close" : "Tutup";
+    const visitBtn = modal.querySelector("#cmVisitBtn span");
+    if (visitBtn) visitBtn.textContent = isEn ? "Visit Official Portal" : "Buka Portal Resmi";
+
     // 8. Open modal with animation
     modal.classList.add("open");
     modal.classList.add("active");
     modal.style.display = "flex";
     document.body.classList.add("modal-open");
     document.body.style.overflow = "hidden";
+
+    // Reset dialog scroll position
+    const dialog = modal.querySelector(".acad-modal-dialog");
+    if (dialog) dialog.scrollTop = 0;
   };
 
   window.__closeCampusModal = function () {
@@ -1620,6 +1670,12 @@ document.addEventListener("DOMContentLoaded", function () {
     modal.style.display = "none";
     document.body.classList.remove("modal-open");
     document.body.style.overflow = "";
+    window.activeCampusModalId = null;
+
+    // Resume Lenis smooth scroll
+    if (window.lenis && typeof window.lenis.start === 'function') {
+      try { window.lenis.start(); } catch(err) {}
+    }
   };
 
   // Close modal on backdrop click or ESC key
@@ -1640,6 +1696,20 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
+
+  // Direct Mouse-Wheel Event Listeners on Modal
+  const modalElem = document.getElementById("acadCampusModal");
+  const dialogElem = modalElem ? modalElem.querySelector(".campus-profile-modal-dialog") : null;
+  if (modalElem && dialogElem) {
+    modalElem.addEventListener("wheel", function (e) {
+      e.stopPropagation();
+      if (e.deltaY) dialogElem.scrollTop += e.deltaY;
+    }, { passive: false });
+    dialogElem.addEventListener("wheel", function (e) {
+      e.stopPropagation();
+      if (e.deltaY) dialogElem.scrollTop += e.deltaY;
+    }, { passive: false });
+  }
 
   // ==========================================================================
   // UNIFIED DIRECTORY FILTER SUITE (Search, Status, Type, Region, Clear, Reset)

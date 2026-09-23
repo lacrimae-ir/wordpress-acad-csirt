@@ -50,6 +50,7 @@ wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsi
         document.documentElement.setAttribute('data-theme', next);
         try {
             localStorage.setItem('acad_theme', next);
+            localStorage.setItem('acad_theme_mode', 'manual');
         } catch(err) {}
         var toggles = document.querySelectorAll('.island-theme-toggle');
         toggles.forEach(function(btn) {
@@ -945,12 +946,12 @@ html[data-theme="light"] .directory-page-wrapper {
 .dir-hero-header {
     padding: 36px 0 24px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    background: radial-gradient(circle at 50% 0%, rgba(224, 99, 65, 0.12) 0%, transparent 70%);
+    background: transparent !important;
 }
 
 html[data-theme="light"] .dir-hero-header {
     border-bottom-color: rgba(0, 0, 0, 0.06);
-    background: radial-gradient(circle at 50% 0%, rgba(224, 99, 65, 0.08) 0%, transparent 70%);
+    background: transparent !important;
 }
 
 .dir-breadcrumb {
@@ -1143,28 +1144,25 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
             </div>
 
             <div class="dir-page-title-wrap">
-                <div class="dir-kicker-badge" style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #FF7A50; background: rgba(224, 99, 65, 0.15); border: 1px solid rgba(224, 99, 65, 0.3); padding: 4px 12px; border-radius: 9999px; margin-bottom: 12px;">
-                    <i class="fa-solid fa-shield-halved"></i> DIREKTORI RESMI TTIS PERGURUAN TINGGI
-                </div>
-                <h1>Direktori Jejaring CSIRT Perguruan Tinggi Indonesia</h1>
-                <p>
+                <h1 id="dirMainTitle">Direktori Jejaring CSIRT Perguruan Tinggi Indonesia</h1>
+                <p id="dirMainDesc">
                     Data profil resmi universitas anggota, asal provinsi, unit CSIRT, status registrasi Surat Tanda Registrasi (STR) BSSN, dan spektrum layanan keamanan informasi sivitas akademika se-Indonesia.
                 </p>
 
                 <div class="dir-stats-summary-bar">
-                    <div class="dir-stat-badge">
+                    <div class="dir-stat-badge" id="dirStatMembers">
                         <i class="fa-solid fa-graduation-cap"></i>
                         <span>Total Anggota: <strong>13 Kampus Terverifikasi</strong></span>
                     </div>
-                    <div class="dir-stat-badge">
+                    <div class="dir-stat-badge" id="dirStatBssn">
                         <i class="fa-solid fa-certificate"></i>
                         <span>Sertifikasi BSSN: <strong>13 CSIRT STR</strong></span>
                     </div>
-                    <div class="dir-stat-badge">
+                    <div class="dir-stat-badge" id="dirStatCoverage">
                         <i class="fa-solid fa-map-location-dot"></i>
                         <span>Cakupan: <strong>Jawa &amp; Sumatera</strong></span>
                     </div>
-                    <div class="dir-stat-badge">
+                    <div class="dir-stat-badge" id="dirStatOps">
                         <i class="fa-solid fa-shield-halved"></i>
                         <span>Status Operasional: <strong>100% Aktif</strong></span>
                     </div>
@@ -1194,18 +1192,18 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
 
                         <div class="dir-quick-filters">
                             <div class="dir-select-wrap">
-                                <label for="dirStatusSelect" class="dir-select-label"><i class="fa-solid fa-certificate"></i> Status:</label>
+                                <label for="dirStatusSelect" class="dir-select-label" id="dirStatusLabel"><i class="fa-solid fa-certificate"></i> Status:</label>
                                 <select id="dirStatusSelect" class="dir-select-pill" onchange="filterDirectory()">
-                                    <option value="all">Semua Status</option>
-                                    <option value="active">Aktif (STR BSSN)</option>
+                                    <option value="all" id="optStatusAll">Semua Status</option>
+                                    <option value="active" id="optStatusActive">Aktif (STR BSSN)</option>
                                 </select>
                             </div>
                             <div class="dir-select-wrap">
-                                <label for="dirTypeSelect" class="dir-select-label"><i class="fa-solid fa-building-columns"></i> Tipe:</label>
+                                <label for="dirTypeSelect" class="dir-select-label" id="dirTypeLabel"><i class="fa-solid fa-building-columns"></i> Tipe:</label>
                                 <select id="dirTypeSelect" class="dir-select-pill" onchange="filterDirectory()">
-                                    <option value="all">Semua Tipe</option>
-                                    <option value="ptn">PTN (Negeri)</option>
-                                    <option value="pts">PTS (Swasta)</option>
+                                    <option value="all" id="optTypeAll">Semua Tipe</option>
+                                    <option value="ptn" id="optTypePtn">PTN (Negeri)</option>
+                                    <option value="pts" id="optTypePts">PTS (Swasta)</option>
                                 </select>
                             </div>
                         </div>
@@ -1216,37 +1214,37 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                         <div class="dir-region-left-group">
                             <!-- Desktop Region Pills (Visible on Desktop / Tablet) -->
                             <div class="dir-region-pills-desktop">
-                                <span class="dir-region-label"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</span>
+                                <span class="dir-region-label" id="dirRegionLabel"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</span>
                                 <div class="dir-region-pills-scroll" id="dirRegionPills">
                                     <button type="button" class="dir-pill-btn active" data-region="all" onclick="activateRegion('all')">
-                                        <i class="fa-solid fa-globe"></i> Semua <span class="pill-count">13</span>
+                                        <i class="fa-solid fa-globe"></i> <span class="pill-text">Semua</span> <span class="pill-count">13</span>
                                     </button>
                                     <button type="button" class="dir-pill-btn" data-region="jawa" onclick="activateRegion('jawa')">
-                                        <i class="fa-solid fa-mountain-city"></i> Jawa <span class="pill-count">12</span>
+                                        <i class="fa-solid fa-mountain-city"></i> <span class="pill-text">Jawa</span> <span class="pill-count">12</span>
                                     </button>
                                     <button type="button" class="dir-pill-btn" data-region="sumatera" onclick="activateRegion('sumatera')">
-                                        <i class="fa-solid fa-tree"></i> Sumatera <span class="pill-count">1</span>
+                                        <i class="fa-solid fa-tree"></i> <span class="pill-text">Sumatera</span> <span class="pill-count">1</span>
                                     </button>
                                 </div>
                             </div>
 
                             <!-- Mobile Region Dropdown (Visible on Mobile) -->
                             <div class="dir-select-wrap dir-region-select-mobile">
-                                <label for="dirRegionSelect" class="dir-select-label"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</label>
+                                <label for="dirRegionSelect" class="dir-select-label" id="dirMobileRegionLabel"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</label>
                                 <select id="dirRegionSelect" class="dir-select-pill" onchange="activateRegion(this.value)">
-                                    <option value="all">Semua Wilayah (13)</option>
-                                    <option value="jawa">Jawa (12)</option>
-                                    <option value="sumatera">Sumatera (1)</option>
+                                    <option value="all" id="optMobRegionAll">Semua Wilayah (13)</option>
+                                    <option value="jawa" id="optMobRegionJawa">Jawa (12)</option>
+                                    <option value="sumatera" id="optMobRegionSumatera">Sumatera (1)</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="dir-results-summary-row">
                             <div class="dir-result-counter">
-                                <i class="fa-solid fa-circle-check" style="color: #10B981;"></i> <strong id="dirFilteredCount">13</strong> CSIRT
+                                <i class="fa-solid fa-circle-check" style="color: #10B981;"></i> <strong id="dirFilteredCount">13</strong> <span id="dirResultUnit">CSIRT</span>
                             </div>
                             <button type="button" id="dirResetFiltersBtn" class="dir-reset-btn" onclick="resetDirectoryFilters()" style="display: none;">
-                                <i class="fa-solid fa-rotate-left"></i> Reset
+                                <i class="fa-solid fa-rotate-left"></i> <span id="dirResetText">Reset</span>
                             </button>
                         </div>
                     </div>
@@ -1794,8 +1792,8 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
     <!-- ==========================================================================
          Campus Detail Modal (#acadCampusModal)
          ========================================================================== -->
-    <div class="acad-modal-backdrop" id="acadCampusModal" role="dialog" aria-modal="true" aria-labelledby="cmUnivName" style="display: none;">
-        <div class="acad-modal-dialog modal-dialog-large campus-profile-modal-dialog">
+    <div class="acad-modal-backdrop" id="acadCampusModal" role="dialog" aria-modal="true" aria-labelledby="cmUnivName" data-lenis-prevent="true" data-lenis-prevent-wheel="true" data-lenis-prevent-touch="true" style="display: none;">
+        <div class="acad-modal-dialog modal-dialog-large campus-profile-modal-dialog" data-lenis-prevent="true" data-lenis-prevent-wheel="true" data-lenis-prevent-touch="true">
             <div class="acad-modal-header">
                 <div class="campus-modal-header-left">
                     <div class="campus-modal-logo-wrap" id="cmLogoWrap">
@@ -1883,7 +1881,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
 
                         <div class="cm-alert-box">
                             <i class="fa-solid fa-shield-halved"></i>
-                            <span>Unit ini berkoordinasi aktif dengan Pusat Operasi Keamanan Siber Nasional (Pusopskamsinas) BSSN dan Hub Sektoral <strong>ACAD-CSIRT Indonesia</strong>.</span>
+                            <span id="cmAlertBoxText">Unit ini berkoordinasi aktif dengan Pusat Operasi Keamanan Siber Nasional (Pusopskamsinas) BSSN dan Hub Sektoral <strong>ACAD-CSIRT Indonesia</strong>.</span>
                         </div>
                     </div>
                 </div>
@@ -2213,7 +2211,206 @@ document.addEventListener("DOMContentLoaded", function () {
                         "Audit & Mitigasi Infrastruktur TI"
                 ]
         }
-};
+    };
+
+    // English Campus Data Registry for Multilingual Support
+    window.campusDataRegistryEn = {
+        "umm": {
+            "leadDept": "Bureau of Information & Communication (INFOKOM) UMM",
+            "strNumber": "STR01 ACAD / Officially Registered at BSSN",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "RFC 2350 Registered & Published",
+            "province": "Malang, East Java",
+            "fullDesc": "Official cyber incident response team of Universitas Muhammadiyah Malang, holding an official BSSN Registration Certificate (STR01 ACAD), dedicated to safeguarding information system resilience and academic community privacy.",
+            "scope": "Entire UMM academic community, SIAKAD portal, Malang campus datacenter, and research repository.",
+            "services": [
+                "Incident Response",
+                "Incident Handling Coordination",
+                "Network Monitoring",
+                "Education & Security Bulletins",
+                "Electronic System Recovery"
+            ]
+        },
+        "nusamandiri": {
+            "leadDept": "UNM Information Technology Center",
+            "strNumber": "ACAD STR / Registered at BSSN",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "RFC 2350 Verified",
+            "province": "Jakarta, DKI Jakarta",
+            "fullDesc": "UNM-CSIRT operates with 24/7 readiness in cyber incident response, system vulnerability analysis, digital forensics investigation, and continuous cybersecurity training.",
+            "scope": "UNM digital academic infrastructure, e-learning systems, student portals, and research servers.",
+            "services": [
+                "Incident Response 24/7",
+                "Digital Forensics",
+                "Threat Monitoring & Analysis",
+                "Cybersecurity Training"
+            ]
+        },
+        "ubpkarawang": {
+            "leadDept": "Directorate of Information & Communication Systems UBP",
+            "strNumber": "ACAD STR / Registered at BSSN",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "Internal RFC 2350 Protocol",
+            "province": "Karawang, West Java",
+            "fullDesc": "UBP-CSIRT manages internal academic information system reliability and handles cyber incident mitigation and response across Universitas Buana Perjuangan Karawang.",
+            "scope": "Academic information systems, student admission portal, and Karawang campus intranet network.",
+            "services": [
+                "Internal SIAKAD Management",
+                "Cyber Incident Handling",
+                "IT Reliability Maintenance"
+            ]
+        },
+        "ikmi": {
+            "leadDept": "Data & Cyber Center STMIK IKMI",
+            "strNumber": "ACAD STR / Registered at BSSN",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "RFC 2350 Registered & Published",
+            "province": "Cirebon, West Java",
+            "fullDesc": "IKMI-CSIRT proactively receives, reviews, and responds to cyber incident reports with a specialized focus on malware handling, ransomware mitigation, anti-phishing, and social engineering defense.",
+            "scope": "STMIK IKMI Cirebon academic network, cyber practicum servers, and digital campus service systems.",
+            "services": [
+                "Incident Report Triage",
+                "Anti-Malware",
+                "Ransomware Mitigation",
+                "Anti-Phishing",
+                "Social Engineering Defense"
+            ]
+        },
+        "poltekssn": {
+            "leadDept": "Poltek SSN Official Cyber Unit - BSSN",
+            "strNumber": "ACAD STR / Registered at BSSN",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "RFC 2350 BSSN National Standard",
+            "province": "Bogor, West Java",
+            "fullDesc": "National official higher education institution under the National Cyber and Crypto Agency (BSSN) with state-of-the-art capabilities in digital forensics, cybersecurity audit, threat mitigation, and sovereign cyber defense research.",
+            "scope": "National cryptographic infrastructure, cyber warfare laboratory, defense research network, and cyber education facilities.",
+            "services": [
+                "Digital Forensics",
+                "Cyber Incident Investigation",
+                "Cyber Security Audit",
+                "Threat Mitigation",
+                "Cyber Defense Research"
+            ]
+        },
+        "maranatha": {
+            "leadDept": "Directorate of Information Systems & Technology Maranatha",
+            "strNumber": "ACAD STR / Registered at BSSN",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "RFC 2350 Published",
+            "province": "Bandung, West Java",
+            "fullDesc": "Host of ACAD-CSIRT Munas II, focusing on internal cyber incident response support, IT infrastructure oversight, and campus network operational monitoring.",
+            "scope": "All maranatha.edu domains, Morning academic system, Bandung campus datacenter, and university networks.",
+            "services": [
+                "Internal Incident Handling",
+                "IT Infrastructure",
+                "Network Monitoring"
+            ]
+        },
+        "budiluhur": {
+            "leadDept": "Directorate of Information Technology Universitas Budi Luhur",
+            "strNumber": "ACAD STR / Registered at BSSN",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "RFC 2350 Registered",
+            "province": "South Jakarta, DKI Jakarta",
+            "fullDesc": "UBL-CSIRT safeguards the digital resilience of the academic community through cyber incident response, resilient network governance, and internal data security monitoring.",
+            "scope": "Petukangan campus network infrastructure, Budi Luhur SIAKAD portal, and student research systems.",
+            "services": [
+                "Cyber Incident Response",
+                "Network Management",
+                "Data Security Monitoring"
+            ]
+        },
+        "bsi": {
+            "leadDept": "UBSI Information Technology Bureau",
+            "strNumber": "ACAD STR / Registered at BSSN",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "RFC 2350 Registered & Verified",
+            "province": "East Jakarta, DKI Jakarta",
+            "fullDesc": "UBSI-CSIRT delivers AI & ML-powered Advanced Cyber Defense, 24/7 Security Operations Center (SOC) monitoring, incident response & forensics, threat intelligence, and regulatory compliance audits.",
+            "scope": "UBSI multi-campus network, distributed datacenters, digital academic systems, and research repositories.",
+            "services": [
+                "Defense (AI & ML)",
+                "24/7 SOC Monitoring",
+                "Incident Response & Forensics",
+                "Threat Intelligence",
+                "Vulnerability Assessment",
+                "Audit Compliance"
+            ]
+        },
+        "ubbg": {
+            "leadDept": "UBBG IT & Cyber Security Unit",
+            "strNumber": "Officially Registered at BSSN",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "RFC 2350 Registered at BSSN",
+            "province": "Banda Aceh, Aceh",
+            "fullDesc": "Leading higher education cyber defense node in Aceh province officially registered with BSSN, focused on cyber incident response and prevention, campus system monitoring, and cyber advisory dissemination.",
+            "scope": "All bbg.ac.id domains, academic information systems, and Banda Aceh campus network.",
+            "services": [
+                "Cyber Incident Handling",
+                "Threat Prevention",
+                "Information System Monitoring",
+                "Cybersecurity Advisory"
+            ]
+        },
+        "iainmadura": {
+            "leadDept": "UPT TIPD IAIN Madura",
+            "strNumber": "Registered in BSSN CSIRT Directory",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "RFC 2350 Registered in BSSN Directory",
+            "province": "Pamekasan, Madura, East Java",
+            "fullDesc": "Officially registered in the BSSN CSIRT directory with specialization in internal cyber incident response, campus IT infrastructure governance, and academic data threat risk mitigation.",
+            "scope": "Pamekasan Madura campus IT infrastructure, SIAKAD system, and scientific repository.",
+            "services": [
+                "Internal Cyber Incident Response",
+                "IT Infrastructure Management",
+                "Data Threat Risk Mitigation"
+            ]
+        },
+        "uii": {
+            "leadDept": "Information Systems Agency (BSI) UII",
+            "strNumber": "Officially Registered at BSSN",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "RFC 2350 BSSN Verified",
+            "province": "Sleman, D.I. Yogyakarta",
+            "fullDesc": "Operated by the Information Systems Agency (BSI) UII with 24/7 Security Operation Center (SOC) capabilities, cyber incident response, vulnerability analysis, incident investigation, and integrated cyber education.",
+            "scope": "Integrated UII datacenter, UII gateway portal, online learning systems, and international research network.",
+            "services": [
+                "24/7 Security Operation Center (SOC)",
+                "Cyber Incident Response",
+                "Vulnerability Analysis",
+                "Incident Investigation",
+                "Cyber Education"
+            ]
+        },
+        "uniku": {
+            "leadDept": "UNIKU Center for Information & Communication Technology",
+            "strNumber": "Officially Registered at BSSN",
+            "date": "Officially Registered STR",
+            "rfcCompliance": "RFC 2350 Registered at BSSN",
+            "province": "Kuningan, West Java",
+            "fullDesc": "Officially registered at BSSN for cyber incident handling and mitigation, potential threat analysis, and technical mitigation assistance for the Universitas Kuningan academic community.",
+            "scope": "UNIKU campus intranet network, student academic portal, and digital information systems.",
+            "services": [
+                "Incident Handling & Mitigation",
+                "Potential Threat Analysis",
+                "System Mitigation Technical Assistance"
+            ]
+        },
+        "ubharajaya": {
+            "leadDept": "Institute for IT & Cyber Development UBHARA Jaya",
+            "strNumber": "393/CSIRT.01.05/BSSN/08/2024",
+            "date": "August 2024",
+            "rfcCompliance": "RFC 2350 Registered & Officially Verified by BSSN",
+            "province": "Bekasi, West Java & South Jakarta",
+            "fullDesc": "Officially registered and verified by BSSN No: 393/CSIRT.01.05/BSSN/08/2024. Conducting cyber incident handling, joint mitigation coordination with BSSN, and university IT infrastructure audits and mitigation.",
+            "scope": "Campus I Bekasi, Campus II South Jakarta, academic portal, and Ubhara Jaya information system infrastructure.",
+            "services": [
+                "Cyber Incident Handling",
+                "BSSN Mitigation Coordination",
+                "IT Infrastructure Audit & Mitigation"
+            ]
+        }
+    };
 
     // 2. Filter State
     var currentFilter = {
@@ -2379,7 +2576,7 @@ document.addEventListener("DOMContentLoaded", function () {
         dirEmptyResetEl.addEventListener("click", resetDirectoryFilters);
     }
 
-    // 8. Open Campus Profile Modal
+    // 8. Open Campus Profile Modal (Bilingual & Wheel-Scroll Enabled)
     window.openCampusModal = function (campusId) {
         if (!campusId) return;
         var data = window.campusDataRegistry[campusId];
@@ -2388,27 +2585,61 @@ document.addEventListener("DOMContentLoaded", function () {
         var modal = document.getElementById("acadCampusModal");
         if (!modal) return;
 
+        window.activeCampusModalId = campusId;
+
+        // Pause Lenis smooth scroll if active so it doesn't intercept mouse wheel
+        if (window.lenis && typeof window.lenis.stop === 'function') {
+            try { window.lenis.stop(); } catch(err) {}
+        }
+
+        var activeLang = (document.documentElement.getAttribute("data-lang") || localStorage.getItem("acad_lang") || "id").toLowerCase();
+        var isEn = (activeLang === "en");
+        var enData = (window.campusDataRegistryEn && window.campusDataRegistryEn[campusId]) ? window.campusDataRegistryEn[campusId] : {};
+
+        // Header Kicker
+        var elKicker = modal.querySelector(".campus-modal-kicker");
+        if (elKicker) {
+            elKicker.textContent = isEn ? "OFFICIAL CYBER INCIDENT RESPONSE TEAM (CSIRT) PROFILE" : "PROFIL RESMI TIM TANGGAP INSIDEN SIBER (TTIS)";
+        }
+
+        // Campus & CSIRT Names
         var elUnivName = document.getElementById("cmUnivName");
         var elCsirtName = document.getElementById("cmCsirtName");
         if (elUnivName) elUnivName.textContent = data.univName;
         if (elCsirtName) elCsirtName.innerHTML = '<i class="fa-solid fa-shield-halved"></i> ' + data.csirtName;
 
+        // Subline Badges
         var elTypeBadge = document.getElementById("cmTypeBadge");
         var elStatusBadge = document.getElementById("cmStatusBadge");
         var elRegionBadge = document.getElementById("cmRegionBadge");
 
         if (elTypeBadge) {
-            elTypeBadge.innerHTML = '<i class="fa-solid fa-building-columns"></i> ' + data.type;
+            var typeText = data.type;
+            if (isEn) {
+                typeText = (data.type === "PTN") ? "Public (PTN)" : "Private (PTS)";
+            }
+            elTypeBadge.innerHTML = '<i class="fa-solid fa-building-columns"></i> ' + typeText;
         }
+
         if (elStatusBadge) {
             var isAct = data.statusClass === "status-active";
             elStatusBadge.className = "cm-badge-status " + (isAct ? "status-active" : "status-forming");
-            elStatusBadge.innerHTML = (isAct ? '<i class="fa-solid fa-circle-check"></i> ' : '<i class="fa-solid fa-hourglass-half"></i> ') + data.statusText;
-        }
-        if (elRegionBadge) {
-            elRegionBadge.innerHTML = '<i class="fa-solid fa-location-dot"></i> ' + data.regionBadge;
+            var statusText = isAct ? (isEn ? "Active (BSSN STR)" : "Aktif (STR BSSN)") : (isEn ? "In Formation" : "Dalam Pembentukan");
+            elStatusBadge.innerHTML = (isAct ? '<i class="fa-solid fa-circle-check"></i> ' : '<i class="fa-solid fa-hourglass-half"></i> ') + statusText;
         }
 
+        if (elRegionBadge) {
+            var regBadgeText = data.regionBadge;
+            if (isEn) {
+                if (regBadgeText.includes("Jawa Timur")) regBadgeText = regBadgeText.replace("Jawa Timur", "East Java");
+                if (regBadgeText.includes("Jawa Barat")) regBadgeText = regBadgeText.replace("Jawa Barat", "West Java");
+                if (regBadgeText.includes("Jawa Tengah")) regBadgeText = regBadgeText.replace("Jawa Tengah", "Central Java");
+                if (regBadgeText.includes("Sumatera")) regBadgeText = regBadgeText.replace("Sumatera", "Sumatra");
+            }
+            elRegionBadge.innerHTML = '<i class="fa-solid fa-location-dot"></i> ' + regBadgeText;
+        }
+
+        // Campus Logo
         var elLogoImg = document.getElementById("cmLogoImg");
         var elLogoBadge = document.getElementById("cmLogoBadge");
         var cardImg = document.querySelector('.campus-card[data-campus-id="' + campusId + '"] img.campus-univ-logo');
@@ -2424,18 +2655,20 @@ document.addEventListener("DOMContentLoaded", function () {
             elLogoBadge.style.display = "flex";
         }
 
+        // Specs Table
         var elLeadDept = document.getElementById("cmLeadDept");
         var elStrNumber = document.getElementById("cmStrNumber");
         var elDate = document.getElementById("cmDate");
         var elRfcCompliance = document.getElementById("cmRfcCompliance");
         var elProvince = document.getElementById("cmProvince");
 
-        if (elLeadDept) elLeadDept.textContent = data.leadDept;
-        if (elStrNumber) elStrNumber.textContent = data.strNumber;
-        if (elDate) elDate.textContent = data.date;
-        if (elRfcCompliance) elRfcCompliance.textContent = data.rfcCompliance;
-        if (elProvince) elProvince.textContent = data.province;
+        if (elLeadDept) elLeadDept.textContent = (isEn && enData.leadDept) ? enData.leadDept : data.leadDept;
+        if (elStrNumber) elStrNumber.textContent = (isEn && enData.strNumber) ? enData.strNumber : data.strNumber;
+        if (elDate) elDate.textContent = (isEn && enData.date) ? enData.date : data.date;
+        if (elRfcCompliance) elRfcCompliance.textContent = (isEn && enData.rfcCompliance) ? enData.rfcCompliance : data.rfcCompliance;
+        if (elProvince) elProvince.textContent = (isEn && enData.province) ? enData.province : data.province;
 
+        // Links
         var elEmailLink = document.getElementById("cmEmailLink");
         var elWebLink = document.getElementById("cmWebLink");
         var elVisitBtn = document.getElementById("cmVisitBtn");
@@ -2452,15 +2685,18 @@ document.addEventListener("DOMContentLoaded", function () {
             elVisitBtn.href = data.web;
         }
 
+        // Full Description & Scope
         var elFullDesc = document.getElementById("cmFullDesc");
         var elScope = document.getElementById("cmScope");
-        if (elFullDesc) elFullDesc.textContent = data.fullDesc;
-        if (elScope) elScope.textContent = data.scope;
+        if (elFullDesc) elFullDesc.textContent = (isEn && enData.fullDesc) ? enData.fullDesc : data.fullDesc;
+        if (elScope) elScope.textContent = (isEn && enData.scope) ? enData.scope : data.scope;
 
+        // Services
         var servicesGrid = document.getElementById("cmServicesGrid");
-        if (servicesGrid && data.services) {
+        var svcList = (isEn && enData.services) ? enData.services : data.services;
+        if (servicesGrid && svcList) {
             servicesGrid.innerHTML = "";
-            data.services.forEach(function (svc) {
+            svcList.forEach(function (svc) {
                 var span = document.createElement("span");
                 span.className = "cm-service-tag";
                 span.innerHTML = '<i class="fa-solid fa-check"></i> ' + svc;
@@ -2468,15 +2704,54 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
 
+        // Alert Box Text
+        var elAlertBox = document.getElementById("cmAlertBoxText");
+        if (elAlertBox) {
+            elAlertBox.innerHTML = isEn
+                ? "This unit actively coordinates with the National Cyber Security Operations Center (Pusopskamsinas) BSSN and the Sectoral Hub of <strong>ACAD-CSIRT Indonesia</strong>."
+                : "Unit ini berkoordinasi aktif dengan Pusat Operasi Keamanan Siber Nasional (Pusopskamsinas) BSSN dan Hub Sektoral <strong>ACAD-CSIRT Indonesia</strong>.";
+        }
+
+        // Footer Note & Action Buttons
+        var footerNote = modal.querySelector(".cm-footer-note");
+        if (footerNote) {
+            footerNote.innerHTML = '<i class="fa-solid fa-database"></i> ' + (isEn ? "Official Verified Higher Education CSIRT Database" : "Database Resmi TTIS Pendidikan Tinggi Terverifikasi");
+        }
+        var closeBtn = modal.querySelector(".cm-footer-btns .btn-org-secondary");
+        if (closeBtn) closeBtn.textContent = isEn ? "Close" : "Tutup";
+        var visitBtn = modal.querySelector("#cmVisitBtn span");
+        if (visitBtn) visitBtn.textContent = isEn ? "Visit Official Portal" : "Buka Portal Resmi";
+
         modal.classList.add("open");
         modal.classList.add("active");
         modal.style.display = "flex";
         document.body.classList.add("modal-open");
         document.body.style.overflow = "hidden";
+
+        // Scroll dialog to top on open
+        var dialog = modal.querySelector(".acad-modal-dialog");
+        if (dialog) dialog.scrollTop = 0;
     };
 
     // 9. Close Modal Function
-        // Close modal on backdrop click or ESC key
+    window.__closeCampusModal = function () {
+        var modal = document.getElementById("acadCampusModal");
+        if (modal) {
+            modal.classList.remove("open");
+            modal.classList.remove("active");
+            modal.style.display = "none";
+            document.body.classList.remove("modal-open");
+            document.body.style.overflow = "";
+        }
+        window.activeCampusModalId = null;
+
+        // Resume Lenis smooth scroll
+        if (window.lenis && typeof window.lenis.start === 'function') {
+            try { window.lenis.start(); } catch(err) {}
+        }
+    };
+
+    // Close modal on backdrop click or ESC key
     var campusModalBackdrop = document.getElementById("acadCampusModal");
     if (campusModalBackdrop) {
         campusModalBackdrop.addEventListener("click", function (e) {
@@ -2490,34 +2765,26 @@ document.addEventListener("DOMContentLoaded", function () {
             window.__closeCampusModal();
         }
     });
-    /* acadCampusModalBackdropClickAdded */
-    window.__closeCampusModal = function () {
-        var modal = document.getElementById("acadCampusModal");
-        if (modal) {
-            modal.classList.remove("open");
-            modal.classList.remove("active");
-            modal.style.display = "none";
-            document.body.classList.remove("modal-open");
-            document.body.style.overflow = "";
-        }
-    };
 
-    // Backdrop click listener
-    var modalBackdrop = document.getElementById("acadCampusModal");
-    if (modalBackdrop) {
-        modalBackdrop.addEventListener("click", function (e) {
-            if (e.target === modalBackdrop) {
-                __closeCampusModal();
+    // Direct Mouse-Wheel Event Listeners to guarantee smooth mouse wheel scrolling
+    var campusModalEl = document.getElementById("acadCampusModal");
+    var campusDialogEl = campusModalEl ? campusModalEl.querySelector(".campus-profile-modal-dialog") : null;
+    if (campusModalEl && campusDialogEl) {
+        campusModalEl.addEventListener("wheel", function (e) {
+            e.stopPropagation();
+            var delta = e.deltaY;
+            if (delta) {
+                campusDialogEl.scrollTop += delta;
             }
-        });
+        }, { passive: false });
+        campusDialogEl.addEventListener("wheel", function (e) {
+            e.stopPropagation();
+            var delta = e.deltaY;
+            if (delta) {
+                campusDialogEl.scrollTop += delta;
+            }
+        }, { passive: false });
     }
-
-    // Escape key listener
-    document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-            __closeCampusModal();
-        }
-    });
 
     // 10. Check URL Parameters for Initial Filter (e.g. ?region=jawa)
     try {

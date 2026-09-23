@@ -286,7 +286,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 
                 <!-- Submit Button Container (Orange / Terracotta Consistent with Portal Buttons) -->
                 <div class="submit-wrapper">
-                    <button type="submit" class="submit-button" id="adigsiSubmitBtn">Submit Registration</button>
+                    <button type="submit" class="submit-button" id="adigsiSubmitBtn"><i class="fa-solid fa-paper-plane" style="margin-right: 8px;"></i> Submit Registration</button>
                 </div>
 
             </form>
@@ -302,7 +302,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
                 </p>
                 <div style="display: flex; justify-content: center;">
                     <button type="button" class="submit-button" onclick="closeAcadcsirtModal()">
-                        Return to Portal
+                        <i class="fa-solid fa-house" style="margin-right: 8px;"></i> Return to Portal
                     </button>
                 </div>
             </div>
@@ -766,23 +766,24 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     color: #ffffff !important;
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     font-size: 0.875rem !important;
-    font-weight: 600 !important;
-    padding: 0.625rem 1.65rem !important;
-    border-radius: 0.5rem !important;
+    font-weight: 700 !important;
+    padding: 0.75rem 2rem !important;
+    border-radius: 9999px !important;
     border: none !important;
     cursor: pointer !important;
-    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease !important;
-    box-shadow: 0 2px 8px rgba(184, 80, 53, 0.32) !important;
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    box-shadow: 0 4px 14px rgba(184, 80, 53, 0.35) !important;
 }
 
 .submit-button:hover {
     background-color: #9A3E26 !important; /* Consistent darker hover */
-    box-shadow: 0 4px 14px rgba(184, 80, 53, 0.48) !important;
-    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 24px rgba(184, 80, 53, 0.48), 0 0 20px rgba(224, 99, 65, 0.3) !important;
+    transform: translateY(-2px) scale(1.02) !important;
 }
 
 .submit-button:active {
-    transform: translateY(0) !important;
+    transform: translateY(1px) scale(0.98) !important;
+    box-shadow: 0 2px 6px rgba(184, 80, 53, 0.25) !important;
 }
 
 /* Success Card */
@@ -1080,7 +1081,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 
         if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...';
+            submitBtn.innerHTML = '<i class="fa-solid fa-shield-halved fa-spin" style="margin-right: 8px;"></i> <span>Memproses Pendaftaran...</span>';
         }
 
         var ajaxUrl = (window.acad_ajax && window.acad_ajax.ajax_url) ? window.acad_ajax.ajax_url : '/inotek/wp-admin/admin-ajax.php';
@@ -1108,7 +1109,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
                 alert(data && data.data && data.data.message ? data.data.message : 'Terjadi kendala pengiriman. Silakan coba lagi.');
                 if (submitBtn) {
                     submitBtn.disabled = false;
-                    submitBtn.innerHTML = 'Submit Registration';
+                    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane" style="margin-right: 8px;"></i> Submit Registration';
                 }
             }
         })

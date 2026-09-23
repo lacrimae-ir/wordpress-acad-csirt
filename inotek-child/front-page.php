@@ -6149,8 +6149,8 @@ html[data-theme="light"] .acad-footer-brand-logo {
     <!-- ==========================================================================
          INTERACTIVE MODAL 3: DETAIL PROFIL CSIRT KAMPUS (#acadCampusModal)
          ========================================================================== -->
-    <div class="acad-modal-backdrop" id="acadCampusModal" role="dialog" aria-modal="true" aria-labelledby="cmUnivName">
-        <div class="acad-modal-dialog modal-dialog-large campus-profile-modal-dialog">
+    <div class="acad-modal-backdrop" id="acadCampusModal" role="dialog" aria-modal="true" aria-labelledby="cmUnivName" data-lenis-prevent="true" data-lenis-prevent-wheel="true" data-lenis-prevent-touch="true">
+        <div class="acad-modal-dialog modal-dialog-large campus-profile-modal-dialog" data-lenis-prevent="true" data-lenis-prevent-wheel="true" data-lenis-prevent-touch="true">
             <div class="acad-modal-header">
                 <div class="campus-modal-header-left">
                     <div class="campus-modal-logo-wrap" id="cmLogoWrap">
@@ -6238,7 +6238,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
                         <div class="cm-alert-box">
                             <i class="fa-solid fa-shield-halved"></i>
-                            <span>Unit ini berkoordinasi aktif dengan Pusat Operasi Keamanan Siber Nasional (Pusopskamsinas) BSSN dan Hub Sektoral <strong>ACAD-CSIRT Indonesia</strong>.</span>
+                            <span id="cmAlertBoxText">Unit ini berkoordinasi aktif dengan Pusat Operasi Keamanan Siber Nasional (Pusopskamsinas) BSSN dan Hub Sektoral <strong>ACAD-CSIRT Indonesia</strong>.</span>
                         </div>
                     </div>
                 </div>

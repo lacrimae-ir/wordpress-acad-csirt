@@ -119,7 +119,40 @@
       { id: "Bali & Nusa Tenggara", en: "Bali & Nusa Tenggara" },
       { id: "Maluku & Papua", en: "Maluku & Papua" },
       { id: "Direktori Jejaring CSIRT Perguruan Tinggi Indonesia", en: "Indonesian Higher Education CSIRT Directory" },
+      { id: "Data profil resmi universitas anggota, asal provinsi, unit CSIRT, status registrasi Surat Tanda Registrasi (STR) BSSN, dan spektrum layanan keamanan informasi sivitas akademika se-Indonesia.", en: "Official directory of member universities, provinces, CSIRT units, BSSN Registration Certificate (STR) status, and information security services across Indonesian higher education." },
       { id: "Data profil resmi universitas anggota, asal provinsi, unit CSIRT, status registrasi BSSN, dan spektrum layanan keamanan informasi.", en: "Official profile data of member universities, provinces, CSIRT units, BSSN verification status, and cybersecurity service spectrum." },
+      { id: "Total Anggota:", en: "Total Members:" },
+      { id: "13 Kampus Terverifikasi", en: "13 Verified Campuses" },
+      { id: "Sertifikasi BSSN:", en: "BSSN Certification:" },
+      { id: "13 CSIRT STR", en: "13 STR CSIRTs" },
+      { id: "Cakupan:", en: "Coverage:" },
+      { id: "Jawa & Sumatera", en: "Java & Sumatra" },
+      { id: "Jawa &amp; Sumatera", en: "Java &amp; Sumatra" },
+      { id: "Status Operasional:", en: "Operational Status:" },
+      { id: "100% Aktif", en: "100% Active" },
+      { id: "Semua Status", en: "All Statuses" },
+      { id: "Semua Tipe", en: "All Types" },
+      { id: "PTN (Negeri)", en: "State University (PTN)" },
+      { id: "PTS (Swasta)", en: "Private University (PTS)" },
+      { id: "Wilayah:", en: "Region:" },
+      { id: "Semua Wilayah (13)", en: "All Regions (13)" },
+      { id: "Jawa (12)", en: "Java (12)" },
+      { id: "Sumatera (1)", en: "Sumatra (1)" },
+      { id: "Identitas & Legalitas CSIRT", en: "CSIRT Identity & Legal Accreditation" },
+      { id: "Unit Pengelola:", en: "Managing Unit:" },
+      { id: "Registrasi BSSN:", en: "BSSN Registration:" },
+      { id: "Tanggal Registrasi:", en: "Registration Date:" },
+      { id: "Profil RFC 2350:", en: "RFC 2350 Profile:" },
+      { id: "Wilayah Operasi:", en: "Operational Region:" },
+      { id: "Kontak & Pelaporan Insiden", en: "Contact & Incident Reporting" },
+      { id: "Email Incident Response:", en: "Incident Response Email:" },
+      { id: "Portal Resmi Institusi:", en: "Official Institutional Portal:" },
+      { id: "Deskripsi & Peran Strategis", en: "Description & Strategic Mandate" },
+      { id: "Cakupan Konstituensi", en: "Constituency Scope" },
+      { id: "Layanan Keamanan Informasi", en: "Information Security Services" },
+      { id: "Database Resmi TTIS Pendidikan Tinggi Terverifikasi", en: "Official Verified Higher Education CSIRT Database" },
+      { id: "Buka Portal Resmi", en: "Visit Official Portal" },
+      { id: "Tutup", en: "Close" },
       { id: "Lihat Profil CSIRT", en: "View CSIRT Profile" },
       { id: "40+ Kampus", en: "40+ Campuses" },
       { id: "Tampilan Kartu", en: "Card View" },
@@ -1978,6 +2011,112 @@
 
     // 6. Comprehensive News & Publications Bilingual Translation (Cards, Modal, Single Article)
     translateAllNews(lang);
+
+    // 7. Dedicated Campus Directory Page Bilingual Translation
+    translateDirectoryPage(lang);
+  }
+
+  // Dedicated Campus Directory Page Bilingual Translation
+  function translateDirectoryPage(lang) {
+    var isEn = (lang === 'en');
+
+    // 1. Breadcrumb
+    $('.dir-breadcrumb a:first-child').html('<i class="fa-solid fa-house"></i> ' + (isEn ? 'Home' : 'Beranda'));
+    $('.dir-breadcrumb a:nth-of-type(2)').text(isEn ? 'Community' : 'Komunitas');
+    $('.dir-breadcrumb span:last-child').text(isEn ? 'Campus Directory' : 'Direktori Kampus');
+
+    // 2. Title & Subtitle
+    var $mainTitle = $('#dirMainTitle, .dir-page-title-wrap h1');
+    if ($mainTitle.length) {
+      $mainTitle.text(isEn ? 'Indonesian Higher Education CSIRT Directory' : 'Direktori Jejaring CSIRT Perguruan Tinggi Indonesia');
+    }
+    var $mainDesc = $('#dirMainDesc, .dir-page-title-wrap p');
+    if ($mainDesc.length) {
+      $mainDesc.text(isEn
+        ? 'Official directory of member universities, provinces, CSIRT units, BSSN Registration Certificate (STR) status, and information security services across Indonesian higher education.'
+        : 'Data profil resmi universitas anggota, asal provinsi, unit CSIRT, status registrasi Surat Tanda Registrasi (STR) BSSN, dan spektrum layanan keamanan informasi sivitas akademika se-Indonesia.'
+      );
+    }
+
+    // 3. Stats Summary Badges
+    var $statBadges = $('.dir-stat-badge');
+    if ($statBadges.length >= 4) {
+      $($statBadges[0]).find('span').html(isEn ? 'Total Members: <strong>13 Verified Campuses</strong>' : 'Total Anggota: <strong>13 Kampus Terverifikasi</strong>');
+      $($statBadges[1]).find('span').html(isEn ? 'BSSN Certification: <strong>13 STR CSIRTs</strong>' : 'Sertifikasi BSSN: <strong>13 CSIRT STR</strong>');
+      $($statBadges[2]).find('span').html(isEn ? 'Coverage: <strong>Java &amp; Sumatra</strong>' : 'Cakupan: <strong>Jawa &amp; Sumatera</strong>');
+      $($statBadges[3]).find('span').html(isEn ? 'Operational Status: <strong>100% Active</strong>' : 'Status Operasional: <strong>100% Aktif</strong>');
+    }
+
+    // 4. Search Input Placeholder & Clear Tooltip
+    $('#dirLiveSearchInput').attr('placeholder', isEn ? 'Search university, CSIRT unit, province...' : 'Cari universitas, unit CSIRT, provinsi...');
+    $('#dirSearchClearBtn').attr('title', isEn ? 'Clear search' : 'Hapus pencarian');
+
+    // 5. Filter Selects: Status & Type
+    $('#dirStatusLabel').html('<i class="fa-solid fa-certificate"></i> ' + (isEn ? 'Status:' : 'Status:'));
+    $('#optStatusAll').text(isEn ? 'All Statuses' : 'Semua Status');
+    $('#optStatusActive').text(isEn ? 'Active (BSSN STR)' : 'Aktif (STR BSSN)');
+
+    $('#dirTypeLabel').html('<i class="fa-solid fa-building-columns"></i> ' + (isEn ? 'Type:' : 'Tipe:'));
+    $('#optTypeAll').text(isEn ? 'All Types' : 'Semua Tipe');
+    $('#optTypePtn').text(isEn ? 'Public (PTN)' : 'PTN (Negeri)');
+    $('#optTypePts').text(isEn ? 'Private (PTS)' : 'PTS (Swasta)');
+
+    // 6. Region Filter Labels & Pills
+    $('#dirRegionLabel, #dirMobileRegionLabel').html('<i class="fa-solid fa-map-location-dot"></i> ' + (isEn ? 'Region:' : 'Wilayah:'));
+    $('.dir-pill-btn[data-region="all"] .pill-text').text(isEn ? 'All' : 'Semua');
+    $('.dir-pill-btn[data-region="jawa"] .pill-text').text(isEn ? 'Java' : 'Jawa');
+    $('.dir-pill-btn[data-region="sumatera"] .pill-text').text(isEn ? 'Sumatra' : 'Sumatera');
+
+    // Mobile Region Select Options
+    $('#optMobRegionAll').text(isEn ? 'All Regions (13)' : 'Semua Wilayah (13)');
+    $('#optMobRegionJawa').text(isEn ? 'Java (12)' : 'Jawa (12)');
+    $('#optMobRegionSumatera').text(isEn ? 'Sumatra (1)' : 'Sumatera (1)');
+
+    // 7. Results Counter & Reset Button
+    $('#dirResultUnit').text(isEn ? 'CSIRT' : 'CSIRT');
+    $('#dirResetText').text(isEn ? 'Reset' : 'Reset');
+
+    // 8. Campus Cards Point Labels & Status Badges
+    $('.campus-card .campus-status-pill').each(function() {
+      $(this).html('<i class="fa-solid fa-circle-check"></i> ' + (isEn ? 'Active (BSSN STR)' : 'Aktif (STR BSSN)'));
+    });
+    $('.campus-card .cp-val.cp-status-active').each(function() {
+      $(this).html('<i class="fa-solid fa-circle-check"></i> ' + (isEn ? 'Active' : 'Aktif'));
+    });
+
+    // 9. Campus Modal Elements
+    $('.campus-modal-kicker').text(isEn ? 'OFFICIAL CYBER INCIDENT RESPONSE TEAM (CSIRT) PROFILE' : 'PROFIL RESMI TIM TANGGAP INSIDEN SIBER (TTIS)');
+    $('.campus-modal-specs-col h5.cm-section-title:first-child').html('<i class="fa-solid fa-id-card"></i> ' + (isEn ? 'CSIRT Identity & Legal Accreditation' : 'Identitas & Legalitas CSIRT'));
+    $('.cm-spec-row:nth-child(1) .cm-spec-label').html('<i class="fa-solid fa-sitemap"></i> ' + (isEn ? 'Managing Unit:' : 'Unit Pengelola:'));
+    $('.cm-spec-row:nth-child(2) .cm-spec-label').html('<i class="fa-solid fa-certificate"></i> ' + (isEn ? 'BSSN Registration:' : 'Registrasi BSSN:'));
+    $('.cm-spec-row:nth-child(3) .cm-spec-label').html('<i class="fa-solid fa-calendar-check"></i> ' + (isEn ? 'Registration Date:' : 'Tanggal Registrasi:'));
+    $('.cm-spec-row:nth-child(4) .cm-spec-label').html('<i class="fa-solid fa-file-shield"></i> ' + (isEn ? 'RFC 2350 Profile:' : 'Profil RFC 2350:'));
+    $('.cm-spec-row:nth-child(5) .cm-spec-label').html('<i class="fa-solid fa-map"></i> ' + (isEn ? 'Operational Region:' : 'Wilayah Operasi:'));
+
+    $('.campus-modal-specs-col h5.cm-section-title.mt-4').html('<i class="fa-solid fa-headset"></i> ' + (isEn ? 'Contact & Incident Reporting' : 'Kontak & Pelaporan Insiden'));
+    $('.cm-contact-item:first-child .cm-contact-label').text(isEn ? 'Incident Response Email:' : 'Email Incident Response:');
+    $('.cm-contact-item:nth-child(2) .cm-contact-label').text(isEn ? 'Official Institutional Portal:' : 'Portal Resmi Institusi:');
+
+    $('.campus-modal-desc-col h5.cm-section-title:first-of-type').html('<i class="fa-solid fa-circle-info"></i> ' + (isEn ? 'Description & Strategic Mandate' : 'Deskripsi & Peran Strategis'));
+    $('.campus-modal-desc-col h5.cm-section-title:nth-of-type(2)').html('<i class="fa-solid fa-crosshairs"></i> ' + (isEn ? 'Constituency Scope' : 'Cakupan Konstituensi'));
+    $('.campus-modal-desc-col h5.cm-section-title:nth-of-type(3)').html('<i class="fa-solid fa-layer-group"></i> ' + (isEn ? 'Information Security Services' : 'Layanan Keamanan Informasi'));
+
+    $('#cmAlertBoxText').html(isEn
+      ? 'This unit actively coordinates with the National Cyber Security Operations Center (Pusopskamsinas) BSSN and the Sectoral Hub of <strong>ACAD-CSIRT Indonesia</strong>.'
+      : 'Unit ini berkoordinasi aktif dengan Pusat Operasi Keamanan Siber Nasional (Pusopskamsinas) BSSN dan Hub Sektoral <strong>ACAD-CSIRT Indonesia</strong>.'
+    );
+
+    $('.cm-footer-note').html('<i class="fa-solid fa-database"></i> ' + (isEn ? 'Official Verified Higher Education CSIRT Database' : 'Database Resmi TTIS Pendidikan Tinggi Terverifikasi'));
+    $('.cm-footer-btns .btn-org-secondary').text(isEn ? 'Close' : 'Tutup');
+    $('.cm-footer-btns .btn-org-primary span').text(isEn ? 'Visit Official Portal' : 'Buka Portal Resmi');
+
+    // 10. Dynamically re-render open campus modal if currently active
+    if (window.activeCampusModalId && typeof window.openCampusModal === 'function') {
+      var $modal = $('#acadCampusModal');
+      if ($modal.hasClass('open') || $modal.is(':visible')) {
+        window.openCampusModal(window.activeCampusModalId);
+      }
+    }
   }
 
   // Expose global switcher API

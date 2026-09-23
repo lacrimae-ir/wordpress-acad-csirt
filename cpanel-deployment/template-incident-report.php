@@ -43,7 +43,10 @@ wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsi
         var current = document.documentElement.getAttribute('data-theme') || 'dark';
         var next = current === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('acad_theme', next);
+        try {
+            localStorage.setItem('acad_theme', next);
+            localStorage.setItem('acad_theme_mode', 'manual');
+        } catch(err) {}
         var toggles = document.querySelectorAll('.island-theme-toggle');
         toggles.forEach(function(btn) {
             btn.style.transform = 'scale(0.85)';
@@ -765,14 +768,14 @@ html[data-theme="dark"] .incident-page-wrapper .declaration-text-secondary {
     background-color: #B85035 !important;
     color: #ffffff !important;
     border: none !important;
-    border-radius: 0.5rem !important;
-    padding: 0.875rem 1.5rem !important;
+    border-radius: 9999px !important;
+    padding: 0.95rem 2rem !important;
     font-family: Inter, sans-serif !important;
     font-size: 0.9375rem !important;
     font-weight: 700 !important;
     cursor: pointer !important;
-    box-shadow: 0 4px 14px rgba(184, 80, 53, 0.28) !important;
-    transition: background-color 0.2s ease, transform 0.15s ease !important;
+    box-shadow: 0 4px 14px rgba(184, 80, 53, 0.32) !important;
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -781,12 +784,20 @@ html[data-theme="dark"] .incident-page-wrapper .declaration-text-secondary {
 
 .incident-page-wrapper .submit-button:hover {
     background-color: #933821 !important;
-    transform: translateY(-1px) !important;
+    transform: translateY(-2px) scale(1.01) !important;
+    box-shadow: 0 8px 24px rgba(184, 80, 53, 0.48), 0 0 20px rgba(224, 99, 65, 0.3) !important;
+}
+
+.incident-page-wrapper .submit-button:active {
+    transform: translateY(1px) scale(0.99) !important;
+    box-shadow: 0 2px 6px rgba(184, 80, 53, 0.25) !important;
 }
 
 .incident-page-wrapper .submit-button:disabled {
     opacity: 0.7 !important;
     cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
 }
 
 /* Success Receipt Card */
@@ -1136,7 +1147,7 @@ html[data-theme="dark"] .incident-page-wrapper .inc-receipt-desc {
                         Terima kasih, <strong id="receiptReporterName">Pelapor</strong>. Laporan insiden Anda mengenai <strong id="receiptTitle">Judul Insiden</strong> telah tercatat pada sistem tanggap darurat ACAD-CSIRT Indonesia. Notifikasi resmi dan bukti laporan telah dikirimkan ke email resmi Anda (<strong id="receiptEmail">email</strong>) serta ke <strong style="color: #B85035;">info@acad-csirt.org</strong>. Tim analis siaga kami akan segera memverifikasi laporan dan berkoordinasi langsung melalui email tersebut.
                     </p>
                     <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 20px;">
-                        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="submit-button" style="width: auto; background-color: #B85035 !important; color: #FFFFFF !important; text-decoration: none; padding: 10px 24px; font-size: 0.9rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600;">
+                        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="submit-button" style="width: auto; background-color: #B85035 !important; color: #FFFFFF !important; text-decoration: none; padding: 10px 24px; font-size: 0.9rem; border-radius: 9999px !important; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; box-shadow: 0 4px 14px rgba(184, 80, 53, 0.35); transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);">
                             <i class="fa-solid fa-house"></i> Kembali ke Beranda
                         </a>
                     </div>
@@ -1264,7 +1275,7 @@ html[data-theme="dark"] .incident-page-wrapper .inc-receipt-desc {
         var submitBtn = document.getElementById("btnSubmitIncident");
         if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Mengenkripsi & Mengirim Laporan...</span>';
+            submitBtn.innerHTML = '<i class="fa-solid fa-shield-halved fa-spin" style="margin-right: 8px;"></i> <span>Mengenkripsi & Mengirim Laporan...</span>';
         }
 
         var randId = Math.floor(1000 + Math.random() * 9000);
