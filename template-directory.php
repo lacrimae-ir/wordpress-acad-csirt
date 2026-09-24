@@ -340,7 +340,13 @@ body {
     gap: 4px !important;
 }
 
-.acad-island-navbar .island-mobile-drawer.active { display: flex !important; }
+.acad-island-navbar .island-mobile-drawer.active,
+.acad-island-navbar .island-mobile-drawer.open,
+.island-mobile-drawer.active,
+.island-mobile-drawer.open { 
+    display: flex !important; 
+    z-index: 99999999 !important;
+}
 
 .acad-island-navbar .island-mobile-drawer .island-drawer-link {
     font-family: 'Outfit', sans-serif !important;
@@ -1128,7 +1134,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                         <i class="fa-solid fa-moon icon-moon"></i>
                     </button>
 
-                    <button type="button" class="island-mobile-toggle" id="dirMobileToggle" aria-label="Buka Menu" onclick="document.getElementById('dirMobileDrawer').classList.toggle('open')">
+                    <button type="button" class="island-mobile-toggle" id="dirMobileToggle" aria-label="Buka Menu" onclick="window.__toggleAcadMobileMenu(this, event)">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>

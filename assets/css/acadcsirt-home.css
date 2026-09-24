@@ -424,9 +424,13 @@ html {
   gap: 6px !important;
 }
 
-.island-mobile-drawer.open {
+.island-mobile-drawer.open,
+.island-mobile-drawer.active,
+.acad-island-navbar .island-mobile-drawer.open,
+.acad-island-navbar .island-mobile-drawer.active {
   display: flex !important;
   animation: islandDropdownFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  z-index: 99999999 !important;
 }
 
 .island-drawer-link {

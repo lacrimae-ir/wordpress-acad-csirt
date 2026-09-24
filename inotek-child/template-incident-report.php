@@ -883,7 +883,7 @@ html[data-theme="dark"] .incident-page-wrapper .inc-receipt-desc {
                         <i class="fa-solid fa-moon icon-moon"></i>
                     </button>
 
-                    <button type="button" class="island-mobile-toggle" id="incMobileToggle" aria-label="Buka Menu" onclick="document.getElementById('incMobileDrawer').classList.toggle('active')">
+                    <button type="button" class="island-mobile-toggle" id="incMobileToggle" aria-label="Buka Menu" onclick="window.__toggleAcadMobileMenu(this, event)">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>

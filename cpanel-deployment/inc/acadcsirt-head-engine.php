@@ -222,3 +222,67 @@ body {
     pointer-events: none !important;
 }
 </style>
+
+<!-- Universal ACAD-CSIRT Mobile Navbar Drawer Controller -->
+<script id="acadcsirt-universal-mobile-menu">
+(function() {
+    window.__toggleAcadMobileMenu = function(btn, e) {
+        if (e) {
+            if (e.preventDefault) e.preventDefault();
+            if (e.stopPropagation) e.stopPropagation();
+        }
+        btn = btn || (e && e.target && e.target.closest('.island-mobile-toggle')) || document.querySelector('.island-mobile-toggle');
+        var navbar = (btn && btn.closest('.acad-island-navbar')) || document.querySelector('.acad-island-navbar') || document;
+        var drawer = navbar.querySelector('.island-mobile-drawer') || document.querySelector('.island-mobile-drawer');
+        if (!drawer) return;
+        
+        var isOpen = drawer.classList.contains('open') || drawer.classList.contains('active');
+        if (isOpen) {
+            drawer.classList.remove('open', 'active');
+            if (btn) {
+                var icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('fa-xmark', 'fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+        } else {
+            drawer.classList.add('open', 'active');
+            if (btn) {
+                var icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                }
+            }
+        }
+    };
+
+    document.addEventListener('click', function(e) {
+        var toggleBtn = e.target.closest('.island-mobile-toggle');
+        if (toggleBtn) {
+            window.__toggleAcadMobileMenu(toggleBtn, e);
+            return;
+        }
+        var openDrawers = document.querySelectorAll('.island-mobile-drawer.open, .island-mobile-drawer.active');
+        if (openDrawers.length > 0 && !e.target.closest('.island-mobile-drawer')) {
+            openDrawers.forEach(function(d) {
+                d.classList.remove('open', 'active');
+            });
+            document.querySelectorAll('.island-mobile-toggle i').forEach(function(icon) {
+                icon.classList.remove('fa-xmark', 'fa-times');
+                icon.classList.add('fa-bars');
+            });
+        }
+    });
+})();
+</script>
+<style id="acad-universal-mobile-drawer-css">
+.acad-island-navbar .island-mobile-drawer.open,
+.acad-island-navbar .island-mobile-drawer.active,
+.island-mobile-drawer.open,
+.island-mobile-drawer.active {
+    display: flex !important;
+    z-index: 99999999 !important;
+}
+</style>
