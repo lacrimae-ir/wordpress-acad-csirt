@@ -7294,28 +7294,48 @@ html.is-samsung-browser .hero-org-title .highlight-text {
   text-shadow: 0 0 16px rgba(255, 123, 84, 0.4) !important;
 }
 
-/* ── 4. Mobile: JOIN NOW Floating Tab -> Sleek Bottom-Right Pill ─────────── */
-@media (max-width: 991px) {
-  .acadcsirt-join-floating-wrapper {
-    top: auto !important;
-    bottom: 24px !important;
-    right: 18px !important;
-    transform: none !important;
-    border-radius: 50px !important;
-    padding: 3px !important;
-    box-shadow: 0 4px 18px rgba(184, 80, 53, 0.45) !important;
-  }
-}
-
+/* ── 4. Permanent Vertical Right-Edge Side-Tab (Image 2 - Zero Deviation) ─── */
+.acadcsirt-join-floating-wrapper,
 html.is-mobile .acadcsirt-join-floating-wrapper,
 html.is-xs .acadcsirt-join-floating-wrapper,
-html.is-sm .acadcsirt-join-floating-wrapper {
-  top: auto !important;
-  bottom: 24px !important;
-  right: 18px !important;
-  transform: none !important;
-  border-radius: 50px !important;
-  padding: 3px !important;
+html.is-sm .acadcsirt-join-floating-wrapper,
+html.is-tablet .acadcsirt-join-floating-wrapper,
+html.is-desktop .acadcsirt-join-floating-wrapper {
+  position: fixed !important;
+  right: 0 !important;
+  top: 50% !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: translateY(-50%) !important;
+  border-radius: 16px 0 0 16px !important;
+  padding: 3px 0 3px 3px !important;
+  box-shadow: 0 8px 24px -2px rgba(184, 80, 53, 0.42) !important;
+  z-index: 999999 !important;
+}
+
+.acadcsirt-join-floating-tab,
+html.is-mobile .acadcsirt-join-floating-tab,
+html.is-xs .acadcsirt-join-floating-tab,
+html.is-sm .acadcsirt-join-floating-tab {
+  width: 36px !important;
+  height: 132px !important;
+  border-radius: 13px 0 0 13px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.acadcsirt-join-content-rotated,
+html.is-mobile .acadcsirt-join-content-rotated,
+html.is-xs .acadcsirt-join-content-rotated,
+html.is-sm .acadcsirt-join-content-rotated {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  transform: rotate(-90deg) !important;
+  white-space: nowrap !important;
 }
 
 /* ── 5. Samsung Browser Backdrop Fallback ────────────────────────────────── */
