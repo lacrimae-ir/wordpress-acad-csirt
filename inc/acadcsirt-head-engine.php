@@ -187,3 +187,38 @@
 })();
 </script>
 
+
+<!-- ACAD-CSIRT Zero-Lock Root Viewport Scroll Architecture -->
+<style id="acad-zero-lock-scroll-architecture">
+html {
+    width: 100% !important;
+    overflow-x: visible !important;
+    overflow-y: scroll !important;
+    height: auto !important;
+    scroll-behavior: smooth;
+}
+body {
+    width: 100% !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    min-height: 100vh !important;
+    height: auto !important;
+}
+.acad-home-wrapper,
+.directory-page-wrapper,
+.acad-history-wrapper,
+#page,
+.site {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+    box-sizing: border-box !important;
+}
+.acad-modal-backdrop:not(.open):not(.active),
+.acad-fullscreen-reader:not(.open):not(.active),
+.adigsi-fullscreen-page-overlay:not(.is-active) {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+</style>

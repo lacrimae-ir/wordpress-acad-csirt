@@ -1697,15 +1697,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Direct Mouse-Wheel Event Listeners on Modal
+  // Direct Mouse-Wheel Event Listeners on Modal - strictly guarded
   const modalElem = document.getElementById("acadCampusModal");
   const dialogElem = modalElem ? modalElem.querySelector(".campus-profile-modal-dialog") : null;
   if (modalElem && dialogElem) {
     modalElem.addEventListener("wheel", function (e) {
+      if (!modalElem.classList.contains("open") && !modalElem.classList.contains("active")) return;
       e.stopPropagation();
       if (e.deltaY) dialogElem.scrollTop += e.deltaY;
     }, { passive: false });
     dialogElem.addEventListener("wheel", function (e) {
+      if (!modalElem.classList.contains("open") && !modalElem.classList.contains("active")) return;
       e.stopPropagation();
       if (e.deltaY) dialogElem.scrollTop += e.deltaY;
     }, { passive: false });
@@ -2181,3 +2183,38 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+
+/* ==========================================================================
+   Universal Desktop Mouse Wheel Scroll Engine (Zero-Lock Guarantee)
+   ========================================================================== */
+(function() {
+    if (window.__acadUniversalWheelEngineInitialized) return;
+    window.__acadUniversalWheelEngineInitialized = true;
+
+    window.addEventListener('wheel', function(e) {
+        var activeModal = document.querySelector(
+            '.acad-modal-backdrop.open, .acad-modal-backdrop.active, ' +
+            '.adigsi-fullscreen-page-overlay.is-active, ' +
+            '.acad-fullscreen-reader.open'
+        );
+        if (activeModal) return;
+
+        var t = e.target;
+        while (t && t !== document.body && t !== document.documentElement) {
+            if (t.classList && (
+                t.classList.contains('dir-region-pills-scroll') || 
+                t.classList.contains('dir-region-left-group') || 
+                t.classList.contains('mini-tl-scroll')
+            )) {
+                return;
+            }
+            t = t.parentElement;
+        }
+
+        var delta = e.deltaY;
+        if (delta) {
+            var factor = e.deltaMode === 1 ? 33 : (e.deltaMode === 2 ? window.innerHeight : 1);
+            window.scrollBy({ top: delta * factor, behavior: 'auto' });
+        }
+    }, { passive: true });
+})();

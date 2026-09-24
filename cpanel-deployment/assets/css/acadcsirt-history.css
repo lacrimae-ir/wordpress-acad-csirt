@@ -1909,22 +1909,22 @@ html[data-client-device="mobile"] .acad-adigsi-footer-row {
 }
 
 html {
-  overflow-x: clip !important;
-  overflow-y: auto !important;
+  width: 100% !important;
+  overflow-x: visible !important;
+  overflow-y: scroll !important;
+  height: auto !important;
 }
 body {
-  overflow-x: clip !important;
+  width: 100% !important;
+  overflow-x: visible !important;
   overflow-y: visible !important;
-  max-width: 100%;
+  min-height: 100vh !important;
+  height: auto !important;
 }
-@supports not (overflow: clip) {
-  html {
-    overflow-x: visible !important;
-    overflow-y: auto !important;
-  }
-  body {
-    overflow-x: hidden !important;
-    overflow-y: visible !important;
-  }
+.acad-history-wrapper {
+  overflow-x: clip !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
 }
 

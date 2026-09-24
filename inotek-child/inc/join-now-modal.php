@@ -431,17 +431,24 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     bottom: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
-    background-color: #FFF6F0 !important; /* Soft warm light orange / peach-cream */
+    background-color: #FFF6F0 !important;
     z-index: 99999999 !important;
     opacity: 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
     transition: opacity 0.25s ease, visibility 0.25s ease !important;
-    overflow-y: scroll !important; /* Ensures mouse wheel triggers scroll reliably */
+    overflow-y: scroll !important;
     overflow-x: hidden !important;
     -webkit-overflow-scrolling: touch !important;
     overscroll-behavior-y: contain !important;
-    display: block !important; /* Block layout prevents flexbox wheel capture bugs in browsers */
+    display: none !important;
+}
+
+.adigsi-fullscreen-page-overlay.is-active {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
 }
 
 .adigsi-fullscreen-page-overlay.is-active {

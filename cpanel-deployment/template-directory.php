@@ -68,34 +68,32 @@ wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsi
    Root & Viewport Scroll Architecture (Zero-Lock Mouse Wheel)
    ========================================================= */
 html {
-    overflow-x: clip !important;
-    overflow-y: auto !important;
+    width: 100% !important;
+    overflow-x: visible !important;
+    overflow-y: scroll !important;
     height: auto !important;
     scroll-behavior: smooth;
 }
 
 body {
-    overflow-x: clip !important;
+    width: 100% !important;
+    overflow-x: visible !important;
     overflow-y: visible !important;
     min-height: 100vh !important;
     height: auto !important;
 }
 
-@supports not (overflow: clip) {
-    html {
-        overflow-x: visible !important;
-        overflow-y: auto !important;
-    }
-    body {
-        overflow-x: hidden !important;
-        overflow-y: visible !important;
-    }
-}
-
 .directory-page-wrapper {
     overflow-x: clip !important;
     width: 100% !important;
-    max-width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+}
+
+.acad-modal-backdrop:not(.open):not(.active) {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
 
 /* =========================================================
@@ -2800,11 +2798,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Direct Mouse-Wheel Event Listeners to guarantee smooth mouse wheel scrolling
+    // Direct Mouse-Wheel Event Listeners - strictly guarded so modal NEVER intercepts scroll when closed
     var campusModalEl = document.getElementById("acadCampusModal");
     var campusDialogEl = campusModalEl ? campusModalEl.querySelector(".campus-profile-modal-dialog") : null;
     if (campusModalEl && campusDialogEl) {
         campusModalEl.addEventListener("wheel", function (e) {
+            if (!campusModalEl.classList.contains("open") && !campusModalEl.classList.contains("active")) {
+                return;
+            }
             e.stopPropagation();
             var delta = e.deltaY;
             if (delta) {
@@ -2812,6 +2813,9 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }, { passive: false });
         campusDialogEl.addEventListener("wheel", function (e) {
+            if (!campusModalEl.classList.contains("open") && !campusModalEl.classList.contains("active")) {
+                return;
+            }
             e.stopPropagation();
             var delta = e.deltaY;
             if (delta) {
@@ -2819,6 +2823,29 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }, { passive: false });
     }
+
+    // Active Desktop Mouse Wheel Scroll Engine - Guaranteed Window Scrolling
+    window.addEventListener("wheel", function (e) {
+        if (campusModalEl && (campusModalEl.classList.contains("open") || campusModalEl.classList.contains("active") || campusModalEl.style.display === "flex")) {
+            return;
+        }
+        var joinModal = document.getElementById("acadcsirtRegistrationModal");
+        if (joinModal && (joinModal.classList.contains("is-active") || joinModal.style.visibility === "visible")) {
+            return;
+        }
+        var t = e.target;
+        while (t && t !== document.body && t !== document.documentElement) {
+            if (t.classList && (t.classList.contains("dir-region-pills-scroll") || t.classList.contains("dir-region-left-group"))) {
+                return;
+            }
+            t = t.parentElement;
+        }
+        var delta = e.deltaY;
+        if (delta) {
+            var factor = e.deltaMode === 1 ? 33 : (e.deltaMode === 2 ? window.innerHeight : 1);
+            window.scrollBy({ top: delta * factor, behavior: 'auto' });
+        }
+    }, { passive: true });
 
     // 10. Check URL Parameters for Initial Filter (e.g. ?region=jawa)
     try {
