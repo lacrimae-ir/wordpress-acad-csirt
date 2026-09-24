@@ -347,23 +347,22 @@
       var isDarkPreferred = this.fingerprint.isDarkPreferred;
       var systemScheme = this.fingerprint.systemScheme;
 
-      var storedTheme = localStorage.getItem('acad_theme');
-      var storedMode = localStorage.getItem('acad_theme_mode') || 'auto';
+      var storedTheme = null;
+      var storedMode = 'auto';
+      try {
+        storedTheme = localStorage.getItem('acad_theme');
+        storedMode = localStorage.getItem('acad_theme_mode') || 'auto';
+      } catch(e) {}
 
       var targetTheme = systemScheme;
 
-      if (storedTheme === 'dark' || storedTheme === 'light') {
-        // User explicit selection always takes precedence across navigation
+      if (storedMode === 'manual' && (storedTheme === 'dark' || storedTheme === 'light')) {
+        // User explicit manual selection takes precedence
         targetTheme = storedTheme;
-        storedMode = (storedMode === 'auto') ? 'auto' : 'manual';
       } else {
-        // Automatic: Follow client device preference
+        // Clean dynamic sync with Android / Samsung Internet system mode
         targetTheme = systemScheme;
         storedMode = 'auto';
-        try {
-          localStorage.setItem('acad_theme', targetTheme);
-          localStorage.setItem('acad_theme_mode', 'auto');
-        } catch(e) {}
       }
 
       this.applyTheme(targetTheme, 'auto-system', storedMode);
@@ -381,6 +380,7 @@
       doc.setAttribute('data-theme', theme);
       doc.setAttribute('data-theme-mode', mode);
       doc.setAttribute('data-theme-source', source);
+      doc.style.colorScheme = theme;
 
       if (this.fingerprint) {
         doc.setAttribute('data-client-device', this.fingerprint.deviceType);

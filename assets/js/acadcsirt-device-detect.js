@@ -151,25 +151,28 @@
   /**
    * Apply theme: set data-theme on <html>, update toggle icons, fire listeners.
    * @param {string} theme - 'dark' | 'light'
-   * @param {boolean} [persist] - save to localStorage (default true)
+   * @param {boolean} [persist] - save to localStorage (default false)
    */
   function applyTheme(theme, persist) {
     theme = (theme === 'light') ? 'light' : 'dark';
 
     // ① Set attribute on <html>
     html.setAttribute('data-theme', theme);
+    html.style.colorScheme = theme;
 
     // ② Add convenience class
     html.classList.remove('theme-dark', 'theme-light');
     html.classList.add('theme-' + theme);
 
-    // ③ Persist
-    if (persist !== false) {
-      try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) {}
+    // ③ Persist only when explicitly requested (manual user action)
+    if (persist === true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, theme);
+        localStorage.setItem(STORAGE_MODE_KEY, 'manual');
+      } catch (e) {}
     }
 
     // ④ Sync ALL toggle buttons (icon sun/moon swap)
-    // Run after DOM is ready because buttons may not exist yet
     function syncToggles() {
       var toggles = document.querySelectorAll('.island-theme-toggle');
       toggles.forEach(function (btn) {
@@ -217,7 +220,6 @@
     var current = html.getAttribute('data-theme') || 'dark';
     var next    = (current === 'dark') ? 'light' : 'dark';
     applyTheme(next, true);
-    try { localStorage.setItem(STORAGE_MODE_KEY, 'manual'); } catch (err) {}
   };
 
   // ── B4. Public API ────────────────────────────────────────────────────────

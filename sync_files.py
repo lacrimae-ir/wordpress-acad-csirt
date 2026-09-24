@@ -7,6 +7,7 @@ laragon_child = r'C:\laragon\www\inotek\wp-content\themes\inotek-child'
 cpanel_dir = os.path.join(repo_root, 'cpanel-deployment')
 
 files_to_sync = [
+    ('header.php', 'header.php'),
     ('home.php', 'home.php'),
     ('front-page.php', 'front-page.php'),
     ('single.php', 'single.php'),

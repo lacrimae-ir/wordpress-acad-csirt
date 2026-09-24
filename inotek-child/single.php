@@ -15,17 +15,32 @@ $asset_ver = '3.0.' . time();
 <!-- Early Theme Detection Script -->
 <script>
 (function() {
+    if (window.__acadEarlyFingerprint) return;
     try {
         var urlParams = new URLSearchParams(window.location.search);
         var paramTheme = urlParams.get('theme');
-        var savedTheme = paramTheme || localStorage.getItem('acad_theme');
-        if (savedTheme === 'light' || savedTheme === 'dark') {
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            if (paramTheme) localStorage.setItem('acad_theme', paramTheme);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-            document.documentElement.setAttribute('data-theme', 'light');
+        var savedMode = localStorage.getItem('acad_theme_mode');
+        var savedTheme = localStorage.getItem('acad_theme');
+        var doc = document.documentElement;
+
+        if (paramTheme === 'light' || paramTheme === 'dark') {
+            doc.setAttribute('data-theme', paramTheme);
+            doc.setAttribute('data-theme-mode', 'manual');
+            doc.style.colorScheme = paramTheme;
+            localStorage.setItem('acad_theme', paramTheme);
+            localStorage.setItem('acad_theme_mode', 'manual');
+        } else if (savedMode === 'manual' && (savedTheme === 'light' || savedTheme === 'dark')) {
+            doc.setAttribute('data-theme', savedTheme);
+            doc.setAttribute('data-theme-mode', 'manual');
+            doc.style.colorScheme = savedTheme;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            doc.setAttribute('data-theme', 'dark');
+            doc.setAttribute('data-theme-mode', 'auto');
+            doc.style.colorScheme = 'dark';
         } else {
-            document.documentElement.setAttribute('data-theme', 'dark');
+            doc.setAttribute('data-theme', 'light');
+            doc.setAttribute('data-theme-mode', 'auto');
+            doc.style.colorScheme = 'light';
         }
     } catch(e) {}
 })();

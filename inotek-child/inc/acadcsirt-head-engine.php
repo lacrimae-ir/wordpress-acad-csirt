@@ -2,10 +2,48 @@
 /**
  * ACAD-CSIRT Early Client Fingerprinting & UI Mode Auto-Correction Engine
  * Runs synchronously in <head> at priority 1 to detect client characteristics,
- * automatically synchronize with device/OS Dark or Light mode, and prevent FOUC.
+ * automatically synchronize with device/OS Dark or Light mode (including Samsung Internet on Android),
+ * and completely prevent FOUC / sudden theme jumps.
  */
 ?>
-<!-- ACAD-CSIRT Early Client Fingerprinting & UI Auto-Correction Engine -->
+<!-- ACAD-CSIRT Native Color Scheme Meta (Prevents Samsung Internet & Chromium Forced Inversion) -->
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFC">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080C14">
+
+<!-- ACAD-CSIRT Critical Zero-Flicker Color Scheme Style -->
+<style id="acadcsirt-critical-theme-sync">
+:root {
+    color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        background-color: #080C14 !important;
+        color: #F8FAFC;
+    }
+}
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+        color-scheme: light;
+        background-color: #F8FAFC !important;
+        color: #0F172A;
+    }
+}
+:root[data-theme="dark"], html[data-theme="dark"] {
+    color-scheme: dark !important;
+    background-color: #080C14 !important;
+    color: #F8FAFC !important;
+}
+:root[data-theme="light"], html[data-theme="light"] {
+    color-scheme: light !important;
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+}
+</style>
+
+<!-- ACAD-CSIRT Early Client Fingerprinting & Android/Samsung Theme Engine -->
 <script id="acadcsirt-early-fingerprint-engine">
 (function() {
     'use strict';
@@ -92,7 +130,7 @@
         var isDarkPreferred = hasMatchMedia ? win.matchMedia('(prefers-color-scheme: dark)').matches : false;
         var isLightPreferred = hasMatchMedia ? win.matchMedia('(prefers-color-scheme: light)').matches : false;
 
-        // Modern institutional cyber portal defaults to Dark Mode; follows OS preference directly
+        // Auto mode follows OS / Browser preference directly
         var systemScheme = isDarkPreferred ? 'dark' : (isLightPreferred ? 'light' : 'dark');
 
         var highContrast = hasMatchMedia && (win.matchMedia('(forced-colors: active)').matches || win.matchMedia('(prefers-contrast: more)').matches);
@@ -102,8 +140,12 @@
         var urlParams = new URLSearchParams(win.location.search || '');
         var paramTheme = urlParams.get('theme'); // ?theme=dark / light
 
-        var storedTheme = localStorage.getItem('acad_theme');
-        var storedThemeMode = localStorage.getItem('acad_theme_mode');
+        var storedTheme = null;
+        var storedThemeMode = null;
+        try {
+            storedTheme = localStorage.getItem('acad_theme');
+            storedThemeMode = localStorage.getItem('acad_theme_mode');
+        } catch(eStorage) {}
 
         var effectiveTheme = systemScheme;
         var effectiveMode = 'auto';
@@ -115,23 +157,26 @@
                 localStorage.setItem('acad_theme', paramTheme);
                 localStorage.setItem('acad_theme_mode', 'manual');
             } catch(e) {}
-        } else if (storedTheme === 'dark' || storedTheme === 'light') {
-            // User explicitly chose a theme previously - ALWAYS RESPECT AND PRESERVE IT
+        } else if (storedThemeMode === 'manual' && (storedTheme === 'dark' || storedTheme === 'light')) {
+            // User EXPLICITLY chose a manual theme previously - ALWAYS RESPECT AND PRESERVE IT
             effectiveTheme = storedTheme;
-            effectiveMode = (storedThemeMode === 'auto') ? 'auto' : 'manual';
+            effectiveMode = 'manual';
         } else {
-            // Default: Synchronize with client device & OS preference
+            // Default Auto Mode: Cleanly follows Android / Samsung Browser system style in real-time!
             effectiveTheme = systemScheme;
             effectiveMode = 'auto';
-            try {
-                localStorage.setItem('acad_theme', effectiveTheme);
-                localStorage.setItem('acad_theme_mode', 'auto');
-            } catch(e) {}
+            // Do NOT store stale manual override in localStorage
         }
 
-        // 8. Synchronously apply comprehensive client & anti-tamper attributes on <html> element
+        // 8. Synchronously apply comprehensive client & theme attributes on <html> element
         doc.setAttribute('data-theme', effectiveTheme);
         doc.setAttribute('data-theme-mode', effectiveMode);
+        doc.setAttribute('data-system-scheme', systemScheme);
+        doc.style.colorScheme = effectiveTheme;
+
+        doc.classList.remove('theme-dark', 'theme-light');
+        doc.classList.add('theme-' + effectiveTheme);
+
         doc.setAttribute('data-client-device', deviceType);
         doc.setAttribute('data-client-os', os);
         doc.setAttribute('data-client-browser', browser);
@@ -139,7 +184,6 @@
         doc.setAttribute('data-client-orientation', (w > h) ? 'landscape' : 'portrait');
         doc.setAttribute('data-client-touch', touchCapable ? 'true' : 'false');
         doc.setAttribute('data-client-dpr', (win.devicePixelRatio || 1).toString());
-        doc.setAttribute('data-system-scheme', systemScheme);
         doc.setAttribute('data-contrast-mode', highContrast ? 'high' : 'normal');
         doc.setAttribute('data-reduced-motion', reducedMotion ? 'true' : 'false');
         doc.setAttribute('data-client-trust', trustStatus);
@@ -161,6 +205,61 @@
         else if (w < 1024) doc.classList.add('is-md');
         else doc.classList.add('is-lg');
 
+        // 9. Real-time Live Listener for Android System Theme Switch (Dark <-> Light in Quick Settings)
+        if (hasMatchMedia) {
+            try {
+                var sysDarkQuery = win.matchMedia('(prefers-color-scheme: dark)');
+                var onSchemeChange = function(e) {
+                    try {
+                        if (localStorage.getItem('acad_theme_mode') !== 'manual') {
+                            var newTheme = e.matches ? 'dark' : 'light';
+                            doc.setAttribute('data-theme', newTheme);
+                            doc.setAttribute('data-system-scheme', newTheme);
+                            doc.style.colorScheme = newTheme;
+                            doc.classList.remove('theme-dark', 'theme-light');
+                            doc.classList.add('theme-' + newTheme);
+                            if (win.acadTheme && typeof win.acadTheme._syncToggles === 'function') {
+                                win.acadTheme._syncToggles(newTheme);
+                            }
+                        }
+                    } catch(errScheme) {}
+                };
+                if (sysDarkQuery.addEventListener) {
+                    sysDarkQuery.addEventListener('change', onSchemeChange);
+                } else if (sysDarkQuery.addListener) {
+                    sysDarkQuery.addListener(onSchemeChange);
+                }
+            } catch(eListener) {}
+        }
+
+        // 10. Global Safe Theme Toggle Controller
+        window.__toggleAcadTheme = function(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            var current = doc.getAttribute('data-theme') || 'dark';
+            var next = current === 'dark' ? 'light' : 'dark';
+            doc.setAttribute('data-theme', next);
+            doc.setAttribute('data-theme-mode', 'manual');
+            doc.style.colorScheme = next;
+            doc.classList.remove('theme-dark', 'theme-light');
+            doc.classList.add('theme-' + next);
+            try {
+                localStorage.setItem('acad_theme', next);
+                localStorage.setItem('acad_theme_mode', 'manual');
+            } catch(errSave) {}
+            var toggles = document.querySelectorAll('.island-theme-toggle');
+            toggles.forEach(function(btn) {
+                var sunIcon = btn.querySelector('.icon-sun');
+                var moonIcon = btn.querySelector('.icon-moon');
+                if (sunIcon) sunIcon.style.display = (next === 'dark') ? 'inline-block' : 'none';
+                if (moonIcon) moonIcon.style.display = (next === 'light') ? 'inline-block' : 'none';
+                btn.setAttribute('aria-label', next === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+                btn.setAttribute('title', next === 'dark' ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap');
+            });
+            try {
+                window.dispatchEvent(new CustomEvent('acadThemeChange', { detail: { theme: next } }));
+            } catch(eEvt) {}
+        };
+
         // Store early telemetry signature for background engine
         win.__acadEarlyFingerprint = {
             deviceType: deviceType,
@@ -181,12 +280,12 @@
             initTime: Date.now()
         };
     } catch(err) {
-        // High-resilience fallback: institutional dark mode
+        // High-resilience fallback
         document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.style.colorScheme = 'dark';
     }
 })();
 </script>
-
 
 <!-- ACAD-CSIRT Zero-Lock Root Viewport Scroll Architecture -->
 <style id="acad-zero-lock-scroll-architecture">

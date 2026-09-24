@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Template Name: ACAD-CSIRT Campus Directory
  * Template Post Type: page
@@ -27,14 +27,28 @@ wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsi
     try {
         var urlParams = new URLSearchParams(window.location.search);
         var paramTheme = urlParams.get('theme');
-        var savedTheme = paramTheme || localStorage.getItem('acad_theme');
-        if (savedTheme === 'light' || savedTheme === 'dark') {
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            if (paramTheme) localStorage.setItem('acad_theme', paramTheme);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-            document.documentElement.setAttribute('data-theme', 'light');
+        var savedMode = localStorage.getItem('acad_theme_mode');
+        var savedTheme = localStorage.getItem('acad_theme');
+        var doc = document.documentElement;
+
+        if (paramTheme === 'light' || paramTheme === 'dark') {
+            doc.setAttribute('data-theme', paramTheme);
+            doc.setAttribute('data-theme-mode', 'manual');
+            doc.style.colorScheme = paramTheme;
+            localStorage.setItem('acad_theme', paramTheme);
+            localStorage.setItem('acad_theme_mode', 'manual');
+        } else if (savedMode === 'manual' && (savedTheme === 'light' || savedTheme === 'dark')) {
+            doc.setAttribute('data-theme', savedTheme);
+            doc.setAttribute('data-theme-mode', 'manual');
+            doc.style.colorScheme = savedTheme;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            doc.setAttribute('data-theme', 'dark');
+            doc.setAttribute('data-theme-mode', 'auto');
+            doc.style.colorScheme = 'dark';
         } else {
-            document.documentElement.setAttribute('data-theme', 'dark');
+            doc.setAttribute('data-theme', 'light');
+            doc.setAttribute('data-theme-mode', 'auto');
+            doc.style.colorScheme = 'light';
         }
     } catch(e) {}
 
@@ -48,17 +62,28 @@ wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsi
         var current = document.documentElement.getAttribute('data-theme') || 'dark';
         var next = current === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
+        document.documentElement.setAttribute('data-theme-mode', 'manual');
+        document.documentElement.style.colorScheme = next;
         try {
             localStorage.setItem('acad_theme', next);
             localStorage.setItem('acad_theme_mode', 'manual');
         } catch(err) {}
         var toggles = document.querySelectorAll('.island-theme-toggle');
         toggles.forEach(function(btn) {
+            var sunIcon  = btn.querySelector('.icon-sun');
+            var moonIcon = btn.querySelector('.icon-moon');
+            if (sunIcon)  sunIcon.style.display  = (next === 'dark')  ? 'inline-block' : 'none';
+            if (moonIcon) moonIcon.style.display = (next === 'light') ? 'inline-block' : 'none';
+            btn.setAttribute('aria-label', next === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+            btn.setAttribute('title', next === 'dark' ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap');
             btn.style.transform = 'scale(0.85)';
             setTimeout(function() {
                 btn.style.transform = '';
             }, 150);
         });
+        try {
+            window.dispatchEvent(new CustomEvent('acadThemeChange', { detail: { theme: next } }));
+        } catch(eEvt) {}
     };
 })();
 </script>
