@@ -503,6 +503,177 @@ html[data-theme="light"] .campus-card {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
 }
 
+/* =========================================================
+   Directory Filter Quick Select Pills (Status & Tipe)
+   Fix for Light/Dark Mode Contrast, Single Chevron & Spacing
+   ========================================================= */
+.dir-quick-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.dir-select-wrap {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    height: 38px !important;
+    padding: 0 10px 0 10px !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s ease !important;
+    position: relative !important;
+}
+
+.dir-select-label {
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    cursor: default !important;
+    line-height: 1 !important;
+}
+
+.dir-select-pill {
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-family: inherit !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+    padding: 0 24px 0 4px !important;
+    height: 100% !important;
+    line-height: 38px !important;
+    white-space: nowrap !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background-repeat: no-repeat !important;
+    background-position: right 6px center !important;
+    background-size: 11px 11px !important;
+}
+
+.dir-select-pill:focus,
+.dir-select-pill:active,
+.dir-select-pill:focus-visible {
+    background-color: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Dark Mode Styles */
+html[data-theme="dark"] .dir-select-wrap,
+[data-theme="dark"] .dir-select-wrap,
+.dir-select-wrap {
+    background-color: rgba(15, 23, 42, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color-scheme: dark !important;
+}
+html[data-theme="dark"] .dir-select-wrap:hover,
+[data-theme="dark"] .dir-select-wrap:hover {
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    background-color: rgba(15, 23, 42, 0.85) !important;
+}
+html[data-theme="dark"] .dir-select-wrap:focus-within,
+[data-theme="dark"] .dir-select-wrap:focus-within {
+    border-color: #E06341 !important;
+    box-shadow: 0 0 0 2px rgba(224, 99, 65, 0.25) !important;
+}
+html[data-theme="dark"] .dir-select-label,
+[data-theme="dark"] .dir-select-label,
+.dir-select-label {
+    color: #94A3B8 !important;
+}
+html[data-theme="dark"] .dir-select-label i,
+[data-theme="dark"] .dir-select-label i,
+.dir-select-label i {
+    color: #E06341 !important;
+}
+html[data-theme="dark"] .dir-select-pill,
+[data-theme="dark"] .dir-select-pill,
+.dir-select-pill {
+    color: #F8FAFC !important;
+    color-scheme: dark !important;
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2.5' stroke='%2394A3B8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 6px center !important;
+    background-size: 11px 11px !important;
+}
+html[data-theme="dark"] .dir-select-pill option,
+[data-theme="dark"] .dir-select-pill option,
+.dir-select-pill option {
+    background-color: #0D1321 !important;
+    color: #F8FAFC !important;
+}
+
+/* Light Mode Styles (Crisp, High Contrast, Clean Single Arrow, Zero Repeating Bugs) */
+html[data-theme="light"] .dir-select-wrap,
+[data-theme="light"] .dir-select-wrap {
+    background-color: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+    color-scheme: light !important;
+}
+html[data-theme="light"] .dir-select-wrap:hover,
+[data-theme="light"] .dir-select-wrap:hover {
+    border-color: #94A3B8 !important;
+    background-color: #F8FAFC !important;
+}
+html[data-theme="light"] .dir-select-wrap:focus-within,
+[data-theme="light"] .dir-select-wrap:focus-within {
+    border-color: #B85035 !important;
+    box-shadow: 0 0 0 3px rgba(184, 80, 53, 0.15) !important;
+}
+html[data-theme="light"] .dir-select-label,
+[data-theme="light"] .dir-select-label {
+    color: #64748B !important;
+}
+html[data-theme="light"] .dir-select-label i,
+[data-theme="light"] .dir-select-label i {
+    color: #B85035 !important;
+}
+html[data-theme="light"] .dir-select-pill,
+[data-theme="light"] .dir-select-pill {
+    color: #0F172A !important;
+    color-scheme: light !important;
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2.5' stroke='%23475569'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 6px center !important;
+    background-size: 11px 11px !important;
+}
+html[data-theme="light"] .dir-select-pill:focus,
+html[data-theme="light"] .dir-select-pill:active,
+html[data-theme="light"] .dir-select-pill:focus-visible,
+[data-theme="light"] .dir-select-pill:focus,
+[data-theme="light"] .dir-select-pill:active,
+[data-theme="light"] .dir-select-pill:focus-visible {
+    background-color: transparent !important;
+    color: #0F172A !important;
+}
+html[data-theme="light"] .dir-select-pill option,
+[data-theme="light"] .dir-select-pill option {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+}
+html[data-theme="light"] .dir-select-pill option:checked,
+[data-theme="light"] .dir-select-pill option:checked {
+    background-color: #F1F5F9 !important;
+    color: #B85035 !important;
+    font-weight: 700 !important;
+}
+
 /* Strict Hide for Filtered Cards */
 .campus-card.is-hidden,
 .campus-card[data-hidden="true"],
@@ -642,8 +813,14 @@ html[data-theme="light"] .campus-card {
         overflow: hidden !important;
         text-overflow: ellipsis !important;
         white-space: nowrap !important;
-        padding: 0 2px !important;
+        padding: 0 24px 0 4px !important;
         cursor: pointer !important;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        background-repeat: no-repeat !important;
+        background-position: right 6px center !important;
+        background-size: 11px 11px !important;
     }
     .dir-region-pills-row {
         display: flex !important;
@@ -699,8 +876,14 @@ html[data-theme="light"] .campus-card {
         overflow: hidden !important;
         text-overflow: ellipsis !important;
         white-space: nowrap !important;
-        padding: 0 2px !important;
+        padding: 0 24px 0 4px !important;
         cursor: pointer !important;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        background-repeat: no-repeat !important;
+        background-position: right 6px center !important;
+        background-size: 11px 11px !important;
     }
     .dir-results-summary-row {
         display: flex !important;
@@ -842,6 +1025,13 @@ html[data-client-device="mobile"] .dir-select-pill {
     overflow: hidden !important;
     text-overflow: ellipsis !important;
     white-space: nowrap !important;
+    padding: 0 24px 0 4px !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    background-repeat: no-repeat !important;
+    background-position: right 6px center !important;
+    background-size: 11px 11px !important;
 }
 /* Mobile & small viewports: show dropdown, hide desktop pills */
 @media (max-width: 768px) {
@@ -902,8 +1092,14 @@ html[data-client-device="mobile"] .dir-select-pill {
         overflow: hidden !important;
         text-overflow: ellipsis !important;
         white-space: nowrap !important;
-        padding: 0 2px !important;
+        padding: 0 24px 0 4px !important;
         cursor: pointer !important;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        background-repeat: no-repeat !important;
+        background-position: right 6px center !important;
+        background-size: 11px 11px !important;
     }
     .dir-results-summary-row,
     html[data-client-device="mobile"] .dir-results-summary-row {

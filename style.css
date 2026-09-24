@@ -430,3 +430,52 @@ a.event-announcement-card:hover .announcement-cta-btn *,
     color: #FFFFFF !important;
     text-decoration: none !important;
 }
+
+/* Universal Form Controls & Select Theme Consistency */
+html[data-theme="light"] select,
+html[data-theme="light"] .form-select,
+html[data-theme="light"] .modal-form-select,
+html[data-theme="light"] .dir-select-pill,
+[data-theme="light"] select,
+[data-theme="light"] .form-select,
+[data-theme="light"] .modal-form-select,
+[data-theme="light"] .dir-select-pill {
+    color: #0F172A !important;
+    color-scheme: light !important;
+}
+
+html[data-theme="light"] select option,
+html[data-theme="light"] .form-select option,
+html[data-theme="light"] .modal-form-select option,
+html[data-theme="light"] .dir-select-pill option,
+[data-theme="light"] select option,
+[data-theme="light"] .form-select option,
+[data-theme="light"] .modal-form-select option,
+[data-theme="light"] .dir-select-pill option {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+}
+
+html[data-theme="dark"] select,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .modal-form-select,
+html[data-theme="dark"] .dir-select-pill,
+[data-theme="dark"] select,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .modal-form-select,
+[data-theme="dark"] .dir-select-pill {
+    color-scheme: dark !important;
+}
+
+html[data-theme="dark"] select option,
+html[data-theme="dark"] .form-select option,
+html[data-theme="dark"] .modal-form-select option,
+html[data-theme="dark"] .dir-select-pill option,
+[data-theme="dark"] select option,
+[data-theme="dark"] .form-select option,
+[data-theme="dark"] .modal-form-select option,
+[data-theme="dark"] .dir-select-pill option {
+    background-color: #0D1321 !important;
+    color: #F8FAFC !important;
+}
+
