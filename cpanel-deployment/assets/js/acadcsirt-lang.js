@@ -90,8 +90,8 @@
       { id: "Merujuk Peraturan BSSN No. 10/2020 dan mandat UU No. 27/2022 (PDP).", en: "Aligned with BSSN Regulation No. 10/2020 and mandate of PDP Law No. 27/2022." },
       { id: "Kepemimpinan Terpercaya", en: "Trusted Leadership" },
       { id: "Dipimpin Prof. Richardus Eko Indrajit bersama pakar siber universitas se-Indonesia.", en: "Led by Prof. Richardus Eko Indrajit alongside cybersecurity experts nationwide." },
-      { id: "Geser horizontal untuk menjelajah linimasa", en: "Scroll horizontally to explore timeline" },
-      { id: "Pelajari rekam jejak, kronologi sejarah (1998–2026), & regulasi CSIRT", en: "Explore historical track records (1998–2026) & CSIRT governance" },
+      { id: "Geser horizontal untuk menjelajah linimasa (2009–2026)", en: "Scroll horizontally to explore timeline (2009–2026)" },
+      { id: "Pelajari rekam jejak, kronologi sejarah (2009–2026), & regulasi CSIRT", en: "Explore historical track records (2009–2026) & CSIRT governance" },
 
       // Section 3: Community & Network Directory
       { id: "INDONESIAN ACADEMIC CSIRT NETWORK", en: "INDONESIAN ACADEMIC CSIRT NETWORK" },
@@ -508,13 +508,13 @@
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(1) .m-title',
-      id: 'Sejarah Panjang Sejak 2011',
-      en: 'Long History Since 2011'
+      id: 'Sejarah Panjang Sejak 2009 & Formal 2011',
+      en: 'Long History Since 2009 & Formally 2011'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(1) .m-desc',
-      id: 'Dari rintisan awal akademisi perintis hingga rekonsiliasi Munas II dan Summit Nasional.',
-      en: 'From pioneer academic roots to Munas II reconciliation and National Summits.'
+      id: 'Berawal dari inisiatif komunitas 2009 dan didirikan secara formal di Swiss German University (SGU) pada tahun 2011.',
+      en: 'Originating from 2009 community initiatives and formally established at Swiss German University (SGU) in 2011.'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(2) .m-title',
@@ -523,8 +523,8 @@
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(2) .m-desc',
-      id: 'Merujuk Peraturan BSSN No. 10/2020 dan mandat UU No. 27/2022 (PDP).',
-      en: 'Aligned with BSSN Regulation No. 10/2020 and mandate of PDP Law No. 27/2022.'
+      id: 'Merujuk Peraturan BSSN No. 10/2020, RFC 2350, dan mandat UU No. 27/2022 (PDP).',
+      en: 'Aligned with BSSN Regulation No. 10/2020, RFC 2350, and mandate of PDP Law No. 27/2022.'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(3) .m-title',
@@ -538,13 +538,13 @@
     },
     {
       selector: '.mini-tl-hint',
-      id: '<i class="fa-solid fa-arrows-left-right"></i> Geser horizontal untuk menjelajah linimasa',
-      en: '<i class="fa-solid fa-arrows-left-right"></i> Scroll horizontally to explore timeline'
+      id: '<i class="fa-solid fa-arrows-left-right"></i> Geser horizontal untuk menjelajah linimasa (2009–2026)',
+      en: '<i class="fa-solid fa-arrows-left-right"></i> Scroll horizontally to explore timeline (2009–2026)'
     },
     {
       selector: '.discover-hint',
-      id: '<i class="fa-solid fa-clock-rotate-left"></i> Pelajari rekam jejak, kronologi sejarah (1998–2026), & regulasi CSIRT',
-      en: '<i class="fa-solid fa-clock-rotate-left"></i> Explore historical track records (1998–2026) & CSIRT governance'
+      id: '<i class="fa-solid fa-clock-rotate-left"></i> Pelajari rekam jejak, kronologi sejarah (2009–2026), & regulasi CSIRT',
+      en: '<i class="fa-solid fa-clock-rotate-left"></i> Explore historical track records (2009–2026) & CSIRT governance'
     },
 
     // 3. Section 3: Community & Network Directory
@@ -2014,6 +2014,9 @@
 
     // 7. Dedicated Campus Directory Page Bilingual Translation
     translateDirectoryPage(lang);
+
+    // 8. Dedicated Historical Timeline Bilingual Translation (2009-2026)
+    translateTimeline(lang);
   }
 
   // Dedicated Campus Directory Page Bilingual Translation
@@ -2137,6 +2140,154 @@
         window.openCampusModal(window.activeCampusModalId);
       }
     }
+  }
+
+  // ── Dedicated Historical Timeline Bilingual Translation (2009-2026) ────────
+  var timelineNodes = [
+    {
+      badge: { id: 'Beginning', en: 'Beginning' },
+      title: { id: 'Awal Komunitas Academic CSIRT', en: 'Inception of Academic CSIRT Community' },
+      desc: {
+        id: 'Dokumentasi historis ACAD-CSIRT mengidentifikasi tahun 2009 sebagai titik mula lahirnya inisiatif komunitas Academic CSIRT di lingkungan pendidikan tinggi Indonesia.',
+        en: 'ACAD-CSIRT historical documentation identifies 2009 as the inception point of the Academic CSIRT community initiative across Indonesian higher education.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Perintis Komunitas Akademik', en: 'Academic Community Pioneers' }
+    },
+    {
+      badge: { id: 'Foundation-building', en: 'Foundation-building' },
+      title: { id: 'Pengembangan Fondasi & Kapabilitas', en: 'Foundation & Capability Development' },
+      desc: {
+        id: 'Komunitas yang tumbuh mulai memperkuat riset, kesadaran keamanan siber (security awareness), serta kapabilitas teknis penanganan insiden, termasuk aktivitas rintisan yang terhubung dengan SGU.',
+        en: 'The growing community began strengthening research, security awareness, and technical incident response capabilities, including pioneer initiatives connected with SGU.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Komunitas Siber Akademik, Peneliti SGU', en: 'Academic Cyber Community, SGU Researchers' }
+    },
+    {
+      badge: { id: 'Formal Establishment', en: 'Formal Establishment' },
+      title: { id: 'Pendirian Resmi di Swiss German University', en: 'Formal Establishment at Swiss German University' },
+      desc: {
+        id: 'Komunitas keamanan siber akademik di Swiss German University (SGU) secara formal mendirikan ACAD-CSIRT sebagai tonggak sejarah utama entitas tanggap insiden akademik di Indonesia.',
+        en: 'The academic cybersecurity community at Swiss German University (SGU) formally established ACAD-CSIRT as the primary historical milestone for Indonesian academic incident response.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Swiss German University (SGU), Pendiri ACAD-CSIRT', en: 'Swiss German University (SGU), ACAD-CSIRT Founders' }
+    },
+    {
+      badge: { id: 'Expansion', en: 'Expansion' },
+      title: { id: 'Ekspansi Edukasi & Pelatihan Antar-Kampus', en: 'Inter-Campus Education & Training Expansion' },
+      desc: {
+        id: 'Organisasi beralih dari komunitas pendiri menuju program edukasi keamanan siber universitas yang lebih luas, pelatihan teknis (hands-on training), dan lokakarya penanganan insiden lintas perguruan tinggi.',
+        en: 'The organization broadened toward comprehensive university cybersecurity education, hands-on technical training, and cross-campus incident handling workshops.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'ACAD-CSIRT, Sivitas Akademika, Jaringan Kampus Mitra', en: 'ACAD-CSIRT, Academic Community, Partner Universities' }
+    },
+    {
+      badge: { id: 'Professionalization', en: 'Professionalization' },
+      title: { id: 'Profesionalisasi, IR & ISO 27001', en: 'Professionalization, Incident Response & ISO 27001' },
+      desc: {
+        id: 'Metodologi tanggap insiden (incident response), asesmen keamanan (security assessment), adopsi standar tata kelola ISO 27001, serta sertifikasi kompetensi keamanan siber profesional kian matang.',
+        en: 'Incident response methodologies, security assessments, ISO 27001 governance adoption, and professional cybersecurity certifications matured significantly.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Tim Peneliti ACAD-CSIRT, Asesor Keamanan, Praktisi', en: 'ACAD-CSIRT Researchers, Security Assessors, Practitioners' }
+    },
+    {
+      badge: { id: 'Research & Coordination', en: 'Research & Coordination' },
+      title: { id: 'Honeynet, Threat Intel & Riset Nasional', en: 'Honeynet, Threat Intelligence & National Research' },
+      desc: {
+        id: 'Riset honeynet, pertukaran intelijen ancaman (threat intelligence), asesmen kerentanan sistem akademik kampus, dan riset ketahanan siber pendidikan tinggi menjadi agenda strategis utama.',
+        en: 'Honeynet research, threat intelligence exchange, campus academic vulnerability assessments, and higher-education cyber resilience studies became primary strategic agendas.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Indonesian Honeynet Project, Tim Analis ACAD-CSIRT', en: 'Indonesian Honeynet Project, ACAD-CSIRT Analysis Team' }
+    },
+    {
+      badge: { id: 'Institutionalization', en: 'Institutionalization' },
+      title: { id: 'Institusionalisasi & Rekonsiliasi Munas II', en: 'Institutionalization & Munas II Reconciliation' },
+      desc: {
+        id: 'Komunitas CSIRT akademik mematangkan tata kelola organisasi nasional, dikukuhkan melalui Munas II di Bandung yang menetapkan Prof. Richardus Eko Indrajit bersama puluhan pimpinan universitas.',
+        en: 'The academic CSIRT community matured national governance, ratified at Munas II in Bandung appointing Prof. Richardus Eko Indrajit alongside dozens of university leaders.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Prof. Richardus Eko Indrajit, UK Maranatha, BSSN, APNIC', en: 'Prof. Richardus Eko Indrajit, UK Maranatha, BSSN, APNIC' }
+    },
+    {
+      badge: { id: 'Operational Transformation', en: 'Operational Transformation' },
+      title: { id: 'Transformasi Operasional & SGU SOC', en: 'Operational Transformation & SGU SOC' },
+      desc: {
+        id: 'SGU SOC menjadi manifestasi fisik dan operasional utama ekosistem ACAD-CSIRT, berfungsi sebagai laboratorium pembelajaran sekaligus pusat koordinasi tanggap insiden nasional bagi aduan ke ACAD-CSIRT.',
+        en: 'SGU SOC serves as the primary operational and physical center of ACAD-CSIRT, acting as a learning laboratory and national academic incident response coordination hub.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Swiss German University (SGU), ACAD-CSIRT SOC Center', en: 'Swiss German University (SGU), ACAD-CSIRT SOC Center' }
+    },
+    {
+      badge: { id: 'SOC–CSIRT Integration', en: 'SOC–CSIRT Integration' },
+      title: { id: 'Integrasi SOC Monitoring + CSIRT IR + Riset', en: 'Integrated SOC Monitoring + CSIRT IR + Research' },
+      desc: {
+        id: 'Fokus berkembang melampaui keberadaan CSIRT semata menuju integrasi holistik: monitoring SOC + penanganan insiden CSIRT + koordinasi pemerintah (BSSN) + riset akademis terintegrasi.',
+        en: 'Focus evolved beyond standalone CSIRTs toward holistic integration: SOC monitoring + CSIRT incident response + BSSN coordination + integrated academic research.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'BSSN, ACAD-CSIRT, Tim SOC & Peneliti Kampus', en: 'BSSN, ACAD-CSIRT, SOC Teams & Campus Researchers' }
+    },
+    {
+      badge: { id: 'National Scaling', en: 'National Scaling' },
+      title: { id: 'Akselerasi Registrasi STR BSSN Skala Nasional', en: 'National BSSN Registration Acceleration' },
+      desc: {
+        id: 'ACAD-CSIRT dan BSSN secara eksplisit dan terstruktur menggerakkan pembentukan, standarisasi dokumen RFC 2350, dan registrasi resmi STR CSIRT perguruan tinggi dalam skala nasional.',
+        en: 'ACAD-CSIRT and BSSN structured the formation, RFC 2350 profiling, and official BSSN certificate registration of university CSIRTs nationwide.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'BSSN (Direktorat Keamanan Siber), ACAD-CSIRT, PTN & PTS', en: 'BSSN (Cybersecurity Directorate), ACAD-CSIRT, Universities' }
+    },
+    {
+      badge: { id: 'Ecosystem Maturity', en: 'Ecosystem Maturity' },
+      title: { id: 'Ekosistem Ketahanan Siber Akademik Terpadu', en: 'Integrated Academic Cyber Resilience Ecosystem' },
+      desc: {
+        id: 'ACAD-CSIRT matang sebagai ekosistem ketahanan siber terpadu: University CSIRTs → SOCs → Incident Response → Threat Intel → Honeynet Research → Cyber Education → Professional Training → Gov Coordination → Industry Collaboration.',
+        en: 'ACAD-CSIRT matured as an integrated resilience ecosystem: University CSIRTs → SOCs → Incident Response → Threat Intel → Honeynet Research → Cyber Education → Professional Training → Gov Coordination → Industry Collaboration.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Konsorsium Nasional ACAD-CSIRT, BSSN, Ekosistem Kampus', en: 'ACAD-CSIRT National Consortium, BSSN, Campus Ecosystem' }
+    }
+  ];
+
+  function translateTimeline(lang) {
+    var isEn = (lang === 'en');
+    
+    // Timeline Hint & Discover Hint
+    $('.mini-tl-hint').html('<i class="fa-solid fa-arrows-left-right"></i> ' + 
+      (isEn ? 'Scroll horizontally to explore timeline (2009–2026)' : 'Geser horizontal untuk menjelajah linimasa (2009–2026)'));
+    
+    $('.discover-hint').html('<i class="fa-solid fa-clock-rotate-left"></i> ' + 
+      (isEn ? 'Explore historical track records (2009–2026) & CSIRT governance' : 'Pelajari rekam jejak, kronologi sejarah (2009–2026), & regulasi CSIRT'));
+
+    $('#btnMiniTlPrev').attr('aria-label', isEn ? 'Scroll left' : 'Geser ke kiri');
+    $('#btnMiniTlNext').attr('aria-label', isEn ? 'Scroll right' : 'Geser ke kanan');
+
+    // Translate all 11 cards
+    $('.mini-tl-card-item').each(function(idx) {
+      if (idx < timelineNodes.length) {
+        var node = timelineNodes[idx];
+        var $card = $(this);
+        $card.find('.acad-citation-badge').text(isEn ? node.badge.en : node.badge.id);
+        $card.find('.mini-tl-item-title').text(isEn ? node.title.en : node.title.id);
+        $card.find('.mini-tl-item-desc').text(isEn ? node.desc.en : node.desc.id);
+        
+        var $meta = $card.find('.mini-tl-item-meta');
+        if ($meta.length) {
+          var $icon = $meta.find('i');
+          var iconClass = $icon.length ? $icon.attr('class') : 'fa-solid fa-users';
+          var actorLabel = isEn ? node.actorLabel.en : node.actorLabel.id;
+          var actorText = isEn ? node.actor.en : node.actor.id;
+          $meta.html('<i class="' + iconClass + '"></i> ' + actorLabel + ' <span>' + actorText + '</span>');
+        }
+      }
+    });
   }
 
   // Expose global switcher API
