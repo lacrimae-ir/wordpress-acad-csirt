@@ -22,46 +22,47 @@ if ( ! function_exists( 'inotek_nav_area' ) ) {
 function bentol_enqueue_style() {
     wp_enqueue_style( "parent-style" , get_parent_theme_file_uri( "/style.css" ) );
 
-    // Enqueue home assets
+    $theme_assets_uri = get_stylesheet_directory_uri();
+    $ver = '3.0.' . time();
+
+    // ── GLOBAL: Adaptive UI Engine (device detect + dark/light mode) ─────────
+    // Load di HEAD (in_footer=false) agar class & theme tersedia sebelum CSS render
+    // Mencegah FOUC (Flash of Unstyled Content) di semua halaman
+    wp_enqueue_script(
+        'acadcsirt-adaptive-ui',
+        $theme_assets_uri . '/assets/js/acadcsirt-device-detect.js',
+        array(), $ver, false
+    );
+
+    // ── GLOBAL: Fingerprinting & UI Auto-Correction ───────────────────────────
+    wp_enqueue_script( 'acadcsirt-ui-fingerprint-js', $theme_assets_uri . '/assets/js/acadcsirt-ui-fingerprint.js', array(), $ver, false );
+
+    // ── GLOBAL: Language Switcher ─────────────────────────────────────────────
+    wp_enqueue_script( 'acadcsirt-lang-js', $theme_assets_uri . '/assets/js/acadcsirt-lang.js', array( 'jquery' ), $ver, true );
+
+    // ── Front Page (Homepage) ─────────────────────────────────────────────────
     if ( is_front_page() || is_page_template( 'front-page.php' ) ) {
-        $theme_assets_uri = get_stylesheet_directory_uri();
-        $ver = '3.0.' . time();
-        // Device detection HARUS load di HEAD (parameter kelima = false) agar class tersedia sebelum CSS render
-        wp_enqueue_script( 'acadcsirt-device-detect', $theme_assets_uri . '/assets/js/acadcsirt-device-detect.js', array(), $ver, false );
         wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsirt-home.css', array(), $ver );
         wp_enqueue_script( 'acadcsirt-home-js', $theme_assets_uri . '/assets/js/acadcsirt-home.js', array( 'jquery', 'gsap', 'gsap-scroll-trigger' ), $ver, true );
     }
 
-    // Enqueue history assets
+    // ── History Page ──────────────────────────────────────────────────────────
     if ( is_page_template( 'template-history.php' ) ) {
-        $theme_assets_uri = get_stylesheet_directory_uri();
-        $ver = '3.0.' . time();
         wp_enqueue_style( 'acadcsirt-history-css', $theme_assets_uri . '/assets/css/acadcsirt-history.css', array(), $ver );
         wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadcsirt-history.js', array( 'jquery', 'gsap', 'gsap-scroll-trigger' ), $ver, true );
     }
 
-    // Enqueue directory assets
+    // ── Directory Page ────────────────────────────────────────────────────────
     if ( is_page_template( 'template-directory.php' ) || is_page( 'direktori-kampus' ) ) {
-        $theme_assets_uri = get_stylesheet_directory_uri();
-        $ver = '3.0.' . time();
         wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsirt-home.css', array(), $ver );
     }
 
-    // Enqueue blog & research assets (home/posts index, archive, search, single post, research portal)
-    if ( is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'template-research.php' ) || is_page( 'riset' ) ) {
-        $theme_assets_uri = get_stylesheet_directory_uri();
-        $ver = '3.0.' . time();
+    // ── Blog, Archive, Search, Single Post, Research Portal ──────────────────
+    if ( is_home() || is_archive() || is_search() || is_singular('post') ||
+         is_page_template( 'template-research.php' ) || is_page( 'riset' ) ) {
         wp_enqueue_style( 'acadcsirt-blog-css', $theme_assets_uri . '/assets/css/acadcsirt-blog.css', array(), $ver );
         wp_enqueue_script( 'acadcsirt-blog-js', $theme_assets_uri . '/assets/js/acadcsirt-blog.js', array( 'jquery' ), $ver, true );
     }
-
-    // Enqueue shared ACAD-CSIRT Language Switcher on all pages
-    $theme_assets_uri = get_stylesheet_directory_uri();
-    $ver = '3.0.' . time();
-    wp_enqueue_script( 'acadcsirt-lang-js', $theme_assets_uri . '/assets/js/acadcsirt-lang.js', array( 'jquery' ), $ver, true );
-
-    // Enqueue ACAD-CSIRT Client Device Fingerprinting & UI Auto-Correction Engine
-    wp_enqueue_script( 'acadcsirt-ui-fingerprint-js', $theme_assets_uri . '/assets/js/acadcsirt-ui-fingerprint.js', array(), $ver, false );
 }
 add_action( 'wp_enqueue_scripts', 'bentol_enqueue_style', 20 );
 
