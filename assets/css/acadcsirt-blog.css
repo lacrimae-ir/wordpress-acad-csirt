@@ -1741,7 +1741,8 @@ a.acad-contact-val:hover {
   padding-top: 28px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   flex-wrap: wrap;
   gap: 15px;
   font-size: 0.85rem;

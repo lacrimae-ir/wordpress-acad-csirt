@@ -303,13 +303,10 @@ html[data-theme="light"] .acad-footer-compliance {
             </div>
         </div>
 
-        <!-- Bottom Copyright & Compliance Row -->
-        <div class="acad-footer-bottom-row">
+        <!-- Bottom Copyright Row -->
+        <div class="acad-footer-bottom-row" style="justify-content: center; text-align: center;">
             <div class="acad-footer-copy">
                 &copy; <?php echo date('Y'); ?> <strong>ACAD-CSIRT Indonesia</strong> • Academic Computer Security Incident Response Team. Hak Cipta Dilindungi.
-            </div>
-            <div class="acad-footer-compliance">
-                RFC 2350 Profile Compliant • BSSN TTIS Guidelines • Kepatuhan UU No. 27/2022 (PDP)
             </div>
         </div>
     </div>

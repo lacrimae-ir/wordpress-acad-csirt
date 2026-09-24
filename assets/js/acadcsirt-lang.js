@@ -956,11 +956,6 @@
       id: 'ACAD-CSIRT (Academic Computer Security Incident Response Team) didirikan dengan visi menjadi pilar utama dalam membangun ekosistem keamanan siber perguruan tinggi yang tangguh dan berkelanjutan di Indonesia. ACAD-CSIRT mendorong kolaborasi aktif antara akademisi, pengelola IT kampus, Badan Siber dan Sandi Negara (BSSN), serta mitra industri dan organisasi internasional untuk menghadapi ancaman siber yang terus berkembang.',
       en: 'ACAD-CSIRT (Academic Computer Security Incident Response Team) was founded with the vision of becoming a key pillar in building a strong and sustainable higher-education cybersecurity ecosystem in Indonesia. ACAD-CSIRT promotes active collaboration between academia, campus IT teams, the National Cyber and Crypto Agency (BSSN), and international organizations to address ever-evolving cyber threats.'
     },
-    {
-      selector: '.acad-footer-compliance',
-      id: 'RFC 2350 Profile Compliant • BSSN TTIS Guidelines • Kepatuhan UU No. 27/2022 (PDP)',
-      en: 'RFC 2350 Profile Compliant • BSSN TTIS Guidelines • PDP Law No. 27/2022 Compliance'
-    },
 
 
     // =========================================================================
