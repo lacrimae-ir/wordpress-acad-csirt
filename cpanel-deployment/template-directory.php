@@ -65,6 +65,40 @@ wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsi
 
 <style id="acad-directory-styles">
 /* =========================================================
+   Root & Viewport Scroll Architecture (Zero-Lock Mouse Wheel)
+   ========================================================= */
+html {
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+    height: auto !important;
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    min-height: 100vh !important;
+    height: auto !important;
+}
+
+@supports not (overflow: clip) {
+    html {
+        overflow-x: visible !important;
+        overflow-y: auto !important;
+    }
+    body {
+        overflow-x: hidden !important;
+        overflow-y: visible !important;
+    }
+}
+
+.directory-page-wrapper {
+    overflow-x: clip !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* =========================================================
    ACAD Island Floating Navbar – Identical to template-history
    ========================================================= */
 .acad-island-navbar {

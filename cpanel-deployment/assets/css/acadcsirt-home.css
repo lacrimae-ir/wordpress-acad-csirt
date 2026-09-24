@@ -7167,10 +7167,10 @@ html[data-client-device="mobile"] .island-theme-toggle {
   }
 }
 
-/* Viewport Overflow Protection */
+/* Viewport Overflow Protection & Mouse Wheel Engine */
 body {
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* ==========================================================================
@@ -7178,10 +7178,32 @@ body {
    Dual-Layer: Native CSS Media Queries + JS Injected <html> Classes
    ========================================================================== */
 
-/* ── 1. Global Viewport Horizontal Scroll Prevention ────────────────────── */
-html, body {
-  max-width: 100vw !important;
-  overflow-x: hidden !important;
+/* ── 1. Global Viewport Horizontal Scroll Prevention & Mouse Wheel Engine ── */
+html {
+  max-width: 100%;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+  scroll-behavior: smooth;
+  height: auto !important;
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  min-height: 100vh !important;
+  height: auto !important;
+}
+
+@supports not (overflow: clip) {
+  html {
+    overflow-x: visible !important;
+    overflow-y: auto !important;
+  }
+  body {
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+  }
 }
 
 .acad-home-hero,
