@@ -2272,6 +2272,10 @@
         $card.find('.acad-citation-badge').text(isEn ? node.badge.en : node.badge.id);
         $card.find('.mini-tl-item-title').text(isEn ? node.title.en : node.title.id);
         $card.find('.mini-tl-item-desc').text(isEn ? node.desc.en : node.desc.id);
+        $card.find('.mini-tl-action-text').text(isEn ? 'Milestone Details' : 'Detail Linimasa');
+        
+        var dateText = $card.find('.acad-date-tag').text().replace(/\s+/g, ' ').trim();
+        $card.attr('aria-label', isEn ? ('Explore details for era ' + dateText) : ('Buka rincian linimasa ' + dateText));
         
         var $meta = $card.find('.mini-tl-item-meta');
         if ($meta.length) {
@@ -2283,6 +2287,14 @@
         }
       }
     });
+
+    // Re-render open timeline modal in selected language
+    if (typeof window.__renderTimelineModal === 'function' && typeof window.__currentTimelineIndex === 'number') {
+      var tlModal = document.getElementById('acadTimelineModal');
+      if (tlModal && (tlModal.classList.contains('open') || tlModal.style.display === 'flex')) {
+        window.__renderTimelineModal(window.__currentTimelineIndex, lang);
+      }
+    }
   }
 
   // Expose global switcher API
