@@ -383,6 +383,43 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
 }
 
+/* Responsive Mobile Friendly: Move Floating Tab to Bottom-Right Pill so it NEVER overlaps text or screen */
+@media (max-width: 991px) {
+    .acadcsirt-join-floating-wrapper {
+        top: auto !important;
+        bottom: 24px !important;
+        right: 18px !important;
+        transform: none !important;
+        border-radius: 50px !important;
+        padding: 3px !important;
+        box-shadow: 0 4px 18px rgba(184, 80, 53, 0.45) !important;
+    }
+    .acadcsirt-join-floating-wrapper:hover,
+    .acadcsirt-join-floating-wrapper:active {
+        transform: translateY(-2px) scale(1.02) !important;
+    }
+    .acadcsirt-join-floating-tab {
+        width: auto !important;
+        height: 42px !important;
+        border-radius: 50px !important;
+        padding: 0 16px !important;
+        gap: 8px !important;
+    }
+    .acadcsirt-join-content-rotated {
+        transform: none !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+        white-space: nowrap !important;
+    }
+    .acadcsirt-join-icon {
+        font-size: 0.9rem !important;
+    }
+    .acadcsirt-join-text {
+        font-size: 0.75rem !important;
+        letter-spacing: 0.1em !important;
+    }
+}
+
 /* ==========================================================================
    Full-Screen Dedicated Page Overlay (Native Mouse Wheel Scroll Friendly)
    ========================================================================== */

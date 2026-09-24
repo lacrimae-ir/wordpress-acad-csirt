@@ -30,6 +30,8 @@ files_to_sync = [
     (os.path.join('assets', 'js', 'acadcsirt-home.js'), os.path.join('assets', 'js', 'acadcsirt-home.js')),
     (os.path.join('assets', 'js', 'acadcsirt-lang.js'), os.path.join('assets', 'js', 'acadcsirt-lang.js')),
     (os.path.join('assets', 'js', 'acadcsirt-ui-fingerprint.js'), os.path.join('assets', 'js', 'acadcsirt-ui-fingerprint.js')),
+    (os.path.join('assets', 'js', 'acadcsirt-device-detect.js'), os.path.join('assets', 'js', 'acadcsirt-device-detect.js')),
+    (os.path.join('assets', 'js', 'acadcsirt-antibot.js'), os.path.join('assets', 'js', 'acadcsirt-antibot.js')),
     (os.path.join('assets', 'images', 'hero_indonesia_constellation_map.svg'), os.path.join('assets', 'images', 'hero_indonesia_constellation_map.svg'))
 ]
 

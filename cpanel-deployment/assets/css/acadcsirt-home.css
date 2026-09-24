@@ -528,9 +528,22 @@ html {
   letter-spacing: -0.03em !important;
   color: #FFFFFF !important;
   margin-bottom: 18px !important;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.hero-org-title .hero-title-main {
+  display: inline-block;
+  white-space: nowrap;
+}
+@media (max-width: 991px) {
+  .hero-org-title .hero-title-main {
+    white-space: normal !important;
+    display: inline !important;
+  }
 }
 .hero-org-title .highlight-text {
-  background: linear-gradient(135deg, #FFFFFF 15%, #FFA385 50%, var(--csirt-terracotta-bright) 100%) !important;
+  color: #FF7B54 !important;
+  background: linear-gradient(135deg, #FFFFFF 15%, #FFA385 50%, var(--csirt-terracotta-bright, #E06341) 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   display: inline-block !important;
@@ -7160,76 +7173,157 @@ body {
 }
 
 /* ==========================================================================
-   ACAD-CSIRT Device Detection CSS Overrides
-   Applied via classes injected by acadcsirt-device-detect.js on <html>
+   ACAD-CSIRT Device Detection & Mobile Responsive Engine
+   Dual-Layer: Native CSS Media Queries + JS Injected <html> Classes
    ========================================================================== */
 
-/* ── Mobile: Heading nowrap OFF (biarkan wrap natural di layar kecil) ──── */
-html.is-mobile .hero-org-title span[style*="white-space:nowrap"],
-html.is-xs .hero-org-title span[style*="white-space:nowrap"],
-html.is-sm .hero-org-title span[style*="white-space:nowrap"] {
-  white-space: normal !important;
+/* ── 1. Global Viewport Horizontal Scroll Prevention ────────────────────── */
+html, body {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
 }
 
-/* ── Mobile: Hero heading font size lebih kecil & rapi ─────────────────── */
+.acad-home-hero,
+.hero-container-wide,
+.hero-text-col {
+  max-width: 100% !important;
+}
+
+/* ── 2. Hero Title & Text: Fluid, Unbreakable & Unclipped ────────────────── */
+@media (max-width: 991px) {
+  .hero-org-title .hero-title-main {
+    white-space: normal !important;
+    display: inline !important;
+    word-break: normal !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-org-title {
+    font-size: clamp(1.55rem, 6.8vw, 2.1rem) !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.02em !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    margin-bottom: 16px !important;
+  }
+
+  .hero-org-lead {
+    font-size: 0.94rem !important;
+    line-height: 1.6 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+    word-break: normal !important;
+  }
+
+  .hero-text-col {
+    padding-right: 15px !important;
+    padding-left: 15px !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Fallback via JS Device Classes (guarantees behavior on all screen densities) */
+html.is-mobile .hero-org-title .hero-title-main,
+html.is-xs .hero-org-title .hero-title-main,
+html.is-sm .hero-org-title .hero-title-main {
+  white-space: normal !important;
+  display: inline !important;
+}
+
 html.is-mobile .hero-org-title,
 html.is-xs .hero-org-title,
 html.is-sm .hero-org-title {
-  font-size: clamp(1.75rem, 8vw, 2.2rem) !important;
-  line-height: 1.2 !important;
-  letter-spacing: -0.02em !important;
+  font-size: clamp(1.55rem, 6.8vw, 2.1rem) !important;
+  line-height: 1.25 !important;
 }
 
-/* ── Mobile: JOIN NOW floating tab — pindah ke bawah agar tidak overlap ── */
-html.is-mobile .acadcsirt-join-floating-wrapper,
-html.is-xs .acadcsirt-join-floating-wrapper,
-html.is-sm .acadcsirt-join-floating-wrapper {
-  top: auto !important;
-  bottom: 80px !important;
-  transform: translateY(0) !important;
-  right: 0 !important;
-}
-html.is-mobile .acadcsirt-join-floating-wrapper:hover {
-  transform: translateX(-4px) !important;
-}
-
-/* ── Mobile: Hero text tidak terpotong floating button ─────────────────── */
 html.is-mobile .hero-text-col,
 html.is-xs .hero-text-col,
 html.is-sm .hero-text-col {
-  padding-right: 48px !important;
+  padding-right: 15px !important;
+  padding-left: 15px !important;
 }
 
-/* ── Mobile: Hero lead text readable ───────────────────────────────────── */
 html.is-mobile .hero-org-lead,
 html.is-xs .hero-org-lead,
 html.is-sm .hero-org-lead {
-  font-size: 0.93rem !important;
+  font-size: 0.94rem !important;
   line-height: 1.6 !important;
   padding-right: 0 !important;
 }
 
-/* ── Samsung Browser: backdrop-filter fallback ──────────────────────────── */
+/* ── 3. High-Contrast Highlight Text (WCAG AAA & Samsung OLED Safe) ──────── */
+.hero-org-title .highlight-text {
+  color: #FF7B54 !important;
+  text-shadow: 0 0 20px rgba(255, 123, 84, 0.35) !important;
+}
+
+/* Samsung Internet & Android Dark Mode: prevent transparent text clipping */
+html.is-samsung-browser .hero-org-title .highlight-text {
+  -webkit-text-fill-color: #FF7B54 !important;
+  color: #FF7B54 !important;
+  background: none !important;
+  text-shadow: 0 0 16px rgba(255, 123, 84, 0.4) !important;
+}
+
+/* ── 4. Mobile: JOIN NOW Floating Tab -> Sleek Bottom-Right Pill ─────────── */
+@media (max-width: 991px) {
+  .acadcsirt-join-floating-wrapper {
+    top: auto !important;
+    bottom: 24px !important;
+    right: 18px !important;
+    transform: none !important;
+    border-radius: 50px !important;
+    padding: 3px !important;
+    box-shadow: 0 4px 18px rgba(184, 80, 53, 0.45) !important;
+  }
+}
+
+html.is-mobile .acadcsirt-join-floating-wrapper,
+html.is-xs .acadcsirt-join-floating-wrapper,
+html.is-sm .acadcsirt-join-floating-wrapper {
+  top: auto !important;
+  bottom: 24px !important;
+  right: 18px !important;
+  transform: none !important;
+  border-radius: 50px !important;
+  padding: 3px !important;
+}
+
+/* ── 5. Samsung Browser Backdrop Fallback ────────────────────────────────── */
 html.is-samsung-browser .acadcsirt-join-floating-wrapper {
   background: rgba(184, 80, 53, 0.9) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-/* ── iOS Safari: fix 100vh bug ──────────────────────────────────────────── */
+/* ── 6. iOS Safari 100vh Fix ─────────────────────────────────────────────── */
 html.is-ios .adigsi-fullscreen-page-overlay {
   height: -webkit-fill-available !important;
 }
 
-/* ── Touch devices: larger tap targets ──────────────────────────────────── */
+/* ── 7. Touch Devices: Ergonomic Tap Targets ─────────────────────────────── */
 html.is-touch .btn-org-primary,
 html.is-touch .btn-org-secondary {
-  min-height: 52px !important;
-  padding-top: 14px !important;
-  padding-bottom: 14px !important;
+  min-height: 50px !important;
+  padding-top: 13px !important;
+  padding-bottom: 13px !important;
 }
 
-/* ── Extra Small (< 480px): tighten spacing ─────────────────────────────── */
+/* ── 8. Extra Small Screens (< 480px): Action Button Stacking ─────────────── */
+@media (max-width: 480px) {
+  .hero-actions-group {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .hero-actions-group .btn-org-primary,
+  .hero-actions-group .btn-org-secondary {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
 html.is-xs .hero-actions-group {
   flex-direction: column !important;
   gap: 12px !important;

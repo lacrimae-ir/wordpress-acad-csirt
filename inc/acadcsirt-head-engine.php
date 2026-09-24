@@ -41,7 +41,8 @@
 
         // 3. Client Browser Engine Fingerprinting
         var browser = 'unknown';
-        if (/Edg/i.test(ua)) browser = 'edge';
+        if (/SamsungBrowser/i.test(ua)) browser = 'samsung-browser';
+        else if (/Edg/i.test(ua)) browser = 'edge';
         else if (/OPR|Opera/i.test(ua)) browser = 'opera';
         else if (/Chrome|CriOS/i.test(ua)) browser = 'chrome';
         else if (/Firefox|FxiOS/i.test(ua)) browser = 'firefox';
@@ -142,10 +143,23 @@
         doc.setAttribute('data-contrast-mode', highContrast ? 'high' : 'normal');
         doc.setAttribute('data-reduced-motion', reducedMotion ? 'true' : 'false');
         doc.setAttribute('data-client-trust', trustStatus);
-        doc.setAttribute('data-client-spoofed', isSpoofed ? 'true' : 'false');
         if (gpuRenderer && gpuRenderer !== 'unknown') {
             doc.setAttribute('data-client-gpu', gpuRenderer.substring(0, 80));
         }
+
+        // Synchronously inject CSS helper classes on <html> for zero-latency styling
+        if (deviceType === 'mobile') doc.classList.add('is-mobile');
+        else if (deviceType === 'tablet') doc.classList.add('is-tablet');
+        else doc.classList.add('is-desktop');
+
+        if (os !== 'unknown') doc.classList.add('is-' + os);
+        if (browser !== 'unknown') doc.classList.add('is-' + browser);
+        if (/samsung/i.test(ua)) doc.classList.add('is-samsung');
+        if (touchCapable) doc.classList.add('is-touch');
+        if (w < 480) doc.classList.add('is-xs');
+        else if (w < 768) doc.classList.add('is-sm');
+        else if (w < 1024) doc.classList.add('is-md');
+        else doc.classList.add('is-lg');
 
         // Store early telemetry signature for background engine
         win.__acadEarlyFingerprint = {
