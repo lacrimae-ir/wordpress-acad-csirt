@@ -26,6 +26,8 @@ function bentol_enqueue_style() {
     if ( is_front_page() || is_page_template( 'front-page.php' ) ) {
         $theme_assets_uri = get_stylesheet_directory_uri();
         $ver = '3.0.' . time();
+        // Device detection HARUS load di HEAD (parameter kelima = false) agar class tersedia sebelum CSS render
+        wp_enqueue_script( 'acadcsirt-device-detect', $theme_assets_uri . '/assets/js/acadcsirt-device-detect.js', array(), $ver, false );
         wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsirt-home.css', array(), $ver );
         wp_enqueue_script( 'acadcsirt-home-js', $theme_assets_uri . '/assets/js/acadcsirt-home.js', array( 'jquery', 'gsap', 'gsap-scroll-trigger' ), $ver, true );
     }

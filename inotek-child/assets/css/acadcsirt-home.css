@@ -7159,3 +7159,84 @@ body {
   max-width: 100vw;
 }
 
+/* ==========================================================================
+   ACAD-CSIRT Device Detection CSS Overrides
+   Applied via classes injected by acadcsirt-device-detect.js on <html>
+   ========================================================================== */
+
+/* ── Mobile: Heading nowrap OFF (biarkan wrap natural di layar kecil) ──── */
+html.is-mobile .hero-org-title span[style*="white-space:nowrap"],
+html.is-xs .hero-org-title span[style*="white-space:nowrap"],
+html.is-sm .hero-org-title span[style*="white-space:nowrap"] {
+  white-space: normal !important;
+}
+
+/* ── Mobile: Hero heading font size lebih kecil & rapi ─────────────────── */
+html.is-mobile .hero-org-title,
+html.is-xs .hero-org-title,
+html.is-sm .hero-org-title {
+  font-size: clamp(1.75rem, 8vw, 2.2rem) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* ── Mobile: JOIN NOW floating tab — pindah ke bawah agar tidak overlap ── */
+html.is-mobile .acadcsirt-join-floating-wrapper,
+html.is-xs .acadcsirt-join-floating-wrapper,
+html.is-sm .acadcsirt-join-floating-wrapper {
+  top: auto !important;
+  bottom: 80px !important;
+  transform: translateY(0) !important;
+  right: 0 !important;
+}
+html.is-mobile .acadcsirt-join-floating-wrapper:hover {
+  transform: translateX(-4px) !important;
+}
+
+/* ── Mobile: Hero text tidak terpotong floating button ─────────────────── */
+html.is-mobile .hero-text-col,
+html.is-xs .hero-text-col,
+html.is-sm .hero-text-col {
+  padding-right: 48px !important;
+}
+
+/* ── Mobile: Hero lead text readable ───────────────────────────────────── */
+html.is-mobile .hero-org-lead,
+html.is-xs .hero-org-lead,
+html.is-sm .hero-org-lead {
+  font-size: 0.93rem !important;
+  line-height: 1.6 !important;
+  padding-right: 0 !important;
+}
+
+/* ── Samsung Browser: backdrop-filter fallback ──────────────────────────── */
+html.is-samsung-browser .acadcsirt-join-floating-wrapper {
+  background: rgba(184, 80, 53, 0.9) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ── iOS Safari: fix 100vh bug ──────────────────────────────────────────── */
+html.is-ios .adigsi-fullscreen-page-overlay {
+  height: -webkit-fill-available !important;
+}
+
+/* ── Touch devices: larger tap targets ──────────────────────────────────── */
+html.is-touch .btn-org-primary,
+html.is-touch .btn-org-secondary {
+  min-height: 52px !important;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+
+/* ── Extra Small (< 480px): tighten spacing ─────────────────────────────── */
+html.is-xs .hero-actions-group {
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+html.is-xs .btn-org-primary,
+html.is-xs .btn-org-secondary {
+  width: 100% !important;
+  justify-content: center !important;
+}
+
