@@ -441,8 +441,8 @@
     // 1. Hero Section
     {
       selector: '.hero-org-title',
-      id: 'Memperkuat Keamanan Siber <span class="highlight-text">Kampus Indonesia</span>',
-      en: 'Strengthening Cybersecurity <span class="highlight-text">for Indonesian Campuses</span>'
+      id: '<span style="white-space:nowrap;">Memperkuat Keamanan Siber</span> <span class="highlight-text">Kampus Indonesia</span>',
+      en: '<span style="white-space:nowrap;">Strengthening Cybersecurity</span> <span class="highlight-text">for Indonesian Campuses</span>'
     },
     {
       selector: '.hero-org-lead',

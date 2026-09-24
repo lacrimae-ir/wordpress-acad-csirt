@@ -4398,7 +4398,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 <!-- Left Column: Official Institutional Identity & Mission (Image 2 style) -->
                 <div class="col-lg-5 col-xl-5 hero-text-col">
                     <h1 class="hero-org-title">
-                        Strengthening Cybersecurity <span class="highlight-text">for Indonesian Campuses</span>
+                        <span style="white-space:nowrap;">Strengthening Cybersecurity</span> <span class="highlight-text">for Indonesian Campuses</span>
                     </h1>
 
                     <p class="hero-org-lead">
