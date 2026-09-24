@@ -7381,3 +7381,50 @@ html.is-xs .btn-org-secondary {
   justify-content: center !important;
 }
 
+
+/* Campus Modal Footer Clean Layout (Single Close Button) */
+.acad-modal-footer {
+  padding: 16px 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cm-footer-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.cm-footer-btns .btn-org-secondary {
+  min-width: 110px;
+  text-align: center;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .acad-modal-footer {
+    flex-direction: column-reverse;
+    gap: 12px;
+    align-items: stretch;
+    padding: 14px 20px;
+  }
+  .cm-footer-note {
+    margin-right: 0;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.78rem;
+  }
+  .cm-footer-btns {
+    width: 100%;
+    margin-left: 0;
+  }
+  .cm-footer-btns .btn-org-secondary {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+}

@@ -1922,10 +1922,6 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                 <span class="cm-footer-note"><i class="fa-solid fa-database"></i> Database Resmi TTIS Pendidikan Tinggi Terverifikasi</span>
                 <div class="cm-footer-btns">
                     <button type="button" class="btn-org-secondary" onclick="__closeCampusModal()">Tutup</button>
-                    <a href="#" id="cmVisitBtn" target="_blank" rel="noopener" class="btn-org-primary">
-                        <span>Buka Portal Resmi</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
                 </div>
             </div>
         </div>
