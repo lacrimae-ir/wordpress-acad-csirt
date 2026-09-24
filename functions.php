@@ -34,6 +34,14 @@ function bentol_enqueue_style() {
         array(), $ver, false
     );
 
+    // ── GLOBAL: Anti-Bot Behavioral Engine ───────────────────────────────────
+    // Load di footer (in_footer=true) — passive tracking, no UI blocking
+    wp_enqueue_script(
+        'acadcsirt-antibot',
+        $theme_assets_uri . '/assets/js/acadcsirt-antibot.js',
+        array(), $ver, true
+    );
+
     // ── GLOBAL: Fingerprinting & UI Auto-Correction ───────────────────────────
     wp_enqueue_script( 'acadcsirt-ui-fingerprint-js', $theme_assets_uri . '/assets/js/acadcsirt-ui-fingerprint.js', array(), $ver, false );
 

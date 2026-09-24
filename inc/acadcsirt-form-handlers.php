@@ -14,6 +14,21 @@ if ( ! defined( 'ACAD_OFFICIAL_EMAIL' ) ) {
     define( 'ACAD_OFFICIAL_EMAIL', 'info@acad-csirt.org' );
 }
 
+// Anti-Bot salt — MUST match acadcsirt-antibot.js SECRET_SALT
+if ( ! defined( 'ACAD_ANTIBOT_SALT' ) ) {
+    define( 'ACAD_ANTIBOT_SALT', 'acad_csirt_2025_antibot' );
+}
+
+// Min human time (ms) before form submit is accepted
+if ( ! defined( 'ACAD_MIN_SUBMIT_MS' ) ) {
+    define( 'ACAD_MIN_SUBMIT_MS', 4000 );
+}
+
+// Rate limit: max submissions per IP per hour
+if ( ! defined( 'ACAD_RATE_LIMIT' ) ) {
+    define( 'ACAD_RATE_LIMIT', 5 );
+}
+
 /**
  * 1. Inject acad_ajax configuration into wp_head for instant frontend access
  */
@@ -227,16 +242,122 @@ function acadcsirt_build_email_html( $headline, $badge_text, $badge_color, $rows
 
 
 /**
- * 5. AJAX Handler: Membership Registration Submission
+ * 5. Anti-Bot Cross-Validation Engine
+ * ─────────────────────────────────────────────────────────────────────────
+ * Layer 1: Honeypot  — hidden field must be empty
+ * Layer 2: Timing    — form submitted too fast (< ACAD_MIN_SUBMIT_MS)
+ * Layer 3: Score     — behavioral score too low (bot-like)
+ * Layer 4: Signature — token must be verifiable (not forged)
+ * Layer 5: Rate Limit — max N submissions per IP per hour
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+function acadcsirt_validate_antibot( $context = 'form' ) {
+
+    // ── L1. Honeypot ──────────────────────────────────────────────────────
+    $honeypot = $_POST['_acad_hp'] ?? null;
+    if ( $honeypot !== null && $honeypot !== '' ) {
+        // Bot filled the hidden field
+        do_action( 'acadcsirt_bot_detected', 'honeypot', $_SERVER['REMOTE_ADDR'] ?? '' );
+        wp_send_json_error( array( 'message' => 'Permintaan tidak valid. Silakan muat ulang halaman.' ) );
+        wp_die();
+    }
+
+    // ── L4 + L2 + L3. Token Validation ────────────────────────────────────
+    $raw_token = $_POST['_acad_bot_token'] ?? '';
+    if ( ! empty( $raw_token ) ) {
+        // Decode base64
+        $decoded = base64_decode( $raw_token, true );
+        if ( $decoded !== false ) {
+            $parts = explode( ',', $decoded );
+            if ( count( $parts ) === 3 ) {
+                list( $ts, $score, $sig ) = $parts;
+                $ts    = (int) $ts;
+                $score = (int) $score;
+
+                // L4. Verify signature
+                $expected_raw = $ts . '|' . $score . '|' . ACAD_ANTIBOT_SALT;
+                $expected_sig = dechex( abs( acadcsirt_djb2( $expected_raw ) ) );
+                if ( $sig !== $expected_sig ) {
+                    do_action( 'acadcsirt_bot_detected', 'token_tampered', $_SERVER['REMOTE_ADDR'] ?? '' );
+                    wp_send_json_error( array( 'message' => 'Token keamanan tidak valid. Silakan muat ulang halaman.' ) );
+                    wp_die();
+                }
+
+                // L2. Timing check (server time vs token load time)
+                $now_ms = (int) ( microtime( true ) * 1000 );
+                $elapsed = $now_ms - $ts;
+                if ( $elapsed < ACAD_MIN_SUBMIT_MS ) {
+                    do_action( 'acadcsirt_bot_detected', 'too_fast', $_SERVER['REMOTE_ADDR'] ?? '' );
+                    wp_send_json_error( array( 'message' => 'Formulir dikirim terlalu cepat. Harap isi dengan lengkap terlebih dahulu.' ) );
+                    wp_die();
+                }
+
+                // L3. Behavioral score
+                if ( $score < 15 ) {
+                    do_action( 'acadcsirt_bot_detected', 'low_score:' . $score, $_SERVER['REMOTE_ADDR'] ?? '' );
+                    wp_send_json_error( array( 'message' => 'Aktivitas tidak biasa terdeteksi. Jika Anda manusia, harap muat ulang dan coba lagi.' ) );
+                    wp_die();
+                }
+            }
+        }
+    }
+
+    // ── L5. IP Rate Limiting ───────────────────────────────────────────────
+    $ip        = preg_replace( '/[^a-fA-F0-9\.:\-]/', '', $_SERVER['REMOTE_ADDR'] ?? 'unknown' );
+    $cache_key = 'acad_rl_' . md5( $ip . '_' . $context );
+    $attempts  = (int) get_transient( $cache_key );
+    if ( $attempts >= ACAD_RATE_LIMIT ) {
+        wp_send_json_error( array( 'message' => 'Terlalu banyak percobaan pengiriman. Coba lagi dalam 1 jam.' ) );
+        wp_die();
+    }
+    // Increment counter (expires after 1 hour)
+    set_transient( $cache_key, $attempts + 1, HOUR_IN_SECONDS );
+}
+
+/**
+ * djb2 hash — mirrors JavaScript implementation in acadcsirt-antibot.js
+ */
+function acadcsirt_djb2( $str ) {
+    $hash = 5381;
+    $len  = strlen( $str );
+    for ( $i = 0; $i < $len; $i++ ) {
+        $hash = ( ( $hash << 5 ) + $hash ) + ord( $str[ $i ] );
+        // Simulate 32-bit integer overflow
+        if ( $hash > PHP_INT_MAX / 2 ) {
+            $hash = $hash - PHP_INT_MAX;
+        }
+    }
+    return abs( $hash );
+}
+
+/**
+ * Hook to log bot detections to WordPress error log
+ */
+add_action( 'acadcsirt_bot_detected', function( $reason, $ip ) {
+    $log_msg = '[ACAD-CSIRT Anti-Bot] ' . date('Y-m-d H:i:s') .
+               ' | Reason: ' . $reason .
+               ' | IP: ' . $ip .
+               ' | UA: ' . substr( $_SERVER['HTTP_USER_AGENT'] ?? '', 0, 120 );
+    error_log( $log_msg );
+}, 10, 2 );
+
+
+/**
+ * 6. AJAX Handler: Membership Registration Submission
  */
 function acadcsirt_handle_membership_ajax() {
     ob_start();
 
+    // ── Security: Nonce Verification ──────────────────────────────────────
     $nonce = $_POST['nonce'] ?? $_REQUEST['nonce'] ?? '';
-    if ( is_user_logged_in() && ! wp_verify_nonce( $nonce, 'acad_form_nonce' ) ) {
+    if ( ! wp_verify_nonce( $nonce, 'acad_form_nonce' ) ) {
         while ( ob_get_level() ) { ob_end_clean(); }
         wp_send_json_error( array( 'message' => 'Sesi keamanan tidak valid. Silakan muat ulang halaman.' ) );
+        wp_die();
     }
+
+    // ── Security: Anti-Bot Cross-Validation (5 Layers) ────────────────────
+    acadcsirt_validate_antibot( 'membership' );
 
     $org_name          = sanitize_text_field( $_POST['org_name'] ?? '' );
     $org_type          = sanitize_text_field( $_POST['org_type'] ?? '' );
@@ -363,11 +484,16 @@ add_action( 'wp_ajax_nopriv_acad_submit_membership', 'acadcsirt_handle_membershi
 function acadcsirt_handle_incident_ajax() {
     ob_start();
 
+    // ── Security: Nonce Verification ──────────────────────────────────────
     $nonce = $_POST['nonce'] ?? $_REQUEST['nonce'] ?? '';
-    if ( is_user_logged_in() && ! wp_verify_nonce( $nonce, 'acad_form_nonce' ) ) {
+    if ( ! wp_verify_nonce( $nonce, 'acad_form_nonce' ) ) {
         while ( ob_get_level() ) { ob_end_clean(); }
         wp_send_json_error( array( 'message' => 'Sesi keamanan tidak valid. Silakan muat ulang halaman.' ) );
+        wp_die();
     }
+
+    // ── Security: Anti-Bot Cross-Validation (5 Layers) ────────────────────
+    acadcsirt_validate_antibot( 'incident' );
 
     $ticket_number    = sanitize_text_field( $_POST['ticket_number'] ?? '' );
     if ( empty( $ticket_number ) ) {
