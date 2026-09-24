@@ -181,3 +181,25 @@ if ( file_exists( $form_handlers ) ) {
     require_once $form_handlers;
 }
 
+/**
+ * ACAD-CSIRT: Gmail SMTP Override via phpmailer_init
+ * Aktif saat ACAD_SMTP_PASS didefinisikan di wp-config.php.
+ * Untuk testing lokal maupun produksi tanpa plugin tambahan.
+ *
+ * Tambahkan di wp-config.php (SEBELUM require wp-settings.php):
+ *   define('ACAD_SMTP_USER', 'bungacitra914@gmail.com');
+ *   define('ACAD_SMTP_PASS', 'xxxx xxxx xxxx xxxx');  // Gmail App Password
+ */
+if ( defined( 'ACAD_SMTP_PASS' ) && defined( 'ACAD_SMTP_USER' ) ) {
+    add_action( 'phpmailer_init', function( $phpmailer ) {
+        $phpmailer->isSMTP();
+        $phpmailer->Host       = 'smtp.gmail.com';
+        $phpmailer->SMTPAuth   = true;
+        $phpmailer->Port       = 587;
+        $phpmailer->SMTPSecure = 'tls';
+        $phpmailer->Username   = ACAD_SMTP_USER;
+        $phpmailer->Password   = ACAD_SMTP_PASS;
+        $phpmailer->From       = ACAD_SMTP_USER;
+        $phpmailer->FromName   = get_bloginfo( 'name' ) . ' - ACAD-CSIRT';
+    } );
+}

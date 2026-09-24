@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// Target notification email
+// Target notification email (PRODUCTION)
 if ( ! defined( 'ACAD_OFFICIAL_EMAIL' ) ) {
     define( 'ACAD_OFFICIAL_EMAIL', 'info@acad-csirt.org' );
 }

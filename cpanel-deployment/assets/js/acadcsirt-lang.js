@@ -2078,11 +2078,31 @@
 
     // 8. Campus Cards Point Labels & Status Badges
     $('.campus-card .campus-status-pill').each(function() {
-      $(this).html('<i class="fa-solid fa-circle-check"></i> ' + (isEn ? 'Active (BSSN STR)' : 'Aktif (STR BSSN)'));
+      var $el = $(this);
+      var langText = isEn ? ($el.attr('data-lang-en') || 'Active (BSSN STR)') : ($el.attr('data-lang-id') || 'Aktif (STR BSSN)');
+      $el.html('<i class="fa-solid fa-circle-check"></i> ' + langText);
     });
     $('.campus-card .cp-val.cp-status-active').each(function() {
-      $(this).html('<i class="fa-solid fa-circle-check"></i> ' + (isEn ? 'Active' : 'Aktif'));
+      var $el = $(this);
+      var langText = isEn ? ($el.attr('data-lang-en') || 'Active') : ($el.attr('data-lang-id') || 'Aktif');
+      $el.html('<i class="fa-solid fa-circle-check"></i> ' + langText);
     });
+
+    // 8b. Universal data-lang attribute translator (campus-desc and any bilingual element)
+    $('[data-lang-id][data-lang-en]').each(function() {
+      var $el = $(this);
+      // Skip status elements already handled above
+      if ($el.hasClass('campus-status-pill') || $el.hasClass('cp-status-active')) return;
+      var langText = isEn ? $el.attr('data-lang-en') : $el.attr('data-lang-id');
+      if (langText) {
+        if (langText.indexOf('<') !== -1) {
+          $el.html(langText);
+        } else {
+          $el.text(langText);
+        }
+      }
+    });
+
 
     // 9. Campus Modal Elements
     $('.campus-modal-kicker').text(isEn ? 'OFFICIAL CYBER INCIDENT RESPONSE TEAM (CSIRT) PROFILE' : 'PROFIL RESMI TIM TANGGAP INSIDEN SIBER (TTIS)');
