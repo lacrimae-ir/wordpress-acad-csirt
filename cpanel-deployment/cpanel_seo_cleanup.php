@@ -47,7 +47,14 @@ if ( $action === 'run_cleanup' ) {
         $results[] = "Berhasil memperbarui Halaman Utama (ID: $front_id) menjadi 'Beranda | ACAD-CSIRT Indonesia' beserta meta SEO resminya.";
     }
 
-    // 2. Daftar Slug Halaman Demo Tema yang Wajib Dibuang ke Trash
+    // 2. Daftar ID/Slug Resmi ACAD-CSIRT yang WAJIB DILINDUNGI (Jangan pernah dihapus)
+    $protected_slugs = array(
+        'beranda', 'home-one', 'blog', 'history', 'direktori-kampus',
+        'lapor-insiden', 'riset', 'leadership', 'privacy-policy'
+    );
+    $protected_ids = array( $front_id, 3, 509, 968, 4091, 4107, 4108, 4119, 4132 );
+
+    // 2. Hapus Permanen Seluruh Halaman Demo Bawaan Tema
     $demo_page_slugs = array(
         'service', 'blog-grid', 'project', 'our-team', 'gallery', 'pricing-plans', 'faq',
         'home-three', 'home-four', 'home-five', 'home-six', 'home-seven', 'home-eight',
@@ -56,47 +63,61 @@ if ( $action === 'run_cleanup' ) {
         'onepage-one', 'onepage-two', 'onepage-three', 'onepage-four', 'onepage-five',
         'onepage-six', 'onepage-seven', 'onepage-eight', 'onepage-nine', 'onepage-ten',
         'sample-page', 'shop', 'shop-2', 'cart', 'cart-2', 'checkout', 'checkout-2',
-        'my-account', 'my-account-2', 'wishlist', 'about-us', 'about'
+        'my-account', 'my-account-2', 'wishlist', 'about-us', 'about', 'contact', 'contact-us',
+        'web-dev-agency-theme-case-study'
     );
 
-    $trashed_pages = 0;
+    $deleted_pages = 0;
     foreach ( $demo_page_slugs as $slug ) {
         $p = get_page_by_path( $slug, OBJECT, 'page' );
-        if ( $p && $p->ID != $front_id ) {
-            wp_trash_post( $p->ID );
-            $trashed_pages++;
+        if ( $p && ! in_array( $p->ID, $protected_ids ) && ! in_array( $p->post_name, $protected_slugs ) ) {
+            wp_delete_post( $p->ID, true );
+            $deleted_pages++;
         }
     }
-    $results[] = "Berhasil memindahkan $trashed_pages halaman demo bawaan tema ke Trash.";
+    $results[] = "Berhasil menghapus permanen $deleted_pages halaman demo bawaan tema (termasuk home-two s/d home-ten, onepage-*, about-us, gallery, dll.).";
 
-    // 3. Buang Produk Dummy WooCommerce ke Trash
-    $trashed_products = 0;
+    // 3. Hapus Permanen Produk Dummy WooCommerce
+    $deleted_products = 0;
     $products = get_posts( array(
         'post_type'      => 'product',
         'post_status'    => 'any',
         'posts_per_page' => -1,
     ) );
     foreach ( $products as $prod ) {
-        wp_trash_post( $prod->ID );
-        $trashed_products++;
+        wp_delete_post( $prod->ID, true );
+        $deleted_products++;
     }
-    $results[] = "Berhasil memindahkan $trashed_products produk dummy WooCommerce ke Trash.";
+    $results[] = "Berhasil menghapus permanen $deleted_products produk dummy e-commerce WooCommerce.";
 
-    // 4. Buang Inotek Dummy Services, Projects, Teams, & Galleries ke Trash
-    $trashed_cpt = 0;
+    // 4. Hapus Permanen Seluruh Dummy Services, Projects, Teams, & Galleries
+    $deleted_cpt = 0;
     $cpts = get_posts( array(
         'post_type'      => array( 'services', 'projects', 'teams', 'galleries', 'inotek_service', 'inotek_project' ),
         'post_status'    => 'any',
         'posts_per_page' => -1,
     ) );
     foreach ( $cpts as $item ) {
-        wp_trash_post( $item->ID );
-        $trashed_cpt++;
+        wp_delete_post( $item->ID, true );
+        $deleted_cpt++;
     }
-    $results[] = "Berhasil memindahkan $trashed_cpt layanan, proyek, tim, & galeri dummy (services, projects, teams, galleries) ke Trash.";
+    $results[] = "Berhasil menghapus permanen $deleted_cpt postingan portofolio, layanan, tim, & galeri demo (services, projects, teams, galleries).";
 
-    // 5. Bersihkan Seluruh Term di Taksonomi Demo bawaan Tema (project-category, project-tag, dsb.)
-    $demo_taxonomies = array( 'project-category', 'project-tag', 'service-category', 'team-category', 'gallery-category' );
+    // 5. Hapus Permanen Template Elementor Header & Footer Dummy Tema (penyebab nomor telepon demo +123 4567 890)
+    $deleted_hf = 0;
+    $hf_templates = get_posts( array(
+        'post_type'      => 'elementor-hf',
+        'post_status'    => 'any',
+        'posts_per_page' => -1,
+    ) );
+    foreach ( $hf_templates as $hf ) {
+        wp_delete_post( $hf->ID, true );
+        $deleted_hf++;
+    }
+    $results[] = "Berhasil menghapus permanen $deleted_hf template Elementor Header & Footer dummy tema bawaan.";
+
+    // 6. Bersihkan Seluruh Term di Taksonomi Demo bawaan Tema (project-category, project-tag, dsb.)
+    $demo_taxonomies = array( 'project-category', 'project-tag', 'service-category', 'team-category', 'gallery-category', 'product_cat', 'product_tag' );
     $deleted_terms = 0;
     foreach ( $demo_taxonomies as $dtax ) {
         $found_terms = get_terms( array(
@@ -121,9 +142,37 @@ if ( $action === 'run_cleanup' ) {
             }
         }
     }
-    $results[] = "Berhasil menghapus $deleted_terms taksonomi demo bawaan tema (termasuk 'project-category/website' dan 'designing').";
+    $results[] = "Berhasil menghapus $deleted_terms taksonomi/kategori demo tema (termasuk 'project-category/website' dan 'designing').";
 
-    // 6. Konfigurasi Yoast SEO Options (Exclusion & Noindex)
+    // 7. Bersihkan Menu Navigasi Orphaned yang mengarah ke halaman demo yang sudah dihapus
+    $deleted_menu_items = 0;
+    $menu_items = get_posts( array(
+        'post_type'      => 'nav_menu_item',
+        'post_status'    => 'any',
+        'posts_per_page' => -1,
+    ) );
+    foreach ( $menu_items as $mi ) {
+        $target_object_id = get_post_meta( $mi->ID, '_menu_item_object_id', true );
+        $target_url       = get_post_meta( $mi->ID, '_menu_item_url', true );
+        // Jika target post ID sudah tidak ada
+        if ( $target_object_id && ! get_post( $target_object_id ) ) {
+            wp_delete_post( $mi->ID, true );
+            $deleted_menu_items++;
+        } elseif ( $target_url && ( strpos( $target_url, 'example@gmail.com' ) !== false || strpos( $target_url, 'inotek.themevally' ) !== false ) ) {
+            wp_delete_post( $mi->ID, true );
+            $deleted_menu_items++;
+        }
+    }
+    $results[] = "Berhasil membersihkan $deleted_menu_items item navigasi dummy/orphaned.";
+
+    // 8. Kosongkan Trash dan Hapus Revisions sisa demo
+    global $wpdb;
+    $wpdb->query( "DELETE FROM {$wpdb->posts} WHERE post_status = 'trash'" );
+    $wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE post_id NOT IN (SELECT ID FROM {$wpdb->posts})" );
+    $wpdb->query( "DELETE FROM {$wpdb->term_relationships} WHERE object_id NOT IN (SELECT ID FROM {$wpdb->posts})" );
+    $results[] = "Berhasil mengosongkan Trash dan membersihkan metadata yatim (orphaned postmeta & term relationships).";
+
+    // 9. Konfigurasi Yoast SEO Options (Exclusion & Noindex)
     $yoast_titles = get_option( 'wpseo_titles' );
     if ( is_array( $yoast_titles ) ) {
         $yoast_titles['noindex-services']              = true;
