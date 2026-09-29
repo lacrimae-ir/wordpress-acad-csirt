@@ -467,20 +467,14 @@ function acadcsirt_handle_membership_ajax() {
     );
     acadcsirt_send_html_mail( ACAD_OFFICIAL_EMAIL, $admin_subject, $admin_html, $contact_email );
 
-    // 4. Send Confirmation Auto-Responder Email to Submitter
-    $confirm_subject = '[ACAD-CSIRT] Konfirmasi Pendaftaran Keanggotaan - ' . $org_name;
+    // 4. Send Confirmation Auto-Responder Email to Submitter (Menyertakan Salinan Penuh)
+    $confirm_subject = '[ACAD-CSIRT] Bukti Tanda Terima & Salinan Pendaftaran Keanggotaan - ' . $org_name;
     $confirm_html    = acadcsirt_build_email_html(
-        'Terima Kasih Atas Pendaftaran Keanggotaan Anda',
-        'TERDAFTAR',
+        'Bukti Tanda Terima Pendaftaran Keanggotaan ACAD-CSIRT',
+        'SALINAN RESMI',
         '#059669',
-        array(
-            'Nama Organisasi'  => $org_name,
-            'Jenis Organisasi' => $org_type,
-            'Narahubung'       => $contact_name,
-            'Email Terdaftar'  => $contact_email,
-            'Waktu Kirim'      => current_time( 'd M Y, H:i' ) . ' WIB',
-        ),
-        'Halo <strong>' . esc_html( $contact_name ) . '</strong>,<br><br>Kami telah menerima formulir pendaftaran organisasi Anda untuk bergabung dengan jejaring <strong>Academic Computer Security Incident Response Team (ACAD-CSIRT) Indonesia</strong>. Tim sekretariat kami akan meninjau berkas informasi Anda dan menghubungi kontak resmi terdaftar dalam kurun 1-3 hari kerja.<br><br>Salam hangat,<br><strong>Sekretariat ACAD-CSIRT Indonesia</strong>'
+        $data_rows,
+        'Halo <strong>' . esc_html( $contact_name ) . '</strong>,<br><br>Kami telah menerima formulir pendaftaran organisasi Anda untuk bergabung dengan jejaring <strong>Academic Computer Security Incident Response Team (ACAD-CSIRT) Indonesia</strong>. Tabel di atas merupakan salinan resmi data pendaftaran yang telah Anda serahkan.<br><br>Tim sekretariat kami akan meninjau berkas informasi Anda dan menghubungi kontak resmi terdaftar dalam kurun 1-3 hari kerja.<br><br>Salam hangat,<br><strong>Sekretariat ACAD-CSIRT Indonesia</strong>'
     );
     acadcsirt_send_html_mail( $contact_email, $confirm_subject, $confirm_html );
 
@@ -611,21 +605,19 @@ function acadcsirt_handle_incident_ajax() {
     );
     acadcsirt_send_html_mail( ACAD_OFFICIAL_EMAIL, $admin_subject, $admin_html, $reporter_email );
 
-    // 4. Send Confirmation Auto-Responder Email to Submitter
-    $confirm_subject = '[ACAD-CSIRT] Konfirmasi Penerimaan Laporan Insiden - Tiket ' . $ticket_number;
+    // 4. Send Confirmation Auto-Responder Email to Submitter (Menyertakan Salinan Laporan Penuh)
+    $submitter_rows = array_merge( array(
+        'Nomor Tiket Resmi'   => $ticket_number,
+        'Status Penanganan'   => 'DALAM ANTRIAN TRIAGE (IN-QUEUE)',
+    ), $data_rows );
+
+    $confirm_subject = '[ACAD-CSIRT] Bukti Tanda Terima & Salinan Laporan Insiden - Tiket ' . $ticket_number;
     $confirm_html    = acadcsirt_build_email_html(
-        'Laporan Insiden Siber Telah Diterima',
-        'TIKET: ' . $ticket_number,
+        'Bukti Tanda Terima & Salinan Laporan Insiden Siber (' . $ticket_number . ')',
+        'SALINAN RESMI',
         '#0284C7',
-        array(
-            'Nomor Tiket'         => $ticket_number,
-            'Judul Insiden'       => $incident_title,
-            'Tingkat Keparahan'   => $incident_sev,
-            'Nama Pelapor'        => $reporter_name,
-            'Status Tiket'        => 'DALAM ANTRIAN TRIAGE (IN-QUEUE)',
-            'Waktu Masuk'         => current_time( 'd M Y, H:i' ) . ' WIB',
-        ),
-        'Halo <strong>' . esc_html( $reporter_name ) . '</strong>,<br><br>Laporan insiden keamanan siber Anda telah berhasil dicatat ke dalam sistem tanggap darurat <strong>ACAD-CSIRT Indonesia</strong> dengan nomor tiket resmi <strong>' . esc_html( $ticket_number ) . '</strong>.<br><br>Tim Triage dan Tanggap Insiden kami sedang menganalisis data awal yang Anda sampaikan. Simpan nomor tiket ini untuk keperluan eskalasi lebih lanjut.<br><br>Jika memerlukan asistensi atau ingin mengirimkan data tambahan terkait insiden ini, Anda dapat membalas email ini atau menghubungi Sekretariat ACAD-CSIRT di: <strong>info@acad-csirt.org</strong>.'
+        $submitter_rows,
+        'Halo <strong>' . esc_html( $reporter_name ) . '</strong>,<br><br>Laporan insiden keamanan siber Anda telah berhasil dicatat ke dalam sistem tanggap darurat <strong>ACAD-CSIRT Indonesia</strong> dengan nomor tiket resmi <strong>' . esc_html( $ticket_number ) . '</strong>.<br><br>Tabel di atas merupakan <strong>Salinan Resmi Data Laporan</strong> yang telah Anda kirimkan. Tim Triage dan Tanggap Insiden kami sedang menganalisis data awal yang Anda sampaikan. Simpan nomor tiket ini untuk keperluan koordinasi atau eskalasi lebih lanjut.<br><br>Jika memerlukan asistensi darurat atau ingin mengirimkan data tambahan terkait insiden ini, Anda dapat membalas email ini atau menghubungi Sekretariat ACAD-CSIRT di: <strong>info@acad-csirt.org</strong>.<br><br>Salam tanggap,<br><strong>Tim Insiden & Tanggap Darurat ACAD-CSIRT Indonesia</strong>'
     );
     acadcsirt_send_html_mail( $reporter_email, $confirm_subject, $confirm_html );
 
