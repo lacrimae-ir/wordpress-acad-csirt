@@ -6,6 +6,17 @@
  * @package Inotek
  */
 
+// ACAD-CSIRT: Force 404 Not Found for demo taxonomies & post types
+if ( is_tax( array( 'project-category', 'project_category', 'project-tag', 'project_tag', 'service-category', 'service_category', 'service-tag', 'service_tag', 'team-category', 'gallery-category', 'product_cat', 'product_tag' ) ) 
+    || is_post_type_archive( array( 'projects', 'services', 'teams', 'galleries', 'inotek_project', 'inotek_service', 'product' ) ) ) {
+    global $wp_query;
+    $wp_query->set_404();
+    status_header( 404 );
+    nocache_headers();
+    include( get_query_template( '404' ) );
+    exit;
+}
+
 get_header();
 
 $theme_assets_uri = get_stylesheet_directory_uri();

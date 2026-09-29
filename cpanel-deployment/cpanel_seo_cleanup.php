@@ -116,8 +116,13 @@ if ( $action === 'run_cleanup' ) {
     }
     $results[] = "Berhasil menghapus permanen $deleted_hf template Elementor Header & Footer dummy tema bawaan.";
 
-    // 6. Bersihkan Seluruh Term di Taksonomi Demo bawaan Tema (project-category, project-tag, dsb.)
-    $demo_taxonomies = array( 'project-category', 'project-tag', 'service-category', 'team-category', 'gallery-category', 'product_cat', 'product_tag' );
+    // 6. Bersihkan Seluruh Term di Taksonomi Demo bawaan Tema (project_category, service_category, dsb.)
+    $demo_taxonomies = array( 
+        'project-category', 'project_category', 'project-tag', 'project_tag', 
+        'service-category', 'service_category', 'service-tag', 'service_tag', 
+        'team-category', 'team_category', 'gallery-category', 'gallery_category', 
+        'product_cat', 'product_tag' 
+    );
     $deleted_terms = 0;
     foreach ( $demo_taxonomies as $dtax ) {
         $found_terms = get_terms( array(
@@ -131,8 +136,17 @@ if ( $action === 'run_cleanup' ) {
             }
         }
     }
-    // Hapus juga slug demo spesifik jika ada di taksonomi standar
-    $extra_demo_slugs = array( 'designing', 'development', 'design-branding', 'website' );
+    // Hapus juga slug demo spesifik jika ada di taksonomi standar (seperti business, solutions, marketing, dll.)
+    $extra_demo_slugs = array( 
+        'business', 'solutions', 'marketing', 'designing', 'development', 'coding', 
+        'ecommerce', 'planning', 'technology', 'vector', 'website', 'it-solutions', 
+        'uncategorized', 'beauty', 'book', 'coffee', 'card', 'landing', 'mockup', 
+        'packing', 'automation', 'wireframe', 'wordpress', 'shopify', 'webflow', 
+        'hosting', 'framer', 'crm-integration', 'crm-tools', 'inotek-solutions', 
+        'inotek-tools', 'digital', 'enterprise', 'enterprise-ai', 'finance', 
+        'interface', 'optimization', 'process-automation', 'prototype', 'prototyping', 
+        'services', 'transformation', 'ui-ux', 'usability', 'workflow', 'workflow-optimization'
+    );
     foreach ( $extra_demo_slugs as $eslug ) {
         $extra_terms = get_terms( array( 'slug' => $eslug, 'hide_empty' => false ) );
         if ( ! empty( $extra_terms ) && ! is_wp_error( $extra_terms ) ) {
@@ -142,7 +156,23 @@ if ( $action === 'run_cleanup' ) {
             }
         }
     }
-    $results[] = "Berhasil menghapus $deleted_terms taksonomi/kategori demo tema (termasuk 'project-category/website' dan 'designing').";
+
+    // Direct Database SQL Eradication for Demo Terms & Taxonomies
+    global $wpdb;
+    $demo_tax_sql = "'" . implode( "','", $demo_taxonomies ) . "'";
+    $term_ids = $wpdb->get_col( "SELECT term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy IN ($demo_tax_sql)" );
+    if ( ! empty( $term_ids ) ) {
+        $term_ids_sql = implode( ',', array_map( 'intval', $term_ids ) );
+        $wpdb->query( "DELETE FROM {$wpdb->term_relationships} WHERE term_taxonomy_id IN (SELECT term_taxonomy_id FROM {$wpdb->term_taxonomy} WHERE taxonomy IN ($demo_tax_sql))" );
+        $wpdb->query( "DELETE FROM {$wpdb->term_taxonomy} WHERE taxonomy IN ($demo_tax_sql)" );
+        $wpdb->query( "DELETE FROM {$wpdb->terms} WHERE term_id IN ($term_ids_sql)" );
+    }
+    $demo_slugs_sql = "'" . implode( "','", $extra_demo_slugs ) . "'";
+    // Pastikan tidak menghapus category ID resmi
+    $wpdb->query( "DELETE FROM {$wpdb->term_taxonomy} WHERE taxonomy NOT IN ('category','post_tag') AND term_id IN (SELECT term_id FROM {$wpdb->terms} WHERE slug IN ($demo_slugs_sql))" );
+    $wpdb->query( "DELETE FROM {$wpdb->terms} WHERE slug IN ($demo_slugs_sql) AND term_id NOT IN (SELECT term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = 'category' AND slug IN ('event','partnership','research','publication'))" );
+
+    $results[] = "Berhasil menghapus $deleted_terms taksonomi/kategori demo tema (termasuk 'Project Categories: business' dan 'Service Categories: Solutions').";
 
     // 7. Bersihkan Menu Navigasi Orphaned yang mengarah ke halaman demo yang sudah dihapus
     $deleted_menu_items = 0;

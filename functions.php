@@ -198,19 +198,33 @@ add_action( 'template_redirect', function() {
         exit;
     }
 
-    // 4. Redirect project categories, tags, and single project/service/team/gallery posts to /blog/
-    if ( is_tax( array( 'project-category', 'project-tag', 'service-category' ) ) 
-        || is_singular( array( 'projects', 'services', 'teams', 'galleries', 'inotek_project', 'inotek_service' ) ) 
-        || is_post_type_archive( array( 'projects', 'services', 'teams', 'galleries', 'inotek_project', 'inotek_service' ) ) ) {
-        wp_safe_redirect( home_url( '/blog/' ), 301 );
+    // 4. Force 404 Page Not Found for demo taxonomies & custom post types (project-category, service-category, projects, services, etc.)
+    if ( is_tax( array( 'project-category', 'project_category', 'project-tag', 'project_tag', 'service-category', 'service_category', 'service-tag', 'service_tag', 'team-category', 'gallery-category' ) ) 
+        || is_singular( array( 'projects', 'services', 'teams', 'galleries', 'inotek_project', 'inotek_service', 'product' ) ) 
+        || is_post_type_archive( array( 'projects', 'services', 'teams', 'galleries', 'inotek_project', 'inotek_service', 'product' ) ) ) {
+        global $wp_query;
+        $wp_query->set_404();
+        status_header( 404 );
+        nocache_headers();
+        include( get_query_template( '404' ) );
         exit;
     }
 
-    // 5. URL path matching for clean, foolproof redirection of indexed Google URLs
+    // 5. URL path matching for clean, foolproof redirection & 404 enforcement
     $req_path = parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
     if ( $req_path ) {
         $clean_path = trim( strtolower( $req_path ), '/' );
         
+        // Force 404 for demo categories, tags, projects, services, and e-commerce paths
+        if ( preg_match( '#^(project-category|project_category|project-categories|project-tag|project_tag|projects|project|service-category|service_category|service-categories|service-tag|service_tag|services|service|team-category|gallery-category|teams|team|galleries|shop|shop-2|product|products|product-category|product-tag|cart|checkout|wishlist)($|/)#i', $clean_path ) ) {
+            global $wp_query;
+            $wp_query->set_404();
+            status_header( 404 );
+            nocache_headers();
+            include( get_query_template( '404' ) );
+            exit;
+        }
+
         // Match about / about-us
         if ( preg_match( '#^(about|about-us)($|/)#i', $clean_path ) ) {
             wp_safe_redirect( home_url( '/#about' ), 301 );
@@ -223,21 +237,13 @@ add_action( 'template_redirect', function() {
             exit;
         }
 
-        // Match project-category, project-tag, projects, services, teams, galleries, blog-grid, etc.
-        if ( preg_match( '#^(project-category|project-tag|projects|project|services|service|teams|galleries|blog-grid)($|/)#i', $clean_path ) ) {
-            wp_safe_redirect( home_url( '/blog/' ), 301 );
-            exit;
-        }
-
-        // Match shop and WooCommerce demo paths
-        if ( preg_match( '#^(shop|shop-2|product|products|product-category|product-tag|cart|checkout|wishlist)($|/)#i', $clean_path ) ) {
-            wp_safe_redirect( home_url( '/' ), 301 );
-            exit;
-        }
-
         // Match demo home pages & onepages & extra demo slugs
-        if ( preg_match( '#^(home-[a-z0-9-]+|onepage-[a-z0-9-]+|pricing-plans|our-team|faq|sample-page|web-dev-agency-theme-case-study)($|/)#i', $clean_path ) ) {
-            wp_safe_redirect( home_url( '/' ), 301 );
+        if ( preg_match( '#^(home-[a-z0-9-]+|onepage-[a-z0-9-]+|pricing-plans|our-team|faq|sample-page|web-dev-agency-theme-case-study|blog-grid)($|/)#i', $clean_path ) ) {
+            global $wp_query;
+            $wp_query->set_404();
+            status_header( 404 );
+            nocache_headers();
+            include( get_query_template( '404' ) );
             exit;
         }
     }
