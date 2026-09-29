@@ -895,11 +895,11 @@ html[data-theme="dark"] .incident-page-wrapper .inc-receipt-desc {
                 <nav class="island-nav-menu" role="navigation">
                     <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link">About</a>
                     <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-link">Komunitas</a>
-                    <a href="<?php echo esc_url( home_url( '/#pillars' ) ); ?>" class="island-link">Kapabilitas</a>
+                    <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-link">Layanan</a>
                     <a href="<?php echo esc_url( home_url( '/lapor-insiden/' ) ); ?>" class="island-link active">Tanggap Insiden</a>
                     <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Riset</a>
                     <a href="<?php echo esc_url( home_url( '/#events' ) ); ?>" class="island-link">Agenda &amp; Munas</a>
-                    <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-link">Warta</a>
+                    <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-link">Berita</a>
                 </nav>
 
                 <div class="island-cta-wrap">
@@ -924,11 +924,11 @@ html[data-theme="dark"] .incident-page-wrapper .inc-receipt-desc {
         <div class="island-mobile-drawer" id="incMobileDrawer">
             <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-info-circle"></i> About</a>
             <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-building-columns"></i> Komunitas Direktori</a>
-            <a href="<?php echo esc_url( home_url( '/#pillars' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-shield-halved"></i> Kapabilitas</a>
+            <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-shield-halved"></i> Layanan</a>
             <a href="<?php echo esc_url( home_url( '/lapor-insiden/' ) ); ?>" class="island-drawer-link active" style="color: #EF4444;"><i class="fa-solid fa-file-shield"></i> Lapor Insiden Siber</a>
             <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-microscope"></i> Riset</a>
             <a href="<?php echo esc_url( home_url( '/#events' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-calendar-days"></i> Agenda &amp; Munas</a>
-            <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-newspaper"></i> Warta</a>
+            <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-newspaper"></i> Berita</a>
         </div>
     </header>
 

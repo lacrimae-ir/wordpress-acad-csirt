@@ -1336,7 +1336,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                 <nav class="island-nav-menu" role="navigation">
                     <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link">About</a>
                     <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-link active">Community</a>
-                    <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-link">Capability</a>
+                    <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-link">Services</a>
                     <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-link">Incident Response</a>
                     <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Research</a>
                     <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-link">Events</a>
@@ -1366,7 +1366,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
         <div class="island-mobile-drawer" id="dirMobileDrawer">
             <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link">About</a>
             <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-drawer-link">Community</a>
-            <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-drawer-link">Capability</a>
+            <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-drawer-link">Services</a>
             <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-drawer-link">Incident Response</a>
             <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link">Research</a>
             <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-drawer-link">Events</a>

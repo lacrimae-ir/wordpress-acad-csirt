@@ -108,15 +108,17 @@
       });
     }
 
-    // Read category from URL parameter ?cat=... (e.g. from Section 6 "Publikasi" card links)
+    // Read category from URL parameter ?cat=... or ?filter=... (e.g. from Section 6 "Publikasi" card links)
     try {
       var urlParams = new URLSearchParams(window.location.search);
-      var paramCat = urlParams.get('cat');
+      var paramCat = urlParams.get('cat') || urlParams.get('filter');
       if (paramCat) {
         paramCat = paramCat.toLowerCase().trim();
         var $targetPill = $catPills.filter(function() {
           var pillVal = ($(this).data('filter') || '').toString().toLowerCase();
-          return pillVal === paramCat || pillVal.indexOf(paramCat) !== -1 || paramCat.indexOf(pillVal) !== -1;
+          return pillVal === paramCat || 
+                 pillVal.indexOf(paramCat) !== -1 || 
+                 paramCat.indexOf(pillVal) !== -1;
         });
         if ($targetPill.length) {
           $catPills.removeClass('active');

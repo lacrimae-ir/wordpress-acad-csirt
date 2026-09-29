@@ -148,17 +148,7 @@ $asset_ver = '3.0.' . time();
                             $post_cats = wp_get_post_categories( $post_id, array( 'fields' => 'all' ) );
                             $cat_label = !empty( $post_cats ) ? $post_cats[0]->name : 'Warta';
 
-                            $thumb_url = '';
-                            if ( has_post_thumbnail() ) {
-                                $thumb_url = get_the_post_thumbnail_url( $post_id, 'large' );
-                            } else {
-                                $upload_dir = home_url( '/wp-content/uploads/acadcsirt/' );
-                                if ( strpos( $post_lower, 'indosat' ) !== false ) $thumb_url = $upload_dir . 'news-indosat-gathering.jpg';
-                                elseif ( strpos( $post_lower, 'defacement' ) !== false ) $thumb_url = $upload_dir . 'news-defacement.jpg';
-                                elseif ( strpos( $post_lower, 'audiensi' ) !== false || strpos( $post_lower, 'bssn' ) !== false ) $thumb_url = $upload_dir . 'news-audiensi-bssn.jpg';
-                                elseif ( strpos( $post_lower, 'maranatha' ) !== false ) $thumb_url = $upload_dir . 'news-munas-maranatha.jpg';
-                                elseif ( strpos( $post_lower, 'munas' ) !== false ) $thumb_url = $upload_dir . 'news-munas-poster.jpg';
-                            }
+                            $thumb_url = acadcsirt_get_post_thumbnail_url( $post_id, 'large' );
                         ?>
                             <article class="acad-blog-card">
                                 <div class="acad-card-thumb-wrap">

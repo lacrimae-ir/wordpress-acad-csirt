@@ -12,34 +12,63 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFC">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080C14">
 
-<!-- ACAD-CSIRT Critical Zero-Flicker Color Scheme Style -->
+<!-- ACAD-CSIRT Critical Zero-Flicker Color Scheme Style & Anti-Force-Dark Inversion for Samsung Internet / Chromium -->
 <style id="acadcsirt-critical-theme-sync">
-:root {
+:root, html, body {
     color-scheme: light dark;
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
 }
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        color-scheme: dark;
+    :root:not([data-theme="light"]),
+    html:not([data-theme="light"]),
+    body:not([data-theme="light"]) {
+        color-scheme: dark !important;
+        color-scheme: only dark !important;
         background-color: #080C14 !important;
-        color: #F8FAFC;
+        color: #F8FAFC !important;
+        forced-color-adjust: none !important;
+        -webkit-forced-color-adjust: none !important;
     }
 }
 @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-        color-scheme: light;
+    :root:not([data-theme="dark"]),
+    html:not([data-theme="dark"]),
+    body:not([data-theme="dark"]) {
+        color-scheme: light !important;
+        color-scheme: only light !important;
         background-color: #F8FAFC !important;
-        color: #0F172A;
+        color: #0F172A !important;
+        forced-color-adjust: none !important;
+        -webkit-forced-color-adjust: none !important;
     }
 }
-:root[data-theme="dark"], html[data-theme="dark"] {
+:root[data-theme="dark"], html[data-theme="dark"], body[data-theme="dark"], body.theme-dark {
     color-scheme: dark !important;
+    color-scheme: only dark !important;
     background-color: #080C14 !important;
     color: #F8FAFC !important;
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
 }
-:root[data-theme="light"], html[data-theme="light"] {
+:root[data-theme="light"], html[data-theme="light"], body[data-theme="light"], body.theme-light {
     color-scheme: light !important;
+    color-scheme: only light !important;
     background-color: #F8FAFC !important;
     color: #0F172A !important;
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
+}
+/* Prevent Samsung Internet & Chromium Force Dark from inverting ANY elements or graphics */
+*, *::before, *::after {
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
+}
+svg, img, canvas, picture, video, iframe,
+.acad-hero-map-svg, .site-logo, .island-logo, .acad-island-navbar, .acad-badge, .acad-btn {
+    forced-color-adjust: none !important;
+    -webkit-forced-color-adjust: none !important;
+    color-scheme: normal !important;
 }
 </style>
 
@@ -163,7 +192,11 @@
             effectiveMode = 'manual';
         } else {
             // Default Auto Mode: Cleanly follows Android / Samsung Browser system style in real-time!
-            effectiveTheme = systemScheme;
+            if (browser === 'samsung-browser' && !isLightPreferred) {
+                effectiveTheme = 'dark';
+            } else {
+                effectiveTheme = systemScheme;
+            }
             effectiveMode = 'auto';
             // Do NOT store stale manual override in localStorage
         }
@@ -173,6 +206,14 @@
         doc.setAttribute('data-theme-mode', effectiveMode);
         doc.setAttribute('data-system-scheme', systemScheme);
         doc.style.colorScheme = effectiveTheme;
+        doc.style.setProperty('color-scheme', 'only ' + effectiveTheme);
+
+        try {
+            var metaColScheme = document.querySelector('meta[name="color-scheme"]');
+            if (metaColScheme) {
+                metaColScheme.content = 'only ' + effectiveTheme;
+            }
+        } catch(eMeta) {}
 
         doc.classList.remove('theme-dark', 'theme-light');
         doc.classList.add('theme-' + effectiveTheme);
@@ -216,8 +257,20 @@
                             doc.setAttribute('data-theme', newTheme);
                             doc.setAttribute('data-system-scheme', newTheme);
                             doc.style.colorScheme = newTheme;
+                            doc.style.setProperty('color-scheme', 'only ' + newTheme);
                             doc.classList.remove('theme-dark', 'theme-light');
                             doc.classList.add('theme-' + newTheme);
+                            if (document.body) {
+                                document.body.setAttribute('data-theme', newTheme);
+                                document.body.style.colorScheme = newTheme;
+                                document.body.style.setProperty('color-scheme', 'only ' + newTheme);
+                                document.body.classList.remove('theme-dark', 'theme-light');
+                                document.body.classList.add('theme-' + newTheme);
+                            }
+                            try {
+                                var metaC = document.querySelector('meta[name="color-scheme"]');
+                                if (metaC) metaC.content = 'only ' + newTheme;
+                            } catch(eMC) {}
                             if (win.acadTheme && typeof win.acadTheme._syncToggles === 'function') {
                                 win.acadTheme._syncToggles(newTheme);
                             }
@@ -240,8 +293,20 @@
             doc.setAttribute('data-theme', next);
             doc.setAttribute('data-theme-mode', 'manual');
             doc.style.colorScheme = next;
+            doc.style.setProperty('color-scheme', 'only ' + next);
             doc.classList.remove('theme-dark', 'theme-light');
             doc.classList.add('theme-' + next);
+            if (document.body) {
+                document.body.setAttribute('data-theme', next);
+                document.body.style.colorScheme = next;
+                document.body.style.setProperty('color-scheme', 'only ' + next);
+                document.body.classList.remove('theme-dark', 'theme-light');
+                document.body.classList.add('theme-' + next);
+            }
+            try {
+                var metaT = document.querySelector('meta[name="color-scheme"]');
+                if (metaT) metaT.content = 'only ' + next;
+            } catch(eMT) {}
             try {
                 localStorage.setItem('acad_theme', next);
                 localStorage.setItem('acad_theme_mode', 'manual');
@@ -259,6 +324,22 @@
                 window.dispatchEvent(new CustomEvent('acadThemeChange', { detail: { theme: next } }));
             } catch(eEvt) {}
         };
+
+        // Sync body as soon as DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            var activeTheme = doc.getAttribute('data-theme') || 'dark';
+            if (document.body) {
+                document.body.setAttribute('data-theme', activeTheme);
+                document.body.style.colorScheme = activeTheme;
+                document.body.style.setProperty('color-scheme', 'only ' + activeTheme);
+                document.body.classList.remove('theme-dark', 'theme-light');
+                document.body.classList.add('theme-' + activeTheme);
+            }
+            try {
+                var metaD = document.querySelector('meta[name="color-scheme"]');
+                if (metaD) metaD.content = 'only ' + activeTheme;
+            } catch(eMD) {}
+        });
 
         // Store early telemetry signature for background engine
         win.__acadEarlyFingerprint = {

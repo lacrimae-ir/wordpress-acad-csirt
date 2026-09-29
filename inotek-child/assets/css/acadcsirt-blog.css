@@ -438,13 +438,13 @@ html[data-theme="light"] .acad-island-navbar .island-mobile-drawer .island-drawe
 .acad-blog-hero {
   position: relative;
   padding: 60px 0 45px;
-  background: radial-gradient(circle at 50% 10%, rgba(184, 80, 53, 0.12) 0%, transparent 65%);
+  background: none;
   border-bottom: 1px solid var(--csirt-card-border);
   margin-bottom: 48px;
 }
 
 html[data-theme="light"] .acad-blog-hero {
-  background: radial-gradient(circle at 50% 10%, rgba(184, 80, 53, 0.06) 0%, transparent 65%);
+  background: none;
 }
 
 .acad-blog-hero-inner {
@@ -892,42 +892,23 @@ html[data-theme="light"] .acad-blog-card:hover {
   color: #FFFFFF !important;
 }
 
-/* Research Portal Specific Category Badges */
-.acad-badge-honeypot {
-  background: rgba(2, 132, 199, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  color: #FFFFFF !important;
-}
-
-.acad-badge-soc {
-  background: rgba(37, 99, 235, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  color: #FFFFFF !important;
-}
-
-.acad-badge-dfir {
-  background: rgba(13, 148, 136, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  color: #FFFFFF !important;
-}
-
-.acad-badge-cti {
-  background: rgba(124, 58, 237, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  color: #FFFFFF !important;
-}
-
-.acad-badge-ai-cybersecurity {
-  background: rgba(5, 150, 105, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  color: #FFFFFF !important;
-}
-
+/* Research Portal Specific Category Badges - 100% Solid Black Matching User Specification */
+.page-template-template-research .acad-card-badge,
+.acad-badge-cti,
+.acad-badge-dfir,
+.acad-badge-vulnerability,
+.acad-badge-honeypot,
+.acad-badge-soc-ai,
+.acad-badge-soc,
+.acad-badge-education,
+.acad-badge-ai-cybersecurity,
 .acad-badge-kolaborasi-riset {
-  background: rgba(234, 88, 12, 0.92) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: #000000 !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: #FFFFFF !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
 }
+
 
 /* Card Body Content */
 .acad-card-body {
@@ -1534,13 +1515,195 @@ html[data-theme="light"] .acad-sidebar-cta {
 
 .acad-single-content blockquote {
   border-left: 4px solid var(--csirt-terracotta);
-  background: var(--csirt-card-bg);
+  background: rgba(255, 255, 255, 0.04) !important;
   padding: 18px 24px;
   border-radius: 0 12px 12px 0;
   margin: 28px 0;
   font-style: italic;
   color: var(--csirt-text-light);
 }
+
+/* ==========================================================================
+   ACAD-CSIRT Article Content Full Dark-Mode White Typography
+   Ensures ALL body text, ordered/unordered lists, tables, spans, and strong elements
+   are pure white and crystal-clear in Dark Mode
+   ========================================================================== */
+
+/* Dark Mode (Default) Typography: Crisp White */
+html:not([data-theme="light"]) .acad-single-content,
+html:not([data-theme="light"]) .acad-single-content p,
+html:not([data-theme="light"]) .acad-single-content div,
+html:not([data-theme="light"]) .acad-single-content span,
+html:not([data-theme="light"]) .acad-single-content ol,
+html:not([data-theme="light"]) .acad-single-content ul,
+html:not([data-theme="light"]) .acad-single-content li,
+html:not([data-theme="light"]) .acad-single-content table,
+html:not([data-theme="light"]) .acad-single-content tr,
+html:not([data-theme="light"]) .acad-single-content td,
+html:not([data-theme="light"]) .acad-single-content th,
+html:not([data-theme="light"]) .acad-single-content strong,
+html:not([data-theme="light"]) .acad-single-content b,
+html:not([data-theme="light"]) .acad-single-content em,
+html:not([data-theme="light"]) .acad-single-content i,
+html:not([data-theme="light"]) .acad-single-content h1,
+html:not([data-theme="light"]) .acad-single-content h2,
+html:not([data-theme="light"]) .acad-single-content h3,
+html:not([data-theme="light"]) .acad-single-content h4,
+html:not([data-theme="light"]) .acad-single-content h5,
+html:not([data-theme="light"]) .acad-single-content h6,
+html:not([data-theme="light"]) .reader-article-body,
+html:not([data-theme="light"]) .reader-article-body p,
+html:not([data-theme="light"]) .reader-article-body div,
+html:not([data-theme="light"]) .reader-article-body span,
+html:not([data-theme="light"]) .reader-article-body ol,
+html:not([data-theme="light"]) .reader-article-body ul,
+html:not([data-theme="light"]) .reader-article-body li,
+html:not([data-theme="light"]) .reader-article-body table,
+html:not([data-theme="light"]) .reader-article-body tr,
+html:not([data-theme="light"]) .reader-article-body td,
+html:not([data-theme="light"]) .reader-article-body th,
+html:not([data-theme="light"]) .reader-article-body strong,
+html:not([data-theme="light"]) .reader-article-body b,
+html:not([data-theme="light"]) .reader-article-body em,
+html:not([data-theme="light"]) .reader-article-body i,
+html:not([data-theme="light"]) .reader-article-body h1,
+html:not([data-theme="light"]) .reader-article-body h2,
+html:not([data-theme="light"]) .reader-article-body h3,
+html:not([data-theme="light"]) .reader-article-body h4 {
+  color: #FFFFFF !important;
+}
+
+/* Article Links in Dark Mode */
+html:not([data-theme="light"]) .acad-single-content a,
+html:not([data-theme="light"]) .reader-article-body a {
+  color: #38BDF8 !important;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+html:not([data-theme="light"]) .acad-single-content a:hover,
+html:not([data-theme="light"]) .reader-article-body a:hover {
+  color: #E06341 !important;
+}
+
+/* Table borders in Dark Mode */
+html:not([data-theme="light"]) .acad-single-content table,
+html:not([data-theme="light"]) .acad-single-content td,
+html:not([data-theme="light"]) .acad-single-content th,
+html:not([data-theme="light"]) .reader-article-body table,
+html:not([data-theme="light"]) .reader-article-body td,
+html:not([data-theme="light"]) .reader-article-body th {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+html:not([data-theme="light"]) .acad-single-content th,
+html:not([data-theme="light"]) .reader-article-body th {
+  background: rgba(224, 99, 65, 0.12) !important;
+}
+
+/* Callout Cards & Highlight Blocks in Dark Mode */
+html:not([data-theme="light"]) .acad-single-content div[style*="background"],
+html:not([data-theme="light"]) .acad-single-content div[style*="background-color"],
+html:not([data-theme="light"]) .acad-single-content blockquote,
+html:not([data-theme="light"]) .reader-article-body div[style*="background"],
+html:not([data-theme="light"]) .reader-article-body div[style*="background-color"],
+html:not([data-theme="light"]) .reader-article-body blockquote {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #FFFFFF !important;
+  border-radius: 8px;
+}
+
+html:not([data-theme="light"]) .acad-single-content div[style*="border-left"],
+html:not([data-theme="light"]) .acad-single-content blockquote,
+html:not([data-theme="light"]) .reader-article-body div[style*="border-left"],
+html:not([data-theme="light"]) .reader-article-body blockquote {
+  border-left: 4px solid #E06341 !important;
+}
+
+/* Light Mode Overrides (Only when data-theme="light" is explicitly active) */
+html[data-theme="light"] .acad-single-content,
+html[data-theme="light"] .acad-single-content p,
+html[data-theme="light"] .acad-single-content div,
+html[data-theme="light"] .acad-single-content span,
+html[data-theme="light"] .acad-single-content ol,
+html[data-theme="light"] .acad-single-content ul,
+html[data-theme="light"] .acad-single-content li,
+html[data-theme="light"] .acad-single-content table,
+html[data-theme="light"] .acad-single-content tr,
+html[data-theme="light"] .acad-single-content td,
+html[data-theme="light"] .acad-single-content em,
+html[data-theme="light"] .acad-single-content i,
+html[data-theme="light"] .reader-article-body,
+html[data-theme="light"] .reader-article-body p,
+html[data-theme="light"] .reader-article-body div,
+html[data-theme="light"] .reader-article-body span,
+html[data-theme="light"] .reader-article-body ol,
+html[data-theme="light"] .reader-article-body ul,
+html[data-theme="light"] .reader-article-body li,
+html[data-theme="light"] .reader-article-body table,
+html[data-theme="light"] .reader-article-body tr,
+html[data-theme="light"] .reader-article-body td,
+html[data-theme="light"] .reader-article-body em,
+html[data-theme="light"] .reader-article-body i {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .acad-single-content strong,
+html[data-theme="light"] .acad-single-content b,
+html[data-theme="light"] .acad-single-content th,
+html[data-theme="light"] .acad-single-content h1,
+html[data-theme="light"] .acad-single-content h2,
+html[data-theme="light"] .acad-single-content h3,
+html[data-theme="light"] .acad-single-content h4,
+html[data-theme="light"] .acad-single-content h5,
+html[data-theme="light"] .acad-single-content h6,
+html[data-theme="light"] .reader-article-body strong,
+html[data-theme="light"] .reader-article-body b,
+html[data-theme="light"] .reader-article-body th,
+html[data-theme="light"] .reader-article-body h1,
+html[data-theme="light"] .reader-article-body h2,
+html[data-theme="light"] .reader-article-body h3,
+html[data-theme="light"] .reader-article-body h4 {
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .acad-single-content a,
+html[data-theme="light"] .reader-article-body a {
+  color: #0284C7 !important;
+}
+
+html[data-theme="light"] .acad-single-content div[style*="background"],
+html[data-theme="light"] .acad-single-content div[style*="background-color"],
+html[data-theme="light"] .reader-article-body div[style*="background"],
+html[data-theme="light"] .reader-article-body div[style*="background-color"] {
+  background: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .acad-single-content blockquote,
+html[data-theme="light"] .reader-article-body blockquote {
+  background: #F1F5F9 !important;
+  border-left: 4px solid #E06341 !important;
+  color: #1E293B !important;
+}
+
+html[data-theme="light"] .acad-single-content table,
+html[data-theme="light"] .acad-single-content td,
+html[data-theme="light"] .acad-single-content th,
+html[data-theme="light"] .reader-article-body table,
+html[data-theme="light"] .reader-article-body td,
+html[data-theme="light"] .reader-article-body th {
+  border-color: #E2E8F0 !important;
+}
+
+html[data-theme="light"] .acad-single-content th,
+html[data-theme="light"] .reader-article-body th {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
 
 /* ==========================================================================
    ACAD-CSIRT Official 4-Column Footer (Identical to Home)

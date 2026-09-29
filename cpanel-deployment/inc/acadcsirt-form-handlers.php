@@ -152,19 +152,38 @@ function acadcsirt_render_submission_metabox( $post ) {
  * 3. Helper: Send Brand-Styled HTML Email via wp_mail()
  */
 function acadcsirt_send_html_mail( $to, $subject, $html_body, $reply_to = '' ) {
+    $from_name  = defined( 'ACAD_SMTP_FROM_NAME' ) ? ACAD_SMTP_FROM_NAME : 'ACAD-CSIRT Portal';
+    $from_email = ACAD_OFFICIAL_EMAIL;
+
+    if ( defined( 'ACAD_SMTP_FROM' ) && is_email( ACAD_SMTP_FROM ) ) {
+        $from_email = ACAD_SMTP_FROM;
+    } elseif ( defined( 'ACAD_SMTP_USER' ) && is_email( ACAD_SMTP_USER ) ) {
+        $from_email = ACAD_SMTP_USER;
+    }
+
     $headers = array(
         'Content-Type: text/html; charset=UTF-8',
-        'From: ACAD-CSIRT Portal <' . ACAD_OFFICIAL_EMAIL . '>',
+        'From: ' . $from_name . ' <' . $from_email . '>',
     );
 
     if ( ! empty( $reply_to ) && is_email( $reply_to ) ) {
         $headers[] = 'Reply-To: ' . $reply_to;
     }
 
-    // Suppress external output/errors from sendmail/local MTA during execution
-    ob_start();
-    $mail_sent = @wp_mail( $to, $subject, $html_body, $headers );
-    ob_end_clean();
+    // Capture wp_mail errors for debugging
+    $mail_error = null;
+    $error_catcher = function( $wp_error ) use ( &$mail_error ) {
+        $mail_error = $wp_error;
+    };
+    add_action( 'wp_mail_failed', $error_catcher );
+
+    $mail_sent = wp_mail( $to, $subject, $html_body, $headers );
+
+    remove_action( 'wp_mail_failed', $error_catcher );
+
+    if ( ! $mail_sent && $mail_error && is_wp_error( $mail_error ) ) {
+        error_log( '[ACAD-CSIRT Mail Error] Failed sending to ' . $to . ': ' . $mail_error->get_error_message() );
+    }
 
     return $mail_sent;
 }

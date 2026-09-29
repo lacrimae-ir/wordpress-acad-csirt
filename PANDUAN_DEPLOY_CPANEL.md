@@ -88,6 +88,8 @@ Agar seluruh gambar dokumentasi, logo kampus, dan foto pimpinan tampil sempurna 
 ---
 
 ### Langkah 5: Impor Database Mutakhir (`inotek_database_export.sql`)
+> **PENTING - Domain Telah Diperbarui:** Berkas `inotek_database_export.sql` dan `inotek_database_acad_csirt_org.sql` pada paket deployment ini **sudah otomatis dikonfigurasi langsung ke domain resmi `https://acad-csirt.org/`**. Anda tidak perlu lagi melakukan migrasi manual jika nama domain hosting Anda adalah `https://acad-csirt.org/`.
+
 1. Di cPanel, buka menu **phpMyAdmin**.
 2. Pada panel navigasi di sebelah kiri, klik nama database WordPress Anda.
 3. Centang seluruh tabel yang ada, lalu pilih tindakan **Drop** (Hapus) agar database dalam keadaan bersih dan tidak terjadi duplikasi tabel `wp_`.
@@ -98,8 +100,8 @@ Agar seluruh gambar dokumentasi, logo kampus, dan foto pimpinan tampil sempurna 
 
 ---
 
-### Langkah 6: Jalankan Migrasi URL Otomatis (`cpanel_migration_helper.php`)
-Setelah database diimpor, URL di dalam database masih mengarah ke `http://localhost/inotek`. Skrip migrasi ini akan otomatis menyesuaikannya ke domain hosting Anda secara aman:
+### Langkah 6: Verifikasi & Migrasi URL Tambahan (Opsional)
+Jika Anda menggunakan domain lain (misalnya subdomain staging atau domain testing sebelum mengarah ke `https://acad-csirt.org/`), Anda dapat menjalankan skrip migrasi ini:
 1. Di **File Manager** cPanel, masuk ke folder root website Anda (biasanya `public_html/`).
 2. Klik **Upload**, lalu unggah file **`cpanel-deployment/cpanel_migration_helper.php`**.
 3. Buka peramban (browser) Anda dan akses alamat berikut:
@@ -127,7 +129,28 @@ Setelah database diimpor, URL di dalam database masih mengarah ke `http://localh
 
 ---
 
+### Langkah 8: Pembersihan SEO & Konten Demo Bawaan Tema (PENTING)
+Agar Google dan mesin pencari tidak memunculkan halaman dummy tema (seperti *"Web and Mobile UI/UX Designing"*, produk demo toko, atau *"IT Solutions"*):
+1. Di **File Manager** cPanel, buka folder root website Anda (`public_html/`).
+2. Klik **Upload**, lalu unggah file **`cpanel-deployment/cpanel_seo_cleanup.php`**.
+3. Buka browser dan akses alamat berikut:
+   ```text
+   https://acad-csirt.org/cpanel_seo_cleanup.php
+   ```
+4. Centang opsi *"Hapus file helper ini otomatis setelah pembersihan selesai"*, lalu klik tombol **🚀 Bersihkan Konten Demo & Perbarui SEO Sekarang**.
+5. Skrip akan secara otomatis:
+   - Mengubah judul Halaman Utama (Front Page) dari *"IT Solutions"* menjadi *"Beranda | ACAD-CSIRT Indonesia"*.
+   - Mengisi meta title dan meta description resmi ACAD-CSIRT di Yoast SEO.
+   - Memindahkan seluruh halaman demo tema (`home-two` s/d `home-ten`, `pricing`, `faq`, `service`, `project`) ke Trash.
+   - Membuang produk dummy WooCommerce dan custom post types demo.
+   - Mengatur agar post type demo di-`noindex` dan membersihkan sitemap Yoast SEO.
+6. Masuk ke **Google Search Console** (`https://search.google.com/search-console`):
+   - Pada menu **Sitemaps**, kirim ulang sitemap: `https://acad-csirt.org/sitemap_index.xml`.
+   - Pada bilah pencarian atas **URL Inspection**, masukkan `https://acad-csirt.org/`, lalu klik tombol **Request Indexing (Minta Pengindeksan)** agar Googlebot segera merayapi data baru.
+
+---
+
 ## 🔒 Tips Keamanan Pasca-Deploy
 - Pastikan sertifikat SSL telah aktif di cPanel (menu **SSL/TLS Status** > klik **Run AutoSSL**).
 - Ganti alamat email admin di menu **Settings > General** ke email resmi institusi Anda.
-- Pastikan file `cpanel_migration_helper.php` sudah terhapus dari folder `public_html/`.
+- Pastikan file helper migrasi (`cpanel_migration_helper.php` dan `cpanel_seo_cleanup.php`) sudah terhapus dari folder `public_html/`.

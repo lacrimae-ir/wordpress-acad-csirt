@@ -165,6 +165,7 @@ wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadc
 .acad-status-badge {
     display: inline-flex !important;
     align-items: center !important;
+    white-space: nowrap !important;
     padding: 3px 10px !important;
     border-radius: 9999px !important;
     font-size: 0.72rem !important;
@@ -174,6 +175,18 @@ wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadc
     background: rgba(224, 99, 65, 0.15) !important;
     color: #FF7A50 !important;
     border: 1px solid rgba(224, 99, 65, 0.3) !important;
+}
+
+.acad-date-tag {
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 4px 10px !important;
+    border-radius: 6px !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
 }
 
 .acad-island-navbar .island-logo-circle {
@@ -1094,7 +1107,7 @@ html[data-theme="dark"] .acad-partner-card:hover {
             <nav class="island-nav-menu" role="navigation">
                 <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link active">About</a>
                 <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-link">Community</a>
-                <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-link">Capability</a>
+                <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-link">Services</a>
                 <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-link">Incident Response</a>
                 <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Research</a>
                 <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-link">Events</a>
@@ -1123,7 +1136,7 @@ html[data-theme="dark"] .acad-partner-card:hover {
     <div class="island-mobile-drawer" id="islandMobileDrawer">
         <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link active">About</a>
         <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-drawer-link">Community</a>
-        <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-drawer-link">Capability</a>
+        <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-drawer-link">Services</a>
         <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-drawer-link">Incident Response</a>
         <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link">Research</a>
         <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-drawer-link">Events</a>
@@ -1224,7 +1237,7 @@ html[data-theme="dark"] .acad-partner-card:hover {
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
-                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2009 – 2011</span>
+                            <span class="acad-date-tag">2009 – 2011</span>
                             <span class="acad-status-badge">Inception & Founding</span>
                         </div>
                         <h4 class="acad-item-title">Beginning & Formal Establishment at SGU</h4>
@@ -1242,7 +1255,7 @@ html[data-theme="dark"] .acad-partner-card:hover {
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
-                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2012 – 2020</span>
+                            <span class="acad-date-tag">2012 – 2020</span>
                             <span class="acad-status-badge">Expansion & Research</span>
                         </div>
                         <h4 class="acad-item-title">Cross-Campus Expansion, ISO 27001 & Honeynet Telemetry</h4>
@@ -1255,20 +1268,33 @@ html[data-theme="dark"] .acad-partner-card:hover {
                     </div>
                 </div>
 
-                <!-- Milestone 3: 2021–2023 (Left) -->
-                <div class="acad-timeline-item left" data-year="era-3">
+                <!-- Milestone 3: 2021–2023 (Left) - Clickable navigation to dedicated Leadership & Governance page -->
+                <div class="acad-timeline-item left acad-clickable-milestone" data-year="era-3" onclick="window.location.href='<?php echo esc_url( home_url( '/leadership/' ) ); ?>'" style="cursor: pointer;" title="Klik untuk membuka Halaman Kepemimpinan & Dokumen Acuan">
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
-                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2021 – 2023</span>
+                            <span class="acad-date-tag">2021 – 2023</span>
                             <span class="acad-status-badge">Operational Transformation</span>
                         </div>
-                        <h4 class="acad-item-title">Munas II Revitalization, BSSN Alignment & SGU SOC Launch</h4>
-                        <p class="acad-item-desc">
-                            National consolidation culminated in Munas II at UK Maranatha Bandung electing Prof. Richardus Eko Indrajit with 74 university leaders, alignment with BSSN Reg 10/2020, and the launch of the SGU SOC as a learning environment and national operational response hub.
-                        </p>
+                        <h4 class="acad-item-title">Institusionalisasi & Transformasi Operasional SGU SOC</h4>
+                        <div class="acad-item-desc">
+                            <div style="margin-bottom: 12px;">
+                                <strong style="color: #fff;">2021–2022 — Institutionalization</strong><br>
+                                The academic CSIRT community develops a stronger organizational and national coordination structure.
+                            </div>
+                            <div>
+                                <strong style="color: #fff;">2023 — Operational transformation</strong><br>
+                                The SGU SOC became the national incident-response coordination center for incidents reported to ACAD-CSIRT and provided SOC as A Service to universities and members of ACAD CSIRT. The SOC also serves as a learning environment for ACAD CSIRT students to learn how to handle incidents in the real world context.
+                            </div>
+                        </div>
                         <div class="acad-item-meta">
-                            <i class="fa-solid fa-landmark"></i> Key Actors: <span>Prof. Richardus Eko Indrajit, UK Maranatha, SGU SOC & BSSN</span>
+                            <i class="fa-solid fa-landmark"></i> Key Actors: <span>Prof. Richardus Eko Indrajit, UK Maranatha Bandung, SGU SOC & BSSN</span>
+                        </div>
+                        <div class="acad-milestone-cta-wrap mt-3 pt-2" style="border-top: 1px dashed rgba(255,255,255,0.12); display: flex; justify-content: flex-end;">
+                            <a href="<?php echo esc_url( home_url( '/leadership/' ) ); ?>" class="acad-milestone-btn" style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 700; color: #E06341; text-decoration: none; padding: 6px 14px; border-radius: 8px; background: rgba(224,99,65,0.1); border: 1px solid rgba(224,99,65,0.25); transition: all 0.2s ease;">
+                                <span data-lang-key="history_milestone3_cta">Buka Sambutan & Dokumen Acuan</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -1278,7 +1304,7 @@ html[data-theme="dark"] .acad-partner-card:hover {
                     <div class="acad-timeline-node"></div>
                     <div class="acad-timeline-content">
                         <div class="acad-item-top">
-                            <span class="acad-date-tag"><i class="fa-regular fa-calendar"></i> 2024 – 2026+</span>
+                            <span class="acad-date-tag">2024 – 2026+</span>
                             <span class="acad-status-badge">Ecosystem Maturity</span>
                         </div>
                         <h4 class="acad-item-title">SOC–CSIRT Integration, Nationwide BSSN STR & Cyber Resilience</h4>

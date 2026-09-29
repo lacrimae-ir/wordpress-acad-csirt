@@ -159,10 +159,26 @@
     // ① Set attribute on <html>
     html.setAttribute('data-theme', theme);
     html.style.colorScheme = theme;
+    html.style.setProperty('color-scheme', 'only ' + theme);
 
     // ② Add convenience class
     html.classList.remove('theme-dark', 'theme-light');
     html.classList.add('theme-' + theme);
+
+    if (document.body) {
+      document.body.setAttribute('data-theme', theme);
+      document.body.style.colorScheme = theme;
+      document.body.style.setProperty('color-scheme', 'only ' + theme);
+      document.body.classList.remove('theme-dark', 'theme-light');
+      document.body.classList.add('theme-' + theme);
+    }
+
+    try {
+      var metaScheme = document.querySelector('meta[name="color-scheme"]');
+      if (metaScheme) {
+        metaScheme.content = 'only ' + theme;
+      }
+    } catch (eM) {}
 
     // ③ Persist only when explicitly requested (manual user action)
     if (persist === true) {

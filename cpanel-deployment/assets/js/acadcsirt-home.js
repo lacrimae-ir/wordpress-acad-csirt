@@ -136,8 +136,8 @@ document.addEventListener("DOMContentLoaded", function () {
       targetNav = "about";
     } else if (activeId === "community" || activeId === "network") {
       targetNav = "community";
-    } else if (activeId === "capability" || activeId === "services") {
-      targetNav = "capability";
+    } else if (activeId === "capability" || activeId === "services" || activeId === "pillars") {
+      targetNav = "services";
     } else if (activeId === "incident" || activeId === "workflow") {
       targetNav = "incident";
     } else if (activeId === "research") {
@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const href = item.getAttribute("href") || "";
       if (href.startsWith("#")) {
         const id = item.getAttribute("data-target") || href.replace("#", "");
-        if (id === targetNav || ((targetNav === "news" || targetNav === "knowledge") && (id === "knowledge" || id === "news" || id === "blog"))) {
+        if (id === targetNav || (targetNav === "services" && (id === "services" || id === "capability" || id === "pillars")) || ((targetNav === "news" || targetNav === "knowledge") && (id === "knowledge" || id === "news" || id === "blog"))) {
           item.classList.add("active");
         } else {
           item.classList.remove("active");
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const href = item.getAttribute("href") || "";
       if (href.startsWith("#")) {
         const id = item.getAttribute("data-target") || href.replace("#", "");
-        if (id === targetNav || ((targetNav === "news" || targetNav === "knowledge") && (id === "knowledge" || id === "news" || id === "blog"))) {
+        if (id === targetNav || (targetNav === "services" && (id === "services" || id === "capability" || id === "pillars")) || ((targetNav === "news" || targetNav === "knowledge") && (id === "knowledge" || id === "news" || id === "blog"))) {
           item.classList.add("active");
         } else {
           item.classList.remove("active");
@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Section ScrollSpy for 7 IA Pillars
-  const sectionsToWatch = ["hero", "about", "community", "capability", "incident", "research", "activities", "news", "acadBlogDirectSection", "knowledge", "workflow", "services", "network", "leadership", "blog"];
+  const sectionsToWatch = ["hero", "about", "community", "services", "pillars", "capability", "incident", "research", "activities", "news", "acadBlogDirectSection", "knowledge", "workflow", "network", "leadership", "blog"];
   const sectionElements = [];
 
   sectionsToWatch.forEach(function (id) {
@@ -630,13 +630,26 @@ document.addEventListener("DOMContentLoaded", function () {
   try {
     const dataEl = document.getElementById("acadAllStoriesData");
     if (dataEl) {
-      storiesData = JSON.parse(dataEl.textContent);
+      var rawJson = dataEl.textContent;
+      try {
+        storiesData = JSON.parse(rawJson);
+      } catch (errJson) {
+        // Fallback: replace raw unescaped newlines/tabs inside string literals
+        var sanitized = rawJson.replace(/[\r\n\t]/g, function(ch) {
+          if (ch === '\n') return '\\n';
+          if (ch === '\r') return '\\r';
+          if (ch === '\t') return '\\t';
+          return ch;
+        });
+        storiesData = JSON.parse(sanitized);
+      }
     }
   } catch (e) {
     console.error("Failed to parse stories data:", e);
   }
 
   function resolveAssetUrl(url) {
+    if (window.resolveAssetUrl) return window.resolveAssetUrl(url);
     if (!url) return "";
     if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("//")) {
       return url;
@@ -663,7 +676,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const text = (htmlContent || "").replace(/<[^>]+>/g, " ").trim();
     const words = text.split(/\s+/).filter(Boolean).length;
     const mins = Math.max(1, Math.ceil(words / 180));
-    return mins + " mnt baca";
+    const currentLang = document.documentElement.getAttribute("data-lang") || localStorage.getItem("acad_lang") || "id";
+    return mins + (currentLang === "en" ? " min read" : " mnt baca");
   }
 
   function openFullscreenReader(storyId) {
@@ -712,6 +726,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (bodyEl) {
       bodyEl.innerHTML = story.content;
+      // Remove redundant duplicate h1 from body if it matches or exists
+      const leadingH1 = bodyEl.querySelector('h1');
+      if (leadingH1) {
+        leadingH1.remove();
+      }
       // Clean up unreplaced placeholders from raw scraped posts
       const contentImgs = bodyEl.querySelectorAll("img");
       contentImgs.forEach(function (cImg) {
@@ -724,6 +743,12 @@ document.addEventListener("DOMContentLoaded", function () {
             this.remove();
           });
         }
+      });
+
+      // Clean inline colors in modal reader so CSS handles Dark/Light mode dynamically
+      const textEls = bodyEl.querySelectorAll('p, div, span, li, ol, ul, table, tr, td, th, strong, em, i, b, h1, h2, h3, h4, h5, h6, a');
+      textEls.forEach(function(el) {
+        el.style.removeProperty('color');
       });
     }
 
@@ -949,6 +974,30 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { passive: false });
 
     updateMiniTlNav();
+  }
+
+  // Mini Timeline Card Show More / Show Less Toggle (In-Card Inline Expansion)
+  if (typeof jQuery !== 'undefined') {
+    jQuery(document).on('click', '.mini-tl-more-toggle', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var $btn = jQuery(this);
+      var $card = $btn.closest('.mini-tl-card');
+      var isExpanded = $card.hasClass('is-expanded');
+      var isEn = (document.documentElement.getAttribute('data-lang') === 'en');
+
+      if (isExpanded) {
+        $card.removeClass('is-expanded');
+        $btn.attr('aria-expanded', 'false');
+        $btn.find('.tl-more-text').text(isEn ? 'Show more' : 'Selengkapnya');
+        $btn.find('i').attr('class', 'fa-solid fa-chevron-down');
+      } else {
+        $card.addClass('is-expanded');
+        $btn.attr('aria-expanded', 'true');
+        $btn.find('.tl-more-text').text(isEn ? 'Show less' : 'Sembunyikan');
+        $btn.find('i').attr('class', 'fa-solid fa-chevron-up');
+      }
+    });
   }
 
   // ==========================================================================

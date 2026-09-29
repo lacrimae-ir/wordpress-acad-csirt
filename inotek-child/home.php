@@ -66,7 +66,7 @@ $asset_ver = '3.0.' . time();
             <nav class="island-nav-menu">
                 <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link">About</a>
                 <a href="<?php echo esc_url( home_url( '/#community' ) ); ?>" class="island-link">Community</a>
-                <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-link">Capability</a>
+                <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-link">Services</a>
                 <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-link">Incident Response</a>
                 <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Research</a>
                 <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-link">Events</a>
@@ -95,7 +95,7 @@ $asset_ver = '3.0.' . time();
     <div class="island-mobile-drawer" id="homeMobileDrawer">
         <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link">About</a>
         <a href="<?php echo esc_url( home_url( '/#community' ) ); ?>" class="island-drawer-link">Community</a>
-        <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-drawer-link">Capability</a>
+        <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-drawer-link">Services</a>
         <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-drawer-link">Incident Response</a>
         <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link">Research</a>
         <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-drawer-link">Events</a>
@@ -124,11 +124,6 @@ $asset_ver = '3.0.' . time();
          ========================================================================== -->
     <section class="acad-blog-hero">
         <div class="acad-blog-hero-inner">
-            <div style="margin-bottom: 12px;">
-                <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(224, 99, 65, 0.12); border: 1px solid rgba(224, 99, 65, 0.25); color: #E06341; font-family: var(--font-heading); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 14px; border-radius: 9999px;">
-                    <i class="fa-solid fa-newspaper"></i> Warta & Riset Resmi Konsorsium
-                </span>
-            </div>
             <h1 class="acad-blog-hero-title">Publikasi & Warta Siber Kampus</h1>
             <p class="acad-blog-hero-desc">
                 Himpunan riset ilmiah mutakhir, laporan insiden siber perguruan tinggi, standardisasi TTIS/BSSN, serta buletin berkala konsorsium keamanan siber nasional.
@@ -211,39 +206,7 @@ $asset_ver = '3.0.' . time();
                         $is_upcoming = ( strpos( $post_lower, 'ke-3' ) !== false || strpos( $post_lower, 'mendatang' ) !== false );
 
                         // Smart Image Mapping for authentic consortium articles
-                        $thumb_url = '';
-                        if ( has_post_thumbnail() ) {
-                            $thumb_url = get_the_post_thumbnail_url( $post_id, 'large' );
-                        } else {
-                            $upload_dir = home_url( '/wp-content/uploads/acadcsirt/' );
-                            if ( $is_upcoming ) {
-                                $thumb_url = $upload_dir . 'kegiatan-sambutan-pimpinan.png';
-                            } elseif ( strpos( $post_lower, 'indosat' ) !== false || strpos( $post_lower, 'toolset' ) !== false ) {
-                                $thumb_url = $upload_dir . 'news-indosat-gathering.jpg';
-                            } elseif ( strpos( $post_lower, 'defacement' ) !== false ) {
-                                $thumb_url = $upload_dir . 'news-defacement.jpg';
-                            } elseif ( strpos( $post_lower, 'audiensi' ) !== false || strpos( $post_lower, 'bssn' ) !== false ) {
-                                $thumb_url = $upload_dir . 'news-audiensi-bssn.jpg';
-                            } elseif ( strpos( $post_lower, 'maranatha' ) !== false ) {
-                                $thumb_url = $upload_dir . 'news-munas-maranatha.jpg';
-                            } elseif ( strpos( $post_lower, 'munas' ) !== false ) {
-                                $thumb_url = $upload_dir . 'news-munas-poster.jpg';
-                            } elseif ( strpos( $post_lower, 'pengurus' ) !== false || strpos( $post_lower, 'kepengurusan' ) !== false ) {
-                                $thumb_url = $upload_dir . 'news-pengurus-sk.jpg';
-                            } elseif ( strpos( $post_lower, 'bahaya' ) !== false ) {
-                                $thumb_url = $upload_dir . 'news-kampus-bahaya-siber.jpg';
-                            } elseif ( strpos( $post_lower, 'quantum' ) !== false || strpos( $post_lower, 'error' ) !== false ) {
-                                $thumb_url = $upload_dir . 'kegiatan-soc-dashboard.png';
-                            } elseif ( strpos( $post_lower, 'ai framework' ) !== false || strpos( $post_lower, 'edge' ) !== false ) {
-                                $thumb_url = $upload_dir . 'kegiatan-soc-lab.png';
-                            } elseif ( strpos( $post_lower, 'ipv6' ) !== false || strpos( $post_lower, 'apjii' ) !== false ) {
-                                $thumb_url = $upload_dir . 'gallery-1.jpg';
-                            } elseif ( strpos( $post_lower, 'honeypot' ) !== false ) {
-                                $thumb_url = $upload_dir . 'gallery-2.jpg';
-                            } elseif ( strpos( $post_lower, 'workshop' ) !== false || strpos( $post_lower, 'soc best' ) !== false ) {
-                                $thumb_url = $upload_dir . 'kegiatan-sambutan-pimpinan.png';
-                            }
-                        }
+                        $thumb_url = $is_upcoming ? ( home_url( '/wp-content/uploads/acadcsirt/kegiatan-sambutan-pimpinan.png' ) ) : acadcsirt_get_post_thumbnail_url( $post_id, 'large' );
 
                         $post_slug = get_post_field( 'post_name', $post_id );
                         $story_id_map = array(

@@ -62,7 +62,7 @@ $asset_ver = '3.0.' . time();
             <nav class="island-nav-menu">
                 <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link">About</a>
                 <a href="<?php echo esc_url( home_url( '/#community' ) ); ?>" class="island-link">Community</a>
-                <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-link">Capability</a>
+                <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-link">Services</a>
                 <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-link">Incident Response</a>
                 <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Research</a>
                 <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-link">Events</a>
@@ -90,7 +90,7 @@ $asset_ver = '3.0.' . time();
     <div class="island-mobile-drawer" id="homeMobileDrawer">
         <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link">About</a>
         <a href="<?php echo esc_url( home_url( '/#community' ) ); ?>" class="island-drawer-link">Community</a>
-        <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-drawer-link">Capability</a>
+        <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-drawer-link">Services</a>
         <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-drawer-link">Incident Response</a>
         <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link">Research</a>
         <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-drawer-link">Events</a>
@@ -137,7 +137,7 @@ $asset_ver = '3.0.' . time();
                             $post_date = get_the_date( 'd F Y' );
                             $post_cats = wp_get_post_categories( $post_id, array( 'fields' => 'all' ) );
                             $cat_label = !empty( $post_cats ) ? $post_cats[0]->name : 'Publikasi';
-                            $thumb_url = has_post_thumbnail() ? get_the_post_thumbnail_url( $post_id, 'large' ) : '';
+                            $thumb_url = acadcsirt_get_post_thumbnail_url( $post_id, 'large' );
                         ?>
                             <article class="acad-blog-card">
                                 <div class="acad-card-thumb-wrap">

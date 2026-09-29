@@ -62,7 +62,7 @@ $asset_ver = '3.0.' . time();
             <nav class="island-nav-menu">
                 <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link">About</a>
                 <a href="<?php echo esc_url( home_url( '/#community' ) ); ?>" class="island-link">Community</a>
-                <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-link">Capability</a>
+                <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-link">Services</a>
                 <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-link">Incident Response</a>
                 <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Research</a>
                 <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-link">Events</a>
@@ -91,7 +91,7 @@ $asset_ver = '3.0.' . time();
     <div class="island-mobile-drawer" id="homeMobileDrawer">
         <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link">About</a>
         <a href="<?php echo esc_url( home_url( '/#community' ) ); ?>" class="island-drawer-link">Community</a>
-        <a href="<?php echo esc_url( home_url( '/#capability' ) ); ?>" class="island-drawer-link">Capability</a>
+        <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-drawer-link">Services</a>
         <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-drawer-link">Incident Response</a>
         <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link">Research</a>
         <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-drawer-link">Events</a>
@@ -125,24 +125,7 @@ $asset_ver = '3.0.' . time();
 
         $is_upcoming = ( strpos( $post_lower, 'ke-3' ) !== false || strpos( $post_lower, 'mendatang' ) !== false );
 
-        $thumb_url = '';
-        if ( ! $is_upcoming ) {
-            if ( has_post_thumbnail() ) {
-                $thumb_url = get_the_post_thumbnail_url( $post_id, 'full' );
-            } else {
-                $upload_dir = home_url( '/wp-content/uploads/acadcsirt/' );
-                if ( strpos( $post_lower, 'indosat' ) !== false ) $thumb_url = $upload_dir . 'news-indosat-gathering.jpg';
-                elseif ( strpos( $post_lower, 'defacement' ) !== false ) $thumb_url = $upload_dir . 'news-defacement.jpg';
-                elseif ( strpos( $post_lower, 'audiensi' ) !== false || strpos( $post_lower, 'bssn' ) !== false ) $thumb_url = $upload_dir . 'news-audiensi-bssn.jpg';
-                elseif ( strpos( $post_lower, 'maranatha' ) !== false ) $thumb_url = $upload_dir . 'news-munas-maranatha.jpg';
-                elseif ( strpos( $post_lower, 'munas' ) !== false ) $thumb_url = $upload_dir . 'news-munas-poster.jpg';
-                elseif ( strpos( $post_lower, 'pengurus' ) !== false || strpos( $post_lower, 'kepengurusan' ) !== false ) $thumb_url = $upload_dir . 'news-pengurus-sk.jpg';
-                elseif ( strpos( $post_lower, 'bahaya' ) !== false ) $thumb_url = $upload_dir . 'news-kampus-bahaya-siber.jpg';
-                elseif ( strpos( $post_lower, 'quantum' ) !== false ) $thumb_url = $upload_dir . 'kegiatan-soc-dashboard.png';
-                elseif ( strpos( $post_lower, 'ai framework' ) !== false ) $thumb_url = $upload_dir . 'kegiatan-soc-lab.png';
-                elseif ( strpos( $post_lower, 'ipv6' ) !== false ) $thumb_url = $upload_dir . 'gallery-1.jpg';
-            }
-        }
+        $thumb_url = $is_upcoming ? ( home_url( '/wp-content/uploads/acadcsirt/kegiatan-sambutan-pimpinan.png' ) ) : acadcsirt_get_post_thumbnail_url( $post_id, 'full' );
         $post_slug = get_post_field( 'post_name', $post_id );
         $story_id_map = array(
             4093 => 'post-141',
@@ -202,8 +185,93 @@ $asset_ver = '3.0.' . time();
 
             <?php if ( ! $is_upcoming ) : ?>
             <div class="acad-single-content">
-                <?php the_content(); ?>
+                <?php 
+                $content = get_the_content();
+                $content = apply_filters( 'the_content', $content );
+                
+                // 1. If post has a featured image, remove any duplicate image matching the featured image or alt text
+                if ( !empty( $thumb_url ) ) {
+                    // Remove top poster image if this is MUNAS II (post-100) or Audiensi (post-103)
+                    $content = preg_replace( '/<div[^>]*text-align:\s*center[^>]*>\s*<img[^>]+(?:12\.jpg|news-munas-poster|Poster MUNAS)[^>]*>\s*<\/div>/is', '', $content );
+                    $content = preg_replace( '/<div[^>]*text-align:\s*center[^>]*>\s*<img[^>]+(?:11\.jpg|news-audiensi-bssn|Audiensi ACAD-CSIRT)[^>]*>\s*<\/div>/is', '', $content );
+                }
+                
+                // 2. Map dead remote domain images to local uploads
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/11.jpg', home_url( '/wp-content/uploads/acadcsirt/news-audiensi-bssn.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/12.jpg', home_url( '/wp-content/uploads/acadcsirt/news-munas-poster.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/15-1-1024x657.jpg', home_url( '/wp-content/uploads/acadcsirt/cached/15-1-1024x657.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/IMG_1027.jpg', home_url( '/wp-content/uploads/acadcsirt/cached/IMG_1027.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/IMG_7493-scaled.jpg', home_url( '/wp-content/uploads/acadcsirt/cached/IMG_7493-scaled.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-19-at-00.22.32-1.jpeg', home_url( '/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-19-at-00.22.32-1.jpeg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.22-1-1.jpeg', home_url( '/wp-content/uploads/acadcsirt/news-kampus-bahaya-siber.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.22-2-1.jpeg', home_url( '/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.22-2-1.jpeg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg', home_url( '/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg' ), $content );
+                // 3. Remove inline white backgrounds and dark text colors from legacy scraped articles
+                $content = preg_replace( '/background-color:\s*#fcfcfc;?/i', 'background: rgba(255, 255, 255, 0.04); border-left: 4px solid #E06341;', $content );
+                $content = preg_replace( '/background:\s*#f9f9f9;?/i', 'background: rgba(255, 255, 255, 0.04);', $content );
+                $content = preg_replace( '/background-color:\s*#f9f9f9;?/i', 'background: rgba(255, 255, 255, 0.04);', $content );
+                $content = preg_replace( '/background:\s*#f4f4f4;?/i', 'background: rgba(255, 255, 255, 0.04);', $content );
+                $content = preg_replace( '/background-color:\s*#f2f2f2;?/i', 'background: rgba(224, 99, 65, 0.1);', $content );
+                $content = preg_replace( '/color:\s*#(?:000|333|444|555|666);?/i', '', $content );
+                $content = preg_replace( '/border-left:\s*4px solid #444;?/i', 'border-left: 4px solid #E06341;', $content );
+                $content = preg_replace( '/border-left:\s*3px solid #333;?/i', 'border-left: 3px solid #E06341;', $content );
+                $content = preg_replace( '/border-left:\s*5px solid #004085;?/i', 'border-left: 4px solid #E06341;', $content );
+                $content = preg_replace( '/border-bottom:\s*1px solid #000;?/i', 'border-bottom: 1px solid rgba(255, 255, 255, 0.15);', $content );
+                $content = preg_replace( '/border-top:\s*1px solid #000;?/i', 'border-top: 1px solid rgba(255, 255, 255, 0.15);', $content );
+                $content = preg_replace( '/border-top:\s*1px solid #eee;?/i', 'border-top: 1px solid rgba(255, 255, 255, 0.1);', $content );
+                $content = preg_replace( '/border-bottom:\s*1px solid #ddd;?/i', 'border-bottom: 1px solid rgba(255, 255, 255, 0.1);', $content );
+                $content = preg_replace( '/border:\s*1px solid #(?:ddd|eee);?/i', 'border: 1px solid rgba(255, 255, 255, 0.12);', $content );
+                
+                echo $content;
+                ?>
             </div>
+            <script>
+            (function() {
+                var container = document.querySelector('.acad-single-content');
+                if (!container) return;
+
+                // 1. Clean inline colors so CSS handles Dark Mode (#FFFFFF) and Light Mode (#334155) dynamically
+                function syncArticleColors() {
+                    var textNodes = container.querySelectorAll('p, div, span, li, ol, ul, table, tr, td, th, strong, em, i, b, h1, h2, h3, h4, h5, h6, a');
+                    textNodes.forEach(function(el) {
+                        el.style.removeProperty('color');
+                    });
+                }
+                syncArticleColors();
+                window.addEventListener('acadThemeChange', syncArticleColors);
+                window.addEventListener('acad-theme-change', syncArticleColors);
+                window.addEventListener('acad:themeChanged', syncArticleColors);
+                if (window.MutationObserver) {
+                    var themeObs = new MutationObserver(function(mutations) {
+                        for (var i = 0; i < mutations.length; i++) {
+                            if (mutations[i].attributeName === 'data-theme') {
+                                syncArticleColors();
+                                break;
+                            }
+                        }
+                    });
+                    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+                }
+
+                // 2. Resolve image URLs & graceful error fallbacks
+                var imgs = container.querySelectorAll('img');
+                imgs.forEach(function(img) {
+                    var src = img.getAttribute('src') || '';
+                    if (!src || src.indexOf('URL_GAMBAR') !== -1 || src.trim() === '') {
+                        var p = img.parentElement;
+                        if (p && p.tagName === 'DIV' && p.children.length === 1) p.remove();
+                        else img.remove();
+                    } else {
+                        if (window.resolveAssetUrl) img.src = window.resolveAssetUrl(src);
+                        img.addEventListener('error', function() {
+                            var p = this.parentElement;
+                            if (p && p.tagName === 'DIV' && p.children.length === 1) p.remove();
+                            else this.remove();
+                        });
+                    }
+                });
+            })();
+            </script>
             <?php endif; ?>
 
             <?php
@@ -211,11 +279,11 @@ $asset_ver = '3.0.' . time();
             if ( !empty( $post_tags ) && !is_wp_error( $post_tags ) ) :
             ?>
             <div style="margin: 36px 0 20px; padding: 14px 18px; background: rgba(0, 0, 0, 0.15); border-radius: 12px; border: 1px solid var(--csirt-card-border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <span style="font-family: var(--font-heading); font-size: 0.85rem; font-weight: 700; color: var(--csirt-text-muted);"><i class="fa-solid fa-tags" style="color: var(--csirt-terracotta-bright);"></i> Tag Artikel:</span>
+                <span style="font-family: var(--font-heading); font-size: 0.85rem; font-weight: 700; color: var(--csirt-text-muted);"><i class="fa-solid fa-tags" style="color: var(--csirt-terracotta-bright);"></i> <span class="acad-single-tag-label" data-lang-id="Tag Artikel:" data-lang-en="Article Tags:">Tag Artikel:</span></span>
                 <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                     <?php foreach ( $post_tags as $t ) : ?>
                         <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="acad-card-tag-pill" style="text-decoration: none;">
-                            #<?php echo esc_html( $t->name ); ?>
+                            #<span class="acad-tag-name"><?php echo esc_html( $t->name ); ?></span>
                         </a>
                     <?php endforeach; ?>
                 </div>
@@ -224,7 +292,7 @@ $asset_ver = '3.0.' . time();
 
             <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--csirt-card-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                 <div>
-                    <span style="font-family: var(--font-heading); font-size: 0.90rem; font-weight: 700; color: var(--csirt-text-muted);">Bagikan Artikel:</span>
+                    <span class="acad-single-share-label" style="font-family: var(--font-heading); font-size: 0.90rem; font-weight: 700; color: var(--csirt-text-muted);" data-lang-id="Bagikan Artikel:" data-lang-en="Share Article:">Bagikan Artikel:</span>
                     <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo urlencode( get_permalink() ); ?>" target="_blank" rel="noopener" style="margin-left: 10px; color: var(--csirt-terracotta-bright); font-size: 1.2rem;"><i class="fa-brands fa-linkedin"></i></a>
                     <a href="https://twitter.com/intent/tweet?url=<?php echo urlencode( get_permalink() ); ?>&text=<?php echo urlencode( get_the_title() ); ?>" target="_blank" rel="noopener" style="margin-left: 10px; color: var(--csirt-terracotta-bright); font-size: 1.2rem;"><i class="fa-brands fa-x-twitter"></i></a>
                 </div>

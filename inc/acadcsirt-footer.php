@@ -102,8 +102,8 @@ html[data-theme="light"] .acad-footer-divider {
 }
 
 .acad-footer-contact-col {
-  flex: 1 1 48%;
-  max-width: 520px;
+  flex: 1 1 50%;
+  max-width: 600px;
 }
 
 .acad-footer-contact-title {
@@ -119,10 +119,140 @@ html[data-theme="light"] .acad-footer-contact-title {
   color: #0F172A !important;
 }
 
+.acad-footer-contact-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
 .acad-footer-contact-list {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
+  min-width: 0;
+}
+
+.acad-footer-map-card {
+  flex: 0 0 190px;
+  width: 190px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+
+.acad-footer-map-card:hover {
+  border-color: #E06341;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(224, 99, 65, 0.15);
+}
+
+html[data-theme="light"] .acad-footer-map-card {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[data-theme="light"] .acad-footer-map-card:hover {
+  border-color: #E06341 !important;
+  box-shadow: 0 8px 24px rgba(224, 99, 65, 0.12) !important;
+}
+
+.acad-footer-map-frame-wrap {
+  width: 100%;
+  height: 115px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  background: #1E293B;
+}
+
+.acad-footer-map-frame-wrap iframe {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.acad-footer-map-overlay {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(4px);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.acad-footer-map-overlay:hover {
+  background: #E06341;
+  color: #FFFFFF;
+  border-color: #E06341;
+  transform: scale(1.08);
+}
+
+.acad-footer-map-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(224, 99, 65, 0.1);
+  border: 1px solid rgba(224, 99, 65, 0.25);
+  color: #E06341;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.acad-footer-map-badge:hover {
+  background: #E06341;
+  color: #FFFFFF !important;
+  text-decoration: none;
+}
+
+html[data-theme="light"] .acad-footer-map-badge {
+  background: rgba(224, 99, 65, 0.08) !important;
+  border-color: rgba(224, 99, 65, 0.3) !important;
+  color: #B85035 !important;
+}
+
+html[data-theme="light"] .acad-footer-map-badge:hover {
+  background: #E06341 !important;
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 768px) {
+  .acad-footer-contact-wrapper {
+    flex-direction: column;
+  }
+  .acad-footer-map-card {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .acad-footer-map-frame-wrap {
+    height: 140px;
+  }
 }
 
 .acad-contact-item {
@@ -265,8 +395,8 @@ html[data-theme="light"] .acad-footer-compliance {
                         <img src="<?php echo esc_url( $theme_assets_uri ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260921" alt="ACAD-CSIRT Logo" class="acad-footer-brand-logo" style="height: 30px !important; max-height: 30px !important; width: auto !important; max-width: 130px !important; object-fit: contain !important;">
                     </a>
                 </div>
-                <p class="acad-footer-brand-desc">
-                    ACAD-CSIRT (Academic Computer Security Incident Response Team) didirikan dengan visi menjadi pilar utama dalam membangun ekosistem keamanan siber perguruan tinggi yang tangguh dan berkelanjutan di Indonesia. ACAD-CSIRT mendorong kolaborasi aktif antara akademisi, pengelola IT kampus, Badan Siber dan Sandi Negara (BSSN), serta mitra industri dan organisasi internasional untuk menghadapi ancaman siber yang terus berkembang.
+                <p class="acad-footer-brand-desc" data-lang-id="ACAD CSIRT (Academy Computer Security Incident Response Team) adalah komunitas keamanan siber independen, nirlaba, dan non-pemerintah bagi institusi perguruan tinggi di Indonesia. Kami memperkuat ketahanan siber melalui tanggap insiden, pertukaran pengetahuan, riset, pendidikan, pelatihan, dan peningkatan kapasitas. ACAD CSIRT menghubungkan akademisi, pemerintah, industri, dan komunitas keamanan siber guna mendorong kolaborasi serta kapabilitas keamanan siber praktis, sekaligus menjalin kemitraan dengan komunitas CSIRT regional dan global demi memajukan ekosistem digital yang lebih aman, tangguh, dan tepercaya." data-lang-en="ACAD CSIRT (Academy Computer Security Incident Response Team) is an independent, non-profit, non-governmental cybersecurity community for higher education institutions in Indonesia. We strengthen cyber resilience through incident response, knowledge sharing, research, education, training, and capacity building. ACAD CSIRT connects academia, government, industry, and cybersecurity communities to foster collaboration and practical cybersecurity capabilities, while engaging with regional and global CSIRT communities to advance a more secure, resilient, and trusted digital ecosystem.">
+                    ACAD CSIRT (Academy Computer Security Incident Response Team) adalah komunitas keamanan siber independen, nirlaba, dan non-pemerintah bagi institusi perguruan tinggi di Indonesia. Kami memperkuat ketahanan siber melalui tanggap insiden, pertukaran pengetahuan, riset, pendidikan, pelatihan, dan peningkatan kapasitas. ACAD CSIRT menghubungkan akademisi, pemerintah, industri, dan komunitas keamanan siber guna mendorong kolaborasi serta kapabilitas keamanan siber praktis, sekaligus menjalin kemitraan dengan komunitas CSIRT regional dan global demi memajukan ekosistem digital yang lebih aman, tangguh, dan tepercaya.
                 </p>
             </div>
 
@@ -276,28 +406,52 @@ html[data-theme="light"] .acad-footer-compliance {
             <!-- Right Column: Contact Us -->
             <div class="acad-footer-contact-col">
                 <h3 class="acad-footer-contact-title">Contact Us</h3>
-                <div class="acad-footer-contact-list">
-                    <!-- Email Item -->
-                    <div class="acad-contact-item">
-                        <div class="acad-contact-icon-box">
-                            <i class="fa-regular fa-envelope"></i>
+                <div class="acad-footer-contact-wrapper">
+                    <div class="acad-footer-contact-list">
+                        <!-- Email Item -->
+                        <div class="acad-contact-item">
+                            <div class="acad-contact-icon-box">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div class="acad-contact-info">
+                                <span class="acad-contact-label">Email</span>
+                                <a href="mailto:info@acad-csirt.org" class="acad-contact-val">info [at] acad-csirt dot org</a>
+                            </div>
                         </div>
-                        <div class="acad-contact-info">
-                            <span class="acad-contact-label">Email</span>
-                            <a href="mailto:info@acad-csirt.org" class="acad-contact-val">info@acad-csirt.org</a>
+
+                        <!-- Location / Address Item -->
+                        <div class="acad-contact-item acad-contact-item-location">
+                            <div class="acad-contact-icon-box">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="acad-contact-info">
+                                <span class="acad-contact-label" data-lang-id="Lokasi (Operation Site)" data-lang-en="Location (Operation Site)">Location (Operation Site)</span>
+                                <span class="acad-contact-val" style="font-size: 0.88rem; line-height: 1.55;">Alam Sutera, Ruko Prominence Blok 38G, Jl. Jalur Sutera Bar. No.23, RT.003/RW.006, Panunggangan Tim., Kec. Pinang, Kota Tangerang, Banten 15143</span>
+                            </div>
                         </div>
                     </div>
 
-
-                    <!-- Location / Address Item -->
-                    <div class="acad-contact-item">
-                        <div class="acad-contact-icon-box">
-                            <i class="fa-solid fa-location-dot"></i>
+                    <!-- Small Map Box -->
+                    <div class="acad-footer-map-card">
+                        <div class="acad-footer-map-frame-wrap">
+                            <iframe 
+                                src="https://maps.google.com/maps?q=-6.2271363,106.6563319&amp;hl=id&amp;z=15&amp;output=embed" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="Google Maps ACAD-CSIRT Operation Site">
+                            </iframe>
+                            <a href="https://maps.app.goo.gl/23piiqcXkxEtFjiH8" target="_blank" rel="noopener noreferrer" class="acad-footer-map-overlay" title="Buka di Google Maps / Open in Google Maps">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
                         </div>
-                        <div class="acad-contact-info">
-                            <span class="acad-contact-label">Location</span>
-                            <span class="acad-contact-val">The Prominence Tower, Jalan Jalur Sutera Barat No. 15, Alam Sutera, Panunggangan Timur, Kecamatan Pinang, Kota Tangerang, Banten</span>
-                        </div>
+                        <a href="https://maps.app.goo.gl/23piiqcXkxEtFjiH8" target="_blank" rel="noopener noreferrer" class="acad-footer-map-badge">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span class="acad-footer-map-badge-text" data-lang-id="Buka Google Maps" data-lang-en="Open Google Maps">Buka Google Maps</span>
+                        </a>
                     </div>
                 </div>
             </div>

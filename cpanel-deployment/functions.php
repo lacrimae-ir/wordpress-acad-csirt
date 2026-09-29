@@ -178,13 +178,70 @@ add_action( 'init', function() {
 } );
 
 
-// ACAD-CSIRT: Redirect legacy Inotek /contact/ page to modern Join Us registration portal
+// ACAD-CSIRT: Redirect legacy Inotek Demo Pages & Taxonomies to Official Portal (301 Permanent SEO Redirects)
 add_action( 'template_redirect', function() {
-    if ( is_page( 'contact' ) || is_page( 'contact-us' ) ) {
+    // 1. Contact legacy redirects to registration form
+    if ( is_page( array( 'contact', 'contact-us' ) ) ) {
         wp_safe_redirect( home_url( '/#registration-form' ), 301 );
         exit;
     }
-} );
+
+    // 2. About legacy redirects to About section on homepage
+    if ( is_page( array( 'about', 'about-us' ) ) ) {
+        wp_safe_redirect( home_url( '/#about' ), 301 );
+        exit;
+    }
+
+    // 3. Gallery legacy redirects to Events/Activities section on homepage
+    if ( is_page( 'gallery' ) ) {
+        wp_safe_redirect( home_url( '/#activities' ), 301 );
+        exit;
+    }
+
+    // 4. Redirect project categories, tags, and single project/service/team/gallery posts to /blog/
+    if ( is_tax( array( 'project-category', 'project-tag', 'service-category' ) ) 
+        || is_singular( array( 'projects', 'services', 'teams', 'galleries', 'inotek_project', 'inotek_service' ) ) 
+        || is_post_type_archive( array( 'projects', 'services', 'teams', 'galleries', 'inotek_project', 'inotek_service' ) ) ) {
+        wp_safe_redirect( home_url( '/blog/' ), 301 );
+        exit;
+    }
+
+    // 5. URL path matching for clean, foolproof redirection of indexed Google URLs
+    $req_path = parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+    if ( $req_path ) {
+        $clean_path = trim( strtolower( $req_path ), '/' );
+        
+        // Match about / about-us
+        if ( preg_match( '#^(about|about-us)($|/)#i', $clean_path ) ) {
+            wp_safe_redirect( home_url( '/#about' ), 301 );
+            exit;
+        }
+
+        // Match gallery
+        if ( preg_match( '#^gallery($|/)#i', $clean_path ) ) {
+            wp_safe_redirect( home_url( '/#activities' ), 301 );
+            exit;
+        }
+
+        // Match project-category, project-tag, projects, services, teams, galleries, blog-grid, etc.
+        if ( preg_match( '#^(project-category|project-tag|projects|project|services|service|teams|galleries|blog-grid)($|/)#i', $clean_path ) ) {
+            wp_safe_redirect( home_url( '/blog/' ), 301 );
+            exit;
+        }
+
+        // Match shop and WooCommerce demo paths
+        if ( preg_match( '#^(shop|shop-2|product|products|product-category|product-tag|cart|checkout|wishlist)($|/)#i', $clean_path ) ) {
+            wp_safe_redirect( home_url( '/' ), 301 );
+            exit;
+        }
+
+        // Match demo home pages & onepages & extra demo slugs
+        if ( preg_match( '#^(home-[a-z0-9-]+|onepage-[a-z0-9-]+|pricing-plans|our-team|faq|sample-page|web-dev-agency-theme-case-study)($|/)#i', $clean_path ) ) {
+            wp_safe_redirect( home_url( '/' ), 301 );
+            exit;
+        }
+    }
+}, 1 );
 
 // ACAD-CSIRT: Form Submission Engine (Membership & Incident Report Email & DB Handlers)
 $form_handlers = get_stylesheet_directory() . '/inc/acadcsirt-form-handlers.php';
@@ -193,24 +250,196 @@ if ( file_exists( $form_handlers ) ) {
 }
 
 /**
- * ACAD-CSIRT: Gmail SMTP Override via phpmailer_init
- * Aktif saat ACAD_SMTP_PASS didefinisikan di wp-config.php.
- * Untuk testing lokal maupun produksi tanpa plugin tambahan.
+ * ACAD-CSIRT: SMTP Configuration Engine via phpmailer_init
+ * Mendukung Gmail SMTP maupun cPanel Webmail SMTP / Custom SMTP tanpa plugin.
+ * Cukup definisikan di wp-config.php (SEBELUM require_once ABSPATH . 'wp-settings.php';):
  *
- * Tambahkan di wp-config.php (SEBELUM require wp-settings.php):
- *   define('ACAD_SMTP_USER', 'bungacitra914@gmail.com');
- *   define('ACAD_SMTP_PASS', 'xxxx xxxx xxxx xxxx');  // Gmail App Password
+ * Contoh 1 - cPanel Webmail (info@acad-csirt.org):
+ *   define('ACAD_SMTP_HOST', 'mail.acad-csirt.org');
+ *   define('ACAD_SMTP_PORT', 465);
+ *   define('ACAD_SMTP_SECURE', 'ssl');
+ *   define('ACAD_SMTP_USER', 'info@acad-csirt.org');
+ *   define('ACAD_SMTP_PASS', 'password_cpanel_email_anda');
+ *   define('ACAD_SMTP_FROM', 'info@acad-csirt.org');
+ *
+ * Contoh 2 - Gmail SMTP (Bebas blokir 100% masuk Inbox):
+ *   define('ACAD_SMTP_HOST', 'smtp.gmail.com');
+ *   define('ACAD_SMTP_PORT', 587);
+ *   define('ACAD_SMTP_SECURE', 'tls');
+ *   define('ACAD_SMTP_USER', 'emailanda@gmail.com');
+ *   define('ACAD_SMTP_PASS', 'xxxx xxxx xxxx xxxx'); // 16 digit Gmail App Password
  */
 if ( defined( 'ACAD_SMTP_PASS' ) && defined( 'ACAD_SMTP_USER' ) ) {
     add_action( 'phpmailer_init', function( $phpmailer ) {
+        $host   = defined( 'ACAD_SMTP_HOST' ) ? ACAD_SMTP_HOST : 'smtp.gmail.com';
+        $port   = defined( 'ACAD_SMTP_PORT' ) ? (int) ACAD_SMTP_PORT : 587;
+        $secure = defined( 'ACAD_SMTP_SECURE' ) ? ACAD_SMTP_SECURE : ( $port === 465 ? 'ssl' : 'tls' );
+        $from   = defined( 'ACAD_SMTP_FROM' ) ? ACAD_SMTP_FROM : ACAD_SMTP_USER;
+        $name   = defined( 'ACAD_SMTP_FROM_NAME' ) ? ACAD_SMTP_FROM_NAME : ( get_bloginfo( 'name' ) . ' - ACAD-CSIRT' );
+
         $phpmailer->isSMTP();
-        $phpmailer->Host       = 'smtp.gmail.com';
+        $phpmailer->Host       = $host;
         $phpmailer->SMTPAuth   = true;
-        $phpmailer->Port       = 587;
-        $phpmailer->SMTPSecure = 'tls';
+        $phpmailer->Port       = $port;
+        $phpmailer->SMTPSecure = $secure;
         $phpmailer->Username   = ACAD_SMTP_USER;
         $phpmailer->Password   = ACAD_SMTP_PASS;
-        $phpmailer->From       = ACAD_SMTP_USER;
-        $phpmailer->FromName   = get_bloginfo( 'name' ) . ' - ACAD-CSIRT';
+        $phpmailer->From       = $from;
+        $phpmailer->FromName   = $name;
     } );
 }
+
+/**
+ * ACAD-CSIRT: Production SEO & Metadata Enforcement
+ * Menjamin Title, Meta Description, dan OpenGraph halaman depan selalu
+ * menampilkan identitas resmi ACAD-CSIRT Indonesia (menggantikan teks demo tema).
+ */
+add_filter( 'pre_get_document_title', function( $title ) {
+    if ( is_front_page() ) {
+        return 'ACAD-CSIRT Indonesia | Academic Computer Security Incident Response Team';
+    }
+    return $title;
+}, 999 );
+
+add_filter( 'wpseo_title', function( $title ) {
+    if ( is_front_page() ) {
+        return 'ACAD-CSIRT Indonesia | Academic Computer Security Incident Response Team';
+    }
+    return $title;
+}, 999 );
+
+add_filter( 'wpseo_metadesc', function( $desc ) {
+    if ( is_front_page() ) {
+        return 'Portal resmi ACAD-CSIRT Indonesia (Academic Computer Security Incident Response Team). Wadah kolaborasi keamanan siber pendidikan tinggi, penanganan insiden, dan ketahanan digital nasional bersama BSSN.';
+    }
+    return $desc;
+}, 999 );
+
+add_filter( 'wpseo_opengraph_title', function( $title ) {
+    if ( is_front_page() ) {
+        return 'ACAD-CSIRT Indonesia | Academic Computer Security Incident Response Team';
+    }
+    return $title;
+}, 999 );
+
+add_filter( 'wpseo_opengraph_desc', function( $desc ) {
+    if ( is_front_page() ) {
+        return 'Portal resmi ACAD-CSIRT Indonesia (Academic Computer Security Incident Response Team). Wadah kolaborasi keamanan siber pendidikan tinggi, penanganan insiden, dan ketahanan digital nasional bersama BSSN.';
+    }
+    return $desc;
+}, 999 );
+
+// Exclude Inotek demo post types from Yoast SEO XML sitemap
+add_filter( 'wpseo_sitemap_exclude_post_type', function( $exclude, $post_type ) {
+    if ( in_array( $post_type, array( 'projects', 'services', 'teams', 'galleries', 'inotek_service', 'inotek_project', 'product', 'elementor-hf' ), true ) ) {
+        return true;
+    }
+    return $exclude;
+}, 10, 2 );
+
+// Exclude Inotek demo taxonomies from Yoast SEO XML sitemap
+add_filter( 'wpseo_sitemap_exclude_taxonomy', function( $exclude, $taxonomy ) {
+    if ( in_array( $taxonomy, array( 'project-category', 'project-tag', 'service-category', 'product_cat', 'product_tag' ), true ) ) {
+        return true;
+    }
+    return $exclude;
+}, 10, 2 );
+
+// Noindex demo custom post types if directly visited
+add_action( 'wp_head', function() {
+    if ( is_singular( array( 'projects', 'services', 'teams', 'galleries', 'inotek_service', 'inotek_project', 'product' ) ) || is_post_type_archive( array( 'projects', 'services', 'teams', 'galleries', 'inotek_service', 'inotek_project', 'product' ) ) ) {
+        echo '<meta name="robots" content="noindex, nofollow" />' . "\n";
+    }
+}, 1 );
+
+/**
+ * ACAD-CSIRT: Universal Post Thumbnail & Fallback Image Engine
+ * Menjamin setiap artikel/berita/warta selalu menampilkan foto resmi beresolusi tinggi,
+ * baik pada homepage, arsip kategori (misal Category: Research), pencarian, maupun single post.
+ */
+function acadcsirt_get_post_thumbnail_url( $post_id = null, $size = 'large' ) {
+    if ( ! $post_id ) {
+        $post_id = get_the_ID();
+    }
+    if ( ! $post_id ) {
+        return '';
+    }
+
+    if ( has_post_thumbnail( $post_id ) ) {
+        $thumb = get_the_post_thumbnail_url( $post_id, $size );
+        if ( ! empty( $thumb ) ) {
+            return $thumb;
+        }
+    }
+
+    $upload_dir = home_url( '/wp-content/uploads/acadcsirt/' );
+
+    // 1. Precise ID Map (Database Production Posts)
+    $id_image_map = array(
+        4093 => 'news-indosat-gathering.jpg',
+        4094 => 'news-defacement.jpg',
+        4095 => 'news-audiensi-bssn.jpg',
+        4096 => 'news-munas-poster.jpg',
+        4097 => 'news-munas-maranatha.jpg',
+        4098 => 'news-pengurus-sk.jpg',
+        4099 => 'news-kampus-bahaya-siber.jpg',
+        4100 => 'kegiatan-soc-dashboard.png',      // Kuantum / Quantum Error Correction
+        4101 => 'kegiatan-soc-lab.png',            // AI / Edge Processing
+        4102 => 'gallery-1.jpg',                   // IPv6 / APJII
+        4103 => 'gallery-2.jpg',                   // Honeypot Sensor
+        4104 => 'kegiatan-sambutan-pimpinan.png',   // SOC Best Practices
+        4105 => 'kegiatan-summit-delegates.png',    // Cyber Ranking / Summit
+        4109 => 'news-munas-maranatha.jpg',        // Munas Ke-3
+    );
+
+    if ( isset( $id_image_map[$post_id] ) ) {
+        return $upload_dir . $id_image_map[$post_id];
+    }
+
+    // 2. Intelligent Bilingual Title Matching (Indonesian & English)
+    $title = strtolower( get_the_title( $post_id ) );
+
+    if ( strpos( $title, 'kuantum' ) !== false || strpos( $title, 'quantum' ) !== false || strpos( $title, 'kesalahan' ) !== false || strpos( $title, 'error' ) !== false ) {
+        return $upload_dir . 'kegiatan-soc-dashboard.png';
+    }
+    if ( strpos( $title, 'edge' ) !== false || strpos( $title, 'ai' ) !== false || strpos( $title, 'kecerdasan' ) !== false || strpos( $title, 'framework' ) !== false ) {
+        return $upload_dir . 'kegiatan-soc-lab.png';
+    }
+    if ( strpos( $title, 'indosat' ) !== false || strpos( $title, 'gathering' ) !== false || strpos( $title, 'perangkat teknis' ) !== false || strpos( $title, 'pilot' ) !== false ) {
+        return $upload_dir . 'news-indosat-gathering.jpg';
+    }
+    if ( strpos( $title, 'defacement' ) !== false || strpos( $title, 'gravity' ) !== false || strpos( $title, 'hacker' ) !== false ) {
+        return $upload_dir . 'news-defacement.jpg';
+    }
+    if ( strpos( $title, 'audiensi' ) !== false || strpos( $title, 'bssn' ) !== false ) {
+        return $upload_dir . 'news-audiensi-bssn.jpg';
+    }
+    if ( strpos( $title, 'maranatha' ) !== false ) {
+        return $upload_dir . 'news-munas-maranatha.jpg';
+    }
+    if ( strpos( $title, 'munas' ) !== false || strpos( $title, 'musyawarah' ) !== false ) {
+        return $upload_dir . 'news-munas-poster.jpg';
+    }
+    if ( strpos( $title, 'pengurus' ) !== false || strpos( $title, 'kepengurusan' ) !== false || strpos( $title, 'sk' ) !== false ) {
+        return $upload_dir . 'news-pengurus-sk.jpg';
+    }
+    if ( strpos( $title, 'bahaya' ) !== false || strpos( $title, 'ebenezer' ) !== false || strpos( $title, 'jabodetabek' ) !== false ) {
+        return $upload_dir . 'news-kampus-bahaya-siber.jpg';
+    }
+    if ( strpos( $title, 'ipv6' ) !== false || strpos( $title, 'apjii' ) !== false ) {
+        return $upload_dir . 'gallery-1.jpg';
+    }
+    if ( strpos( $title, 'honeypot' ) !== false || strpos( $title, 'sensor' ) !== false ) {
+        return $upload_dir . 'gallery-2.jpg';
+    }
+    if ( strpos( $title, 'workshop' ) !== false || strpos( $title, 'soc' ) !== false || strpos( $title, 'triage' ) !== false ) {
+        return $upload_dir . 'kegiatan-soc-dashboard.png';
+    }
+    if ( strpos( $title, 'summit' ) !== false || strpos( $title, 'forum' ) !== false || strpos( $title, 'konferensi' ) !== false || strpos( $title, 'conference' ) !== false ) {
+        return $upload_dir . 'kegiatan-summit-delegates.png';
+    }
+
+    // Default Fallback Photo (Selalu foto kegiatan resmi, BUKAN placeholder grid kosong)
+    return $upload_dir . 'kegiatan-sambutan-pimpinan.png';
+}
+

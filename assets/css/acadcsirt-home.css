@@ -3377,6 +3377,9 @@ html[data-theme="light"] .alliance-role {
   font-size: 0.95rem !important;
   color: #94A3B8 !important;
   line-height: 1.75 !important;
+  margin-bottom: 14px !important;
+}
+.acad-about-section .about-desc:last-of-type {
   margin-bottom: 26px !important;
 }
 .about-pillars-grid {
@@ -4420,6 +4423,7 @@ html[data-theme="light"] .island-logo-text .logo-csirt {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding-top: 14px;
   border-top: 1px solid var(--csirt-card-border);
 }
@@ -4431,6 +4435,7 @@ html[data-theme="light"] .island-logo-text .logo-csirt {
   background: rgba(56, 189, 248, 0.1);
   padding: 3px 8px;
   border-radius: 4px;
+  white-space: nowrap;
 }
 
 /* 7. Incident Protocol & Emergency Callout Banner */
@@ -5924,6 +5929,50 @@ html[data-theme="light"] .research-card-footer {
 }
 .mini-tl-item-desc {
   flex-grow: 1 !important;
+}
+.mini-tl-card.is-expanded .mini-tl-item-desc {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+}
+.mini-tl-more-toggle {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 0 10px 0 !important;
+  margin: 0 !important;
+  color: #E06341 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  transition: color 0.2s ease;
+  align-self: flex-start;
+  outline: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+.mini-tl-more-toggle:hover {
+  color: #FFA385 !important;
+  text-decoration: underline !important;
+}
+.mini-tl-more-toggle i {
+  font-size: 0.68rem !important;
+  transition: transform 0.2s ease;
+}
+html[data-theme="light"] .mini-tl-more-toggle {
+  color: #E06341 !important;
+}
+html[data-theme="light"] .mini-tl-more-toggle:hover {
+  color: #B85035 !important;
+}
+.mini-tl-card.is-expanded .mini-tl-item-meta span {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  max-width: none !important;
 }
 
 /* Featured Activities Cards Equal Height & Pinned Actions */

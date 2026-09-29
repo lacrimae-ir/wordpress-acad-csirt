@@ -19,9 +19,11 @@ files_to_sync = [
     ('template-directory.php', 'template-directory.php'),
     ('template-history.php', 'template-history.php'),
     ('template-incident-report.php', 'template-incident-report.php'),
+    ('template-leadership.php', 'template-leadership.php'),
     (os.path.join('inc', 'acadcsirt-footer.php'), os.path.join('inc', 'acadcsirt-footer.php')),
     (os.path.join('inc', 'acadcsirt-head-engine.php'), os.path.join('inc', 'acadcsirt-head-engine.php')),
     (os.path.join('inc', 'acadcsirt-skeleton-loader.php'), os.path.join('inc', 'acadcsirt-skeleton-loader.php')),
+    (os.path.join('inc', 'island-navbar.php'), os.path.join('inc', 'island-navbar.php')),
     (os.path.join('inc', 'join-now-modal.php'), os.path.join('inc', 'join-now-modal.php')),
     (os.path.join('inc', 'acadcsirt-form-handlers.php'), os.path.join('inc', 'acadcsirt-form-handlers.php')),
     (os.path.join('assets', 'css', 'acadcsirt-blog.css'), os.path.join('assets', 'css', 'acadcsirt-blog.css')),
@@ -59,6 +61,20 @@ for src_rel, dst_rel in files_to_sync:
     if os.path.exists(os.path.dirname(cpanel_target)):
         shutil.copy2(src_file, cpanel_target)
         print(f"Copied to cpanel-deployment: {cpanel_target}")
+
+# 3B. Sync cached images
+cached_src = os.path.join(child_dir, 'assets', 'images', 'acadcsirt-cached')
+if os.path.exists(cached_src):
+    laragon_uploads_cached = r'C:\laragon\www\inotek\wp-content\uploads\acadcsirt\cached'
+    cpanel_uploads_cached = os.path.join(cpanel_dir, 'assets', 'acadcsirt', 'cached')
+    os.makedirs(laragon_uploads_cached, exist_ok=True)
+    os.makedirs(cpanel_uploads_cached, exist_ok=True)
+    for cf in os.listdir(cached_src):
+        c_src_file = os.path.join(cached_src, cf)
+        if os.path.isfile(c_src_file):
+            shutil.copy2(c_src_file, os.path.join(laragon_uploads_cached, cf))
+            shutil.copy2(c_src_file, os.path.join(cpanel_uploads_cached, cf))
+    print("Synced cached images to Laragon uploads and cpanel-deployment.")
 
 import zipfile
 
