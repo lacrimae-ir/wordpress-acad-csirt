@@ -9,12 +9,69 @@
 (function($) {
   'use strict';
 
+  // Universal asset URL resolver for local & production environments
+  window.resolveAssetUrl = function(url) {
+    if (!url) return "";
+    var isSubdir = window.location.pathname.toLowerCase().startsWith("/inotek");
+    var basePath = isSubdir ? "/inotek" : "";
+
+    // 1. Map dead remote domain URLs to local assets
+    if (url.indexOf("acad-csirt.org/wp-content/uploads/") !== -1) {
+      if (url.indexOf("11.jpg") !== -1) {
+        return basePath + "/wp-content/uploads/acadcsirt/news-audiensi-bssn.jpg";
+      }
+      if (url.indexOf("12.jpg") !== -1) {
+        return basePath + "/wp-content/uploads/acadcsirt/news-munas-poster.jpg";
+      }
+      if (url.indexOf("15-1") !== -1) {
+        return basePath + "/wp-content/uploads/acadcsirt/cached/15-1-1024x657.jpg";
+      }
+      if (url.indexOf("IMG_1027") !== -1) {
+        return basePath + "/wp-content/uploads/acadcsirt/cached/IMG_1027.jpg";
+      }
+      if (url.indexOf("IMG_7493") !== -1) {
+        return basePath + "/wp-content/uploads/acadcsirt/cached/IMG_7493-scaled.jpg";
+      }
+      if (url.indexOf("IMG_0994") !== -1) {
+        return basePath + "/wp-content/uploads/acadcsirt/news-munas-maranatha.jpg";
+      }
+      if (url.indexOf("WhatsApp-Image-2024-06-19-at-00.22.32") !== -1) {
+        return basePath + "/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-19-at-00.22.32-1.jpeg";
+      }
+      if (url.indexOf("WhatsApp-Image-2024-06-20-at-21.57.22-1") !== -1) {
+        return basePath + "/wp-content/uploads/acadcsirt/news-kampus-bahaya-siber.jpg";
+      }
+      if (url.indexOf("WhatsApp-Image-2024-06-20-at-21.57.22-2") !== -1) {
+        return basePath + "/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.22-2-1.jpeg";
+      }
+      if (url.indexOf("WhatsApp-Image-2024-06-20-at-21.57.23-1") !== -1) {
+        return basePath + "/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg";
+      }
+      var filename = url.split("/").pop();
+      return basePath + "/wp-content/uploads/acadcsirt/cached/" + filename;
+    }
+
+    if (url.startsWith("/wp-content")) {
+      return basePath + url;
+    }
+
+    if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("//")) {
+      return url;
+    }
+
+    if (url.startsWith("/")) {
+      return basePath + url;
+    }
+    return url;
+  };
+
   // Comprehensive Bilingual Translation Dictionary
   var i18n = {
     // Exact text nodes / phrase translations (Indonesian <-> English)
     phrases: [
       // Navbar & Drawer
       { id: "Beranda", en: "Home" },
+      { id: "Berita", en: "News" },
       { id: "Publikasi", en: "Publications" },
       { id: "Tentang Kami", en: "About Us" },
       { id: "Direktori Kampus", en: "Campus Directory" },
@@ -30,6 +87,74 @@
       { id: "Hak Cipta Dilindungi.", en: "All Rights Reserved." },
       { id: "Mode Tampilan:", en: "Display Mode:" },
       { id: "Bahasa / Language:", en: "Language / Bahasa:" },
+      { id: "Selengkapnya", en: "Show more" },
+      { id: "Sembunyikan", en: "Show less" },
+      { id: "Show more", en: "Selengkapnya" },
+      { id: "Show less", en: "Sembunyikan" },
+      {
+        id: "ACAD CSIRT (Academy Computer Security Incident Response Team) adalah komunitas keamanan siber independen, nirlaba, dan non-pemerintah bagi institusi perguruan tinggi di Indonesia. Kami memperkuat ketahanan siber melalui tanggap insiden, pertukaran pengetahuan, riset, pendidikan, pelatihan, dan peningkatan kapasitas. ACAD CSIRT menghubungkan akademisi, pemerintah, industri, dan komunitas keamanan siber guna mendorong kolaborasi serta kapabilitas keamanan siber praktis, sekaligus menjalin kemitraan dengan komunitas CSIRT regional dan global demi memajukan ekosistem digital yang lebih aman, tangguh, dan tepercaya.",
+        en: "ACAD CSIRT (Academy Computer Security Incident Response Team) is an independent, non-profit, non-governmental cybersecurity community for higher education institutions in Indonesia. We strengthen cyber resilience through incident response, knowledge sharing, research, education, training, and capacity building. ACAD CSIRT connects academia, government, industry, and cybersecurity communities to foster collaboration and practical cybersecurity capabilities, while engaging with regional and global CSIRT communities to advance a more secure, resilient, and trusted digital ecosystem."
+      },
+
+      // Research Portal Translations
+      { id: "Riset Siber Kampus", en: "Campus Cyber Research" },
+      { id: "Riset & Inovasi Siber Kampus", en: "Campus Cyber Research & Innovation" },
+      { id: "Laman Khusus Riset Siber Kampus", en: "Dedicated Campus Cyber Research Portal" },
+      { id: "Publikasi & Riset Siber Strategis", en: "Strategic Cyber Research & Publications" },
+      { id: "Himpunan riset ilmiah mutakhir, inovasi teknologi pertahanan siber kampus, dataset ancaman, dan blueprint teknis laboratorium ACAD-CSIRT Indonesia.", en: "Compendium of cutting-edge scientific research, campus cyber defense innovations, threat datasets, and ACAD-CSIRT laboratory technical blueprints." },
+      { id: "Cari publikasi riset, topik ilmiah, atau kata kunci...", en: "Search research publications, scientific topics, or keywords..." },
+      { id: "Semua Riset", en: "All Research" },
+      { id: "Semua Riset (6)", en: "All Research (6)" },
+      { id: "Semua (13)", en: "All (13)" },
+      { id: "Munas & Event", en: "Summits & Events" },
+      { id: "Kemitraan & BSSN", en: "Partnerships & BSSN" },
+      { id: "Riset & Teknologi", en: "Research & Technology" },
+      { id: "Warta Kampus", en: "Campus News" },
+      { id: "Kolaborasi Riset", en: "Research Collaboration" },
+      { id: "Kolaborasi Riset Antar-Kampus", en: "Inter-Campus Research Collaboration" },
+      { id: "Baca Riset Lengkap", en: "Read Full Research" },
+      { id: "Belum Ada Publikasi Riset", en: "No Research Publications Yet" },
+      { id: "Portal Riset Siber", en: "Cyber Research Portal" },
+      { id: "Riset Deception & Honeypot", en: "Deception & Honeypot Research" },
+      { id: "Blueprint SOC & SIEM", en: "SOC & SIEM Blueprint" },
+      { id: "Metodologi DFIR & RFC 2350", en: "DFIR & RFC 2350 Methodology" },
+      { id: "Intelijen Ancaman MISP", en: "MISP Threat Intelligence" },
+
+      // Leadership & Governance Page
+      { id: "Buka Sambutan & Dokumen Acuan", en: "View Leadership Statement & Reference Documents" },
+      { id: "Kepemimpinan & Dokumen Acuan Pertahanan Siber", en: "Leadership & Reference Documents for Cyber Defense" },
+      { id: "Kepemimpinan & Dokumen Acuan", en: "Leadership & Reference Documents" },
+      { id: "Kepemimpinan", en: "Leadership" },
+      { id: "Amanat Munas II • Tata Kelola Nasional", en: "Munas II Mandate • National Governance" },
+      { id: "Arah kebijakan strategis kepemimpinan ACAD-CSIRT Indonesia hasil konsolidasi Musyawarah Nasional II di UK Maranatha Bandung bersama pimpinan perguruan tinggi se-nusantara, didukung pedoman teknis dan kepatuhan standar BSSN.", en: "Strategic policy directions of ACAD-CSIRT Indonesia leadership consolidated from the 2nd National Summit at UK Maranatha Bandung alongside university leaders nationwide, supported by technical guidelines and BSSN regulatory compliance." },
+      { id: "Prinsip Tata Kelola & Transformasi Operasional ACAD-CSIRT", en: "Governance Principles & Operational Transformation of ACAD-CSIRT" },
+      { id: "Merujuk pada ketetapan Munas II di Universitas Kristen Maranatha Bandung dan amanat regulasi siber nasional Republik Indonesia.", en: "Referencing the resolutions of National Summit II at Universitas Kristen Maranatha Bandung and Republic of Indonesia national cybersecurity mandates." },
+      { id: "Solidaritas Antar-Perguruan Tinggi", en: "Inter-University Cyber Solidarity" },
+      { id: "Kampus dengan kematangan siber membimbing dan mendampingi universitas yang baru merintis pembentukan CSIRT, menciptakan ekosistem gotong royong tanpa hambatan birokrasi.", en: "Universities with established cyber maturity mentor emerging institutions building CSIRTs, fostering a nationwide mutual aid ecosystem without bureaucratic barriers." },
+      { id: "Kepatuhan Regulasi & Standarisasi BSSN", en: "Regulatory Compliance & BSSN Standardization" },
+      { id: "Akselerasi kepemilikan Surat Tanda Registrasi (STR) BSSN sesuai Peraturan BSSN No. 10/2020 serta kepatuhan UU No. 27/2022 tentang Pelindungan Data Pribadi (UU PDP).", en: "Accelerating BSSN Registration Certificate (STR) acquisition under BSSN Regulation 10/2020 and compliance with Law No. 27/2022 on Personal Data Protection (PDP Law)." },
+      { id: "Perlindungan Kedaulatan Riset Kampus", en: "Safeguarding Campus Research Sovereignty" },
+      { id: "Menjaga integritas server repositori ilmiah, paten akademik, dan basis data sivitas dari bahaya ransomware, kebocoran data, dan serangan siber terdistribusi.", en: "Safeguarding scientific repositories, academic patents, and student-faculty databases against ransomware, data breaches, and distributed cyber attacks." },
+      { id: "Kembali ke Linimasa Sejarah", en: "Back to History Timeline" },
+      { id: "Halaman Utama", en: "Home Page" },
+      { id: "Lapor Insiden Kampus", en: "Report Campus Incident" },
+
+      // Upcoming Event Announcement
+      { id: "Acara Mendatang", en: "Upcoming Event" },
+      { id: "Partisipasi ACAD-CSIRT dalam Munas APTIKOM 2026", en: "ACAD-CSIRT Participating in Munas APTIKOM 2026" },
+      { id: "Participating in Munas APTIKOM 2026", en: "Participating in Munas APTIKOM 2026" },
+      { id: "8–10 Oktober 2026", en: "October 8–10, 2026" },
+      { id: "Lihat Detail", en: "View Details" },
+      { id: "OKT", en: "OCT" },
+
+      // Timeline & Milestones 2021-2022 & 2023
+      { id: "The academic CSIRT community develops a stronger organizational and national coordination structure.", en: "The academic CSIRT community develops a stronger organizational and national coordination structure." },
+      { id: "Komunitas CSIRT akademik mematangkan struktur organisasi dan koordinasi nasional yang lebih kuat.", en: "The academic CSIRT community develops a stronger organizational and national coordination structure." },
+      { id: "The SGU SOC became the national incident-response coordination center for incidents reported to ACAD-CSIRT and provided SOC as A Service to universities and members of ACAD CSIRT. The SOC also serves as a learning environment for ACAD CSIRT students to learn how to handle incidents in the real world context.", en: "The SGU SOC became the national incident-response coordination center for incidents reported to ACAD-CSIRT and provided SOC as A Service to universities and members of ACAD CSIRT. The SOC also serves as a learning environment for ACAD CSIRT students to learn how to handle incidents in the real world context." },
+      { id: "SGU SOC menjadi pusat koordinasi tanggap insiden nasional untuk insiden yang dilaporkan ke ACAD-CSIRT dan menyediakan layanan SOC as a Service bagi universitas serta anggota ACAD-CSIRT. SOC ini juga berfungsi sebagai lingkungan pembelajaran bagi mahasiswa ACAD-CSIRT untuk belajar menangani insiden dalam konteks dunia nyata.", en: "The SGU SOC became the national incident-response coordination center for incidents reported to ACAD-CSIRT and provided SOC as A Service to universities and members of ACAD CSIRT. The SOC also serves as a learning environment for ACAD CSIRT students to learn how to handle incidents in the real world context." },
+      { id: "Institusionalisasi & Struktur Tata Kelola Nasional", en: "Institutionalization & National Coordination Structure" },
+      { id: "Transformasi Operasional & Pusat SGU SOC Nasional", en: "Operational Transformation & National SGU SOC Nerve Center" },
+      { id: "Institusionalisasi", en: "Institutionalization" },
 
       // Hero Section
       { id: "INDONESIA ACADEMIC CSIRT COMMUNITY", en: "INDONESIA ACADEMIC CSIRT COMMUNITY" },
@@ -40,11 +165,25 @@
       { id: "Menghubungkan CSIRT universitas, peneliti, pemerintah, dan industri untuk membangun komunitas pertahanan siber akademik yang tangguh.", en: "Connecting university CSIRTs, researchers, government and industry to build a resilient academic cyber defense community." },
       { id: "JOIN THE COMMUNITY", en: "JOIN THE COMMUNITY" },
       { id: "BERGABUNG DENGAN KOMUNITAS", en: "JOIN THE COMMUNITY" },
+      { id: "LAPOR INSIDEN", en: "REPORT INCIDENT" },
+      { id: "REPORT INCIDENT", en: "REPORT INCIDENT" },
       { id: "EXPLORE RESOURCES", en: "EXPLORE RESOURCES" },
       { id: "JELAJAHI SUMBER DAYA", en: "EXPLORE RESOURCES" },
 
       // Section 2: About Us
       { id: "Membangun Ketahanan Siber Akademik Kolektif untuk Melindungi Riset & Sivitas Kampus", en: "Building Collective Academic Cyber Resilience to Protect Campus Research & Community" },
+      {
+        id: "ACAD CSIRT (Academy Computer Security Incident Response Team) adalah organisasi keamanan siber independen, nirlaba, dan non-pemerintah sekaligus komunitas nasional bagi institusi perguruan tinggi di Indonesia. ACAD CSIRT menyatukan CSIRT perguruan tinggi, praktisi keamanan siber, peneliti, pendidik, dan pemangku kepentingan untuk memperkuat keamanan serta ketahanan ekosistem digital pendidikan tinggi Indonesia.",
+        en: "ACAD CSIRT (Academy Computer Security Incident Response Team) is an independent, non-profit, non-governmental cybersecurity organization and national community for higher education institutions in Indonesia. ACAD CSIRT brings together university CSIRTs, cybersecurity practitioners, researchers, educators, and stakeholders to strengthen the security and resilience of Indonesia’s higher-education digital ecosystem."
+      },
+      {
+        id: "ACAD CSIRT memajukan kesiapan keamanan siber melalui koordinasi penanganan insiden, pertukaran pengetahuan dan informasi, riset keamanan, pendidikan, pelatihan, pengembangan kompetensi, serta inisiatif kolaboratif. Organisasi ini mendorong kerja sama antara kalangan akademisi, pemerintah, industri, dan komunitas keamanan siber yang lebih luas guna mengembangkan kapabilitas praktis dalam mencegah, mendeteksi, merespons, dan memulihkan diri dari ancaman siber yang terus berkembang.",
+        en: "ACAD CSIRT advances cybersecurity readiness through incident response coordination, knowledge and information sharing, security research, education, training, competency development, and collaborative initiatives. It promotes cooperation among academia, government, industry, and the wider cybersecurity community to develop practical capabilities for preventing, detecting, responding to, and recovering from evolving cyber threats."
+      },
+      {
+        id: "Melalui kolaborasi regional dan global bersama CSIRT serta organisasi keamanan siber dunia, ACAD CSIRT mendedikasikan kepakaran Indonesia bagi komunitas keamanan siber yang lebih luas. Menatap masa depan, ACAD CSIRT berkomitmen untuk membangun komunitas keamanan siber pendidikan tinggi yang saling terhubung, andal, inovatif, dan tangguh.",
+        en: "Through regional and global collaboration with CSIRTs and cybersecurity organizations, ACAD CSIRT contributes Indonesian expertise to the broader cybersecurity community. Looking forward, ACAD CSIRT is committed to building a connected, capable, innovative, and resilient higher-education cybersecurity community."
+      },
       { id: "Gotong Royong Nasional", en: "National Mutual Collaboration" },
       { id: "Mitigasi kolektif serangan siber dan perlindungan repositori karya ilmiah kampus.", en: "Collective mitigation of cyber threats and protection of university scholarly repositories." },
       { id: "Standarisasi Resmi BSSN", en: "Official BSSN Standardization" },
@@ -57,8 +196,8 @@
       { id: "Merujuk Peraturan BSSN No. 10/2020 dan mandat UU No. 27/2022 (PDP).", en: "Aligned with BSSN Regulation No. 10/2020 and mandate of PDP Law No. 27/2022." },
       { id: "Kepemimpinan Terpercaya", en: "Trusted Leadership" },
       { id: "Dipimpin Prof. Richardus Eko Indrajit bersama pakar siber universitas se-Indonesia.", en: "Led by Prof. Richardus Eko Indrajit alongside cybersecurity experts nationwide." },
-      { id: "Geser horizontal untuk menjelajah linimasa", en: "Scroll horizontally to explore timeline" },
-      { id: "Pelajari rekam jejak, kronologi sejarah (1998–2026), & regulasi CSIRT", en: "Explore historical track records (1998–2026) & CSIRT governance" },
+      { id: "Geser horizontal untuk menjelajah linimasa (2009–2026)", en: "Scroll horizontally to explore timeline (2009–2026)" },
+      { id: "Pelajari rekam jejak, kronologi sejarah (2009–2026), & regulasi CSIRT", en: "Explore historical track records (2009–2026) & CSIRT governance" },
 
       // Section 3: Community & Network Directory
       { id: "INDONESIAN ACADEMIC CSIRT NETWORK", en: "INDONESIAN ACADEMIC CSIRT NETWORK" },
@@ -86,7 +225,40 @@
       { id: "Bali & Nusa Tenggara", en: "Bali & Nusa Tenggara" },
       { id: "Maluku & Papua", en: "Maluku & Papua" },
       { id: "Direktori Jejaring CSIRT Perguruan Tinggi Indonesia", en: "Indonesian Higher Education CSIRT Directory" },
+      { id: "Data profil resmi universitas anggota, asal provinsi, unit CSIRT, status registrasi Surat Tanda Registrasi (STR) BSSN, dan spektrum layanan keamanan informasi sivitas akademika se-Indonesia.", en: "Official directory of member universities, provinces, CSIRT units, BSSN Registration Certificate (STR) status, and information security services across Indonesian higher education." },
       { id: "Data profil resmi universitas anggota, asal provinsi, unit CSIRT, status registrasi BSSN, dan spektrum layanan keamanan informasi.", en: "Official profile data of member universities, provinces, CSIRT units, BSSN verification status, and cybersecurity service spectrum." },
+      { id: "Total Anggota:", en: "Total Members:" },
+      { id: "13 Kampus Terverifikasi", en: "13 Verified Campuses" },
+      { id: "Sertifikasi BSSN:", en: "BSSN Certification:" },
+      { id: "13 CSIRT STR", en: "13 STR CSIRTs" },
+      { id: "Cakupan:", en: "Coverage:" },
+      { id: "Jawa & Sumatera", en: "Java & Sumatra" },
+      { id: "Jawa &amp; Sumatera", en: "Java &amp; Sumatra" },
+      { id: "Status Operasional:", en: "Operational Status:" },
+      { id: "100% Aktif", en: "100% Active" },
+      { id: "Semua Status", en: "All Statuses" },
+      { id: "Semua Tipe", en: "All Types" },
+      { id: "PTN (Negeri)", en: "State University (PTN)" },
+      { id: "PTS (Swasta)", en: "Private University (PTS)" },
+      { id: "Wilayah:", en: "Region:" },
+      { id: "Semua Wilayah (13)", en: "All Regions (13)" },
+      { id: "Jawa (12)", en: "Java (12)" },
+      { id: "Sumatera (1)", en: "Sumatra (1)" },
+      { id: "Identitas & Legalitas CSIRT", en: "CSIRT Identity & Legal Accreditation" },
+      { id: "Unit Pengelola:", en: "Managing Unit:" },
+      { id: "Registrasi BSSN:", en: "BSSN Registration:" },
+      { id: "Tanggal Registrasi:", en: "Registration Date:" },
+      { id: "Profil RFC 2350:", en: "RFC 2350 Profile:" },
+      { id: "Wilayah Operasi:", en: "Operational Region:" },
+      { id: "Kontak & Pelaporan Insiden", en: "Contact & Incident Reporting" },
+      { id: "Email Incident Response:", en: "Incident Response Email:" },
+      { id: "Portal Resmi Institusi:", en: "Official Institutional Portal:" },
+      { id: "Deskripsi & Peran Strategis", en: "Description & Strategic Mandate" },
+      { id: "Cakupan Konstituensi", en: "Constituency Scope" },
+      { id: "Layanan Keamanan Informasi", en: "Information Security Services" },
+      { id: "Database Resmi TTIS Pendidikan Tinggi Terverifikasi", en: "Official Verified Higher Education CSIRT Database" },
+      { id: "Buka Portal Resmi", en: "Visit Official Portal" },
+      { id: "Tutup", en: "Close" },
       { id: "Lihat Profil CSIRT", en: "View CSIRT Profile" },
       { id: "40+ Kampus", en: "40+ Campuses" },
       { id: "Tampilan Kartu", en: "Card View" },
@@ -137,44 +309,46 @@
       { id: "CSIRT Management & Mandat BSSN", en: "CSIRT Management & BSSN Mandate" },
       { id: "Kepatuhan UU PDP No. 27/2022", en: "PDP Law No. 27/2022 Compliance" },
 
-      // Section 5: Research Areas
-      { id: "RESEARCH & INNOVATION", en: "RESEARCH & INNOVATION" },
-      { id: "Area Riset Siber Strategis Perguruan Tinggi", en: "Strategic Cyber Research Areas for Higher Education" },
-      { id: "Memanfaatkan keunggulan riset sivitas akademika untuk membangun solusi pertahanan siber mandiri dan memperkuat ekosistem pertahanan nasional.", en: "Leveraging academic research excellence to develop sovereign cyber defense solutions and strengthen the national defense ecosystem." },
-      { id: "Cyber Deception & Honeypot", en: "Cyber Deception & Honeypot" },
-      { id: "Pengembangan dan penyebaran sensor honeypot terdistribusi di lingkungan server kampus untuk deteksi dini serangan siber dan perangkap peretas.", en: "Development and deployment of distributed honeypot sensors across university server environments for early threat detection and adversary traps." },
-      { id: "Sensor deteksi payload eksploitasi zero-day", en: "Zero-day exploit payload detection sensors" },
-      { id: "Analisis pola serangan massal otomatis", en: "Automated volumetric attack pattern analysis" },
-      { id: "Lab Aktif • Multi-Kampus", en: "Active Lab • Multi-Campus" },
-      { id: "Security Operations (SOC)", en: "Security Operations (SOC)" },
-      { id: "Riset rekayasa arsitektur SOC modular yang efisien untuk perguruan tinggi, meliputi deteksi korelasi log SIEM, EDR kampus, dan pipeline telemetri.", en: "Modular and cost-effective higher education SOC architecture research, covering SIEM correlation, campus EDR, and telemetry pipelines." },
-      { id: "Blueprint SOC Open-Source untuk Kampus", en: "Open-Source Campus SOC Blueprint" },
-      { id: "Deteksi anomali pada portal SIAKAD & CBT", en: "Anomaly detection on academic portals & CBT systems" },
-      { id: "Otomasi triage dengan Security Orchestration (SOAR)", en: "Automated triage with Security Orchestration (SOAR)" },
-      { id: "Standardisasi • BSSN", en: "Standardization • BSSN" },
-      { id: "Incident Response & DFIR", en: "Incident Response & DFIR" },
-      { id: "Pengembangan metodologi investigasi forensik digital, analisis bukti memori (volatile memory), dan rantai pengamanan barang bukti hukum siber.", en: "Digital forensics investigation methodology, volatile memory analysis, and cyber legal evidence chain-of-custody preservation." },
-      { id: "Analisis rantai infeksi Ransomware", en: "Ransomware infection chain analysis" },
-      { id: "Live forensics pada infrastruktur Cloud & VM", en: "Live forensics on Cloud & VM infrastructure" },
-      { id: "Standarisasi SOP triage darurat kampus", en: "Standardized campus emergency triage SOP" },
-      { id: "Metodologi • RFC 2350", en: "Methodology • RFC 2350" },
-      { id: "Cyber Threat Intelligence (CTI)", en: "Cyber Threat Intelligence (CTI)" },
-      { id: "Pertukaran indikator ancaman (IoC), pelacakan motif pelaku kejahatan siber (threat actors), dan peringatan dini serangan siber yang menargetkan sektor pendidikan.", en: "Threat indicator (IoC) sharing, threat actor tracking, and early warnings for cyber attacks targeting the higher education sector." },
-      { id: "Pemantauan kebocoran kredensial domain .ac.id", en: "Monitoring .ac.id domain credential leaks" },
-      { id: "Analisis tren kampanye defacement judi online", en: "Trend analysis of online gambling defacement campaigns" },
-      { id: "AI & Cybersecurity", en: "AI & Cybersecurity" },
-      { id: "Pemanfaatan model Artificial Intelligence dan Machine Learning untuk pertahanan siber adaptif, deteksi phishing canggih, dan analisis otomatis lalu lintas data berbahaya.", en: "Harnessing AI & Machine Learning for adaptive cyber defense, advanced phishing detection, and automated malicious traffic analysis." },
-      { id: "Deteksi anomali trafik jaringan berbasis LLM/ML", en: "LLM/ML network traffic anomaly detection" },
-      { id: "Analisis heuristik domain phishing tiruan", en: "Heuristic analysis of typosquatting & phishing domains" },
-      { id: "Defensive AI untuk otomasi isolasi host kampus", en: "Defensive AI for automated campus host isolation" },
-      { id: "Inovasi Terapan • AI", en: "Applied Innovation • AI" },
-      { id: "Kolaborasi Riset Antar-Kampus", en: "Inter-Campus Research Collaboration" },
-      { id: "Buka peluang riset bersama dosen, laboratorium siber universitas, BRIN, dan mitra industri global untuk memajukan ketahanan siber nasional.", en: "Open research opportunities for faculty, university cyber labs, BRIN, and global industry partners to advance national cyber resilience." },
-      { id: "Fasilitasi deployment sensor honeynet", en: "Honeynet sensor deployment facilitation" },
-      { id: "Co-authoring paper jurnal & konferensi", en: "Co-authoring journal papers & conferences" },
-      { id: "Hibah riset bersama mitra institusi", en: "Joint institutional research grants" },
-      { id: "Kemitraan • Terbuka", en: "Partnership • Open" },
-      { id: "Gabung Riset", en: "Join Research" },
+      // Section 5: Research Areas (6 Areas from Infographic)
+      { id: "Area Riset ACAD-CSIRT", en: "ACAD-CSIRT Research Areas" },
+      { id: "Membangun kampus yang lebih aman melalui riset, inovasi, dan kolaborasi. ACAD-CSIRT berfokus pada enam area riset utama untuk memajukan keamanan siber komunitas akademik, mengubah tantangan nyata menjadi solusi praktis, perangkat, dan pengetahuan.", en: "Building a safer campus through research, innovation, and collaboration. ACAD-CSIRT focuses on six key research areas to advance cybersecurity for the academic community, turning real-world challenges into practical solutions, tools and knowledge." },
+      { id: "Mengubah telemetri kampus dan intelijen global menjadi wawasan terarah untuk mendeteksi, memburu, dan mencegah ancaman siber.", en: "Turn campus telemetry and global intelligence into actionable insights to detect, hunt and prevent threats." },
+      { id: "Intelijen ancaman kampus & pertukaran CTI", en: "Campus threat intelligence & CTI sharing" },
+      { id: "Deteksi akurasi tinggi berbasis ML & analitik telemetri", en: "High-accuracy ML-based detection & telemetry analytics" },
+      { id: "Perburuan ancaman proaktif & pemetaan MITRE ATT&CK", en: "Proactive threat hunting & MITRE ATT&CK mapping" },
+      { id: "Intelijen Terarah • CTI", en: "Actionable Intelligence • CTI" },
+
+      { id: "Mengurangi waktu dan upaya yang dibutuhkan untuk menginvestigasi serta merespons insiden siber di lingkungan kampus.", en: "Reduce the time and effort required to investigate and respond to campus cyber incidents." },
+      { id: "Triage penanganan insiden cepat berbantuan AI", en: "AI-assisted incident triage & rapid response" },
+      { id: "Pengumpulan barang bukti & rekonstruksi linimasa serangan", en: "Evidence collection & attack timeline reconstruction" },
+      { id: "Analisis malware mendalam & forensik jaringan serta endpoint", en: "Deep malware analysis, network & endpoint forensics" },
+      { id: "Investigasi & Pemulihan • DFIR", en: "Investigate & Recover • DFIR" },
+
+      { id: "Memprioritaskan dan memitigasi risiko nyata berdasarkan ancaman, nilai aset akademik, serta potensi eksploitasi.", en: "Prioritize and mitigate real risks based on threat, asset value and exploitability." },
+      { id: "Analisis kerentanan & intelijen ancaman eksploitasi", en: "Vulnerability intelligence & exploit potential analysis" },
+      { id: "Prioritasi remediasi berbasis risiko & prediksi eksploit", en: "Risk-based remediation prioritization & exploit prediction" },
+      { id: "Manajemen attack surface kampus & pemetaan CVE/CWE", en: "Campus attack surface management & CVE/CWE mapping" },
+      { id: "Reduksi Risiko • Ketahanan", en: "Reduce Risk • Resilience" },
+
+      { id: "Memanfaatkan teknologi deception untuk mengamati penyerang, mengekstraksi intelijen ancaman, dan memperkuat pertahanan.", en: "Use deception technologies to observe attackers, extract intelligence and strengthen defense." },
+      { id: "Penyebaran sensor honeypot & arsitektur honeynet terdistribusi", en: "Honeypot sensor deployment & distributed honeynets" },
+      { id: "Pemodelan perilaku penyerang & ekstraksi taktik (TTP)", en: "Attacker behavior modeling & TTP extraction" },
+      { id: "Deception adaptif, umpan IoT/IPv6 & pengukuran efektivitas", en: "Adaptive deception, IoT/IPv6 decoys & effectiveness metrics" },
+      { id: "Observasi & Deception • Lab Aktif", en: "Deceive & Learn • Active Lab" },
+
+      { id: "Mengotomasi konversi data keamanan menjadi keputusan analis menggunakan kecerdasan buatan dan orkestrasi.", en: "Automate the conversion of security data into analyst decisions using AI and orchestration." },
+      { id: "Penyaringan alert berbasis ML & korelasi multi-sumber data", en: "ML-based alert filtering & multi-source data correlation" },
+      { id: "Orkestrasi alur kerja SOAR & playbook otomatisasi triage", en: "SOAR workflow orchestration & automated triage playbooks" },
+      { id: "SOC berbantuan AI, model LLM keamanan & Explainable AI", en: "AI-assisted SOC, security LLM models & Explainable AI" },
+      { id: "Otomasi & Korelasi • SOC AI", en: "Automate & Correlate • SOC AI" },
+
+      { id: "Mengembangkan kapasitas individu, membangun budaya sadar keamanan, dan mencetak tenaga kerja keamanan siber yang terampil.", en: "Develop people, build security culture and create a skilled cybersecurity workforce." },
+      { id: "Uji kerentanan phishing & peningkatan kesadaran siber sivitas", en: "Phishing susceptibility testing & campus security awareness" },
+      { id: "Simulasi cyber range efektif & model student-operated SOC", en: "Effective cyber range drills & student-operated SOC model" },
+      { id: "Pengembangan kurikulum & pemetaan kompetensi NICE + SKKNI", en: "Curriculum development & NICE + SKKNI competency mapping" },
+      { id: "Kapasitas SDM • Budaya", en: "Build People • Workforce" },
+      { id: "Kapasitas SDM • Budaya Siber", en: "Build People • Workforce" },
+      { id: "Build People • Workforce & Culture", en: "Build People • Workforce" },
 
       // Section 6: Incident Response Protocol (Workflow)
       { id: "OFFICIAL INCIDENT RESPONSE PROTOCOL", en: "OFFICIAL INCIDENT RESPONSE PROTOCOL" },
@@ -191,8 +365,10 @@
       { id: "Penyusunan laporan insiden resmi berstandar BSSN, penyebaran IoC pencegahan ke jejaring kampus lain secara terenkripsi, serta evaluasi tata kelola untuk mencegah insiden berulang.", en: "Compilation of BSSN-standard incident reports, encrypted IoC distribution to campus peers, and governance review to prevent recurrence." },
 
       // Section 4B: Activities Gallery
-      { id: "Aktivitas Nyata Membangun Ekosistem Siber Perguruan Tinggi", en: "Tangible Actions Building the Academic Cyber Ecosystem" },
-      { id: "Dokumentasi otentik kegiatan konsolidasi, peresmian Security Operation Center (SOC), workshop tanggap insiden, dan koordinasi bersama BSSN.", en: "Authentic documentation of consortium consolidation, SOC inaugurations, incident response workshops, and BSSN coordination." },
+      { id: "Meningkatkan Ketahanan Siber Akademik", en: "Advancing Academic Cyber Resilience" },
+      { id: "Mulai dari implementasi SOC dan respons insiden hingga kolaborasi keamanan siber nasional.", en: "From SOC implementation and incident response to national cybersecurity collaboration." },
+      { id: "Aktivitas Nyata Membangun Ekosistem Siber Perguruan Tinggi", en: "Advancing Academic Cyber Resilience" },
+      { id: "Dokumentasi otentik kegiatan konsolidasi, peresmian Security Operation Center (SOC), workshop tanggap insiden, dan koordinasi bersama BSSN.", en: "From SOC implementation and incident response to national cybersecurity collaboration." },
       { id: "Simulasi & Operasionalisasi SOC Kampus", en: "Campus SOC Simulation & Operationalization" },
       { id: "Pelatihan teknis analisis lalu lintas anomali, isolasi server, dan pelaporan ancaman berstandar BSSN bersama para engineer dan mahasiswa perwakilan kampus.", en: "Technical training on anomalous traffic analysis, server isolation, and BSSN threat reporting with engineers and student representatives." },
       { id: "Pertemuan Pimpinan CSIRT & Forum Rektorat", en: "CSIRT Leadership Meeting & Rectors Forum" },
@@ -206,9 +382,12 @@
       { id: "Pembinaan BSSN", en: "BSSN Guidance" },
 
       // Direct Blog & Blog Portal Page
-      { id: "Warta, Riset & Pengumuman Resmi Konsorsium", en: "Consortium News, Research & Official Announcements" },
-      { id: "Seluruh publikasi autentik yang dihimpun dari portal resmi acad-csirt.org (News, Blog, Uncategorized). Klik pada kotak artikel untuk membaca seluruh isi berita.", en: "Authentic publications compiled from official portal acad-csirt.org (News, Blog, Uncategorized). Click any card to read the complete article." },
-      { id: "Publikasi, Riset & Warta Siber Kampus", en: "Academic Cyber Publications, Research & Intelligence" },
+      { id: "Berita & Pengumuman Resmi ACAD-CSIRT", en: "ACAD-CSIRT Official News & Announcements" },
+      { id: "Informasi terbaru, wawasan keamanan siber, kegiatan, dan pengumuman resmi dari ACAD-CSIRT.", en: "The latest official updates, cybersecurity insights, activities, and announcements from ACAD-CSIRT." },
+      { id: "Warta & Pengumuman Resmi Konsorsium", en: "ACAD-CSIRT Official News & Announcements" },
+      { id: "Seluruh publikasi autentik yang dihimpun dari portal resmi acad-csirt.org (News, Blog, Uncategorized). Klik pada kotak artikel untuk membaca seluruh isi berita.", en: "The latest official updates, cybersecurity insights, activities, and announcements from ACAD-CSIRT." },
+      { id: "Publikasi & Warta Siber Kampus", en: "Academic Cyber Publications & News" },
+      { id: "Publikasi, Riset & Warta Siber Kampus", en: "Academic Cyber Publications & News" },
       { id: "Himpunan riset ilmiah mutakhir, laporan insiden siber perguruan tinggi, standardisasi TTIS/BSSN, serta buletin berkala konsorsium keamanan siber nasional.", en: "A repository of cutting-edge scientific research, higher education cyber incident reports, TTIS/BSSN compliance blueprints, and national consortium bulletins." },
       { id: "ACAD-CSIRT • Portal Publikasi & Warta Siber", en: "ACAD-CSIRT • Publications & Cyber News Portal" },
       { id: "ACAD-CSIRT • PORTAL PUBLIKASI & WARTA SIBER", en: "ACAD-CSIRT • PUBLICATIONS & CYBER NEWS PORTAL" },
@@ -243,15 +422,79 @@
       { id: "Jejaring Kolaborasi", en: "Our Network" },
       { id: "Tidak ada artikel yang cocok dengan filter atau kata kunci pencarian Anda.", en: "No articles match your filter or search keywords." },
       { id: "Lihat Kategori Lainnya", en: "Load More Categories" },
-      { id: "Lihat Lebih Sedikit", en: "Show Less" },
+      // Expert Team Section
+      { id: "Temui Tim Pakar yang Mendorong Visi dan Misi Kami", en: "Meet the Expert Team Powering Our Goals and Ambitions" },
+      { id: "Meet the Expert Team Powering Our Goals and Ambitions", en: "Meet the Expert Team Powering Our Goals and Ambitions" },
+      { id: "Muat Lebih Banyak", en: "Load More" },
+      { id: "Tampilkan Lebih Sedikit", en: "Show Less" },
+      { id: "Load More", en: "Load More" },
+      { id: "Show Less", en: "Show Less" },
+      { id: "Ketua Umum", en: "Chairman" },
+      { id: "Chairman", en: "Chairman" },
+      { id: "Chief of Operation", en: "Chief of Operation" },
+      { id: "Chief of Organisation", en: "Chief of Organisation" },
+      { id: "Wakil 1 (Sekretaris Jenderal)", en: "Deputy 1 (Secretary Generale)" },
+      { id: "Deputy 1 (Secretary Generale)", en: "Deputy 1 (Secretary Generale)" },
+      { id: "Wakil 2 (Keuangan)", en: "Deputy 2 (Financial)" },
+      { id: "Deputy 2 (Financial)", en: "Deputy 2 (Financial)" },
+      { id: "Wakil 3 (Wakil Umum)", en: "Deputy 3 (General Deputy)" },
+      { id: "Deputy 3 (General Deputy)", en: "Deputy 3 (General Deputy)" },
+      { id: "Wakil 1 (Kolaborasi, Operasi Tim IR, Kurikulum)", en: "Deputy 1 (Collaboration, IR Team Operation, Curriculum Lead)" },
+      { id: "Deputy 1 (Collaboration, IR Team Operation, Curriculum Lead)", en: "Deputy 1 (Collaboration, IR Team Operation, Curriculum Lead)" },
+      { id: "Wakil 3 (Kerjasama & Hubungan Masyarakat)", en: "Deputy 3 (Cooperation & Public Relation)" },
+      { id: "Deputy 3 (Cooperation & Public Relation)", en: "Deputy 3 (Cooperation & Public Relation)" },
 
-      // Blog Post Titles
+      // Leadership & Guidance Documents (Section 5)
+      { id: '"Kedaulatan Riset Bangsa Berakar pada Integritas Keamanan Siber Kampus"', en: '"National Research Sovereignty is Rooted in Campus Cyber Security Integrity"' },
+      { id: 'Kedaulatan Riset Bangsa Berakar pada Integritas Keamanan Siber Kampus', en: 'National Research Sovereignty is Rooted in Campus Cyber Security Integrity' },
+      { id: 'Perguruan tinggi menyimpan karya intelektual, basis data sivitas akademika, dan riset-riset strategis masa depan bangsa. ACAD-CSIRT hadir bukan hanya sebagai pemadam kebakaran saat terjadi peretasan, melainkan sebagai wadah gotong royong nasional agar setiap kampus memiliki kapasitas pertahanan siber yang mandiri, tanggap, dan terstandarisasi.', en: 'Higher education institutions harbor intellectual property, academic community databases, and strategic research for the nation\'s future. ACAD-CSIRT exists not merely as a firefighter during breaches, but as a national mutual-cooperation consortium ensuring every campus possesses an autonomous, responsive, and standardized cyber defense capability.' },
+      { id: 'Ketua Umum ACAD-CSIRT Indonesia • Guru Besar Ilmu Komputer', en: 'Chairman of ACAD-CSIRT Indonesia • Professor of Computer Science' },
+      { id: 'Dokumen Acuan & Standar Resmi', en: 'Official Guidance Documents & Standards' },
+      { id: 'Pedoman teknis pembentukan CSIRT, format pelaporan insiden, dan regulasi pemerintah yang dapat diunduh gratis oleh pengelola IT kampus.', en: 'Technical guidelines for CSIRT establishment, incident reporting formats, and government regulations available for campus IT administrators.' },
+      { id: 'Template Dokumen RFC 2350 Kampus', en: 'Campus RFC 2350 Document Template' },
+      { id: 'Standar Deskripsi CSIRT Institusi', en: 'Institutional CSIRT Description Standard' },
+      { id: 'Peraturan BSSN No. 10/2020 (TTIS)', en: 'BSSN Regulation No. 10/2020 (TTIS)' },
+      { id: 'Regulasi Registrasi & Standar CSIRT', en: 'Registration Regulation & CSIRT Standard' },
+      { id: 'Format Formulir Laporan Insiden', en: 'Incident Report Form Template' },
+      { id: 'Standard Incident Intake Template', en: 'Standard Incident Intake Template' },
+
+      // Blog Post Titles (Bilingual 100% Coverage)
+      { id: "Melampaui Perangkat Teknis: Membangun Ketahanan Nasional Melalui Layanan Keamanan Terkelola & Pertahanan Akademik", en: "Beyond the Toolset: Forging National Resilience through Expert-Led Managed Services and Academic Defense" },
+      { id: "Beyond the Toolset: Forging National Resilience through Expert-Led Managed Services and Academic Defense", en: "Beyond the Toolset: Forging National Resilience through Expert-Led Managed Services and Academic Defense" },
       { id: "Web Defacement: Cuma Pamer Hingga Mau Jadi ‘Pahlawan’", en: "Web Defacement: Mere Showing Off to Becoming a 'Hero'" },
       { id: "“Journey To Munas” Audiensi Dengan Pihak BSSN", en: "“Journey To Munas” Audience with BSSN Leadership" },
       { id: "MUNAS II ACAD-CSIRT 2022", en: "MUNAS II ACAD-CSIRT 2022 National Congress" },
       { id: "Munas II ACAD-CSIRT 2022 Universitas Kristen Maranatha", en: "Munas II ACAD-CSIRT 2022 at Maranatha Christian University" },
       { id: "Susunan Kepengurusan ACAD-CSIRT Periode 2022-2026", en: "ACAD-CSIRT Board of Leadership (2022-2026 Term)" },
       { id: "Kampus dalam Bahaya Siber", en: "Campuses in Cyber Danger: Threat Landscape" },
+      { id: "Tim Riset Raih Terobosan Kunci dalam Koreksi Kesalahan Kuantum", en: "Research Team Achieves Breakthrough in Quantum Error Correction" },
+      { id: "Research Team Achieves Breakthrough in Quantum Error Correction", en: "Research Team Achieves Breakthrough in Quantum Error Correction" },
+      { id: "Framework AI Baru Memungkinkan Pemrosesan Real-Time pada Perangkat Edge", en: "New AI Framework Enables Real-Time Processing on Edge Devices" },
+      { id: "New AI Framework Enables Real-Time Processing on Edge Devices", en: "New AI Framework Enables Real-Time Processing on Edge Devices" },
+      { id: "Laporan Keamanan IPv6 Diterbitkan Melalui Kolaborasi Bersama APJII", en: "IPv6 Security Report Published in Collaboration with APJII" },
+      { id: "IPv6 Security Report Published in Collaboration with APJII", en: "IPv6 Security Report Published in Collaboration with APJII" },
+      { id: "ACAD-CSIRT Paparkan Riset Sensor pada Konferensi Honeypot Internasional", en: "ACADCSIRT Presents at International Honeypot Conference" },
+      { id: "ACADCSIRT Presents at International Honeypot Conference", en: "ACADCSIRT Presents at International Honeypot Conference" },
+      { id: "Kemitraan Strategis Baru dengan BSSN Perkuat Keamanan Siber Nasional", en: "New Partnership with BSSN Strengthens National Cybersecurity" },
+      { id: "New Partnership with BSSN Strengthens National Cybersecurity", en: "New Partnership with BSSN Strengthens National Cybersecurity" },
+      { id: "Workshop Praktik Terbaik SOC Tarik Minat Para Pakar & Pimpinan Industri", en: "SOC Best Practices Workshop Attracts Industry Leaders" },
+      { id: "SOC Best Practices Workshop Attracts Industry Leaders", en: "SOC Best Practices Workshop Attracts Industry Leaders" },
+      { id: "Munas ACAD-CSIRT Ke-3: Penguatan Kolaborasi Riset Siber Nasional", en: "3rd ACAD-CSIRT National Summit: Strengthening National Cyber Research Collaboration" },
+      // Categories & Metadata
+      { id: "Event, Kemitraan", en: "Event, Partnership" },
+      { id: "Event, Partnership", en: "Event, Partnership" },
+      { id: "Uncategorized", en: "Consortium News" },
+      { id: "Warta Konsorsium", en: "Consortium News" },
+      { id: "Warta Umum", en: "Campus News" },
+      { id: "Riset & Inovasi", en: "Research & Innovation" },
+      { id: "Teknologi & SOC", en: "Technology & SOC" },
+      { id: "Publikasi Ilmiah", en: "Scientific Publication" },
+      { id: "Event & Konferensi", en: "Events & Conference" },
+      { id: "Tag Artikel:", en: "Article Tags:" },
+      { id: "Bagikan Artikel:", en: "Share Article:" },
+      { id: "Lihat Publikasi Lainnya", en: "View Other Publications" },
+      { id: "Kembali ke Daftar Publikasi", en: "Back to Publications" },
+      { id: "Acara Mendatang", en: "Upcoming Event" },
 
       // Join Modal
       { id: "Bergabung dengan Konsorsium ACAD-CSIRT", en: "Join the ACAD-CSIRT Consortium" },
@@ -309,8 +552,8 @@
     // 1. Hero Section
     {
       selector: '.hero-org-title',
-      id: 'Memperkuat Keamanan Siber <span class="highlight-text">Kampus Indonesia</span>',
-      en: 'Strengthening Cybersecurity <span class="highlight-text">for Indonesian Campuses</span>'
+      id: '<span class="hero-title-main">Memperkuat Keamanan Siber</span> <span class="highlight-text">Kampus Indonesia</span>',
+      en: '<span class="hero-title-main">Strengthening Cybersecurity</span> <span class="highlight-text">for Indonesian Campuses</span>'
     },
     {
       selector: '.hero-org-lead',
@@ -324,8 +567,8 @@
     },
     {
       selector: '.hero-btn-explore span',
-      id: 'JELAJAHI SUMBER DAYA',
-      en: 'EXPLORE RESOURCES'
+      id: 'LAPOR INSIDEN',
+      en: 'REPORT INCIDENT'
     },
 
     // 2. Section 2: About Us
@@ -336,13 +579,18 @@
     },
     {
       selector: '.acad-about-section .about-lead',
-      id: '<strong>ACAD-CSIRT (Academic Computer Security Incident Response Team)</strong> adalah konsorsium koordinasi keamanan siber nirlaba yang mewadahi perguruan tinggi negeri dan swasta di seluruh Indonesia. Beroperasi di bawah koordinasi dan pembinaan <strong>Badan Siber dan Sandi Negara (BSSN)</strong>, ACAD-CSIRT hadir sebagai pusat sinergi tanggap insiden akademik terpadu.',
-      en: '<strong>ACAD-CSIRT (Academic Computer Security Incident Response Team)</strong> is a non-profit cybersecurity coordination consortium representing state and private universities across Indonesia. Operating under the coordination and guidance of the <strong>National Cyber and Crypto Agency (BSSN)</strong>, ACAD-CSIRT serves as an integrated academic incident response synergy hub.'
+      id: '<strong>ACAD CSIRT (Academy Computer Security Incident Response Team)</strong> adalah organisasi keamanan siber independen, nirlaba, dan non-pemerintah sekaligus komunitas nasional bagi institusi perguruan tinggi di Indonesia. ACAD CSIRT menyatukan CSIRT perguruan tinggi, praktisi keamanan siber, peneliti, pendidik, dan para pemangku kepentingan untuk memperkuat keamanan serta ketahanan ekosistem digital pendidikan tinggi Indonesia.',
+      en: '<strong>ACAD CSIRT (Academy Computer Security Incident Response Team)</strong> is an independent, non-profit, non-governmental cybersecurity organization and national community for higher education institutions in Indonesia. ACAD CSIRT brings together university CSIRTs, cybersecurity practitioners, researchers, educators, and stakeholders to strengthen the security and resilience of Indonesia’s higher-education digital ecosystem.'
     },
     {
-      selector: '.acad-about-section .about-desc',
-      id: 'Dimulai sejak 2011 dan diperkuat melalui Musyawarah Nasional 2022, konsorsium ini mendedikasikan perannya untuk mendampingi kampus-kampus mendirikan CSIRT institusi, standarisasi dokumen RFC 2350, sertifikasi Surat Tanda Registrasi (STR) BSSN, serta pertukaran intelijen ancaman siber antar-universitas.',
-      en: 'Initiated in 2011 and revitalized through the 2022 National Congress, the consortium dedicates itself to assisting universities in establishing institutional CSIRTs, standardizing RFC 2350 profiles, achieving BSSN Registration Certificates (STR), and inter-university cyber threat intelligence exchange.'
+      selector: '.acad-about-section .about-desc-1',
+      id: 'ACAD CSIRT memajukan kesiapan keamanan siber melalui koordinasi penanganan insiden, pertukaran pengetahuan dan informasi, riset keamanan, pendidikan, pelatihan, pengembangan kompetensi, serta inisiatif kolaboratif. Organisasi ini mendorong kerja sama antara kalangan akademisi, pemerintah, industri, dan komunitas keamanan siber yang lebih luas guna mengembangkan kapabilitas praktis dalam mencegah, mendeteksi, merespons, dan memulihkan diri dari ancaman siber yang terus berkembang.',
+      en: 'ACAD CSIRT advances cybersecurity readiness through incident response coordination, knowledge and information sharing, security research, education, training, competency development, and collaborative initiatives. It promotes cooperation among academia, government, industry, and the wider cybersecurity community to develop practical capabilities for preventing, detecting, responding to, and recovering from evolving cyber threats.'
+    },
+    {
+      selector: '.acad-about-section .about-desc-2',
+      id: 'Melalui kolaborasi regional dan global bersama CSIRT serta organisasi keamanan siber dunia, ACAD CSIRT mendedikasikan kepakaran Indonesia bagi komunitas keamanan siber yang lebih luas. Menatap masa depan, ACAD CSIRT berkomitmen untuk membangun komunitas keamanan siber pendidikan tinggi yang saling terhubung, andal, inovatif, dan tangguh.',
+      en: 'Through regional and global collaboration with CSIRTs and cybersecurity organizations, ACAD CSIRT contributes Indonesian expertise to the broader cybersecurity community. Looking forward, ACAD CSIRT is committed to building a connected, capable, innovative, and resilient higher-education cybersecurity community.'
     },
     {
       selector: '.about-pillar-card:nth-child(1) h5',
@@ -376,13 +624,13 @@
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(1) .m-title',
-      id: 'Sejarah Panjang Sejak 2011',
-      en: 'Long History Since 2011'
+      id: 'Sejarah Panjang Sejak 2009 & Formal 2011',
+      en: 'Long History Since 2009 & Formally 2011'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(1) .m-desc',
-      id: 'Dari rintisan awal akademisi perintis hingga rekonsiliasi Munas II dan Summit Nasional.',
-      en: 'From pioneer academic roots to Munas II reconciliation and National Summits.'
+      id: 'Berawal dari inisiatif komunitas 2009 dan didirikan secara formal di Swiss German University (SGU) pada tahun 2011.',
+      en: 'Originating from 2009 community initiatives and formally established at Swiss German University (SGU) in 2011.'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(2) .m-title',
@@ -391,8 +639,8 @@
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(2) .m-desc',
-      id: 'Merujuk Peraturan BSSN No. 10/2020 dan mandat UU No. 27/2022 (PDP).',
-      en: 'Aligned with BSSN Regulation No. 10/2020 and mandate of PDP Law No. 27/2022.'
+      id: 'Merujuk Peraturan BSSN No. 10/2020, RFC 2350, dan mandat UU No. 27/2022 (PDP).',
+      en: 'Aligned with BSSN Regulation No. 10/2020, RFC 2350, and mandate of PDP Law No. 27/2022.'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(3) .m-title',
@@ -406,13 +654,13 @@
     },
     {
       selector: '.mini-tl-hint',
-      id: '<i class="fa-solid fa-arrows-left-right"></i> Geser horizontal untuk menjelajah linimasa',
-      en: '<i class="fa-solid fa-arrows-left-right"></i> Scroll horizontally to explore timeline'
+      id: '<i class="fa-solid fa-arrows-left-right"></i> Geser horizontal untuk menjelajah linimasa (2009–2026)',
+      en: '<i class="fa-solid fa-arrows-left-right"></i> Scroll horizontally to explore timeline (2009–2026)'
     },
     {
       selector: '.discover-hint',
-      id: '<i class="fa-solid fa-clock-rotate-left"></i> Pelajari rekam jejak, kronologi sejarah (1998–2026), & regulasi CSIRT',
-      en: '<i class="fa-solid fa-clock-rotate-left"></i> Explore historical track records (1998–2026) & CSIRT governance'
+      id: '<i class="fa-solid fa-clock-rotate-left"></i> Pelajari rekam jejak, kronologi sejarah (2009–2026), & regulasi CSIRT',
+      en: '<i class="fa-solid fa-clock-rotate-left"></i> Explore historical track records (2009–2026) & CSIRT governance'
     },
 
     // 3. Section 3: Community & Network Directory
@@ -531,16 +779,16 @@
       en: 'Designed for University Rectors, Deans, IT Directors, and institutional cyber risk officers.'
     },
 
-    // 6. Section 5: Strategic Cyber Research Areas
+    // 6. Section 5: Strategic Cyber Research Areas (6 Areas from Infographic)
     {
       selector: '.acad-research-section .section-header-block h2',
-      id: 'Area Riset Siber Strategis Perguruan Tinggi',
-      en: 'Strategic Cyber Research Areas for Higher Education'
+      id: 'Area Riset ACAD-CSIRT',
+      en: 'ACAD-CSIRT Research Areas'
     },
     {
       selector: '.acad-research-section .section-header-block p',
-      id: 'Memanfaatkan keunggulan riset sivitas akademika untuk membangun solusi pertahanan siber mandiri dan memperkuat ekosistem pertahanan nasional.',
-      en: 'Leveraging academic research excellence to develop sovereign cyber defense solutions and strengthen the national defense ecosystem.'
+      id: 'Membangun kampus yang lebih aman melalui riset, inovasi, dan kolaborasi. ACAD-CSIRT berfokus pada enam area riset utama untuk memajukan keamanan siber komunitas akademik, mengubah tantangan nyata menjadi solusi praktis, perangkat, dan pengetahuan.',
+      en: 'Building a safer campus through research, innovation, and collaboration. ACAD-CSIRT focuses on six key research areas to advance cybersecurity for the academic community, turning real-world challenges into practical solutions, tools and knowledge.'
     },
 
     // 7. Section 6: Official Incident Response Protocol
@@ -598,13 +846,13 @@
     // 8. Section 4B: Activities Gallery
     {
       selector: '.acad-activities-gallery-section .section-header-block h2',
-      id: 'Aktivitas Nyata Membangun Ekosistem Siber Perguruan Tinggi',
-      en: 'Tangible Actions Building the Academic Cyber Ecosystem'
+      id: 'Meningkatkan Ketahanan Siber Akademik',
+      en: 'Advancing Academic Cyber Resilience'
     },
     {
       selector: '.acad-activities-gallery-section .section-header-block p',
-      id: 'Dokumentasi otentik kegiatan konsolidasi, peresmian Security Operation Center (SOC), workshop tanggap insiden, dan koordinasi bersama BSSN.',
-      en: 'Authentic documentation of consortium consolidation, SOC inaugurations, incident response workshops, and BSSN coordination.'
+      id: 'Mulai dari implementasi SOC dan respons insiden hingga kolaborasi keamanan siber nasional.',
+      en: 'From SOC implementation and incident response to national cybersecurity collaboration.'
     },
     {
       selector: '.activity-card[data-story-id="act-1"] h4',
@@ -650,23 +898,33 @@
     // 9. Direct Blog & Blog Portal
     {
       selector: '.expand-heading',
-      id: 'Warta, Riset & Pengumuman Resmi Konsorsium',
-      en: 'Consortium News, Research & Official Announcements'
+      id: 'Berita & Pengumuman Resmi ACAD-CSIRT',
+      en: 'ACAD-CSIRT Official News & Announcements'
     },
     {
       selector: '.expand-desc',
-      id: 'Seluruh publikasi autentik yang dihimpun dari portal resmi acad-csirt.org (News, Blog, Uncategorized). Klik pada kotak artikel untuk membaca seluruh isi berita.',
-      en: 'Authentic publications compiled from official portal acad-csirt.org (News, Blog, Uncategorized). Click any card to read the complete article.'
+      id: 'Informasi terbaru, wawasan keamanan siber, kegiatan, dan pengumuman resmi dari ACAD-CSIRT.',
+      en: 'The latest official updates, cybersecurity insights, activities, and announcements from ACAD-CSIRT.'
     },
     {
-      selector: '.acad-blog-hero-title',
-      id: 'Publikasi, Riset & Warta Siber Kampus',
-      en: 'Academic Cyber Publications, Research & Intelligence'
+      selector: '.acad-blog-hero-title:not(.acad-research-hero-title)',
+      id: 'Publikasi & Warta Siber Kampus',
+      en: 'Academic Cyber Publications & News'
     },
     {
-      selector: '.acad-blog-hero-desc',
+      selector: '.acad-blog-hero-desc:not(.acad-research-hero-desc)',
       id: 'Himpunan riset ilmiah mutakhir, laporan insiden siber perguruan tinggi, standardisasi TTIS/BSSN, serta buletin berkala konsorsium keamanan siber nasional.',
       en: 'A repository of cutting-edge scientific research, higher education cyber incident reports, TTIS/BSSN compliance blueprints, and national consortium bulletins.'
+    },
+    {
+      selector: '.acad-research-hero-title',
+      id: 'Riset Siber Kampus',
+      en: 'Campus Cyber Research'
+    },
+    {
+      selector: '.acad-research-hero-desc',
+      id: 'Pusat repositori riset ilmiah keamanan siber mandiri perguruan tinggi Indonesia. Menyajikan 6 area fokus riset strategis dari deteksi deception hingga kolaborasi pertahanan siber nasional.',
+      en: 'Independent scientific cybersecurity research repository of Indonesian higher education. Presenting 6 strategic research focus areas from deception detection to national cyber defense collaboration.'
     },
     {
       selector: '.acad-sidebar-cta h4',
@@ -694,37 +952,137 @@
       en: '<i class="fa-solid fa-check"></i> All 13 consortium publications loaded'
     },
 
-    // 10. Footer Section
+    // 9B. Expert Team Section
     {
-      selector: '.acad-home-footer .acad-footer-col:nth-child(1) p:first-of-type',
-      id: 'ACAD-CSIRT (Academic Computer Security Incident Response Team) adalah konsorsium koordinasi pertahanan dan tanggap insiden siber resmi perguruan tinggi di Indonesia, bersinergi dengan BSSN dan mitra global.',
-      en: 'ACAD-CSIRT (Academic Computer Security Incident Response Team) is the official higher education cyber defense and incident response consortium in Indonesia, partnering with BSSN and global organizations.'
+      selector: '.acad-team-title',
+      id: 'Temui Tim Pakar yang Mendorong Visi dan Misi Kami',
+      en: 'Meet the Expert Team Powering Our Goals and Ambitions'
     },
     {
-      selector: '.acad-home-footer .acad-footer-col:nth-child(1) p:last-of-type',
-      id: 'Konsorsium Resmi Sektor Pendidikan Tinggi Indonesia.',
-      en: 'Official Higher Education Cyber Consortium of Indonesia.'
+      selector: '#acadTeamLoadMoreBtn .acad-team-btn-text',
+      id: 'Muat Lebih Banyak',
+      en: 'Load More'
     },
     {
-      selector: '.acad-home-footer .acad-footer-col:nth-child(2) h4',
-      id: 'Navigasi Portal',
-      en: 'Portal Navigation'
+      selector: '.acad-team-card[data-member="charles-lim"] .acad-team-role',
+      id: 'Chief of Operation',
+      en: 'Chief of Operation'
     },
     {
-      selector: '.acad-home-footer .acad-footer-col:nth-child(3) h4',
-      id: 'Publikasi & Riset',
-      en: 'Publications & Research'
+      selector: '.acad-team-card[data-member="eko-indrajit"] .acad-team-role',
+      id: 'Ketua Umum',
+      en: 'Chairman'
     },
     {
-      selector: '.acad-home-footer .acad-footer-col:nth-child(4) h4',
-      id: 'Sekretariat Nasional',
-      en: 'National Secretariat'
+      selector: '.acad-team-card[data-member="solikin"] .acad-team-role',
+      id: 'Chief of Organisation',
+      en: 'Chief of Organisation'
     },
     {
-      selector: '.acad-footer-compliance',
-      id: 'RFC 2350 Profile Compliant • BSSN TTIS Guidelines • Kepatuhan UU No. 27/2022 (PDP)',
-      en: 'RFC 2350 Profile Compliant • BSSN TTIS Guidelines • PDP Law No. 27/2022 Compliance'
+      selector: '.acad-team-card[data-member="ainur-rony"] .acad-team-role',
+      id: 'Wakil 1 (Sekretaris Jenderal)',
+      en: 'Deputy 1 (Secretary Generale)'
     },
+    {
+      selector: '.acad-team-card[data-member="dwiza-riana"] .acad-team-role',
+      id: 'Wakil 2 (Keuangan)',
+      en: 'Deputy 2 (Financial)'
+    },
+    {
+      selector: '.acad-team-card[data-member="djoni-setiawan"] .acad-team-role',
+      id: 'Wakil 3 (Wakil Umum)',
+      en: 'Deputy 3 (General Deputy)'
+    },
+    {
+      selector: '.acad-team-card[data-member="izman-herdiansyah"] .acad-team-role',
+      id: 'Wakil 1 (Kolaborasi, Operasi Tim IR, Kurikulum)',
+      en: 'Deputy 1 (Collaboration, IR Team Operation, Curriculum Lead)'
+    },
+    {
+      selector: '.acad-team-card[data-member="nina-kurnia"] .acad-team-role',
+      id: 'Wakil 3 (Kerjasama & Hubungan Masyarakat)',
+      en: 'Deputy 3 (Cooperation & Public Relation)'
+    },
+
+    // 9C. Section 5: Leadership Quote & Guidance Documents (#leadership)
+    {
+      selector: '.leadership-heading',
+      id: '"Kedaulatan Riset Bangsa Berakar pada Integritas Keamanan Siber Kampus"',
+      en: '"National Research Sovereignty is Rooted in Campus Cyber Security Integrity"'
+    },
+    {
+      selector: '.leadership-quote p',
+      id: 'Perguruan tinggi menyimpan karya intelektual, basis data sivitas akademika, dan riset-riset strategis masa depan bangsa. ACAD-CSIRT hadir bukan hanya sebagai pemadam kebakaran saat terjadi peretasan, melainkan sebagai wadah gotong royong nasional agar setiap kampus memiliki kapasitas pertahanan siber yang mandiri, tanggap, dan terstandarisasi.',
+      en: 'Higher education institutions harbor intellectual property, academic community databases, and strategic research for the nation\'s future. ACAD-CSIRT exists not merely as a firefighter during breaches, but as a national mutual-cooperation consortium ensuring every campus possesses an autonomous, responsive, and standardized cyber defense capability.'
+    },
+    {
+      selector: '.leadership-quote footer span',
+      id: 'Ketua Umum ACAD-CSIRT Indonesia • Guru Besar Ilmu Komputer',
+      en: 'Chairman of ACAD-CSIRT Indonesia • Professor of Computer Science'
+    },
+    {
+      selector: '.guidance-box .guidance-header h4',
+      id: 'Dokumen Acuan & Standar Resmi',
+      en: 'Official Guidance Documents & Standards'
+    },
+    {
+      selector: '.guidance-desc',
+      id: 'Pedoman teknis pembentukan CSIRT, format pelaporan insiden, dan regulasi pemerintah yang dapat diunduh gratis oleh pengelola IT kampus.',
+      en: 'Technical guidelines for CSIRT establishment, incident reporting formats, and government regulations available for campus IT administrators.'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(1) .g-title',
+      id: 'Template Dokumen RFC 2350 Kampus',
+      en: 'Campus RFC 2350 Document Template'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(1) .g-sub',
+      id: 'Standar Deskripsi CSIRT Institusi',
+      en: 'Institutional CSIRT Description Standard'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(2) .g-title',
+      id: 'Peraturan BSSN No. 10/2020 (TTIS)',
+      en: 'BSSN Regulation No. 10/2020 (TTIS)'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(2) .g-sub',
+      id: 'Regulasi Registrasi & Standar CSIRT',
+      en: 'Registration Regulation & CSIRT Standard'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(3) .g-title',
+      id: 'Format Formulir Laporan Insiden',
+      en: 'Incident Report Form Template'
+    },
+    {
+      selector: '.guidance-list .guidance-item:nth-child(3) .g-sub',
+      id: 'Standard Incident Intake Template',
+      en: 'Standard Incident Intake Template'
+    },
+
+    // 10. Footer Section (2-Column ADIGSI Style)
+    {
+      selector: '.acad-footer-contact-title',
+      id: 'Contact Us',
+      en: 'Contact Us'
+    },
+    {
+      selector: '.acad-footer-brand-desc',
+      id: 'ACAD CSIRT (Academy Computer Security Incident Response Team) adalah komunitas keamanan siber independen, nirlaba, dan non-pemerintah bagi institusi perguruan tinggi di Indonesia. Kami memperkuat ketahanan siber melalui tanggap insiden, pertukaran pengetahuan, riset, pendidikan, pelatihan, dan peningkatan kapasitas. ACAD CSIRT menghubungkan akademisi, pemerintah, industri, dan komunitas keamanan siber guna mendorong kolaborasi serta kapabilitas keamanan siber praktis, sekaligus menjalin kemitraan dengan komunitas CSIRT regional dan global demi memajukan ekosistem digital yang lebih aman, tangguh, dan tepercaya.',
+      en: 'ACAD CSIRT (Academy Computer Security Incident Response Team) is an independent, non-profit, non-governmental cybersecurity community for higher education institutions in Indonesia. We strengthen cyber resilience through incident response, knowledge sharing, research, education, training, and capacity building. ACAD CSIRT connects academia, government, industry, and cybersecurity communities to foster collaboration and practical cybersecurity capabilities, while engaging with regional and global CSIRT communities to advance a more secure, resilient, and trusted digital ecosystem.'
+    },
+    {
+      selector: '.acad-contact-item-location .acad-contact-label',
+      id: 'Lokasi (Operation Site)',
+      en: 'Location (Operation Site)'
+    },
+    {
+      selector: '.acad-footer-map-badge-text',
+      id: 'Buka Google Maps',
+      en: 'Open Google Maps'
+    },
+
 
     // =========================================================================
     // 11. History Dossier Section (/history/ / template-history.php)
@@ -834,7 +1192,7 @@
       en: '<i class="fa-solid fa-network-wired"></i> Key Actors: <span>ACAD-CSIRT Network, University Members & Indonesia Honeynet Project</span>'
     },
 
-    // Era 3: 2021–2023 (Operational Transformation)
+    // Era 3: 2021–2023 (Institutionalization & Operational Transformation)
     {
       selector: '.acad-timeline-item[data-year="era-3"] .acad-status-badge',
       id: 'Transformasi Operasional',
@@ -842,18 +1200,18 @@
     },
     {
       selector: '.acad-timeline-item[data-year="era-3"] .acad-item-title',
-      id: 'Revitalisasi Munas II, Kepatuhan BSSN & Peluncuran SGU SOC',
-      en: 'Munas II Revitalization, BSSN Alignment & SGU SOC Launch'
+      id: 'Institusionalisasi & Transformasi Operasional SGU SOC',
+      en: 'Institutionalization & Operational Transformation'
     },
     {
       selector: '.acad-timeline-item[data-year="era-3"] .acad-item-desc',
-      id: 'Konsolidasi nasional berpuncak pada Munas II di UK Maranatha Bandung yang memilih Prof. Richardus Eko Indrajit bersama 74 pimpinan kampus, implementasi Peraturan BSSN No. 10/2020, serta peresmian SGU SOC sebagai pusat operasional dan koordinasi insiden nasional.',
-      en: 'National consolidation culminated in Munas II at UK Maranatha Bandung electing Prof. Richardus Eko Indrajit with 74 university leaders, alignment with BSSN Reg 10/2020, and the launch of the SGU SOC as a learning environment and national operational response hub.'
+      id: '<div style="margin-bottom: 12px;"><strong style="color: #fff;">2021–2022 — Institusionalisasi</strong><br>Komunitas CSIRT akademik mematangkan struktur organisasi dan koordinasi nasional yang lebih kuat.</div><div><strong style="color: #fff;">2023 — Transformasi Operasional</strong><br>SGU SOC menjadi pusat koordinasi tanggap insiden nasional untuk insiden yang dilaporkan ke ACAD-CSIRT dan menyediakan layanan SOC as a Service bagi universitas serta anggota ACAD-CSIRT. SOC ini juga berfungsi sebagai lingkungan pembelajaran bagi mahasiswa ACAD-CSIRT untuk belajar menangani insiden dalam konteks dunia nyata.</div>',
+      en: '<div style="margin-bottom: 12px;"><strong style="color: #fff;">2021–2022 — Institutionalization</strong><br>The academic CSIRT community develops a stronger organizational and national coordination structure.</div><div><strong style="color: #fff;">2023 — Operational transformation</strong><br>The SGU SOC became the national incident-response coordination center for incidents reported to ACAD-CSIRT and provided SOC as A Service to universities and members of ACAD CSIRT. The SOC also serves as a learning environment for ACAD CSIRT students to learn how to handle incidents in the real world context.</div>'
     },
     {
       selector: '.acad-timeline-item[data-year="era-3"] .acad-item-meta',
-      id: '<i class="fa-solid fa-landmark"></i> Pihak Utama: <span>Prof. Richardus Eko Indrajit, UK Maranatha, SGU SOC & BSSN</span>',
-      en: '<i class="fa-solid fa-landmark"></i> Key Actors: <span>Prof. Richardus Eko Indrajit, UK Maranatha, SGU SOC & BSSN</span>'
+      id: '<i class="fa-solid fa-landmark"></i> Pihak Utama: <span>Prof. Richardus Eko Indrajit, UK Maranatha Bandung, SGU SOC & BSSN</span>',
+      en: '<i class="fa-solid fa-landmark"></i> Key Actors: <span>Prof. Richardus Eko Indrajit, UK Maranatha Bandung, SGU SOC & BSSN</span>'
     },
 
     // Era 4: 2024–2026+ (Ecosystem Maturity)
@@ -876,6 +1234,28 @@
       selector: '.acad-timeline-item[data-year="era-4"] .acad-item-meta',
       id: '<i class="fa-solid fa-shield-halved"></i> Pihak Utama: <span>BSSN, Konsorsium ACAD-CSIRT & Kampus Tersertifikasi se-Indonesia</span>',
       en: '<i class="fa-solid fa-shield-halved"></i> Key Actors: <span>BSSN, ACAD-CSIRT Consortium & Certified Campuses Nationwide</span>'
+    },
+
+    // Homepage Mini Timeline Nodes
+    {
+      selector: '.mini-tl-card-item[data-index="6"] .mini-tl-item-title',
+      id: 'Institusionalisasi & Rekonsiliasi Munas II',
+      en: 'Institutionalization & Munas II Reconciliation'
+    },
+    {
+      selector: '.mini-tl-card-item[data-index="6"] .mini-tl-item-desc',
+      id: 'Komunitas CSIRT akademik mematangkan struktur organisasi dan koordinasi nasional yang lebih kuat.',
+      en: 'The academic CSIRT community develops a stronger organizational and national coordination structure.'
+    },
+    {
+      selector: '.mini-tl-card-item[data-index="7"] .mini-tl-item-title',
+      id: 'Transformasi Operasional & SGU SOC',
+      en: 'Operational Transformation & SGU SOC'
+    },
+    {
+      selector: '.mini-tl-card-item[data-index="7"] .mini-tl-item-desc',
+      id: 'SGU SOC menjadi pusat koordinasi tanggap insiden nasional untuk insiden yang dilaporkan ke ACAD-CSIRT dan menyediakan layanan SOC as a Service bagi universitas serta anggota ACAD-CSIRT. SOC ini juga berfungsi sebagai lingkungan pembelajaran bagi mahasiswa ACAD-CSIRT untuk belajar menangani insiden dalam konteks dunia nyata.',
+      en: 'The SGU SOC became the national incident-response coordination center for incidents reported to ACAD-CSIRT and provided SOC as A Service to universities and members of ACAD CSIRT. The SOC also serves as a learning environment for ACAD CSIRT students to learn how to handle incidents in the real world context.'
     },
 
     // Section 3: Analysis of Key Developments (8 Modules)
@@ -1100,6 +1480,977 @@
     });
   }
 
+  // =========================================================================
+  // Comprehensive News & Publications Bilingual Registry
+  // Guaranteed translation for all news cards, excerpts, badges, and fullscreen reader
+  // =========================================================================
+  var newsBilingualRegistry = {
+    "post-141": {
+      matches: ["post-141", "4093", "indosat-business-acad-csirt-national-resilience", "beyond the toolset", "melampaui perangkat teknis"],
+      id: {
+        title: "Melampaui Perangkat Teknis: Membangun Ketahanan Nasional Melalui Layanan Keamanan Terkelola & Pertahanan Akademik",
+        excerpt: "Pada 15 April 2026, Indosat Business bersama ACAD-CSIRT menyelenggarakan Cybersecurity Customer Gathering tingkat tinggi guna menjembatani fragmentasi perangkat siber melalui operasional terkelola berbasis pakar.",
+        category: "Event, Kemitraan",
+        date: "18 April 2026",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: "\n<p class=\"lead-text\">Pada 15 April 2026, Indosat Business menyelenggarakan Cybersecurity Customer Gathering tingkat tinggi untuk merespons realitas geopolitik dan industri: Indonesia saat ini menempati peringkat ke-8 dunia dalam kasus kebocoran data. Di tengah maraknya serangan siber berbasis AI yang mencapai 2.200 insiden per menit di seluruh nusantara, fokus strategis pertemuan ini beralih dari sekadar pengadaan perangkat baru menuju kebutuhan mendesak akan \"pilot\" (operator dan analis ahli) yang kompeten dalam menavigasi lanskap ancaman digital yang semakin kompleks.</p>\n\n<p>Forum ini menghadirkan dua otoritas terkemuka di bidangnya: <strong>Luky Kurniawan (CISSP, CISM)</strong>, VP – Growth Product Factory di Indosat Business, dan <strong>Dr. Ir. Charles Lim (CSAP, Security+, CySA+, CEH)</strong>, Chief of Operation Academic Computer Security Incident Response Team (ACAD CSIRT). Pesan utama yang ditegaskan sangat lugas: ketahanan siber Indonesia bergantung pada penjembatanan jurang pemisah antara perangkat keamanan yang terfragmentasi dengan operasional terintegrasi yang dipimpin para pakar.</p>\n\n<h3>Metafora \"Pilot\": Mengoperasionalkan Hutang Keamanan (Security Debt)</h3>\n<p>Salah satu pokok bahasan sentral adalah kegagalan struktural dari strategi keamanan yang hanya berorientasi pada tools. Luky Kurniawan memperkenalkan metafora <em>\"Instrumen Tanpa Pilot\"</em>, mengibaratkan infrastruktur keamanan modern seperti kokpit pesawat yang dipenuhi jarum indikator akurat namun tanpa pilot handal untuk mengendalikannya. Kendati Next-Generation Firewall (NGFW) dan platform SIEM menghasilkan ribuan notifikasi peringatan, perangkat tersebut tidak dapat menjadi garis pertahanan mandiri tanpa analis yang responsif.</p>\n\n<p><strong>Pertanyaan Mendasar:</strong> <em>\"Apakah institusi kita benar-benar lebih tangguh dibandingkan tahun lalu? Jika sebuah insiden menembus pertahanan esok hari—seberapa cepat kita mampu memulihkannya, dan berapa kerugian yang harus ditanggung?\"</em></p>\n\n<p>Bagi banyak organisasi, jawaban atas pertanyaan tersebut mengindikasikan membengkaknya <strong>\"Hutang Keamanan\" (Security Debt)</strong>. Organisasi membeli perangkat berteknologi mutakhir namun kekurangan talenta manusia untuk mengoperasikannya. Dengan keterlambatan rekrutmen profesional siber mencapai 42% (IDC, 2025) serta kebutuhan 6–9 analis purnawaktu (FTE) untuk menjalankan Security Operations Center (SOC) 24/7, mengelola keamanan sendirian bukan lagi strategi yang layak, melainkan hambatan struktural yang berisiko tinggi.</p>\n\n<h3>Kesenjangan Sektor Akademik: Titik Buta 217 Hari Deteksi Insiden</h3>\n<p>Kerentanan paling kritis teridentifikasi pada sektor perguruan tinggi yang merupakan pusat pembibitan talenta masa depan bangsa. Dr. Ir. Charles Lim menggarisbawahi ketimpangan signifikan dalam infrastruktur pendidikan nasional:</p>\n<ul>\n    <li><strong>Skala Paparan:</strong> Indonesia memiliki lebih dari 4.416 institusi pendidikan tinggi, namun hingga tahun 2024, hanya 20+ tim CSIRT Kampus resmi yang terdaftar dan aktif.</li>\n    <li><strong>Krisis Deteksi:</strong> Secara global, pendidikan menduduki peringkat ke-3 sektor paling diincar peretas. Sementara serangan siber terjadi dalam hitungan detik, rata-rata waktu yang dibutuhkan untuk mendeteksi insiden di sektor akademik mencapai <strong>217 hari</strong> (IBM).</li>\n    <li><strong>Dampak Berantai:</strong> Insiden ransomware Pusat Data Nasional (PDN) 2024 yang melumpuhkan 282 instansi publik termasuk sistem registrasi mahasiswa universitas menjadi bukti nyata bahwa satu celah kerentanan dapat memicu kelumpuhan berskala nasional.</li>\n</ul>\n\n<p>Jaringan kampus yang terbuka (open network) demi mendukung fleksibilitas <em>Bring Your Own Device</em> (BYOD) sivitas akademika berkecepatan tinggi kerap dijadikan batu loncatan serangan DDoS atau sasaran eksfiltrasi 315.000+ kredensial institusi pendidikan tinggi yang terekspos.</p>\n\n<h3>SOC-as-a-Service: Solusi Terpadu Multi-Pemangku Kepentingan</h3>\n<p>Guna mengatasi krisis ancaman ini, Indosat Business bersama ACAD-CSIRT—berkolaborasi dengan <strong>APTIKOM</strong>, <strong>BSSN</strong>, dan <strong>KEMENDIKTISAINTEK</strong>—mengusung model <strong>SOC-as-a-Service</strong>. Kemitraan strategis ini memanfaatkan status ACAD-CSIRT sebagai koordinator nasional nirlaba untuk menghadirkan proteksi tingkat enterprise melalui kerangka kerja biaya bersama (shared-cost model).</p>\n\n<p>Enam pilar utama layanan ini—Monitoring 24/7, Respons Cepat, Intelijen Ancaman (CTI), Pembinaan Talenta, Analitik Lanjutan, dan Efisiensi Anggaran—mengubah pos keamanan informasi dari beban biaya kapital menjadi hasil operasional yang berkelanjutan. Yang paling krusial, pilar \"Pembinaan Talenta\" menciptakan siklus berkesinambungan: mahasiswa bertindak sebagai analis lapis pertama (Tier-1 SOC Analysts), memperoleh jam terbang nyata sembari mempertahankan almamater mereka dari serangan siber.</p>\n\n<h3>Cetak Biru Transformasi Security Command Center (SCC)</h3>\n<p>Indosat Business membuktikan efektivitas pendekatan ini melalui transformasi Security Command Center (SCC) internal mereka sendiri, beralih dari sistem silo menjadi cetak biru ketahanan terpadu bagi perguruan tinggi dan mitra organisasi.</p>\n\n<table style=\"width:100%; border-collapse: collapse; margin-bottom: 20px;\">\n    <thead>\n        <tr style=\"background-color: rgba(224, 99, 65, 0.1);\">\n            <th style=\"padding: 10px; text-align: left; border: 1px solid rgba(255,255,255,0.1);\"><strong>Fitur Operasional</strong></th>\n            <th style=\"padding: 10px; text-align: left; border: 1px solid rgba(255,255,255,0.1);\"><strong>Sebelum Transformasi</strong></th>\n            <th style=\"padding: 10px; text-align: left; border: 1px solid rgba(255,255,255,0.1);\"><strong>Setelah Transformasi (SCC Terintegrasi)</strong></th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\"><strong>Visibilitas</strong></td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Telemetri terpecah di berbagai silo TI dan Cloud.</td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Visibilitas tunggal menyeluruh pada Cloud, On-Premise, dan Hybrid.</td>\n        </tr>\n        <tr>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\"><strong>KPI Operasional</strong></td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Metrik deteksi (MTTD) dan respons (MTTR) tidak konsisten.</td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Cakupan deteksi terintegrasi dengan penegakan SLA ketat.</td>\n        </tr>\n        <tr>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\"><strong>Akuntabilitas</strong></td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Banyak vendor MSSP pihak ketiga dengan birokrasi berbelit.</td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Akuntabilitas tunggal dengan satu jalur eskalasi darurat.</td>\n        </tr>\n        <tr>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\"><strong>Nilai Strategis</strong></td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Pelaporan manual berkala yang terfragmentasi.</td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\"><strong>Pengalihan Risiko (Risk Transfer):</strong> Dashboard eksekutif siap audit.</td>\n        </tr>\n    </tbody>\n</table>\n\n<p>Transformasi ini menggeser paradigma dari sekadar pengadaan teknologi menjadi keputusan strategis <strong>\"Pengalihan Risiko\"</strong>, memungkinkan jajaran rektorat dan pimpinan universitas fokus pada tridharma perguruan tinggi tanpa cemas akan ancaman insiden digital.</p>\n\n<h3>Kesimpulan: Membangun Garis Pertahanan Kolektif</h3>\n<p>Jalan menuju ketahanan nasional menuntut lebih dari sekadar peranti lunak; dibutuhkan ekosistem kolaboratif dengan operator ahli yang siap bertindak. Melalui kemitraan strategis Indosat Business, ACAD-CSIRT, dan otoritas nasional BSSN, ekosistem pendidikan tinggi Indonesia bergerak dari postur reaktif menuju masa depan siber yang proaktif dan tangguh.</p>\n<p><strong><em>\"Bersama, kita wujudkan ekosistem ketahanan siber yang lebih kokoh dan berdaulat bagi Indonesia.\"</em></strong></p>\n"
+      },
+      en: {
+        title: "Beyond the Toolset: Forging National Resilience through Expert-Led Managed Services and Academic Defense",
+        excerpt: "On April 15, 2026, Indosat Business convened a high-level Cybersecurity Customer Gathering with ACAD-CSIRT to address geopolitical realities and bridge fragmented security tools with expert-led operations.",
+        category: "Event, Partnership",
+        date: "April 18, 2026",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: "\n<p class=\"lead-text\">On April 15, 2026, Indosat Business convened a high-level Cybersecurity Customer Gathering to address a stark geopolitical and commercial reality: Indonesia currently ranks 8th globally for data breaches. As adversaries deploy AI-augmented attacks at a rate of 2,200 per minute nationwide, the strategic focus of the event was not on the procurement of new instruments, but on the urgent necessity for qualified \"pilots\" to navigate an increasingly hostile digital frontier.</p>\n\n<p>The forum featured two of the region's preeminent authorities: <strong>Luky Kurniawan (CISSP, CISM)</strong>, VP – Growth Product Factory at Indosat Business, and <strong>Dr. Ir. Charles Lim (CSAP, Security+, CySA+, CEH)</strong>, Chief of Operation at the Academic Computer Security Incident Response Team (ACAD CSIRT). Their message was clear: Indonesia’s resilience depends on bridging the chasm between fragmented security tools and integrated, expert-led operations.</p>\n\n<h3>The \"Pilot\" Metaphor: Operationalizing Security Debt</h3>\n<p>A central theme of the gathering was the structural failure of tool-centric security. Luky Kurniawan introduced the <em>\"Instruments Without a Pilot\"</em> metaphor, comparing modern security stacks to a cockpit filled with accurate but uncoordinated gauges. While Next-Generation Firewalls (NGFW) and SIEM platforms generate thousands of alerts, they do not, in isolation, constitute a defense.</p>\n\n<p><strong>The Core Question:</strong> <em>\"Are we genuinely more resilient than last year? If something gets through tomorrow—how quickly can we recover, and what will it cost?\"</em></p>\n\n<p>For many organizations, the answer reveals a growing <strong>\"Security Debt.\"</strong> Enterprises are purchasing advanced instruments they lack the human capital to operationalize. With a 42% delay in cybersecurity hiring (IDC, 2025) and the requirement of 6–9 full-time equivalents (FTEs) to run a 24/7 Security Operations Center (SOC), \"going it alone\" is no longer a viable strategy; it is a structural impossibility.</p>\n\n<h3>The Academic Gap: A 217-Day Blind Spot</h3>\n<p>The vulnerability is most acute in the academic sector, which serves as the training ground for the nation's future talent. Dr. Ir. Charles Lim highlighted a dangerous imbalance in Indonesia’s educational infrastructure:</p>\n<ul>\n    <li><strong>The Scale of Exposure:</strong> Indonesia has over 4,416 higher education institutions, yet as of 2024, only 20+ registered Campus CSIRTs are active.</li>\n    <li><strong>The Detection Crisis:</strong> Globally, education is the #3 most targeted sector. While attacks occur in seconds, the average time to detect a breach in education is <strong>217 days</strong> (IBM 2018).</li>\n    <li><strong>Cascading Risks:</strong> The 2024 PDN ransomware incident, which disrupted 282 agencies including university registration systems, proved that a single failure creates national-scale paralysis.</li>\n</ul>\n\n<p>With \"open\" campus networks designed for high-bandwidth BYOD (Bring Your Own Device) flexibility, these institutions are often leveraged as launchpads for DDoS attacks or targets for the theft of the 315,000+ Indonesian credentials leaked in early 2024.</p>\n\n<h3>SOC-as-a-Service: A Multi-Stakeholder Solution</h3>\n<p>To counter these threats, Indosat Business and ACAD CSIRT—working alongside <strong>APTIKOM</strong>, <strong>BSSN</strong>, and <strong>KEMENDIKTISAINTEK</strong>—advocate for a <strong>SOC-as-a-Service</strong> model. This partnership leverages ACAD CSIRT’s status as a mission-driven, non-profit national coordinator to provide enterprise-grade protection through a shared-cost framework.</p>\n\n<p>The model’s six pillars—24/7 Monitoring, Rapid Response, Threat Intelligence, Talent Development, Analytics, and Shared Costs—transform security from a capital expenditure into a sustainable operational outcome. Crucially, the \"Talent Development\" pillar creates a virtuous cycle: students serve as SOC analysts, gaining real-world experience while actively defending their own institutions.</p>\n\n<h3>Leading by Example: Indosat’s SCC Blueprint</h3>\n<p>Indosat Business validates this approach through its own internal Security Command Center (SCC) transformation. By moving away from fragmented silos, Indosat has turned its security posture into a repeatable blueprint for its customers.</p>\n\n<table style=\"width:100%; border-collapse: collapse; margin-bottom: 20px;\">\n    <thead>\n        <tr style=\"background-color: rgba(224, 99, 65, 0.1);\">\n            <th style=\"padding: 10px; text-align: left; border: 1px solid rgba(255,255,255,0.1);\"><strong>Feature</strong></th>\n            <th style=\"padding: 10px; text-align: left; border: 1px solid rgba(255,255,255,0.1);\"><strong>Before Transformation</strong></th>\n            <th style=\"padding: 10px; text-align: left; border: 1px solid rgba(255,255,255,0.1);\"><strong>After Transformation (Current SCC)</strong></th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\"><strong>Visibility</strong></td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Fragmented telemetry across IT and Cloud silos.</td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Unified view across Cloud, On-premise, and Hybrid.</td>\n        </tr>\n        <tr>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\"><strong>Operational KPIs</strong></td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Inconsistent MTTD and MTTR (Detection/Response).</td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Integrated coverage with strict, enforced SLAs.</td>\n        </tr>\n        <tr>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\"><strong>Accountability</strong></td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Multiple SI/MSSP partners with handoff loops.</td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Single accountability; one escalation path.</td>\n        </tr>\n        <tr>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\"><strong>Strategic Value</strong></td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\">Manual, fragmented reporting.</td>\n            <td style=\"padding: 10px; border: 1px solid rgba(255,255,255,0.1);\"><strong>Risk Transfer:</strong> Audit-ready, executive-level visibility.</td>\n        </tr>\n    </tbody>\n</table>\n\n<p>This transformation shifts the narrative from technology acquisition to a <strong>\"Risk Transfer\"</strong> decision, allowing leadership to focus on strategic growth rather than vendor management.</p>\n\n<h3>Conclusion: A Unified Defense</h3>\n<p>The path to national resilience requires more than better software; it requires a unified ecosystem of expert pilots. Through the collaboration of Indosat Business, ACAD CSIRT, and national authorities like BSSN, Indonesia is finally moving from a reactive posture to a proactive, resilient future.</p>\n<p><strong><em>\"Together, we build a stronger, more resilient cybersecurity ecosystem for Indonesia and beyond.\"</em></strong></p>\n"
+      }
+    },
+    "post-108": {
+      matches: ["post-108", "4094", "web-defacement-cuma-pamer-hingga-mau-jadi-pahlawan", "web defacement"],
+      id: {
+        title: "Web Defacement: Cuma Pamer Hingga Mau Jadi ‘Pahlawan’",
+        excerpt: "Web Defacement atau biasa disebut Web Gravity adalah sebuah kegiatan hacking yang sangat digemari oleh anak-anak muda saat ini di belahan dunia manapun untuk mencari popularitas di dunia underground.",
+        category: "Warta Konsorsium",
+        date: "12 Maret 2026",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: "\n<div style=\"max-width: 850px; margin: auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.8; padding: 10px;\">\n\n    \n\n    <div style=\"text-align: justify; margin-bottom: 30px;\">\n        <p><strong>Web Defacement</strong> atau biasa disebut <em>Web Gravity</em> adalah sebuah kegiatan hacking yang sangat digemari oleh anak-anak muda saat ini di belahan dunia manapun.</p>\n        <p>Sebab dengan melakukan aksi web defacement, eksistensi dan popularitas mereka langsung menanjak dan mendapat ajungan jempol di kalangan hacker (bad hacker) dan underground. Semakin cepat mereka berhasil menjebol dan meng-hack sistem komputer orang lain, semakin naik &#8216;kasta&#8217; mereka.</p>\n        <p>Nah, apa sih sebenarnya kegiatan web defacement ini? Penulis akan mengulas sedikit demi sedikit bagi para pembaca yang belum begitu paham dengan kegiatan ini.</p>\n        <p>Web Defacement atau Web Gravity merupakan sebuah kegiatan &#8216;mencorat-coret&#8217; web orang/institusi. &#8216;Corat-coret&#8217; ini bisa dalam bentuk warna-warni, inject kata-kata umpatan yang tidak semestinya (menghujat), kata-kata proklamasi si hacker misalkan <em>&#8216;hacked by Dr. Kruzz&#8217;</em> atau sekadar mengganti web asli dengan web bajakan si hacker.</p>\n    </div>\n\n    <h3 style=\"border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; \">5 Tujuan Web Defacement:</h3>\n\n    <div style=\"margin-top: 25px;\">\n        <h4>1. Mengejar Popularitas</h4>\n        <p>Biasanya hacker dan kelompoknya berlomba-lomba untuk menjebol sistem web server dan meletakkan identitas mereka di halaman web (home page) atau sub page, dengan harapan siapapun yang membuka web tersebut maka identitas mereka dapat terbaca dengan jelas. <strong>Contoh:</strong> web defacement site FBI, CIA, CNN dan lainnya.</p>\n    </div>\n\n    <div style=\"margin-top: 25px;\">\n        <h4>2. Misi Perdamaian</h4>\n        <p>Seorang hacker memiliki misi tertentu dari organisasi yang bernaung di bawahnya. Kelompok ini memiliki tujuan perdamaian dengan harapan situs-situs yang diusili membaca pesan mereka. <strong>Contoh:</strong> Aksi mengatasnamakan Green Peace untuk menghentikan pembunuhan ikan paus di Laut Pasifik.</p>\n        \n    </div>\n\n    <div style=\"margin-top: 25px;\">\n        <h4>3. Hacker dengan Pengancaman</h4>\n        <p>Hacker Anonymous memiliki cara unik menyampaikan misi kepada pemerintah yang tidak disukainya dengan melumpuhkan layanan berhari-hari. Hal ini pernah terjadi pada lebih dari 40 situs layanan pemerintah Malaysia yang dibuat <em>down</em>.</p>\n        \n    </div>\n\n    <div style=\"margin-top: 25px;\">\n        <h4>4. Hacker Bertujuan Bisnis</h4>\n        <p>Hacker ini memiliki tujuan <em>money oriented</em> untuk mendapatkan keuntungan dari aksi melumpuhkan website target. Mereka cenderung bekerja sendirian dan terkadang dibayar untuk tugas tersebut.</p>\n        \n    </div>\n\n    <div style=\"margin-top: 25px;\">\n        <h4>5. Hacker Hero</h4>\n        <p>Aksi karena ikut-ikutan atau tersinggung. Contohnya permusuhan antar hacker Indonesia dan Malaysia. Begitu ada provokasi, para hacker di dua negara saling serang semata-mata karena solidaritas atau ingin menyerang situs negara target.</p>\n        \n    </div>\n\n    <hr style=\"margin: 50px 0 30px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1);\">\n\n    <div style=\"background: rgba(255, 255, 255, 0.04); padding: 20px; border-radius: 8px; display: flex; align-items: center; gap: 20px;\">\n        <div style=\"flex-shrink: 0;\">\n            \n        </div>\n        <div>\n            <h4 style=\"margin: 0 0 5px 0;\">Tentang Penulis</h4>\n            <p style=\"margin: 0; font-size: 14px; \">\n                <strong>IGN Mantra</strong>, Dosen &#038; Peneliti Cyber Security, Cyber Defence dan Cyber War. Saat ini bekerja sebagai Ketua Indonesia Academic CERT/CSIRT, Monitoring Control dan Incident Handling @Lab. Cyber Security ABFII Perbanas, Jakarta, DCC Lampung. <br>\n                Email: <a href=\"mailto:mantra@acad-csirt.or.id\" style=\"color: #b22222;\">mantra@acad-csirt.or.id</a>\n            </p>\n        </div>\n    </div>\n\n</div>\n"
+      },
+      en: {
+        title: "Web Defacement: Mere Showing Off to Becoming a 'Hero'",
+        excerpt: "Web Defacement, also known as Web Gravity, is a hacking activity popular among youth worldwide to seek recognition and underground notoriety by defacing institutional websites.",
+        category: "Consortium News",
+        date: "March 12, 2026",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: "\n<div style=\"max-width: 850px; margin: auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.8; padding: 10px;\">\n    <div style=\"text-align: justify; margin-bottom: 30px;\">\n        <p><strong>Web Defacement</strong>, commonly termed <em>Web Gravity</em>, is a cyber intrusion activity remarkably favored by novice hackers across the globe.</p>\n        <p>By executing website defacement, their notoriety and peer status rapidly escalate in the underground community. The quicker they infiltrate external servers, the higher their rank ascends.</p>\n        <p>What exactly is web defacement? Here is an authentic breakdown of this pervasive attack methodology for readers seeking deeper technical context.</p>\n        <p>Web Defacement represents the act of altering the visual appearance of a website or web application. This vandalization ranges from vibrant cosmetic modifications to injecting inflammatory text, proclamations like <em>'Hacked by Dr. Kruzz'</em>, or replacing original homepage templates entirely.</p>\n    </div>\n\n    <h3 style=\"border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; \">5 Core Motives Behind Web Defacement:</h3>\n\n    <div style=\"margin-top: 25px;\">\n        <h4>1. Chasing Notoriety & Peer Reputation</h4>\n        <p>Hackers compete to penetrate web servers and imprint their pseudonyms on high-visibility domains, ensuring visitors worldwide witness their intrusion footprint. <strong>Examples:</strong> Defacements targeting high-profile federal and corporate domains.</p>\n    </div>\n\n    <div style=\"margin-top: 25px;\">\n        <h4>2. Hacktivism & Peace Missions</h4>\n        <p>Ideological groups execute defacements to broadcast socio-political messages or environmental manifestos to public audiences. <strong>Example:</strong> Digital demonstrations demanding ocean ecosystem preservation.</p>\n    </div>\n\n    <div style=\"margin-top: 25px;\">\n        <h4>3. Extortion & Coercion</h4>\n        <p>Threat actors deploy defacements alongside distributed denial-of-service disruptions to pressure institutional administrations into political concessions.</p>\n    </div>\n\n    <div style=\"margin-top: 25px;\">\n        <h4>4. Commercial & Financial Motives</h4>\n        <p>Monetized intrusions where actors are contracted by third-party adversaries to damage commercial reputation or extort recovery fees from victims.</p>\n    </div>\n\n    <div style=\"margin-top: 25px;\">\n        <h4>5. Cyber Rivalry & 'Hero' Complex</h4>\n        <p>Retaliatory defacement waves spurred by regional geopolitical disputes, where patriotic hacktivists launch reciprocal assaults against counterpart websites.</p>\n    </div>\n\n    <hr style=\"margin: 50px 0 30px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1);\">\n\n    <div style=\"background: rgba(255, 255, 255, 0.04); padding: 20px; border-radius: 8px; display: flex; align-items: center; gap: 20px;\">\n        <div>\n            <h4 style=\"margin: 0 0 5px 0;\">About the Author</h4>\n            <p style=\"margin: 0; font-size: 14px; \">\n                <strong>IGN Mantra</strong>, Cybersecurity & Defense Researcher. Head of Indonesia Academic CERT/CSIRT Incident Handling Lab. <br>\n                Email: <a href=\"mailto:mantra@acad-csirt.or.id\" style=\"color: #b22222;\">mantra@acad-csirt.or.id</a>\n            </p>\n        </div>\n    </div>\n</div>\n"
+      }
+    },
+    "post-103": {
+      matches: ["post-103", "4095", "journey-to-munas-audiensi-dengan-pihak-bssn", "journey to munas", "audiensi dengan pihak bssn"],
+      id: {
+        title: "“Journey To Munas” Audiensi Dengan Pihak BSSN",
+        excerpt: "Panitia Munas ACAD-CSIRT ke-2 yang diwakili oleh Bpk. Solikin, Bpk. Rony, Bpk. Hadi, dan Bpk. Ahsani dalam kesempatan ini melakukan audiensi dengan pihak BSSN untuk persiapan musyawarah nasional.",
+        category: "Warta Konsorsium",
+        date: "15 Februari 2026",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: "\n<div style=\"max-width: 800px; margin: auto; line-height: 1.6; font-family: sans-serif;\">\n    <div style=\"padding: 10px 25px; border-left: 4px solid #E06341; text-align: justify; background: rgba(255, 255, 255, 0.04); border-left: 4px solid #E06341;\">\n        <p style=\"margin: 0;\">\n            Panitia Munas ACAD-CSIRT ke-2 yang diwakili oleh <strong>Bpk. Solikin, Bpk. Rony, Bpk. Hadi, dan Bpk. Ahsani</strong> dalam kesempatan ini melakukan audiensi dengan pihak <strong>BSSN</strong> yang diterima oleh <strong>Bpk. Awan Giyanto Awan</strong> selaku Direktur Keamanan Siber dan Sandi Pembangunan Manusia.\n        </p>\n        \n        <p style=\"margin-top: 15px;\">\n            Tujuan audiensi ini adalah menyambung tali silaturahmi pihak ACAD-CSIRT dengan BSSN yang sempat terputus dan sekaligus memberi informasi bahwa tanggal <strong>29 Oktober 2022</strong> akan dilaksanakan Munas ke-2 ACAD-CSIRT.\n        </p>\n    </div>\n</div>\n"
+      },
+      en: {
+        title: "“Journey To Munas” Audience with BSSN Leadership",
+        excerpt: "The 2nd ACAD-CSIRT Munas committee, represented by Solikin, Rony, Hadi, and Ahsani, held an official audience with BSSN leadership in preparation for the upcoming national congress.",
+        category: "Consortium News",
+        date: "February 15, 2026",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: "\n<div style=\"max-width: 800px; margin: auto; line-height: 1.6; font-family: sans-serif;\">\n    <div style=\"padding: 10px 25px; border-left: 4px solid #E06341; text-align: justify; background: rgba(255, 255, 255, 0.04); border-left: 4px solid #E06341;\">\n        <p style=\"margin: 0;\">\n            The 2nd National Congress Committee of ACAD-CSIRT, represented by <strong>Mr. Solikin, Mr. Rony, Mr. Hadi, and Mr. Ahsani</strong>, conducted an official consultative audience with the <strong>National Cyber and Crypto Agency (BSSN)</strong>, warmly received by <strong>Mr. Awan Giyanto</strong> as Director of Human Development Cyber and Crypto Security.\n        </p>\n        \n        <p style=\"margin-top: 15px;\">\n            The purpose of this audience was to strengthen institutional ties between ACAD-CSIRT and BSSN, and to coordinate official support for the <strong>2nd National Congress (MUNAS II)</strong> of ACAD-CSIRT scheduled for October 29 at Maranatha Christian University.\n        </p>\n    </div>\n</div>\n"
+      }
+    },
+    "post-100": {
+      matches: ["post-100", "4096", "munas-ii-acad-csirt-2022-2", "munas ii acad-csirt 2022"],
+      id: {
+        title: "MUNAS II ACAD-CSIRT 2022",
+        excerpt: "Undangan resmi kepada seluruh Rektor, Dekan, Direktur, dan Kepala Pusat IT Perguruan Tinggi se-Indonesia untuk menghadiri Musyawarah Nasional (MUNAS) II ACAD-CSIRT di Universitas Kristen Maranatha Bandung.",
+        category: "Warta Konsorsium",
+        date: "15 Februari 2026",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: "\n<div style=\"max-width: 800px; margin: auto; line-height: 1.6;\">\n    <p>Yang Terhormat Bpk/Ibu/Sdr. :</p>\n    <ol style=\"margin-bottom: 20px;\">\n        <li><strong>Rektor/Ketua/Direktur Pimpinan Perguruan Tinggi</strong></li>\n        <li><strong>Direktur/Kepala Divisi/Kepala Bagian/Kepala Pusat IT</strong> di seluruh tanah air.</li>\n    </ol>\n\n    <p>Dengan ini kami mengundang dengan hormat Bpk/Ibu/Sdr. untuk menghadiri Kegiatan <strong>Musyawarah Nasional (MUNAS) II ACAD-CSIRT 2022</strong> yang akan diselenggarakan pada :</p>\n\n    <div style=\"margin: 20px 0; padding-left: 20px; border-left: 3px solid #E06341;\">\n        <p style=\"margin: 5px 0;\">📆 <strong>SABTU, 29 OKTOBER 2022</strong></p>\n        <p style=\"margin: 5px 0;\">🏢 <strong>Gedung B lantai 2, Universitas Kristen Maranatha</strong><br>\n        Jl. Prof. drg.Suria Sumantri no. 65 Bandung, Jawa Barat.</p>\n    </div>\n\n    <p style=\"margin-top: 25px;\">\n        <strong>Link Pendaftaran :</strong><br>\n        <a href=\"https://ngamp.us/munasacadcsirt\" style=\"text-decoration: underline;\">https://ngamp.us/munasacadcsirt</a>\n    </p>\n\n    <p><strong>Informasi dapat menghubungi Sekretariat Panitia :</strong></p>\n    <ul style=\"list-style-type: none; padding-left: 0;\">\n        <li>1. Agatha Diana Roswanti (085388889862)</li>\n        <li>2. Julaiha Probo Anggraini (082121708023)</li>\n    </ul>\n\n    <p><strong>Registrasi :</strong> 01 Oktober s.d 22 Oktober 2022.</p>\n\n    <div style=\"margin-top: 40px;\">\n        <p>Salam Hangat,<br>\n        <strong>Panitia MUNAS II ACAD-CSIRT.</strong></p>\n    </div>\n</div>\n"
+      },
+      en: {
+        title: "MUNAS II ACAD-CSIRT 2022 National Congress",
+        excerpt: "Official invitation to University Rectors, Deans, and IT Directors across Indonesia to attend the 2nd ACAD-CSIRT National Congress (MUNAS II) at Maranatha Christian University Bandung.",
+        category: "Consortium News",
+        date: "February 15, 2026",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: "\n<div style=\"max-width: 800px; margin: auto; line-height: 1.6;\">\n    <p>Dear Respected Leaders:</p>\n    <ol style=\"margin-bottom: 20px;\">\n        <li><strong>University Rectors / Institute Chairpersons / Polytechnic Directors</strong></li>\n        <li><strong>IT Center Directors, Division Heads, and Cybersecurity Leads across Indonesia</strong></li>\n    </ol>\n\n    <p>We cordially invite you to attend the <strong>2nd National Congress (MUNAS II) of ACAD-CSIRT</strong> convened on:</p>\n\n    <div style=\"margin: 20px 0; padding-left: 20px; border-left: 3px solid #E06341;\">\n        <p style=\"margin: 5px 0;\">📆 <strong>Saturday, October 29</strong></p>\n        <p style=\"margin: 5px 0;\">🏢 <strong>Building B, 2nd Floor, Maranatha Christian University</strong><br>\n        Jl. Prof. drg. Suria Sumantri No. 65, Bandung, West Java.</p>\n    </div>\n\n    <p style=\"margin-top: 25px;\">\n        <strong>Official Registration Portal:</strong><br>\n        <a href=\"https://ngamp.us/munasacadcsirt\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration: underline;\">https://ngamp.us/munasacadcsirt</a>\n    </p>\n\n    <div style=\"margin-top: 40px;\">\n        <p>Warm Regards,<br>\n        <strong>MUNAS II ACAD-CSIRT Organizing Committee</strong></p>\n    </div>\n</div>\n"
+      }
+    },
+    "post-93": {
+      matches: ["post-93", "4097", "munas-ii-acad-csirt-2022", "universitas kristen maranatha"],
+      id: {
+        title: "Munas II ACAD-CSIRT 2022 Universitas Kristen Maranatha",
+        excerpt: "29 Oktober 2022 merupakan hari bersejarah bagi ACAD-CSIRT dengan terselenggaranya Munas ke-2 di UK Maranatha Bandung, dihadiri 300 delegasi dari 74 perguruan tinggi dan memilih Prof. Richardus Eko Indrajit sebagai Ketua Umum.",
+        category: "Warta Konsorsium",
+        date: "15 Februari 2026",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: "\n<div style=\"max-width: 850px; margin: auto; font-family: sans-serif; line-height: 1.6; padding: 10px;\">\n    <div style=\"margin-bottom: 30px; text-align: justify;\">\n        <p>29 Oktober 2022 merupakan hari berserajarah bagi ACAD-CSIRT. Sudah 11 tahun organisasi ACAD-CSIRT akhirnya melaksanakan Munas yang ke-2. Munas ke-2 diadakan di Universitas Kristen Maranatha Bandung dengan jumlah peserta 300 orang yang terdiri dari 74 perguruan tinggi di seluruh Indonesia. Tema Munas ke-2 kali ini adalah <strong>&#8220;Building National Academy- CSIRT in the Challenging Times&#8221;</strong>.</p>\n    </div>\n\n    <div style=\"margin-bottom: 30px; text-align: center; background: rgba(255, 255, 255, 0.04); padding: 10px; border: 1px solid rgba(255, 255, 255, 0.12);\">\n        <div style=\"position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;\">\n            <iframe src=\"https://www.youtube.com/embed/UHy13Xt6mFY\" style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;\" allowfullscreen></iframe>\n        </div>\n        <p style=\"font-size: 12px; margin-top: 5px; font-style: italic;\">Liputan Kompas TV: Persiapan Akademisi Indonesia Lawan Serangan Siber</p>\n    </div>\n\n    <div style=\"margin-bottom: 30px; text-align: center;\">\n        <img decoding=\"async\" src=\"/wp-content/uploads/acadcsirt/cached/IMG_1027.jpg\" style=\"max-width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12);\">\n    </div>\n\n    <div style=\"margin-bottom: 30px;\">\n        <p>Munas ke-2 ACAD-CSIRT berkesempatan menampilkan pembicara-pembicara dari Indonesia dan juga dari luar Indonesia, seperti :</p>\n        <ol style=\"padding-left: 20px;\">\n            <li><strong>Mochamad Ridwan Kamil, S.T. ,M.U.D.</strong> (Gubernur Provinsi Jawa Barat) – <em>“Toward stronger National CSIRT”</em></li>\n            <li><strong>Letnan Jenderal TNI (Purn) Hinsa Siburian</strong> (Kepala Badan Siber dan Sandi Negara) – <em>“Building Academic-CSIRT Prepare Together Response Stronger”</em></li>\n            <li><strong>Muhamad Hasan Chabibie, S.T., M.Si.</strong> (Kepala Pusdatin Kemendikbudristek) – <em>“CSIRT Good Governance in Higher Educational Sector”</em></li>\n            <li><strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., MBA., MA., M.Phil., M.Si.</strong> (Rektor Universitas Pradita) – <em>“National Acad-CSIRT Road Map”</em></li>\n            <li><strong>Adli Wahid, B.Comm., M.Sc. Comp</strong> (APNIC) – <em>“Building CSIRT Community in Asia Pacific”</em></li>\n            <li><strong>Mr. Kamata</strong> (Organisasi FS-ISAC) – <em>“CSIRT Community : Japan’s Experience”</em></li>\n            <li><strong>Dr. Ika Mardiah, M.Si.</strong> (Kepala Diskominfo Jawa Barat) – <em>“Equipping people to improve CSIRT capability”</em></li>\n            <li><strong>M. Samsuri, S.Pd., MT</strong> (Kepala LLDikti Wilayah IV) – <em>“Building bridges in National Academy CSIRT collaboration to support MBKM Program”</em></li>\n            <li><strong>Amien Harisen Rosyandino, M.Kom</strong> (Praktisi) – <em>“Building People’s Competency in Acad-CSIRT”</em></li>\n        </ol>\n    </div>\n\n    <div style=\"margin-bottom: 30px; text-align: center;\">\n        <img decoding=\"async\" src=\"/wp-content/uploads/acadcsirt/cached/IMG_7493-scaled.jpg\" style=\"max-width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12);\">\n    </div>\n\n    <div style=\"margin-bottom: 30px; text-align: justify;\">\n        <p>Agenda utama dalam Munas ke-2 ACAD-CSIRT adalah pemilihan ketua umum yang akan bertugas selama 4 tahun (2022-2026). Seluruh peserta Munas ACAD-CSIRT sepakat untuk menunjuk <strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., MBA., MA., M.Phil., M.Si.</strong> sebagai Ketua Umum ACAD-CSIRT periode 2022-2026. Selanjutnya Ketua Umum diamanatkan untuk membentuk kepengurusan dalam waktu 30 hari ke depan.</p>\n    </div>\n\n    <div style=\"margin-bottom: 40px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px;\">\n        <p>Kami panitia mengucapkan terima kasih kepada pihak-pihak yang mendukung terselenggaranya acara ini. Sampai bertemu pada acara ACAD-CSIRT berikutnya.</p>\n    </div>\n\n    <div style=\"background: rgba(255, 255, 255, 0.04); padding: 15px; border-left: 4px solid #E06341;\">\n        <p style=\"margin: 0; font-weight: bold;\">Liputan berita kegiatan :</p>\n        <a href=\"https://jabar.tribunnews.com/2022/10/29/acad-csirt-gelar-seminar-nasional-dan-munas-di-kampus-universitas-kristen-maranatha\" target=\"_blank\" style=\"color: #004085; text-decoration: underline;\">\n            Baca selengkapnya di TribunNews Jabar\n        </a>\n    </div>\n\n</div>\n"
+      },
+      en: {
+        title: "Munas II ACAD-CSIRT 2022 at Maranatha Christian University",
+        excerpt: "October 29, 2022 marked a historic day as ACAD-CSIRT held its 2nd National Congress at UK Maranatha Bandung with 300 delegates from 74 universities, electing Prof. Richardus Eko Indrajit as Chairman.",
+        category: "Consortium News",
+        date: "February 15, 2026",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: `
+<div style="max-width: 850px; margin: auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.8; padding: 10px;">
+
+    <div style="text-align: justify; margin-bottom: 30px;">
+        <p>October 29, 2022 marked a historic milestone for ACAD-CSIRT. After 11 years, the organization finally held its 2nd National Congress (Munas). The 2nd Munas took place at Maranatha Christian University Bandung, attended by 300 delegates representing 74 universities across Indonesia. The theme of this 2nd Munas was <strong>"Building National Academy–CSIRT in the Challenging Times"</strong>.</p>
+    </div>
+
+    <div style="margin-bottom: 30px; text-align: center; background: rgba(255, 255, 255, 0.04); padding: 10px; border: 1px solid rgba(255, 255, 255, 0.12);">
+        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+            <iframe src="https://www.youtube.com/embed/UHy13Xt6mFY" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen></iframe>
+        </div>
+        <p style="font-size: 12px; margin-top: 5px; font-style: italic;">Kompas TV Coverage: Indonesian Academics Prepare Against Cyber Attacks</p>
+    </div>
+
+    <div style="margin-bottom: 30px; text-align: center;">
+        <img decoding="async" src="/wp-content/uploads/acadcsirt/cached/IMG_1027.jpg" style="max-width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12);">
+    </div>
+
+    <div style="margin-bottom: 30px;">
+        <p>MUNAS II featured distinguished keynote speakers from national and international institutions:</p>
+        <ol style="padding-left: 20px;">
+            <li><strong>Mochamad Ridwan Kamil, S.T., M.U.D.</strong> (Governor of West Java) – <em>“Toward Stronger National CSIRT”</em></li>
+            <li><strong>Lt. Gen. TNI (Ret.) Hinsa Siburian</strong> (Head of BSSN) – <em>“Building Academic-CSIRT: Prepare Together, Respond Stronger”</em></li>
+            <li><strong>Muhamad Hasan Chabibie, S.T., M.Si.</strong> (Head of Pusdatin Kemendikbudristek) – <em>“CSIRT Good Governance in Higher Education”</em></li>
+            <li><strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., MBA., MA., M.Phil., M.Si.</strong> (Rector of Pradita University) – <em>“National Acad-CSIRT Roadmap”</em></li>
+            <li><strong>Adli Wahid, B.Comm., M.Sc. Comp</strong> (APNIC) – <em>“Building CSIRT Community in Asia Pacific”</em></li>
+            <li><strong>Mr. Kamata</strong> (FS-ISAC Organization) – <em>“CSIRT Community: Japan’s Experience”</em></li>
+            <li><strong>Dr. Ika Mardiah, M.Si.</strong> (Head of West Java Diskominfo) – <em>“Equipping people to improve CSIRT capability”</em></li>
+            <li><strong>M. Samsuri, S.Pd., MT</strong> (Head of LLDikti Region IV) – <em>“Building bridges in National Academy CSIRT collaboration to support MBKM Program”</em></li>
+            <li><strong>Amien Harisen Rosyandino, M.Kom</strong> (Practitioner) – <em>“Building People’s Competency in Acad-CSIRT”</em></li>
+        </ol>
+    </div>
+
+    <div style="margin-bottom: 30px; text-align: center;">
+        <img decoding="async" src="/wp-content/uploads/acadcsirt/cached/IMG_7493-scaled.jpg" style="max-width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12);">
+    </div>
+
+    <div style="margin-bottom: 30px; text-align: justify;">
+        <p>The core resolution of the 2nd ACAD-CSIRT National Congress was the election of the General Chairman, who will serve for a 4-year term (2022–2026). All congress delegates unanimously agreed to appoint <strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., MBA., MA., M.Phil., M.Si.</strong> as ACAD-CSIRT General Chairman for the 2022–2026 period. The newly elected Chairman was subsequently mandated to form the management board within 30 days.</p>
+    </div>
+
+    <div style="margin-bottom: 30px; text-align: center;">
+        <img decoding="async" src="/wp-content/uploads/acadcsirt/cached/IMG_0994-scaled.jpeg" style="max-width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12);">
+    </div>
+
+    <div style="margin-bottom: 40px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px;">
+        <p>The organizing committee extends its sincere gratitude to all parties who supported the successful organization of this event. We look forward to seeing you at the next ACAD-CSIRT event.</p>
+    </div>
+
+    <div style="background: rgba(255, 255, 255, 0.04); padding: 15px; border-left: 4px solid #E06341;">
+        <p style="margin: 0; font-weight: bold;">Media Coverage:</p>
+        <a href="https://jabar.tribunnews.com/2022/10/29/acad-csirt-gelar-seminar-nasional-dan-munas-di-kampus-universitas-kristen-maranatha" target="_blank" style="color: #38BDF8; text-decoration: underline;">
+            Read full coverage on TribunNews Jabar
+        </a>
+    </div>
+
+</div>
+`
+      }
+    },
+    "post-85": {
+      matches: ["post-85", "4098", "susunan-kepengurusan-acad-csirt-periode-2022-2026", "susunan kepengurusan"],
+      id: {
+        title: "Susunan Kepengurusan ACAD-CSIRT Periode 2022-2026",
+        excerpt: "Surat Keputusan resmi susunan Dewan Pengurus ACAD-CSIRT Indonesia periode 2022-2026 di bawah kepemimpinan Ketua Umum Prof. Dr. Ir. Richardus Eko Indrajit dan Chief of Operation Dr. Ir. Charles Lim.",
+        category: "Warta Konsorsium",
+        date: "15 Februari 2026",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: `<div class="wp-block-image">
+<figure class="aligncenter size-large"><img loading="lazy" decoding="async" width="1024" height="657" src="/wp-content/uploads/acadcsirt/cached/15-1-1024x657.jpg" alt="SK Kepengurusan ACAD-CSIRT" class="wp-image-86" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+</div>
+
+<div style="max-width: 800px; margin: auto; font-family: sans-serif; line-height: 1.5; ">
+    <div style="margin-bottom: 20px;">
+        <p><strong>Chairman :</strong><br>
+        Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., MBA., MA., M.Phil., M.Si.</p>
+
+        <p><strong>Chief of Operation :</strong><br>
+        Dr. Ir. Charles Lim, BSc., MSc., CCSE, CTIA, CHFI, EDRP, ECSA, ECSP, ECIH, CEH, CE.</p>
+
+        <p><strong>Chief of Organisation :</strong><br>
+        Solikin, S.Si., M.T.</p>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+        <tbody>
+            <tr>
+                <td colspan="2" style="padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.15);"><strong>1. Deputy Chief of Organisation :</strong></td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; width: 40%; vertical-align: top;">a) Deputy 1 (Secretary Generale)</td>
+                <td style="padding: 8px 0;">: Muhammad Ainur Rony, S.Kom, M.T.I.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; vertical-align: top;">b) Deputy 2 (Financial)</td>
+                <td style="padding: 8px 0;">: Prof. Dwiza Riana, S.Si., M.M., M.Kom</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; vertical-align: top;">c) Deputy 3 (General Deputy)</td>
+                <td style="padding: 8px 0;">: Djoni Setiawan K., S.T., M.T.</td>
+            </tr>
+            <tr>
+                <td colspan="2" style="padding: 20px 0 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.15);"><strong>2. Deputy Chief of Operation :</strong></td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; vertical-align: top;">a) Deputy 1 (Collaboration, IR Team Operation, Curriculum Lead)</td>
+                <td style="padding: 8px 0;">: M. Izman Herdiansyah, S.T., M.M., Ph.D.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; vertical-align: top;">b) Deputy 2 (Competency Development, Curriculum co-lead)</td>
+                <td style="padding: 8px 0;">: Dr. Baskoro Adi P., S.Kom., M.Kom.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; vertical-align: top;">c) Deputy 3 (Cooperation &#038; Public Relation)</td>
+                <td style="padding: 8px 0;">: Dr. Nina Kurnia Hikmawati, S.E., M.M.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 20px; text-align: center;">
+        <a href="https://drive.google.com/file/d/1Jh8aofr7Hv7NTC-b27qaUrOBfi2Y_R40/view?usp=sharing" target="_blank" style="font-weight: bold; text-decoration: underline;">
+            Download File SK Kepengurusan
+        </a>
+    </div>
+
+</div>
+`
+      },
+      en: {
+        title: "ACAD-CSIRT Board of Leadership (2022-2026 Term)",
+        excerpt: "Official organizational decree and leadership board of ACAD-CSIRT Indonesia for 2022-2026, led by Chairman Prof. Dr. Ir. Richardus Eko Indrajit and Chief of Operation Dr. Ir. Charles Lim.",
+        category: "Consortium News",
+        date: "February 15, 2026",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: `
+<div class="wp-block-image">
+<figure class="aligncenter size-large"><img loading="lazy" decoding="async" width="1024" height="657" src="/wp-content/uploads/acadcsirt/cached/15-1-1024x657.jpg" alt="ACAD-CSIRT Leadership Structure" class="wp-image-86" sizes="auto, (max-width: 1024px) 100vw, 1024px" /></figure>
+</div>
+
+<div style="max-width: 800px; margin: auto; font-family: sans-serif; line-height: 1.5;">
+    <div style="margin-bottom: 20px;">
+        <p><strong>Chairman:</strong><br>
+        Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., MBA., MA., M.Phil., M.Si.</p>
+
+        <p><strong>Chief of Operation:</strong><br>
+        Dr. Ir. Charles Lim, BSc., MSc., CCSE, CTIA, CHFI, EDRP, ECSA, ECSP, ECIH, CEH, CE.</p>
+
+        <p><strong>Chief of Organisation:</strong><br>
+        Solikin, S.Si., M.T.</p>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+        <tbody>
+            <tr>
+                <td colspan="2" style="padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.15);"><strong>1. Deputy Chief of Organisation:</strong></td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; width: 40%; vertical-align: top;">a) Deputy 1 (Secretary General)</td>
+                <td style="padding: 8px 0;">: Muhammad Ainur Rony, S.Kom, M.T.I.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; vertical-align: top;">b) Deputy 2 (Finance)</td>
+                <td style="padding: 8px 0;">: Prof. Dwiza Riana, S.Si., M.M., M.Kom</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; vertical-align: top;">c) Deputy 3 (General Affairs)</td>
+                <td style="padding: 8px 0;">: Djoni Setiawan K., S.T., M.T.</td>
+            </tr>
+            <tr>
+                <td colspan="2" style="padding: 20px 0 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.15);"><strong>2. Deputy Chief of Operation:</strong></td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; vertical-align: top;">a) Deputy 1 (Collaboration, IR Operations & Curriculum Lead)</td>
+                <td style="padding: 8px 0;">: M. Izman Herdiansyah, S.T., M.M., Ph.D.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; vertical-align: top;">b) Deputy 2 (Competency Development & Curriculum co-lead)</td>
+                <td style="padding: 8px 0;">: Dr. Baskoro Adi P., S.Kom., M.Kom.</td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0 8px 20px; vertical-align: top;">c) Deputy 3 (Cooperation & Public Relations)</td>
+                <td style="padding: 8px 0;">: Dr. Nina Kurnia Hikmawati, S.E., M.M.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 20px; text-align: center;">
+        <a href="https://drive.google.com/file/d/1Jh8aofr7Hv7NTC-b27qaUrOBfi2Y_R40/view?usp=sharing" target="_blank" style="font-weight: bold; text-decoration: underline; color: #38BDF8;">
+            Download File SK Kepengurusan
+        </a>
+    </div>
+
+</div>
+`
+      }
+    },
+    "post-71": {
+      matches: ["post-71", "4099", "kampus-dalam-bahaya-siber", "kampus dalam bahaya"],
+      id: {
+        title: "Kampus dalam Bahaya Siber",
+        excerpt: "Kegiatan ACAD-CSIRT pada tanggal 20 Juni 2024 bertempat di Ebenezer Building mengusung tema “Kampus dalam Bahaya Siber”. Acara ini juga menjadi momentum penting bagi pembentukan komunitas kolaboratif CSIRT Jabodetabek.",
+        category: "Warta Konsorsium",
+        date: "14 Februari 2026",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: `
+<div style="max-width: 800px; margin: auto; font-family: sans-serif; line-height: 1.6; ">
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <img decoding="async" src="/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-19-at-00.22.32-1.jpeg" alt="Poster Kampus dalam Bahaya Siber" style="max-width: 400px; width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px;">
+    </div>
+
+    <div style="margin-bottom: 40px; text-align: justify;">
+        <p>Kegiatan ACAD-CSIRT pada tanggal <strong>20 Juni 2024</strong> bertempat di <strong>Ebenezer Building</strong> mengusung tema &#8220;Kampus dalam Bahaya Siber&#8221;.</p>
+        <p>Acara ini juga menjadi momentum penting bagi pembentukan <strong>komunitas kolaboratif Tim Tanggap Insiden Siber</strong> khusus untuk perguruan tinggi di wilayah JABODETABEK. Inisiatif ini diharapkan dapat memperkuat pertahanan siber kolektif di lingkungan akademisi.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        
+        <div style="border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;">
+            <img decoding="async" src="/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg" alt="Kegiatan 1" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+
+        <div style="border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;">
+            <img decoding="async" src="/wp-content/uploads/acadcsirt/news-kampus-bahaya-siber.jpg" alt="Kegiatan 2" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+
+        <div style="border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;">
+            <img decoding="async" src="/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.22-2-1.jpeg" alt="Kegiatan 3" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+
+        <div style="border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;">
+            <img decoding="async" src="/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg" alt="Kegiatan 4" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+
+    </div>
+
+    <p style="font-size: 12px; font-style: italic; margin-top: 15px; text-align: center;">
+        Dokumentasi kegiatan pembentukan komunitas kolaboratif CSIRT wilayah JABODETABEK.
+    </p>
+
+</div>
+`
+      },
+      en: {
+        title: "Campuses in Cyber Danger: Threat Landscape",
+        excerpt: "ACAD-CSIRT seminar on June 20, 2024 at Ebenezer Building addressing campus cyber risks, driving collaborative CSIRT community formation among universities in Greater Jakarta.",
+        category: "Consortium News",
+        date: "February 14, 2026",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: `
+<div style="max-width: 800px; margin: auto; font-family: sans-serif; line-height: 1.6;">
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <img decoding="async" src="/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-19-at-00.22.32-1.jpeg" alt="Poster Campuses in Cyber Danger" style="max-width: 400px; width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px;">
+    </div>
+
+    <div style="margin-bottom: 40px; text-align: justify;">
+        <p>The ACAD-CSIRT event on <strong>June 20, 2024</strong> held at the <strong>Ebenezer Building</strong> carried the theme <strong>“Campuses in Cyber Danger”</strong>.</p>
+        <p>This event also served as an important milestone for the formation of a <strong>Collaborative Computer Security Incident Response Team (CSIRT) community</strong> specifically for higher education institutions in the Greater Jakarta (JABODETABEK) region. This initiative is expected to strengthen collective cyber defense across the academic sector.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        
+        <div style="border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;">
+            <img decoding="async" src="/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg" alt="Activity 1" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+
+        <div style="border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;">
+            <img decoding="async" src="/wp-content/uploads/acadcsirt/news-kampus-bahaya-siber.jpg" alt="Activity 2" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+
+        <div style="border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;">
+            <img decoding="async" src="/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.22-2-1.jpeg" alt="Activity 3" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+
+        <div style="border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;">
+            <img decoding="async" src="/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg" alt="Activity 4" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+
+    </div>
+
+    <p style="font-size: 12px; font-style: italic; margin-top: 15px; text-align: center;">
+        Documentation of the collaborative CSIRT community formation event in the Greater Jakarta (JABODETABEK) region.
+    </p>
+
+</div>
+`
+      }
+    },
+    "post-12": {
+      matches: ["post-12", "4100", "breakthrough-quantum-computing", "quantum error correction", "koreksi kesalahan kuantum"],
+      id: {
+        title: "Tim Riset Raih Terobosan Kunci dalam Koreksi Kesalahan Kuantum",
+        excerpt: "Tim riset komputasi kuantum mendemonstrasikan teknik koreksi kesalahan mutakhir yang membuka jalan bagi komputer kuantum praktis dan kriptografi pasca-kuantum.",
+        category: "Riset & Inovasi",
+        date: "15 Desember 2025",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: "<p class=\"lead-text\">Tim riset komputasi kuantum ACAD-CSIRT dan mitra akademisi berhasil mendemonstrasikan teknik koreksi kesalahan (quantum error correction) mutakhir yang membuka jalan bagi komputer kuantum praktis dan penguatan kriptografi pasca-kuantum (PQC) nasional.</p><p>Terobosan ini menguji stabilitas qubit logis terhadap derau kuantum (quantum decoherence) pada lingkungan simulasi komputasi tinggi, memastikan data enkripsi masa depan tetap terlindungi dari ancaman dekripsi komputasi kuantum.</p>"
+      },
+      en: {
+        title: "Research Team Achieves Breakthrough in Quantum Error Correction",
+        excerpt: "Our quantum computing team has demonstrated a novel error correction technique that could pave the way for practical quantum computers.",
+        category: "Research & Innovation",
+        date: "December 15, 2025",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: "<p class=\"lead-text\">Our quantum computing research team has demonstrated a novel quantum error correction technique that paves the way for practical quantum computers and national post-quantum cryptography (PQC) readiness.</p><p>This breakthrough tests logical qubit stability against quantum noise (decoherence) in high-performance computing environments, ensuring that academic cryptographic archives remain secure against future quantum decryption threats.</p>"
+      }
+    },
+    "post-13": {
+      matches: ["post-13", "4101", "ai-edge-devices", "edge devices", "perangkat edge"],
+      id: {
+        title: "Framework AI Baru Memungkinkan Pemrosesan Real-Time pada Perangkat Edge",
+        excerpt: "Peneliti mengembangkan arsitektur jaringan saraf tiruan ringan yang menghadirkan kapabilitas kecerdasan buatan adaptif pada ponsel pintar dan perangkat IoT kampus.",
+        category: "Teknologi & SOC",
+        date: "28 November 2025",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: "<p class=\"lead-text\">Para peneliti di konsorsium ACAD-CSIRT mengembangkan arsitektur jaringan saraf tiruan ringan yang menghadirkan kapabilitas kecerdasan buatan pemrosesan real-time pada ponsel cerdas, sensor IoT kampus, dan perangkat edge pertahanan perimeter.</p><p>Arsitektur kompresi model deep learning ini memangkas konsumsi daya hingga 65% tanpa mengorbankan akurasi deteksi ancaman malware dan anomali jaringan lokal.</p>"
+      },
+      en: {
+        title: "New AI Framework Enables Real-Time Processing on Edge Devices",
+        excerpt: "Researchers develop lightweight neural architectures that bring powerful AI capabilities to smartphones and IoT devices.",
+        category: "Technology & SOC",
+        date: "November 28, 2025",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: "<p class=\"lead-text\">Consortium researchers have developed lightweight neural network architectures that bring real-time artificial intelligence processing to smartphones, campus IoT sensors, and network perimeter edge defenses.</p><p>This deep learning compression framework reduces power consumption by 65% while maintaining exceptional detection accuracy for local malware and network anomalies.</p>"
+      }
+    },
+    "post-14": {
+      matches: ["post-14", "4102", "ipv6-security-report", "ipv6 security", "laporan keamanan ipv6"],
+      id: {
+        title: "Laporan Keamanan IPv6 Diterbitkan Melalui Kolaborasi Bersama APJII",
+        excerpt: "Analisis komprehensif mengenai keamanan jaringan IPv6 pada ISP dan infrastruktur akademik Indonesia menyajikan wawasan serta rekomendasi mitigasi krusial.",
+        category: "Publikasi Ilmiah",
+        date: "15 Oktober 2024",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: "<p class=\"lead-text\">Laporan komprehensif keamanan jaringan IPv6 resmi diterbitkan melalui kolaborasi strategis antara ACAD-CSIRT dan Asosiasi Penyelenggara Jasa Internet Indonesia (APJII).</p><p>Laporan ini mengungkap profil adopsi dual-stack di lingkungan universitas dan penyedia jasa internet, menyoroti tantangan konfigurasi firewall IPv6, kebocoran rute BGP, dan rekomendasi standardisasi mitigasi ancaman generasi baru.</p>"
+      },
+      en: {
+        title: "IPv6 Security Report Published in Collaboration with APJII",
+        excerpt: "Comprehensive analysis of IPv6 network security across Indonesian ISPs reveals key insights and recommendations.",
+        category: "Publication",
+        date: "October 15, 2024",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: "<p class=\"lead-text\">A comprehensive IPv6 network security report has been published through a strategic collaboration between ACAD-CSIRT and the Association of Indonesian Internet Service Providers (APJII).</p><p>The publication examines dual-stack adoption across university campuses and ISPs, analyzing IPv6 firewall configuration challenges, BGP route leaks, and providing actionable defense recommendations.</p>"
+      }
+    },
+    "post-15": {
+      matches: ["post-15", "4103", "honeypot-conference", "international honeypot conference", "konferensi honeypot internasional"],
+      id: {
+        title: "ACAD-CSIRT Paparkan Riset Sensor pada Konferensi Honeypot Internasional",
+        excerpt: "Tim peneliti memaparkan temuan terbaru mengenai penyebaran sensor honeypot canggih pada Konferensi Riset Honeypot Internasional tahunan.",
+        category: "Event & Konferensi",
+        date: "20 September 2024",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: "<p class=\"lead-text\">Delegasi peneliti ACAD-CSIRT memaparkan temuan empiris terbaru mengenai penyebaran sensor honeypot interaksi tinggi pada Konferensi Riset Honeypot Internasional tahunan.</p><p>Riset ini memaparkan analisis telemetri dari 120 sensor deception yang terpasang di subnet akademik perguruan tinggi se-Indonesia, memetakan taktik pemindaian otomatis botnet global dan serangan eksfiltrasi data jurnal.</p>"
+      },
+      en: {
+        title: "ACADCSIRT Presents at International Honeypot Conference",
+        excerpt: "Our team shared latest findings on advanced honeypot techniques at the annual International Honeypot Research Conference.",
+        category: "Events & Conference",
+        date: "September 20, 2024",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: "<p class=\"lead-text\">ACAD-CSIRT research delegates presented latest empirical findings on high-interaction honeypot sensor deployment at the annual International Honeypot Research Conference.</p><p>The study shares telemetry gathered from over 120 deception sensors across Indonesian university subnets, mapping automated botnet scanning campaigns and scholarly journal exfiltration attempts.</p>"
+      }
+    },
+    "post-16": {
+      matches: ["post-16", "4104", "partnership-bssn", "partnership with bssn", "kemitraan strategis baru dengan bssn"],
+      id: {
+        title: "Kemitraan Strategis Baru dengan BSSN Perkuat Keamanan Siber Nasional",
+        excerpt: "Kolaborasi strategis dengan Badan Siber dan Sandi Negara (BSSN) dalam memperkuat infrastruktur dan registrasi TTIS perguruan tinggi se-Indonesia.",
+        category: "Kemitraan & BSSN",
+        date: "10 Agustus 2024",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: "<p class=\"lead-text\">ACAD-CSIRT menandatangani perjanjian kemitraan strategis baru bersama Badan Siber dan Sandi Negara (BSSN) guna mengakselerasi pembentukan dan pembinaan teknis Tim Tanggap Insiden Siber (TTIS/CSIRT) di sektor pendidikan tinggi Indonesia.</p><p>Melalui kerja sama ini, BSSN memberikan pendampingan sertifikasi Surat Tanda Registrasi (STR) resmi serta integrasi notifikasi peringatan dini ancaman nasional langsung ke seluruh kampus anggota konsorsium.</p>"
+      },
+      en: {
+        title: "New Partnership with BSSN Strengthens National Cybersecurity",
+        excerpt: "Strategic collaboration with the National Cyber and Crypto Agency to enhance Indonesia’s cybersecurity infrastructure.",
+        category: "Partnership & BSSN",
+        date: "August 10, 2024",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: "<p class=\"lead-text\">ACAD-CSIRT has signed a strategic partnership agreement with the National Cyber and Crypto Agency (BSSN) to accelerate the formation and technical training of Computer Security Incident Response Teams across Indonesian higher education.</p><p>Under this partnership, BSSN provides guidance for official CSIRT registration certification (STR) and connects universities directly to national early warning cyber threat feeds.</p>"
+      }
+    },
+    "post-17": {
+      matches: ["post-17", "4105", "soc-workshop", "soc best practices workshop", "workshop praktik terbaik soc"],
+      id: {
+        title: "Workshop Praktik Terbaik SOC Tarik Minat Para Pakar & Pimpinan Industri",
+        excerpt: "Lebih dari 100 profesional keamanan siber menghadiri workshop komprehensif kami mengenai metodologi modern Security Operations Center (SOC) bagi perguruan tinggi.",
+        category: "Event & Konferensi",
+        date: "5 Juli 2024",
+        author: "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)",
+        content: "<p class=\"lead-text\">Workshop pembinaan kapabilitas Security Operations Center (SOC) kampus yang diselenggarakan oleh ACAD-CSIRT berhasil menarik partisipasi lebih dari 100 pakar, dosen keamanan siber, dan kepala biro TI perguruan tinggi se-Indonesia.</p><p>Sesi lokakarya ini mencakup praktik langsung integrasi SIEM berbasis open-source, playbook respon otomatis terhadap ransomware, serta tata kelola pemenuhan kepatuhan UU Pelindungan Data Pribadi (PDP).</p>"
+      },
+      en: {
+        title: "SOC Best Practices Workshop Attracts Industry Leaders",
+        excerpt: "Over 100 security professionals attended our workshop on modern Security Operations Center methodologies.",
+        category: "Events & Conference",
+        date: "July 5, 2024",
+        author: "ACAD-CSIRT Indonesia (Official Portal: acad-csirt.org)",
+        content: "<p class=\"lead-text\">A hands-on Security Operations Center (SOC) best practices workshop convened by ACAD-CSIRT attracted over 100 security professionals, academic lecturers, and university IT directors from across Indonesia.</p><p>The workshop featured live-fire labs in open-source SIEM engineering, automated ransomware response playbooks, and regulatory compliance under Indonesia's Personal Data Protection Act.</p>"
+      }
+    },
+    "post-4109": {
+      matches: ["post-4109"],
+      id: {
+        title: "Munas ACAD-CSIRT Ke-3: Penguatan Kolaborasi Riset Siber Nasional",
+        excerpt: "Munas ACAD-CSIRT Ke-3 berfokus pada penguatan kolaborasi riset keamanan siber nasional, akselerasi pendaftaran STR BSSN bagi perguruan tinggi, dan peresmian sensor honeynet terpadu.",
+        category: "Acara Mendatang",
+        date: "24–25 Oktober 2026",
+        author: "Sekretariat ACAD-CSIRT Indonesia",
+        content: "\n<p class=\"lead-text\">Musyawarah Nasional (MUNAS) ACAD-CSIRT Ke-3 diselenggarakan sebagai forum konsolidasi akbar seluruh pemangku kepentingan keamanan siber perguruan tinggi di Indonesia.</p>\n<h3>Agenda Utama Munas Ke-3:</h3>\n<ul>\n    <li><strong>Akselerasi STR BSSN:</strong> Pembinaan sertifikasi Surat Tanda Registrasi untuk tim CSIRT perguruan tinggi negeri dan swasta.</li>\n    <li><strong>Peresmian Sensor Honeynet Nasional:</strong> Peluncuran jaringan honeynet terpadu antar-kampus di seluruh nusantara.</li>\n    <li><strong>Sinergi Kurikulum & Talenta Siber:</strong> Penyelarasan kerangka kerja kompetensi pertahanan siber SKKNI & NICE Framework.</li>\n</ul>\n<p>Informasi pendaftaran delegasi kampus dan susunan acara resmi dapat diakses melalui sekretariat ACAD-CSIRT Indonesia.</p>\n"
+      },
+      en: {
+        title: "3rd ACAD-CSIRT National Summit: Strengthening National Cyber Research Collaboration",
+        excerpt: "The 3rd ACAD-CSIRT National Summit focuses on strengthening national cybersecurity research collaboration, accelerating university BSSN STR registrations, and deploying unified honeynet sensors.",
+        category: "Upcoming Event",
+        date: "October 24–25, 2026",
+        author: "ACAD-CSIRT National Secretariat",
+        content: "\n<p class=\"lead-text\">The 3rd ACAD-CSIRT National Summit convenes higher-education cybersecurity leaders, researchers, and government stakeholders from across Indonesia.</p>\n<h3>Key Summit Agenda:</h3>\n<ul>\n    <li><strong>BSSN STR Acceleration:</strong> Direct guidance on official registration certificates for public and private university CSIRTs.</li>\n    <li><strong>National Honeynet Sensor Deployment:</strong> Unveiling the inter-university unified honeynet sensor network.</li>\n    <li><strong>Curriculum & Cyber Talent Synergy:</strong> Harmonizing cyber defense competencies with SKKNI & NICE Frameworks.</li>\n</ul>\n<p>Registration details for university delegations and official schedule are coordinated via the ACAD-CSIRT Secretariat.</p>\n"
+      }
+    },
+    "act-1": {
+      matches: ["act-1", "simulasi & operasionalisasi soc kampus", "campus soc simulation"],
+      id: {
+        title: "Simulasi & Operasionalisasi SOC Kampus",
+        excerpt: "Pelatihan teknis analisis lalu lintas anomali, isolasi server terinfeksi, dan pelaporan ancaman berstandar BSSN bersama para engineer dan mahasiswa perwakilan kampus.",
+        category: "Triage & Monitoring",
+        date: "15 September 2026",
+        author: "Divisi Operasional SOC & Lab Keamanan Siber ACAD-CSIRT",
+        content: "\n      <p class=\"lead-text\">Pelatihan teknis dan simulasi operasional Security Operation Center (SOC) kampus merupakan program pembinaan intensif ACAD-CSIRT Indonesia guna melatih kesiapsiagaan sumber daya manusia perguruan tinggi dalam menghadapi serangan siber secara langsung.</p>\n      \n      <h3>Fokus Pelatihan & Metodologi Triage:</h3>\n      <ul>\n        <li><strong>Analisis Telemetri & Log Siber:</strong> Pengumpulan dan korelasi log lalu lintas data SIEM dari server SIAKAD, firewall kampus, dan domain repository riset.</li>\n        <li><strong>Isolasi Cepat & Segmentasi:</strong> Prosedur isolasi darurat host terinfeksi ransomware untuk mencegah perambatan lateral ke subnet akademik lainnya.</li>\n        <li><strong>Standarisasi Eskalasi Insiden:</strong> Pembuatan tiket insiden terstandarisasi yang terhubung dengan notifikasi BSSN sesuai regulasi keamanan nasional.</li>\n        <li><strong>Keterlibatan Talenta Mahasiswa:</strong> Melibatkan mahasiswa tingkat akhir program studi Teknik Informatika dan Keamanan Siber sebagai analis SOC lapis pertama (Tier-1 Analysts).</li>\n      </ul>\n\n      <p>Melalui operasionalisasi lab SOC ini, kampus-kampus anggota konsorsium kini memiliki kemampuan deteksi ancaman 24/7 mandiri tanpa harus bergantung pada penyedia layanan eksternal komersial yang berbiaya tinggi.</p>\n    "
+      },
+      en: {
+        title: "Campus SOC Operations & Incident Simulation",
+        excerpt: "Technical training on anomaly traffic analysis, infected server isolation, and BSSN-standardized threat escalation with university engineers and student analysts.",
+        category: "Triage & Monitoring",
+        date: "September 15, 2026",
+        author: "ACAD-CSIRT SOC Operations & Cyber Lab Division",
+        content: "\n<p class=\"lead-text\">Campus Security Operation Center (SOC) technical training and live simulations are intensive ACAD-CSIRT coaching programs designed to prepare higher education cybersecurity personnel for real-world cyber incidents.</p>\n<h3>Training Focus & Triage Methodology:</h3>\n<ul>\n    <li><strong>Telemetry & Cyber Log Analysis:</strong> Correlating SIEM log feeds from student portal servers, campus firewalls, and scientific repository systems.</li>\n    <li><strong>Rapid Isolation & Segmentation:</strong> Emergency containment procedures for ransomware-infected hosts to prevent lateral traversal.</li>\n    <li><strong>Standardized Incident Escalation:</strong> Crafting standardized incident tickets integrated with BSSN national alerts.</li>\n    <li><strong>Student Talent Engagement:</strong> Mentoring senior Computer Science students as Tier-1 SOC analysts in live operational environments.</li>\n</ul>\n<p>Through this campus SOC operational framework, consortium member institutions maintain 24/7 monitoring capabilities without prohibitive commercial costs.</p>\n"
+      }
+    },
+    "act-2": {
+      matches: ["act-2", "pertemuan pimpinan csirt & forum rektorat", "csirt leadership meeting"],
+      id: {
+        title: "Pertemuan Pimpinan CSIRT & Forum Rektorat",
+        excerpt: "Musyawarah kerja pimpinan universitas dalam menyatukan protokol pertahanan siber dan kepatuhan UU No. 27/2022 tentang Pelindungan Data Pribadi.",
+        category: "Forum Nasional",
+        date: "Musyawarah Kerja Nasional",
+        author: "Sekretariat Konsorsium & Presidium Rektorat",
+        content: "\n      <p class=\"lead-text\">Forum Pimpinan CSIRT dan Pertemuan Rektorat Perguruan Tinggi se-Indonesia menjadi pilar strategis dalam menyamakan visi kepemimpinan akademik terhadap ancaman kejahatan siber lintas-wilayah.</p>\n\n      <h3>Hasil Kesepakatan & Agenda Utama:</h3>\n      <ul>\n        <li><strong>Harmonisasi Regulasi UU PDP:</strong> Penerapan tata kelola perlindungan data pribadi mahasiswa, dosen, dan peneliti sesuai amanat Undang-Undang No. 27/2022.</li>\n        <li><strong>Pakta Solidaritas Siber Antar-Kampus:</strong> Komitmen gotong royong di mana kampus dengan kapasitas siber mapan mendampingi institusi yang baru merintis pembentukan CSIRT institusi.</li>\n        <li><strong>Alokasi Anggaran Ketahanan TI:</strong> Rekomendasi kepada rektorat untuk menyisihkan minimal 8-10% dari anggaran TI kampus khusus bagi pos ketahanan dan keamanan data sivitas akademika.</li>\n      </ul>\n\n      <p>Pertemuan ini dipimpin oleh Ketua Umum ACAD-CSIRT <strong>Prof. Richardus Eko Indrajit</strong> dan dihadiri perwakilan pimpinan dari 74 perguruan tinggi negeri maupun swasta di seluruh nusantara.</p>\n    "
+      },
+      en: {
+        title: "CSIRT Leadership Summit & Rectorate Forum",
+        excerpt: "University leadership conference harmonizing cyber defense protocols and compliance with Law No. 27/2022 on Personal Data Protection.",
+        category: "National Forum",
+        date: "National Working Conference",
+        author: "Consortium Secretariat & Rectorate Presidium",
+        content: "\n<p class=\"lead-text\">The CSIRT Leadership Summit and National Rectorate Forum serve as a strategic cornerstone aligning academic executive leadership with inter-campus cyber defense protocols.</p>\n<h3>Key Outcomes & Main Agendas:</h3>\n<ul>\n    <li><strong>PDP Law Regulatory Harmonization:</strong> Implementing student and faculty personal data governance in accordance with Law No. 27/2022.</li>\n    <li><strong>Inter-Campus Cyber Solidarity Pact:</strong> Mutual aid agreements where mature institutions assist developing universities in launching institutional CSIRTs.</li>\n    <li><strong>IT Resilience Budget Allocation:</strong> Recommending university leadership allocate at least 8-10% of IT budgets to data protection and cyber resilience.</li>\n</ul>\n<p>The summit was presided over by ACAD-CSIRT Chairman <strong>Prof. Richardus Eko Indrajit</strong> and attended by executive leaders from 74 public and private universities.</p>\n"
+      }
+    },
+    "act-3": {
+      matches: ["act-3", "perumusan standarisasi lab forensik siber", "cyber forensics lab standardization"],
+      id: {
+        title: "Perumusan Standarisasi Lab Forensik Siber",
+        excerpt: "Penyusunan kerangka kerja laboratorium siber bersama akademisi untuk mitigasi zero-day attack dan pelindungan repositori riset perguruan tinggi.",
+        category: "Riset & Forensik",
+        date: "Program Riset Forensik Akademik",
+        author: "Tim Forensik Digital & Lab Siber Bersama",
+        content: "\n      <p class=\"lead-text\">Laboratorium Forensik Digital merupakan garis pertahanan krusial untuk mengungkap jejak eksfiltrasi data, menganalisis payload malware, serta menjaga keabsahan alat bukti digital secara legal.</p>\n\n      <h3>Komponen Standarisasi Laboratorium:</h3>\n      <ul>\n        <li><strong>Chain of Custody Standar ISO/IEC 27037:</strong> Penanganan barang bukti elektronik agar sah secara yuridis saat eskalasi ke ranah penegakan hukum.</li>\n        <li><strong>Reverse Engineering Malware Lingkungan Kampus:</strong> Analisis mendalam terhadap ransomware, trojan perbankan, dan skrip phishing yang menargetkan portal jurnal ilmiah kampus.</li>\n        <li><strong>Perlindungan Hak Cipta & Repositori Paten:</strong> Penguatan perimeter proteksi terhadap server repositori riset universitas dari spionase data akademik internasional.</li>\n      </ul>\n\n      <p>Laboratorium ini dioperasikan dengan dukungan infrastruktur riset bersama dan kerja sama internasional bersama CERT regional Asia Pasifik.</p>\n    "
+      },
+      en: {
+        title: "Formulation of Academic Cyber Forensics Lab Standards",
+        excerpt: "Developing collaborative cyber forensics frameworks for zero-day attack mitigation and safeguarding academic research repositories.",
+        category: "Research & Forensics",
+        date: "Academic Forensic Research Program",
+        author: "Digital Forensics & Joint Cyber Lab Team",
+        content: "\n<p class=\"lead-text\">The Academic Digital Forensics Laboratory provides a vital line of defense to uncover data exfiltration traces, analyze malware payloads, and preserve digital evidence validity under legal standards.</p>\n<h3>Laboratory Standardization Components:</h3>\n<ul>\n    <li><strong>ISO/IEC 27037 Chain of Custody:</strong> Electronic evidence handling ensuring admissibility during legal law enforcement escalation.</li>\n    <li><strong>Campus Malware Reverse Engineering:</strong> Deep binary inspection of ransomware, trojans, and credential phishing scripts targeting university portals.</li>\n    <li><strong>IP & Research Repository Protection:</strong> Fortifying university research server perimeters against international cyber espionage.</li>\n</ul>\n<p>The lab operates with shared infrastructure and international cooperation alongside Asia-Pacific regional CERTs.</p>\n"
+      }
+    },
+    "act-4": {
+      matches: ["act-4", "konsolidasi kesiapsiagaan siber pendidikan tinggi", "consolidation of higher education cyber readiness"],
+      id: {
+        title: "Konsolidasi Kesiapsiagaan Siber Pendidikan Tinggi",
+        excerpt: "Sosialisasi Peraturan BSSN No. 10/2020 serta pembinaan sertifikasi Surat Tanda Registrasi (STR) bagi tim CSIRT perguruan tinggi negeri dan swasta.",
+        category: "Pembinaan BSSN",
+        date: "Koordinasi Badan Siber dan Sandi Negara",
+        author: "Direktorat Keamanan Siber Pembangunan Manusia BSSN",
+        content: "\n      <p class=\"lead-text\">Konsolidasi terpadu bersama Badan Siber dan Sandi Negara (BSSN) untuk mempercepat akselerasi registrasi Tim Tanggap Insiden Siber (TTIS/CSIRT) di sektor pendidikan tinggi Indonesia.</p>\n\n      <h3>Poin Pokok Pembinaan:</h3>\n      <ul>\n        <li><strong>Sosialisasi Peraturan BSSN No. 10/2020:</strong> Panduan teknis tata laksana pembentukan CSIRT sektoral dan institusi secara sah.</li>\n        <li><strong>Penyusunan Dokumen Profil RFC 2350:</strong> Pendampingan teknis dalam merumuskan mandat, konstituensi, jam operasional, kebijakan respon insiden, dan PGP key organisasi.</li>\n        <li><strong>Sertifikasi Surat Tanda Registrasi (STR):</strong> Peninjauan langsung kesiapan teknis kampus penerima STR seperti UGM, UK Maranatha, UMY, dan universitas anggota konsorsium lainnya.</li>\n      </ul>\n\n      <p>Dukungan penuh dari pimpinan BSSN memastikan bahwa ACAD-CSIRT diakui sebagai wadah koordinasi resmi dalam ekosistem pertahanan siber nasional Republik Indonesia.</p>\n    "
+      },
+      en: {
+        title: "Higher Education Cyber Readiness Consolidation",
+        excerpt: "Socialization of BSSN Regulation No. 10/2020 and Registration Certificate (STR) certification for public and private university CSIRTs.",
+        category: "BSSN Mentorship",
+        date: "National Cyber and Crypto Agency Coordination",
+        author: "Human Development Cyber Security Directorate, BSSN",
+        content: "\n<p class=\"lead-text\">Integrated national consolidation alongside the National Cyber and Crypto Agency (BSSN) to accelerate formal CSIRT registration across Indonesian higher education.</p>\n<h3>Key Coaching Focus Areas:</h3>\n<ul>\n    <li><strong>BSSN Regulation No. 10/2020:</strong> Technical guidance on formal legal procedures for establishing institutional CSIRTs.</li>\n    <li><strong>RFC 2350 Profile Documentation:</strong> Technical mentoring to define team mandates, constituency scopes, operational schedules, incident policies, and official PGP keys.</li>\n    <li><strong>Registration Certificate (STR) Conformance:</strong> Direct audits of technical readiness for member universities receiving official STR credentials.</li>\n</ul>\n<p>Full support from BSSN leadership ensures ACAD-CSIRT's official standing as the national coordinator for the higher-ed cyber ecosystem.</p>\n"
+      }
+    },
+    "riset-cti": {
+      matches: ["riset-cti", "pertukaran cti kampus", "campus cti exchange", "pertukaran cti"],
+      id: {
+        title: "Pertukaran CTI Kampus & Deteksi Akurasi Tinggi Berbasis Machine Learning dengan Pemetaan MITRE ATT&CK",
+        excerpt: "Mengubah telemetri kampus dan intelijen global menjadi wawasan terarah untuk mendeteksi, memburu, dan mencegah ancaman siber melalui pertukaran CTI antar-perguruan tinggi dan korelasi taktik MITRE ATT&CK.",
+        category: "Cyber Threat Intelligence & Threat Detection",
+        date: "20 September 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "6 Menit Baca",
+        button: "Baca Riset Lengkap"
+      },
+      en: {
+        title: "Campus CTI Exchange & High-Accuracy Machine Learning Detection with MITRE ATT&CK Mapping",
+        excerpt: "Turn campus telemetry and global intelligence into actionable insights to detect, hunt, and prevent cyber threats through inter-university CTI exchange and MITRE ATT&CK tactics correlation.",
+        category: "Cyber Threat Intelligence & Threat Detection",
+        date: "September 20, 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "6 min read",
+        button: "Read Full Research"
+      }
+    },
+    "riset-dfir": {
+      matches: ["riset-dfir", "metodologi triage tanggap insiden", "ai-assisted incident triage", "preservasi bukti digital"],
+      id: {
+        title: "Metodologi Triage Tanggap Insiden Siber Berbantuan AI & Preservasi Bukti Digital Forensik Memori Kampus",
+        excerpt: "Mengurangi waktu dan upaya investigasi serta respons insiden siber kampus melalui triage penanganan cepat berbantuan AI, pengumpulan barang bukti digital, dan rekonstruksi linimasa serangan komprehensif.",
+        category: "Incident Response & Digital Forensics",
+        date: "18 September 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "7 Menit Baca",
+        button: "Baca Riset Lengkap"
+      },
+      en: {
+        title: "AI-Assisted Incident Triage Methodology & Campus Memory Digital Forensics Preservation",
+        excerpt: "Reduce time and effort required to investigate and respond to campus cyber incidents through AI-assisted rapid triage, digital evidence collection, and comprehensive attack timeline reconstruction.",
+        category: "Incident Response & Digital Forensics",
+        date: "September 18, 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "7 min read",
+        button: "Read Full Research"
+      }
+    },
+    "riset-vulnerability": {
+      matches: ["riset-vulnerability", "manajemen attack surface kampus", "campus attack surface management", "prediksi eksploit"],
+      id: {
+        title: "Manajemen Attack Surface Kampus & Prioritasi Remediasi Berbasis Risiko Serta Prediksi Eksploit CVE/CWE",
+        excerpt: "Memprioritaskan dan memitigasi risiko nyata berdasarkan ancaman, nilai aset akademik, dan potensi eksploitasi melalui manajemen attack surface kampus serta pemetaan kerentanan CVE/CWE terarah.",
+        category: "Vulnerability & Exposure Management",
+        date: "16 September 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "5 Menit Baca",
+        button: "Baca Riset Lengkap"
+      },
+      en: {
+        title: "Campus Attack Surface Management & Risk-Based Remediation Prioritization with CVE/CWE Exploit Prediction",
+        excerpt: "Prioritize and mitigate real risks based on threat, academic asset value, and exploitability through campus attack surface management and targeted CVE/CWE mapping.",
+        category: "Vulnerability & Exposure Management",
+        date: "September 16, 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "5 min read",
+        button: "Read Full Research"
+      }
+    },
+    "riset-honeypot": {
+      matches: ["riset-honeypot", "implementasi high-interaction honeypot", "distributed high-interaction honeypot", "deception adaptif"],
+      id: {
+        title: "Implementasi High-Interaction Honeypot Terdistribusi & Deception Adaptif pada Jaringan Kampus Nasional",
+        excerpt: "Memanfaatkan teknologi deception untuk mengamati penyerang, mengekstraksi intelijen ancaman, dan memperkuat pertahanan melalui sensor honeypot terdistribusi, pemodelan TTP, dan umpan adaptif IoT/IPv6.",
+        category: "Cyber Deception & Honeypot Research",
+        date: "14 September 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "6 Menit Baca",
+        button: "Baca Riset Lengkap"
+      },
+      en: {
+        title: "Distributed High-Interaction Honeypot Implementation & Adaptive Deception on National Campus Networks",
+        excerpt: "Leverage deception technology to observe attackers, extract threat intelligence, and strengthen defenses through distributed honeypot sensors, TTP modeling, and adaptive IoT/IPv6 decoys.",
+        category: "Cyber Deception & Honeypot Research",
+        date: "September 14, 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "6 min read",
+        button: "Read Full Research"
+      }
+    },
+    "riset-soc-ai": {
+      matches: ["riset-soc-ai", "blueprint arsitektur soc", "ai-assisted modular soc", "orkestrasi alur kerja soar"],
+      id: {
+        title: "Blueprint Arsitektur SOC Berbantuan AI, Orkestrasi Alur Kerja SOAR & Playbook Otomatisasi Triage Kampus",
+        excerpt: "Mengotomasi konversi data keamanan menjadi keputusan analis menggunakan kecerdasan buatan, penyaringan alert berbasis ML, orkestrasi alur kerja SOAR, dan model LLM keamanan Explainable AI.",
+        category: "Security Automation, SOC and AI",
+        date: "12 September 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "7 Menit Baca",
+        button: "Baca Riset Lengkap"
+      },
+      en: {
+        title: "AI-Assisted Modular SOC Architecture Blueprint, SOAR Playbooks & University Triage Automation",
+        excerpt: "Automate security data conversion into analyst decisions using artificial intelligence, ML-based alert filtering, SOAR workflow orchestration, and Explainable AI security LLM models.",
+        category: "Security Automation, SOC and AI",
+        date: "September 12, 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "7 min read",
+        button: "Read Full Research"
+      }
+    },
+    "riset-education": {
+      matches: ["riset-education", "model student-operated soc", "student-operated soc model", "uji kerentanan phishing"],
+      id: {
+        title: "Model Student-Operated SOC & Kerangka Uji Kerentanan Phishing Berbasis Kerangka Kerja NICE + SKKNI",
+        excerpt: "Mengembangkan kapasitas individu sivitas, membangun budaya sadar keamanan informasi, dan mencetak talenta pertahanan siber melalui uji kerentanan phishing, simulasi cyber range, dan model student-operated SOC.",
+        category: "Cybersecurity Education & Human Factors",
+        date: "10 September 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "5 Menit Baca",
+        button: "Baca Riset Lengkap"
+      },
+      en: {
+        title: "Student-Operated SOC Model & Phishing Susceptibility Testing Framework Aligned with NICE & SKKNI",
+        excerpt: "Develop individual campus capacity, build security awareness culture, and cultivate cyber defense talent through phishing tests, cyber range drills, and student-operated SOC models.",
+        category: "Cybersecurity Education & Human Factors",
+        date: "September 10, 2026",
+        author: "ACAD-CSIRT Labs",
+        readTime: "5 min read",
+        button: "Read Full Research"
+      }
+    }
+  };
+
+  function findNewsData(storyId, postSlug, postId, rawTitle, researchId) {
+    if (researchId && newsBilingualRegistry[researchId]) return newsBilingualRegistry[researchId];
+    if (storyId && newsBilingualRegistry[storyId]) return newsBilingualRegistry[storyId];
+    for (var key in newsBilingualRegistry) {
+      if (!newsBilingualRegistry.hasOwnProperty(key)) continue;
+      var item = newsBilingualRegistry[key];
+      if (item.matches) {
+        for (var i = 0; i < item.matches.length; i++) {
+          var m = item.matches[i].toLowerCase();
+          if (storyId && storyId.toLowerCase() === m) return item;
+          if (postId && postId.toString() === m) return item;
+          if (postSlug && postSlug.toLowerCase() === m) return item;
+          if (rawTitle && rawTitle.indexOf(m) !== -1) return item;
+        }
+      }
+    }
+    return null;
+  }
+
+  // Global helper for stories reader
+  window.__getStoryForLanguage = function(storyId, lang) {
+    if (!lang) lang = document.documentElement.getAttribute('data-lang') || localStorage.getItem('acad_lang') || 'id';
+    var isEn = (lang === 'en');
+    var item = findNewsData(storyId, '', '', (storyId || '').toLowerCase());
+    if (item) {
+      var target = isEn ? item.en : item.id;
+      if (target) {
+        return {
+          title: target.title,
+          category: target.category,
+          date: target.date,
+          author: target.author,
+          excerpt: target.excerpt,
+          content: target.content
+        };
+      }
+    }
+    return null;
+  };
+
+  // Dedicated News Translation Engine
+  function translateAllNews(lang) {
+    var isEn = (lang === 'en');
+
+    // 1. Process all news & blog cards across Front Page & Blog Portal
+    $('.acad-blog-card').each(function() {
+      var $card = $(this);
+      var storyId = $card.attr('data-story-id') || '';
+      var researchId = $card.attr('data-research-id') || '';
+      var postSlug = $card.attr('data-post-slug') || '';
+      var postId = $card.attr('data-post-id') || '';
+      var rawTitle = ($card.find('.blog-card-title, .acad-card-title').text() || '').trim().toLowerCase();
+
+      var data = findNewsData(storyId, postSlug, postId, rawTitle, researchId);
+      if (!data) return;
+
+      var target = isEn ? data.en : data.id;
+      if (!target) return;
+
+      // Update Card Title
+      var $title = $card.find('.blog-card-title, .acad-card-title');
+      if ($title.find('a').length) {
+        $title.find('a').text(target.title);
+      } else if ($title.length) {
+        $title.text(target.title);
+      }
+
+      // Update Card Excerpt
+      var $excerpt = $card.find('.blog-card-excerpt, .acad-card-excerpt');
+      if ($excerpt.length) {
+        $excerpt.text(target.excerpt);
+      }
+
+      // Update Category Badge
+      var $cat = $card.find('.blog-card-cat-pill, .acad-card-badge');
+      if ($cat.length && target.category) {
+        $cat.text(target.category);
+      }
+
+      // Update Date
+      var $date = $card.find('.blog-meta-date, .acad-card-meta span:first-child');
+      if ($date.length && target.date) {
+        $date.html('<i class="fa-regular fa-calendar"></i> ' + target.date);
+      }
+
+      // Update Action Button
+      var $btn = $card.find('.blog-read-btn span, .acad-read-link span');
+      if ($btn.length) {
+        if (target.button) {
+          $btn.text(target.button);
+        } else {
+          $btn.text(isEn ? 'Read Full Story' : 'Baca Seluruh Berita');
+        }
+      }
+
+      // Update Read Time
+      var $time = $card.find('.acad-read-time');
+      if ($time.length) {
+        if (target.readTime) {
+          $time.html('<i class="fa-regular fa-clock"></i> ' + target.readTime);
+        } else {
+          $time.html('<i class="fa-regular fa-clock"></i> ' + (isEn ? '3 min read' : '3 mnt baca'));
+        }
+      }
+    });
+
+    // 2. Process Activity Cards on Homepage
+    $('.activity-card').each(function() {
+      var $act = $(this);
+      var storyId = $act.attr('data-story-id') || '';
+      var rawTitle = ($act.find('h4').text() || '').trim().toLowerCase();
+      var data = findNewsData(storyId, '', '', rawTitle);
+      if (!data) return;
+
+      var target = isEn ? data.en : data.id;
+      if (!target) return;
+
+      if (target.title) $act.find('h4').text(target.title);
+      if (target.excerpt) $act.find('p').text(target.excerpt);
+      if (target.category) {
+        var $badge = $act.find('.activity-badge');
+        var iconHtml = $badge.find('i').prop('outerHTML') || '<i class="fa-solid fa-shield-halved"></i>';
+        $badge.html(iconHtml + ' ' + target.category);
+      }
+      $act.find('.activity-click-hint').html(isEn ? 'Read More <i class="fa-solid fa-arrow-right"></i>' : 'Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i>');
+    });
+
+    // 3. Process Single Article Page if present
+    var $single = $('.acad-single-article');
+    if ($single.length) {
+      var sStoryId = $single.attr('data-story-id') || '';
+      var sPostSlug = $single.attr('data-post-slug') || '';
+      var sPostId = $single.attr('data-post-id') || '';
+      var sRawTitle = ($single.find('.acad-single-title').text() || '').trim().toLowerCase();
+
+      var sData = findNewsData(sStoryId, sPostSlug, sPostId, sRawTitle);
+      if (sData) {
+        var sTarget = isEn ? sData.en : sData.id;
+        if (sTarget) {
+          $single.find('.acad-single-title').text(sTarget.title);
+          if (sTarget.category) {
+            $single.find('.acad-cat-pill-link').html('<i class="fa-solid fa-folder-open"></i> ' + sTarget.category);
+          }
+          if (sTarget.date) {
+            $single.find('.acad-card-meta span:first-child').html('<i class="fa-regular fa-calendar"></i> ' + sTarget.date);
+          }
+          if (sTarget.content) {
+            $single.find('.acad-single-content').html(sTarget.content);
+            // Sanitize and resolve all images in single article view
+            $single.find('.acad-single-content img').each(function() {
+              var rawSrc = this.getAttribute('src') || '';
+              if (!rawSrc || rawSrc.indexOf('URL_GAMBAR') !== -1 || rawSrc.trim() === '') {
+                var $wrap = $(this).parent();
+                if ($wrap.children().length === 1) { $wrap.remove(); } else { $(this).remove(); }
+              } else {
+                if (window.resolveAssetUrl) { this.src = window.resolveAssetUrl(rawSrc); }
+                var self = this;
+                this.onerror = function() {
+                  var $w = $(self).parent();
+                  if ($w.children().length === 1) { $w.remove(); } else { $(self).remove(); }
+                };
+              }
+            });
+            // Enforce pure white text in Dark Mode
+            var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            if (!isLight) {
+              $single.find('.acad-single-content').find('p, div, span, li, ol, ul, table, tr, td, th, strong, em, i, b').each(function() {
+                if (this.tagName !== 'A' && !$(this).closest('a').length) {
+                  this.style.setProperty('color', '#FFFFFF', 'important');
+                }
+              });
+              $single.find('.acad-single-content a').css('color', '#38BDF8');
+            }
+          }
+          $single.find('.acad-card-meta span:last-child').html('<i class="fa-regular fa-clock"></i> ' + (isEn ? '3 Min Read' : '3 Menit Baca'));
+          $single.find('.acad-read-link').html('<i class="fa-solid fa-arrow-left"></i> ' + (isEn ? 'Back to Publications' : 'Kembali ke Daftar Publikasi'));
+          $single.find('.acad-filter-pill').html('<i class="fa-solid fa-list"></i> ' + (isEn ? 'View Other Publications' : 'Lihat Publikasi Lainnya'));
+          $single.find('.acad-single-tag-label').text(isEn ? 'Article Tags:' : 'Tag Artikel:');
+          $single.find('.acad-single-share-label').text(isEn ? 'Share Article:' : 'Bagikan Artikel:');
+          $single.find('.acad-tag-name').each(function() {
+            var tagMap = {
+              'Ancaman Siber': 'Cyber Threats',
+              'Edukasi': 'Education',
+              'Keamanan Kampus': 'Campus Security'
+            };
+            var reverseMap = {
+              'Cyber Threats': 'Ancaman Siber',
+              'Education': 'Edukasi',
+              'Campus Security': 'Keamanan Kampus'
+            };
+            var cur = $(this).text().trim();
+            if (isEn && tagMap[cur]) {
+              $(this).text(tagMap[cur]);
+            } else if (!isEn && reverseMap[cur]) {
+              $(this).text(reverseMap[cur]);
+            }
+          });
+        }
+      }
+    }
+
+    // 4. Update Fullscreen Reader Modal if active
+    var $fsReader = $('#acadFullscreenReader');
+    if (window.__currentStoryId && ($fsReader.hasClass('open') || $fsReader.length && $fsReader[0].classList && $fsReader[0].classList.contains('open'))) {
+      var rData = findNewsData(window.__currentStoryId, '', '', (window.__currentStoryId || '').toLowerCase());
+      if (rData) {
+        var rTarget = isEn ? rData.en : rData.id;
+        if (rTarget) {
+          $('#readerArticleTitle').text(rTarget.title);
+          $('#readerCategoryBadge').text(rTarget.category);
+          $('#readerDateBadge').html('<i class="fa-regular fa-calendar"></i> ' + rTarget.date);
+          $('#readerAuthorName').text(rTarget.author || (isEn ? 'ACAD-CSIRT Indonesia • Official Publication' : 'ACAD-CSIRT Indonesia • Publikasi Resmi'));
+          if (rTarget.content) {
+            var $body = $('#readerArticleBody');
+            $body.html(rTarget.content);
+            // Run same image cleanup as openFullscreenReader:
+            // Remove placeholder images, resolve relative paths, auto-remove broken images
+            $body.find('img').each(function() {
+              var rawSrc = this.getAttribute('src') || '';
+              if (!rawSrc || rawSrc.indexOf('URL_GAMBAR') !== -1 || rawSrc.trim() === '') {
+                var $wrap = $(this).parent();
+                if ($wrap.children().length === 1) { $wrap.remove(); } else { $(this).remove(); }
+              } else {
+                if (window.resolveAssetUrl) { this.src = window.resolveAssetUrl(rawSrc); }
+                var self = this;
+                this.onerror = function() {
+                  var $w = $(self).parent();
+                  if ($w.children().length === 1) { $w.remove(); } else { $(self).remove(); }
+                };
+              }
+            });
+
+            // Enforce pure white text in Dark Mode for modal reader
+            var isModalLight = document.documentElement.getAttribute('data-theme') === 'light';
+            if (!isModalLight) {
+              $body.find('p, div, span, li, ol, ul, table, tr, td, th, strong, em, i, b').each(function() {
+                if (this.tagName !== 'A' && !$(this).closest('a').length) {
+                  this.style.setProperty('color', '#FFFFFF', 'important');
+                }
+              });
+              $body.find('a').css('color', '#38BDF8');
+            }
+          }
+        }
+      }
+    }
+  }
+
   // Core Language Application Function
   function applyLanguage(lang) {
     if (lang !== 'en') lang = 'id';
@@ -1110,7 +2461,7 @@
     } catch(e) {}
 
     // 1. Synchronize UI Language Tab Buttons
-    $('.island-lang-tab .lang-tab-btn').each(function() {
+    $('.island-lang-tab .lang-tab-btn, .island-lang-tab .island-lang-btn').each(function() {
       var btnLang = $(this).data('lang');
       if (btnLang === lang) {
         $(this).addClass('active').attr('aria-pressed', 'true');
@@ -1137,27 +2488,41 @@
     // 3. Navigation Links (Desktop Island & Mobile Drawer)
     $('a.island-link, a.island-drawer-link').each(function() {
       var $el = $(this);
-      var text = $el.text().trim();
+      var $icon = $el.find('i').clone();
+      var rawText = $el.clone().children().remove().end().text().trim();
+      var text = rawText || $el.text().trim();
+      var newText = null;
+
       if (lang === 'en') {
-        if (text === 'Publikasi') $el.text('Publications');
-        if (text === 'Beranda') $el.text('Home');
-        if (text === 'Tentang Kami') $el.text('About');
-        if (text === 'Komunitas') $el.text('Community');
-        if (text === 'Kapabilitas') $el.text('Capability');
-        if (text === 'Tanggap Insiden') $el.text('Incident Response');
-        if (text === 'Riset') $el.text('Research');
-        if (text === 'Agenda & Munas') $el.text('Events');
-        if (text === 'Warta & Edukasi' || text === 'Warta Siber') $el.text('Knowledge');
+        if (text === 'Publikasi') newText = 'Publications';
+        else if (text === 'Beranda') newText = 'Home';
+        else if (text === 'Tentang Kami') newText = 'About';
+        else if (text === 'Komunitas' || text === 'Komunitas Direktori') newText = (text === 'Komunitas Direktori' ? 'Directory Community' : 'Community');
+        else if (text === 'Kapabilitas' || text === 'Layanan' || text === 'Layanan Siber') newText = 'Services';
+        else if (text === 'Tanggap Insiden' || text === 'Lapor Insiden Siber') newText = (text === 'Lapor Insiden Siber' ? 'Cyber Incident Report' : 'Incident Response');
+        else if (text === 'Riset') newText = 'Research';
+        else if (text === 'Agenda & Munas') newText = 'Events';
+        else if (text === 'Warta & Edukasi' || text === 'Warta Siber' || text === 'Warta' || text === 'Knowledge' || text === 'Berita') newText = 'News';
       } else {
-        if (text === 'Publications') $el.text('Publikasi');
-        if (text === 'Home') $el.text('Beranda');
-        if (text === 'About') $el.text('Tentang Kami');
-        if (text === 'Community') $el.text('Komunitas');
-        if (text === 'Capability') $el.text('Kapabilitas');
-        if (text === 'Incident Response') $el.text('Tanggap Insiden');
-        if (text === 'Research') $el.text('Riset');
-        if (text === 'Events') $el.text('Agenda & Munas');
-        if (text === 'Knowledge') $el.text('Warta & Edukasi');
+        if (text === 'Publications') newText = 'Publikasi';
+        else if (text === 'Home') newText = 'Beranda';
+        else if (text === 'About') newText = 'Tentang Kami';
+        else if (text === 'Community') newText = 'Komunitas';
+        else if (text === 'Directory Community') newText = 'Komunitas Direktori';
+        else if (text === 'Capability' || text === 'Services' || text === 'Kapabilitas') newText = 'Layanan';
+        else if (text === 'Incident Response') newText = 'Tanggap Insiden';
+        else if (text === 'Cyber Incident Report') newText = 'Lapor Insiden Siber';
+        else if (text === 'Research') newText = 'Riset';
+        else if (text === 'Events') newText = 'Agenda & Munas';
+        else if (text === 'Knowledge' || text === 'News' || text === 'Warta') newText = 'Berita';
+      }
+
+      if (newText !== null) {
+        if ($icon.length) {
+          $el.empty().append($icon).append(' ' + newText);
+        } else {
+          $el.text(newText);
+        }
       }
     });
 
@@ -1170,7 +2535,23 @@
 
     // 4. Filter Pills on Blog Portal & Homepage
     if (lang === 'en') {
-      $('.acad-filter-pill[data-filter="all"]').html('<i class="fa-solid fa-layer-group"></i> All Publications');
+      if ($('body').hasClass('page-template-template-research') || $('.acad-research-hero-title').length) {
+        $('.acad-research-hero-title').text('Campus Cyber Research');
+        $('.acad-research-hero-desc').text('Autonomous academic cybersecurity scientific research repository of Indonesian higher education. Presenting 6 strategic research focus areas from deception detection to national cyber defense collaboration.');
+        $('.acad-filter-pill[data-filter="all"]').html('<i class="fa-solid fa-layer-group"></i> All Research (6)');
+        $('#acadBlogSearchInput').attr('placeholder', 'Search cyber research, scientific topics, or keywords...');
+        $('.acad-research-single-wrap .acad-read-link').html('<i class="fa-solid fa-arrow-left"></i> Back to Research Portal');
+        $('.acad-research-abstract-title').html('<i class="fa-solid fa-book-open-reader"></i> Research Abstract & Executive Summary');
+        $('.acad-citation-header span').html('<i class="fa-solid fa-quote-left" style="color: var(--csirt-terracotta-bright);"></i> Academic Citation Format:');
+        $('.acad-citation-header button').html('<i class="fa-solid fa-copy"></i> Copy Citation');
+        $('.acad-single-article div:has(a[href*="linkedin"]) > span:first-child').text('Share Research:');
+        $('.acad-single-article .acad-filter-pill').html('<i class="fa-solid fa-layer-group"></i> View Other Research');
+        $('.acad-single-article h3:has(.fa-flask)').html('<i class="fa-solid fa-flask" style="color: var(--csirt-terracotta-bright);"></i> Related Strategic Research Areas');
+        $('.acad-single-article .acad-posts-grid .acad-read-link span').text('Open Research');
+      } else {
+        $('.acad-filter-pill[data-filter="all"]').html('<i class="fa-solid fa-layer-group"></i> All Publications');
+        $('#acadBlogSearchInput').attr('placeholder', 'Search publications or topics...');
+      }
       $('.acad-filter-pill[data-filter="event"]').html('<i class="fa-solid fa-calendar-check"></i> Events & Conference');
       $('.acad-filter-pill[data-filter="partnership"]').html('<i class="fa-solid fa-handshake"></i> Partnership & BSSN');
       $('.acad-filter-pill[data-filter="research"]').html('<i class="fa-solid fa-microchip"></i> Research & Innovation');
@@ -1184,12 +2565,12 @@
       $('.blog-filter-pill[data-filter="general"]').text('Campus News');
 
       // Placeholders & Search
-      $('#acadBlogSearchInput').attr('placeholder', 'Search publications or topics...');
       $('input[name="s"]').attr('placeholder', 'Type keywords...');
 
       // Card action links & read times
       $('.acad-read-link span').text('Read More');
       $('.blog-read-btn span').text('Read Full Story');
+      $('.btn-discover-more-label').text('Discover More');
       $('.activity-click-hint').html('Read More <i class="fa-solid fa-arrow-right"></i>');
       $('.acad-read-time').html('<i class="fa-regular fa-clock"></i> 3 min read');
       $('.acad-link-btn:contains("Publikasi"), .acad-link-btn:contains("Publications")').html('Publications <i class="fa-solid fa-arrow-right"></i>');
@@ -1220,10 +2601,34 @@
       $('.join-role-options label[for="role-student"] .role-name').text('Student / Cyber Enthusiast');
       $('.join-role-options label[for="role-student"] .role-desc').text('Tier-1 SOC Training & Cyber Jawara Drills');
       $('.join-submit-btn span').text('Submit Registration');
+
+      // Upcoming Event Announcement Card
+      $('.event-announcement-card .date-badge-day').text('08');
+      $('.event-announcement-card .date-badge-month').text('OCT');
+      $('.event-announcement-card .announcement-kicker').html('<i class="fa-solid fa-calendar-check"></i> Upcoming Event');
+      $('.event-announcement-card .announcement-title').text('ACAD-CSIRT Participating in Munas APTIKOM 2026');
+      $('.event-announcement-card .announcement-meta-date').html('<i class="fa-regular fa-calendar"></i> October 8–10, 2026');
+      $('.event-announcement-card .announcement-cta-btn').html('View Details <i class="fa-solid fa-arrow-right"></i>');
       
     } else {
       // Indonesian (Default)
-      $('.acad-filter-pill[data-filter="all"]').html('<i class="fa-solid fa-layer-group"></i> Semua Publikasi');
+      if ($('body').hasClass('page-template-template-research') || $('.acad-research-hero-title').length) {
+        $('.acad-research-hero-title').text('Riset Siber Kampus');
+        $('.acad-research-hero-desc').text('Pusat repositori riset ilmiah keamanan siber mandiri perguruan tinggi Indonesia. Menyajikan 6 area fokus riset strategis dari deteksi deception hingga kolaborasi pertahanan siber nasional.');
+        $('.acad-filter-pill[data-filter="all"]').html('<i class="fa-solid fa-layer-group"></i> Semua Riset (6)');
+        $('#acadBlogSearchInput').attr('placeholder', 'Cari riset siber, topik ilmiah, atau kata kunci...');
+        $('.acad-research-single-wrap .acad-read-link').html('<i class="fa-solid fa-arrow-left"></i> Kembali ke Portal Riset');
+        $('.acad-research-abstract-title').html('<i class="fa-solid fa-book-open-reader"></i> Abstrak Riset & Ringkasan Eksekutif');
+        $('.acad-citation-header span').html('<i class="fa-solid fa-quote-left" style="color: var(--csirt-terracotta-bright);"></i> Format Sitasi Akademik:');
+        $('.acad-citation-header button').html('<i class="fa-solid fa-copy"></i> Salin Sitasi');
+        $('.acad-single-article div:has(a[href*="linkedin"]) > span:first-child').text('Bagikan Riset:');
+        $('.acad-single-article .acad-filter-pill').html('<i class="fa-solid fa-layer-group"></i> Lihat Riset Lainnya');
+        $('.acad-single-article h3:has(.fa-flask)').html('<i class="fa-solid fa-flask" style="color: var(--csirt-terracotta-bright);"></i> Area Riset Strategis Terkait');
+        $('.acad-single-article .acad-posts-grid .acad-read-link span').text('Buka Riset');
+      } else {
+        $('.acad-filter-pill[data-filter="all"]').html('<i class="fa-solid fa-layer-group"></i> Semua Publikasi');
+        $('#acadBlogSearchInput').attr('placeholder', 'Cari publikasi atau topik...');
+      }
       $('.acad-filter-pill[data-filter="event"]').html('<i class="fa-solid fa-calendar-check"></i> Event & Munas');
       $('.acad-filter-pill[data-filter="partnership"]').html('<i class="fa-solid fa-handshake"></i> Kemitraan & BSSN');
       $('.acad-filter-pill[data-filter="research"]').html('<i class="fa-solid fa-microchip"></i> Riset & Inovasi');
@@ -1237,12 +2642,12 @@
       $('.blog-filter-pill[data-filter="general"]').text('Warta Kampus');
 
       // Placeholders & Search
-      $('#acadBlogSearchInput').attr('placeholder', 'Cari publikasi atau topik...');
       $('input[name="s"]').attr('placeholder', 'Ketik kata kunci...');
 
       // Card action links & read times
       $('.acad-read-link span').text('Baca Selengkapnya');
       $('.blog-read-btn span').text('Baca Seluruh Berita');
+      $('.btn-discover-more-label').text('Temukan Lebih Banyak');
       $('.activity-click-hint').html('Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i>');
       $('.acad-read-time').html('<i class="fa-regular fa-clock"></i> 3 mnt baca');
       $('.acad-link-btn:contains("Publikasi"), .acad-link-btn:contains("Publications")').html('Publikasi <i class="fa-solid fa-arrow-right"></i>');
@@ -1273,10 +2678,493 @@
       $('.join-role-options label[for="role-student"] .role-name').text('Mahasiswa / Cyber Enthusiast');
       $('.join-role-options label[for="role-student"] .role-desc').text('Pelatihan Tier-1 SOC & Cyber Jawara Drills');
       $('.join-submit-btn span').text('Kirim Pendaftaran');
+
+      // Upcoming Event Announcement Card
+      $('.event-announcement-card .date-badge-day').text('08');
+      $('.event-announcement-card .date-badge-month').text('OKT');
+      $('.event-announcement-card .announcement-kicker').html('<i class="fa-solid fa-calendar-check"></i> Acara Mendatang');
+      $('.event-announcement-card .announcement-title').text('Partisipasi ACAD-CSIRT dalam Munas APTIKOM 2026');
+      $('.event-announcement-card .announcement-meta-date').html('<i class="fa-regular fa-calendar"></i> 8–10 Oktober 2026');
+      $('.event-announcement-card .announcement-cta-btn').html('Lihat Detail <i class="fa-solid fa-arrow-right"></i>');
     }
 
     // 5. Deep Recursive Translation of Entire Document Body
     translateTextNodes(document.body, lang);
+
+    // 6. Comprehensive News & Publications Bilingual Translation (Cards, Modal, Single Article)
+    translateAllNews(lang);
+
+    // 7. Dedicated Campus Directory Page Bilingual Translation
+    translateDirectoryPage(lang);
+
+    // 8. Dedicated Historical Timeline Bilingual Translation (2009-2026)
+    translateTimeline(lang);
+
+    // 9. Dedicated Research Areas Bilingual Translation (6 Areas from Infographic)
+    translateResearchSection(lang);
+  }
+
+  // Dedicated Campus Directory Page Bilingual Translation
+  function translateDirectoryPage(lang) {
+    var isEn = (lang === 'en');
+
+    // 1. Breadcrumb
+    $('.dir-breadcrumb a:first-child').html('<i class="fa-solid fa-house"></i> ' + (isEn ? 'Home' : 'Beranda'));
+    $('.dir-breadcrumb a:nth-of-type(2)').text(isEn ? 'Community' : 'Komunitas');
+    $('.dir-breadcrumb span:last-child').text(isEn ? 'Campus Directory' : 'Direktori Kampus');
+
+    // 2. Title & Subtitle
+    var $mainTitle = $('#dirMainTitle, .dir-page-title-wrap h1');
+    if ($mainTitle.length) {
+      $mainTitle.text(isEn ? 'Indonesian Higher Education CSIRT Directory' : 'Direktori Jejaring CSIRT Perguruan Tinggi Indonesia');
+    }
+    var $mainDesc = $('#dirMainDesc, .dir-page-title-wrap p');
+    if ($mainDesc.length) {
+      $mainDesc.text(isEn
+        ? 'Official directory of member universities, provinces, CSIRT units, BSSN Registration Certificate (STR) status, and information security services across Indonesian higher education.'
+        : 'Data profil resmi universitas anggota, asal provinsi, unit CSIRT, status registrasi Surat Tanda Registrasi (STR) BSSN, dan spektrum layanan keamanan informasi sivitas akademika se-Indonesia.'
+      );
+    }
+
+    // 3. Stats Summary Badges
+    var $statBadges = $('.dir-stat-badge');
+    if ($statBadges.length >= 4) {
+      $($statBadges[0]).find('span').html(isEn ? 'Total Members: <strong>13 Verified Campuses</strong>' : 'Total Anggota: <strong>13 Kampus Terverifikasi</strong>');
+      $($statBadges[1]).find('span').html(isEn ? 'BSSN Certification: <strong>13 STR CSIRTs</strong>' : 'Sertifikasi BSSN: <strong>13 CSIRT STR</strong>');
+      $($statBadges[2]).find('span').html(isEn ? 'Coverage: <strong>Java &amp; Sumatra</strong>' : 'Cakupan: <strong>Jawa &amp; Sumatera</strong>');
+      $($statBadges[3]).find('span').html(isEn ? 'Operational Status: <strong>100% Active</strong>' : 'Status Operasional: <strong>100% Aktif</strong>');
+    }
+
+    // 4. Search Input Placeholder & Clear Tooltip
+    $('#dirLiveSearchInput').attr('placeholder', isEn ? 'Search university, CSIRT unit, province...' : 'Cari universitas, unit CSIRT, provinsi...');
+    $('#dirSearchClearBtn').attr('title', isEn ? 'Clear search' : 'Hapus pencarian');
+
+    // 5. Filter Selects: Status & Type
+    $('#dirStatusLabel').html('<i class="fa-solid fa-certificate"></i> ' + (isEn ? 'Status:' : 'Status:'));
+    $('#optStatusAll').text(isEn ? 'All Statuses' : 'Semua Status');
+    $('#optStatusActive').text(isEn ? 'Active (BSSN STR)' : 'Aktif (STR BSSN)');
+
+    $('#dirTypeLabel').html('<i class="fa-solid fa-building-columns"></i> ' + (isEn ? 'Type:' : 'Tipe:'));
+    $('#optTypeAll').text(isEn ? 'All Types' : 'Semua Tipe');
+    $('#optTypePtn').text(isEn ? 'Public (PTN)' : 'PTN (Negeri)');
+    $('#optTypePts').text(isEn ? 'Private (PTS)' : 'PTS (Swasta)');
+
+    // 6. Region Filter Labels & Pills
+    $('#dirRegionLabel, #dirMobileRegionLabel').html('<i class="fa-solid fa-map-location-dot"></i> ' + (isEn ? 'Region:' : 'Wilayah:'));
+    $('.dir-pill-btn[data-region="all"] .pill-text').text(isEn ? 'All' : 'Semua');
+    $('.dir-pill-btn[data-region="jawa"] .pill-text').text(isEn ? 'Java' : 'Jawa');
+    $('.dir-pill-btn[data-region="sumatera"] .pill-text').text(isEn ? 'Sumatra' : 'Sumatera');
+
+    // Mobile Region Select Options
+    $('#optMobRegionAll').text(isEn ? 'All Regions (13)' : 'Semua Wilayah (13)');
+    $('#optMobRegionJawa').text(isEn ? 'Java (12)' : 'Jawa (12)');
+    $('#optMobRegionSumatera').text(isEn ? 'Sumatra (1)' : 'Sumatera (1)');
+
+    // 7. Results Counter & Reset Button
+    $('#dirResultUnit').text(isEn ? 'CSIRT' : 'CSIRT');
+    $('#dirResetText').text(isEn ? 'Reset' : 'Reset');
+
+    // 8. Campus Cards Point Labels & Status Badges
+    $('.campus-card .campus-status-pill').each(function() {
+      var $el = $(this);
+      var langText = isEn ? ($el.attr('data-lang-en') || 'Active (BSSN STR)') : ($el.attr('data-lang-id') || 'Aktif (STR BSSN)');
+      $el.html('<i class="fa-solid fa-circle-check"></i> ' + langText);
+    });
+    $('.campus-card .cp-val.cp-status-active').each(function() {
+      var $el = $(this);
+      var langText = isEn ? ($el.attr('data-lang-en') || 'Active') : ($el.attr('data-lang-id') || 'Aktif');
+      $el.html('<i class="fa-solid fa-circle-check"></i> ' + langText);
+    });
+
+    // 8b. Universal data-lang attribute translator (campus-desc and any bilingual element)
+    $('[data-lang-id][data-lang-en]').each(function() {
+      var $el = $(this);
+      // Skip status elements already handled above
+      if ($el.hasClass('campus-status-pill') || $el.hasClass('cp-status-active')) return;
+      var langText = isEn ? $el.attr('data-lang-en') : $el.attr('data-lang-id');
+      if (langText) {
+        if (langText.indexOf('<') !== -1) {
+          $el.html(langText);
+        } else {
+          $el.text(langText);
+        }
+      }
+    });
+
+
+    // 9. Campus Modal Elements
+    $('.campus-modal-kicker').text(isEn ? 'OFFICIAL CYBER INCIDENT RESPONSE TEAM (CSIRT) PROFILE' : 'PROFIL RESMI TIM TANGGAP INSIDEN SIBER (TTIS)');
+    $('.campus-modal-specs-col h5.cm-section-title:first-child').html('<i class="fa-solid fa-id-card"></i> ' + (isEn ? 'CSIRT Identity & Legal Accreditation' : 'Identitas & Legalitas CSIRT'));
+    $('.cm-spec-row:nth-child(1) .cm-spec-label').html('<i class="fa-solid fa-sitemap"></i> ' + (isEn ? 'Managing Unit:' : 'Unit Pengelola:'));
+    $('.cm-spec-row:nth-child(2) .cm-spec-label').html('<i class="fa-solid fa-certificate"></i> ' + (isEn ? 'BSSN Registration:' : 'Registrasi BSSN:'));
+    $('.cm-spec-row:nth-child(3) .cm-spec-label').html('<i class="fa-solid fa-calendar-check"></i> ' + (isEn ? 'Registration Date:' : 'Tanggal Registrasi:'));
+    $('.cm-spec-row:nth-child(4) .cm-spec-label').html('<i class="fa-solid fa-file-shield"></i> ' + (isEn ? 'RFC 2350 Profile:' : 'Profil RFC 2350:'));
+    $('.cm-spec-row:nth-child(5) .cm-spec-label').html('<i class="fa-solid fa-map"></i> ' + (isEn ? 'Operational Region:' : 'Wilayah Operasi:'));
+
+    $('.campus-modal-specs-col h5.cm-section-title.mt-4').html('<i class="fa-solid fa-headset"></i> ' + (isEn ? 'Contact & Incident Reporting' : 'Kontak & Pelaporan Insiden'));
+    $('.cm-contact-item:first-child .cm-contact-label').text(isEn ? 'Incident Response Email:' : 'Email Incident Response:');
+    $('.cm-contact-item:nth-child(2) .cm-contact-label').text(isEn ? 'Official Institutional Portal:' : 'Portal Resmi Institusi:');
+
+    $('.campus-modal-desc-col h5.cm-section-title:first-of-type').html('<i class="fa-solid fa-circle-info"></i> ' + (isEn ? 'Description & Strategic Mandate' : 'Deskripsi & Peran Strategis'));
+    $('.campus-modal-desc-col h5.cm-section-title:nth-of-type(2)').html('<i class="fa-solid fa-crosshairs"></i> ' + (isEn ? 'Constituency Scope' : 'Cakupan Konstituensi'));
+    $('.campus-modal-desc-col h5.cm-section-title:nth-of-type(3)').html('<i class="fa-solid fa-layer-group"></i> ' + (isEn ? 'Information Security Services' : 'Layanan Keamanan Informasi'));
+
+    $('#cmAlertBoxText').html(isEn
+      ? 'This unit actively coordinates with the National Cyber Security Operations Center (Pusopskamsinas) BSSN and the Sectoral Hub of <strong>ACAD-CSIRT Indonesia</strong>.'
+      : 'Unit ini berkoordinasi aktif dengan Pusat Operasi Keamanan Siber Nasional (Pusopskamsinas) BSSN dan Hub Sektoral <strong>ACAD-CSIRT Indonesia</strong>.'
+    );
+
+    $('.cm-footer-note').html('<i class="fa-solid fa-database"></i> ' + (isEn ? 'Official Verified Higher Education CSIRT Database' : 'Database Resmi TTIS Pendidikan Tinggi Terverifikasi'));
+    $('.cm-footer-btns .btn-org-secondary').text(isEn ? 'Close' : 'Tutup');
+    $('.cm-footer-btns .btn-org-primary span').text(isEn ? 'Visit Official Portal' : 'Buka Portal Resmi');
+
+    // 10. Dynamically re-render open campus modal if currently active
+    if (window.activeCampusModalId && typeof window.openCampusModal === 'function') {
+      var $modal = $('#acadCampusModal');
+      if ($modal.hasClass('open') || $modal.is(':visible')) {
+        window.openCampusModal(window.activeCampusModalId);
+      }
+    }
+  }
+
+  // ── Dedicated Historical Timeline Bilingual Translation (2009-2026) ────────
+  var timelineNodes = [
+    {
+      badge: { id: 'Beginning', en: 'Beginning' },
+      title: { id: 'Awal Komunitas Academic CSIRT', en: 'Inception of Academic CSIRT Community' },
+      desc: {
+        id: 'Dokumentasi historis ACAD-CSIRT mengidentifikasi tahun 2009 sebagai titik mula lahirnya inisiatif komunitas Academic CSIRT di lingkungan pendidikan tinggi Indonesia.',
+        en: 'ACAD-CSIRT historical documentation identifies 2009 as the inception point of the Academic CSIRT community initiative across Indonesian higher education.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Perintis Komunitas Akademik', en: 'Academic Community Pioneers' }
+    },
+    {
+      badge: { id: 'Foundation-building', en: 'Foundation-building' },
+      title: { id: 'Pengembangan Fondasi & Kapabilitas', en: 'Foundation & Capability Development' },
+      desc: {
+        id: 'Komunitas yang tumbuh mulai memperkuat riset, kesadaran keamanan siber (security awareness), serta kapabilitas teknis penanganan insiden, termasuk aktivitas rintisan yang terhubung dengan SGU.',
+        en: 'The growing community began strengthening research, security awareness, and technical incident response capabilities, including pioneer initiatives connected with SGU.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Komunitas Siber Akademik, Peneliti SGU', en: 'Academic Cyber Community, SGU Researchers' }
+    },
+    {
+      badge: { id: 'Formal Establishment', en: 'Formal Establishment' },
+      title: { id: 'Pendirian Resmi di Swiss German University', en: 'Formal Establishment at Swiss German University' },
+      desc: {
+        id: 'Komunitas keamanan siber akademik di Swiss German University (SGU) secara formal mendirikan ACAD-CSIRT sebagai tonggak sejarah utama entitas tanggap insiden akademik di Indonesia.',
+        en: 'The academic cybersecurity community at Swiss German University (SGU) formally established ACAD-CSIRT as the primary historical milestone for Indonesian academic incident response.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Swiss German University (SGU), Pendiri ACAD-CSIRT', en: 'Swiss German University (SGU), ACAD-CSIRT Founders' }
+    },
+    {
+      badge: { id: 'Expansion', en: 'Expansion' },
+      title: { id: 'Ekspansi Edukasi & Pelatihan Antar-Kampus', en: 'Inter-Campus Education & Training Expansion' },
+      desc: {
+        id: 'Organisasi beralih dari komunitas pendiri menuju program edukasi keamanan siber universitas yang lebih luas, pelatihan teknis (hands-on training), dan lokakarya penanganan insiden lintas perguruan tinggi.',
+        en: 'The organization broadened toward comprehensive university cybersecurity education, hands-on technical training, and cross-campus incident handling workshops.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'ACAD-CSIRT, Sivitas Akademika, Jaringan Kampus Mitra', en: 'ACAD-CSIRT, Academic Community, Partner Universities' }
+    },
+    {
+      badge: { id: 'Professionalization', en: 'Professionalization' },
+      title: { id: 'Profesionalisasi, IR & ISO 27001', en: 'Professionalization, Incident Response & ISO 27001' },
+      desc: {
+        id: 'Metodologi tanggap insiden (incident response), asesmen keamanan (security assessment), adopsi standar tata kelola ISO 27001, serta sertifikasi kompetensi keamanan siber profesional kian matang.',
+        en: 'Incident response methodologies, security assessments, ISO 27001 governance adoption, and professional cybersecurity certifications matured significantly.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Tim Peneliti ACAD-CSIRT, Asesor Keamanan, Praktisi', en: 'ACAD-CSIRT Researchers, Security Assessors, Practitioners' }
+    },
+    {
+      badge: { id: 'Research & Coordination', en: 'Research & Coordination' },
+      title: { id: 'Honeynet, Threat Intel & Riset Nasional', en: 'Honeynet, Threat Intelligence & National Research' },
+      desc: {
+        id: 'Riset honeynet, pertukaran intelijen ancaman (threat intelligence), asesmen kerentanan sistem akademik kampus, dan riset ketahanan siber pendidikan tinggi menjadi agenda strategis utama.',
+        en: 'Honeynet research, threat intelligence exchange, campus academic vulnerability assessments, and higher-education cyber resilience studies became primary strategic agendas.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Indonesian Honeynet Project, Tim Analis ACAD-CSIRT', en: 'Indonesian Honeynet Project, ACAD-CSIRT Analysis Team' }
+    },
+    {
+      badge: { id: 'Institutionalization', en: 'Institutionalization' },
+      title: { id: 'Institusionalisasi & Rekonsiliasi Munas II', en: 'Institutionalization & Munas II Reconciliation' },
+      desc: {
+        id: 'Komunitas CSIRT akademik mematangkan tata kelola organisasi nasional, dikukuhkan melalui Munas II di Bandung yang menetapkan Prof. Richardus Eko Indrajit bersama puluhan pimpinan universitas.',
+        en: 'The academic CSIRT community matured national governance, ratified at Munas II in Bandung appointing Prof. Richardus Eko Indrajit alongside dozens of university leaders.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Prof. Richardus Eko Indrajit, UK Maranatha, BSSN, APNIC', en: 'Prof. Richardus Eko Indrajit, UK Maranatha, BSSN, APNIC' }
+    },
+    {
+      badge: { id: 'Operational Transformation', en: 'Operational Transformation' },
+      title: { id: 'Transformasi Operasional & SGU SOC', en: 'Operational Transformation & SGU SOC' },
+      desc: {
+        id: 'SGU SOC menjadi manifestasi fisik dan operasional utama ekosistem ACAD-CSIRT, berfungsi sebagai laboratorium pembelajaran sekaligus pusat koordinasi tanggap insiden nasional bagi aduan ke ACAD-CSIRT.',
+        en: 'SGU SOC serves as the primary operational and physical center of ACAD-CSIRT, acting as a learning laboratory and national academic incident response coordination hub.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Swiss German University (SGU), ACAD-CSIRT SOC Center', en: 'Swiss German University (SGU), ACAD-CSIRT SOC Center' }
+    },
+    {
+      badge: { id: 'SOC–CSIRT Integration', en: 'SOC–CSIRT Integration' },
+      title: { id: 'Integrasi SOC Monitoring + CSIRT IR + Riset', en: 'Integrated SOC Monitoring + CSIRT IR + Research' },
+      desc: {
+        id: 'Fokus berkembang melampaui keberadaan CSIRT semata menuju integrasi holistik: monitoring SOC + penanganan insiden CSIRT + koordinasi pemerintah (BSSN) + riset akademis terintegrasi.',
+        en: 'Focus evolved beyond standalone CSIRTs toward holistic integration: SOC monitoring + CSIRT incident response + BSSN coordination + integrated academic research.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'BSSN, ACAD-CSIRT, Tim SOC & Peneliti Kampus', en: 'BSSN, ACAD-CSIRT, SOC Teams & Campus Researchers' }
+    },
+    {
+      badge: { id: 'National Scaling', en: 'National Scaling' },
+      title: { id: 'Akselerasi Registrasi STR BSSN Skala Nasional', en: 'National BSSN Registration Acceleration' },
+      desc: {
+        id: 'ACAD-CSIRT dan BSSN secara eksplisit dan terstruktur menggerakkan pembentukan, standarisasi dokumen RFC 2350, dan registrasi resmi STR CSIRT perguruan tinggi dalam skala nasional.',
+        en: 'ACAD-CSIRT and BSSN structured the formation, RFC 2350 profiling, and official BSSN certificate registration of university CSIRTs nationwide.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'BSSN (Direktorat Keamanan Siber), ACAD-CSIRT, PTN & PTS', en: 'BSSN (Cybersecurity Directorate), ACAD-CSIRT, Universities' }
+    },
+    {
+      badge: { id: 'Ecosystem Maturity', en: 'Ecosystem Maturity' },
+      title: { id: 'Ekosistem Ketahanan Siber Akademik Terpadu', en: 'Integrated Academic Cyber Resilience Ecosystem' },
+      desc: {
+        id: 'ACAD-CSIRT matang sebagai ekosistem ketahanan siber terpadu: University CSIRTs → SOCs → Incident Response → Threat Intel → Honeynet Research → Cyber Education → Professional Training → Gov Coordination → Industry Collaboration.',
+        en: 'ACAD-CSIRT matured as an integrated resilience ecosystem: University CSIRTs → SOCs → Incident Response → Threat Intel → Honeynet Research → Cyber Education → Professional Training → Gov Coordination → Industry Collaboration.'
+      },
+      actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
+      actor: { id: 'Konsorsium Nasional ACAD-CSIRT, BSSN, Ekosistem Kampus', en: 'ACAD-CSIRT National Consortium, BSSN, Campus Ecosystem' }
+    }
+  ];
+
+  function translateTimeline(lang) {
+    var isEn = (lang === 'en');
+    
+    // Timeline Hint & Discover Hint
+    $('.mini-tl-hint').html('<i class="fa-solid fa-arrows-left-right"></i> ' + 
+      (isEn ? 'Scroll horizontally to explore timeline (2009–2026)' : 'Geser horizontal untuk menjelajah linimasa (2009–2026)'));
+    
+    $('.discover-hint').html('<i class="fa-solid fa-clock-rotate-left"></i> ' + 
+      (isEn ? 'Explore historical track records (2009–2026) & CSIRT governance' : 'Pelajari rekam jejak, kronologi sejarah (2009–2026), & regulasi CSIRT'));
+
+    $('#btnMiniTlPrev').attr('aria-label', isEn ? 'Scroll left' : 'Geser ke kiri');
+    $('#btnMiniTlNext').attr('aria-label', isEn ? 'Scroll right' : 'Geser ke kanan');
+
+    // Translate all 11 cards
+    $('.mini-tl-card-item').each(function(idx) {
+      if (idx < timelineNodes.length) {
+        var node = timelineNodes[idx];
+        var $card = $(this);
+        $card.find('.acad-citation-badge').text(isEn ? node.badge.en : node.badge.id);
+        $card.find('.mini-tl-item-title').text(isEn ? node.title.en : node.title.id);
+        $card.find('.mini-tl-item-desc').text(isEn ? node.desc.en : node.desc.id);
+        
+        var $moreBtn = $card.find('.mini-tl-more-toggle');
+        if ($moreBtn.length) {
+          var isExpanded = $card.find('.mini-tl-card').hasClass('is-expanded');
+          if (isExpanded) {
+            $moreBtn.find('.tl-more-text').text(isEn ? 'Show less' : 'Sembunyikan');
+            $moreBtn.find('i').attr('class', 'fa-solid fa-chevron-up');
+          } else {
+            $moreBtn.find('.tl-more-text').text(isEn ? 'Show more' : 'Selengkapnya');
+            $moreBtn.find('i').attr('class', 'fa-solid fa-chevron-down');
+          }
+        }
+
+        $card.find('.mini-tl-action-text').text(isEn ? 'Milestone Details' : 'Detail Linimasa');
+        
+        var dateText = $card.find('.acad-date-tag').text().replace(/\s+/g, ' ').trim();
+        $card.attr('aria-label', isEn ? ('Explore details for era ' + dateText) : ('Buka rincian linimasa ' + dateText));
+        
+        var $meta = $card.find('.mini-tl-item-meta');
+        if ($meta.length) {
+          var $icon = $meta.find('i');
+          var iconClass = $icon.length ? $icon.attr('class') : 'fa-solid fa-users';
+          var actorLabel = isEn ? node.actorLabel.en : node.actorLabel.id;
+          var actorText = isEn ? node.actor.en : node.actor.id;
+          $meta.html('<i class="' + iconClass + '"></i> ' + actorLabel + ' <span>' + actorText + '</span>');
+        }
+      }
+    });
+
+    // Re-render open timeline modal in selected language
+    if (typeof window.__renderTimelineModal === 'function' && typeof window.__currentTimelineIndex === 'number') {
+      var tlModal = document.getElementById('acadTimelineModal');
+      if (tlModal && (tlModal.classList.contains('open') || tlModal.style.display === 'flex')) {
+        window.__renderTimelineModal(window.__currentTimelineIndex, lang);
+      }
+    }
+  }
+
+  // ── Dedicated Research Section Bilingual Translation (6 Areas from Infographic) ──
+  var researchAreasData = [
+    {
+      idKey: 'cti-detection',
+      title: { id: 'Cyber Threat Intelligence & Threat Detection', en: 'Cyber Threat Intelligence & Threat Detection' },
+      desc: {
+        id: 'Mengubah telemetri kampus dan intelijen global menjadi wawasan terarah untuk mendeteksi, memburu, dan mencegah ancaman siber.',
+        en: 'Turn campus telemetry and global intelligence into actionable insights to detect, hunt and prevent threats.'
+      },
+      bullets: {
+        id: [
+          'Intelijen ancaman kampus & pertukaran CTI',
+          'Deteksi akurasi tinggi berbasis ML & analitik telemetri',
+          'Perburuan ancaman proaktif & pemetaan MITRE ATT&CK'
+        ],
+        en: [
+          'Campus threat intelligence & CTI sharing',
+          'High-accuracy ML-based detection & telemetry analytics',
+          'Proactive threat hunting & MITRE ATT&CK mapping'
+        ]
+      },
+      pill: { id: 'Intelijen Terarah • CTI', en: 'Actionable Intelligence • CTI' }
+    },
+    {
+      idKey: 'dfir',
+      title: { id: 'Incident Response & Digital Forensics', en: 'Incident Response & Digital Forensics' },
+      desc: {
+        id: 'Mengurangi waktu dan upaya yang dibutuhkan untuk menginvestigasi serta merespons insiden siber di lingkungan kampus.',
+        en: 'Reduce the time and effort required to investigate and respond to campus cyber incidents.'
+      },
+      bullets: {
+        id: [
+          'Triage penanganan insiden cepat berbantuan AI',
+          'Pengumpulan barang bukti & rekonstruksi linimasa serangan',
+          'Analisis malware mendalam & forensik jaringan serta endpoint'
+        ],
+        en: [
+          'AI-assisted incident triage & rapid response',
+          'Evidence collection & attack timeline reconstruction',
+          'Deep malware analysis, network & endpoint forensics'
+        ]
+      },
+      pill: { id: 'Investigasi & Pemulihan • DFIR', en: 'Investigate & Recover • DFIR' }
+    },
+    {
+      idKey: 'vulnerability',
+      title: { id: 'Vulnerability & Exposure Management', en: 'Vulnerability & Exposure Management' },
+      desc: {
+        id: 'Memprioritaskan dan memitigasi risiko nyata berdasarkan ancaman, nilai aset akademik, serta potensi eksploitasi.',
+        en: 'Prioritize and mitigate real risks based on threat, asset value and exploitability.'
+      },
+      bullets: {
+        id: [
+          'Analisis kerentanan & intelijen ancaman eksploitasi',
+          'Prioritasi remediasi berbasis risiko & prediksi eksploit',
+          'Manajemen attack surface kampus & pemetaan CVE/CWE'
+        ],
+        en: [
+          'Vulnerability intelligence & exploit potential analysis',
+          'Risk-based remediation prioritization & exploit prediction',
+          'Campus attack surface management & CVE/CWE mapping'
+        ]
+      },
+      pill: { id: 'Reduksi Risiko • Ketahanan', en: 'Reduce Risk • Resilience' }
+    },
+    {
+      idKey: 'honeypot',
+      title: { id: 'Cyber Deception & Honeypot Research', en: 'Cyber Deception & Honeypot Research' },
+      desc: {
+        id: 'Memanfaatkan teknologi deception untuk mengamati penyerang, mengekstraksi intelijen ancaman, dan memperkuat pertahanan.',
+        en: 'Use deception technologies to observe attackers, extract intelligence and strengthen defense.'
+      },
+      bullets: {
+        id: [
+          'Penyebaran sensor honeypot & arsitektur honeynet terdistribusi',
+          'Pemodelan perilaku penyerang & ekstraksi taktik (TTP)',
+          'Deception adaptif, umpan IoT/IPv6 & pengukuran efektivitas'
+        ],
+        en: [
+          'Honeypot sensor deployment & distributed honeynets',
+          'Attacker behavior modeling & TTP extraction',
+          'Adaptive deception, IoT/IPv6 decoys & effectiveness metrics'
+        ]
+      },
+      pill: { id: 'Observasi & Deception • Lab Aktif', en: 'Deceive & Learn • Active Lab' }
+    },
+    {
+      idKey: 'soc-ai',
+      title: { id: 'Security Automation, SOC and AI', en: 'Security Automation, SOC and AI' },
+      desc: {
+        id: 'Mengotomasi konversi data keamanan menjadi keputusan analis menggunakan kecerdasan buatan dan orkestrasi.',
+        en: 'Automate the conversion of security data into analyst decisions using AI and orchestration.'
+      },
+      bullets: {
+        id: [
+          'Penyaringan alert berbasis ML & korelasi multi-sumber data',
+          'Orkestrasi alur kerja SOAR & playbook otomatisasi triage',
+          'SOC berbantuan AI, model LLM keamanan & Explainable AI'
+        ],
+        en: [
+          'ML-based alert filtering & multi-source data correlation',
+          'SOAR workflow orchestration & automated triage playbooks',
+          'AI-assisted SOC, security LLM models & Explainable AI'
+        ]
+      },
+      pill: { id: 'Otomasi & Korelasi • SOC AI', en: 'Automate & Correlate • SOC AI' }
+    },
+    {
+      idKey: 'education',
+      title: { id: 'Cybersecurity Education & Human Factors', en: 'Cybersecurity Education & Human Factors' },
+      desc: {
+        id: 'Mengembangkan kapasitas individu, membangun budaya sadar keamanan, dan mencetak tenaga kerja keamanan siber yang terampil.',
+        en: 'Develop people, build security culture and create a skilled cybersecurity workforce.'
+      },
+      bullets: {
+        id: [
+          'Uji kerentanan phishing & peningkatan kesadaran siber sivitas',
+          'Simulasi cyber range efektif & model student-operated SOC',
+          'Pengembangan kurikulum & pemetaan kompetensi NICE + SKKNI'
+        ],
+        en: [
+          'Phishing susceptibility testing & campus security awareness',
+          'Effective cyber range drills & student-operated SOC model',
+          'Curriculum development & NICE + SKKNI competency mapping'
+        ]
+      },
+      pill: { id: 'Kapasitas SDM • Budaya', en: 'Build People • Workforce' }
+    }
+  ];
+
+  function translateResearchSection(lang) {
+    var isEn = (lang === 'en');
+    
+    // Header
+    var $headerH2 = $('.acad-research-section .section-header-block h2');
+    if ($headerH2.length) {
+      $headerH2.text(isEn ? 'ACAD-CSIRT Research Areas' : 'Area Riset ACAD-CSIRT');
+    }
+    var $headerP = $('.acad-research-section .section-header-block p');
+    if ($headerP.length) {
+      $headerP.text(isEn
+        ? 'Building a safer campus through research, innovation, and collaboration. ACAD-CSIRT focuses on six key research areas to advance cybersecurity for the academic community, turning real-world challenges into practical solutions, tools and knowledge.'
+        : 'Membangun kampus yang lebih aman melalui riset, inovasi, dan kolaborasi. ACAD-CSIRT berfokus pada enam area riset utama untuk memajukan keamanan siber komunitas akademik, mengubah tantangan nyata menjadi solusi praktis, perangkat, dan pengetahuan.'
+      );
+    }
+
+    // 6 Cards
+    $('.acad-research-section .research-card').each(function(idx) {
+      if (idx < researchAreasData.length) {
+        var data = researchAreasData[idx];
+        var $c = $(this);
+        $c.find('.research-card-title').text(isEn ? data.title.en : data.title.id);
+        $c.find('.research-card-desc').text(isEn ? data.desc.en : data.desc.id);
+        
+        var bulletList = isEn ? data.bullets.en : data.bullets.id;
+        $c.find('.research-focus-list li').each(function(bIdx) {
+          if (bIdx < bulletList.length) {
+            $(this).html('<i class="fa-solid fa-angle-right"></i> ' + bulletList[bIdx]);
+          }
+        });
+        
+        $c.find('.research-status-pill').text(isEn ? data.pill.en : data.pill.id);
+        $c.find('.acad-link-btn').html((isEn ? 'Publications' : 'Publikasi') + ' <i class="fa-solid fa-arrow-right"></i>');
+      }
+    });
   }
 
   // Expose global switcher API
@@ -1296,7 +3184,7 @@
     applyLanguage(initialLang);
 
     // Event handler for all language toggle buttons
-    $(document).on('click', '.island-lang-tab .lang-tab-btn', function(e) {
+    $(document).on('click', '.island-lang-tab .lang-tab-btn, .island-lang-tab .island-lang-btn', function(e) {
       e.preventDefault();
       e.stopPropagation();
       var targetLang = $(this).data('lang');

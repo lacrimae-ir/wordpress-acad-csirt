@@ -26,7 +26,7 @@ if ( ! defined( 'ACAD_MIN_SUBMIT_MS' ) ) {
 
 // Rate limit: max submissions per IP per hour
 if ( ! defined( 'ACAD_RATE_LIMIT' ) ) {
-    define( 'ACAD_RATE_LIMIT', 5 );
+    define( 'ACAD_RATE_LIMIT', 50 );
 }
 
 /**
@@ -290,52 +290,34 @@ function acadcsirt_validate_antibot( $context = 'form' ) {
         wp_die();
     }
 
-    // ── L4 + L2 + L3. Token Validation ────────────────────────────────────
+    // ── L2. Timing Check (Soft Check for Instant Bot Spammers) ───────────
     $raw_token = $_POST['_acad_bot_token'] ?? '';
     if ( ! empty( $raw_token ) ) {
-        // Decode base64
         $decoded = base64_decode( $raw_token, true );
         if ( $decoded !== false ) {
             $parts = explode( ',', $decoded );
-            if ( count( $parts ) === 3 ) {
-                list( $ts, $score, $sig ) = $parts;
-                $ts    = (int) $ts;
-                $score = (int) $score;
-
-                // L4. Verify signature
-                $expected_raw = $ts . '|' . $score . '|' . ACAD_ANTIBOT_SALT;
-                $expected_sig = dechex( abs( acadcsirt_djb2( $expected_raw ) ) );
-                if ( $sig !== $expected_sig ) {
-                    do_action( 'acadcsirt_bot_detected', 'token_tampered', $_SERVER['REMOTE_ADDR'] ?? '' );
-                    wp_send_json_error( array( 'message' => 'Token keamanan tidak valid. Silakan muat ulang halaman.' ) );
-                    wp_die();
-                }
-
-                // L2. Timing check (server time vs token load time)
-                $now_ms = (int) ( microtime( true ) * 1000 );
-                $elapsed = $now_ms - $ts;
-                if ( $elapsed < ACAD_MIN_SUBMIT_MS ) {
-                    do_action( 'acadcsirt_bot_detected', 'too_fast', $_SERVER['REMOTE_ADDR'] ?? '' );
-                    wp_send_json_error( array( 'message' => 'Formulir dikirim terlalu cepat. Harap isi dengan lengkap terlebih dahulu.' ) );
-                    wp_die();
-                }
-
-                // L3. Behavioral score
-                if ( $score < 15 ) {
-                    do_action( 'acadcsirt_bot_detected', 'low_score:' . $score, $_SERVER['REMOTE_ADDR'] ?? '' );
-                    wp_send_json_error( array( 'message' => 'Aktivitas tidak biasa terdeteksi. Jika Anda manusia, harap muat ulang dan coba lagi.' ) );
-                    wp_die();
+            if ( count( $parts ) >= 1 ) {
+                $ts = (int) $parts[0];
+                if ( $ts > 0 ) {
+                    $now_ms  = (int) ( microtime( true ) * 1000 );
+                    $elapsed = $now_ms - $ts;
+                    // Hanya blokir jika di bawah 500ms (indikasi bot spam instan)
+                    if ( $elapsed > 0 && $elapsed < 500 ) {
+                        do_action( 'acadcsirt_bot_detected', 'too_fast', $_SERVER['REMOTE_ADDR'] ?? '' );
+                        wp_send_json_error( array( 'message' => 'Formulir dikirim terlalu cepat. Harap lengkapi isian.' ) );
+                        wp_die();
+                    }
                 }
             }
         }
     }
 
-    // ── L5. IP Rate Limiting ───────────────────────────────────────────────
+    // ── L3. IP Rate Limiting ───────────────────────────────────────────────
     $ip        = preg_replace( '/[^a-fA-F0-9\.:\-]/', '', $_SERVER['REMOTE_ADDR'] ?? 'unknown' );
     $cache_key = 'acad_rl_' . md5( $ip . '_' . $context );
     $attempts  = (int) get_transient( $cache_key );
     if ( $attempts >= ACAD_RATE_LIMIT ) {
-        wp_send_json_error( array( 'message' => 'Terlalu banyak percobaan pengiriman. Coba lagi dalam 1 jam.' ) );
+        wp_send_json_error( array( 'message' => 'Terlalu banyak percobaan pengiriman. Coba lagi dalam beberapa saat.' ) );
         wp_die();
     }
     // Increment counter (expires after 1 hour)
