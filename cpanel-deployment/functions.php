@@ -237,8 +237,16 @@ add_action( 'template_redirect', function() {
             exit;
         }
 
+        // Match Publikasi, Warta, Berita, and Date/Author Archives -> 301 Permanent Redirect to /blog/
+        if ( preg_match( '#^(publikasi|warta|berita|warta-siber|warta-siber-kampus|publikasi-warta-siber-kampus|publikasi-dan-siber-warta-kampus|blog-list|blog-grid)($|/)#i', $clean_path ) 
+             || preg_match( '#^20[0-9]{2}(/|$)#', $clean_path ) 
+             || preg_match( '#^author(/|$)#', $clean_path ) ) {
+            wp_safe_redirect( home_url( '/blog/' ), 301 );
+            exit;
+        }
+
         // Match demo home pages & onepages & extra demo slugs
-        if ( preg_match( '#^(home-[a-z0-9-]+|onepage-[a-z0-9-]+|pricing-plans|our-team|faq|sample-page|web-dev-agency-theme-case-study|blog-grid)($|/)#i', $clean_path ) ) {
+        if ( preg_match( '#^(home-[a-z0-9-]+|onepage-[a-z0-9-]+|pricing-plans|our-team|faq|sample-page|web-dev-agency-theme-case-study)($|/)#i', $clean_path ) ) {
             global $wp_query;
             $wp_query->set_404();
             status_header( 404 );
@@ -246,6 +254,12 @@ add_action( 'template_redirect', function() {
             include( get_query_template( '404' ) );
             exit;
         }
+    }
+
+    // Redirect WordPress Date Archives & Author Archives directly to /blog/
+    if ( is_date() || is_author() ) {
+        wp_safe_redirect( home_url( '/blog/' ), 301 );
+        exit;
     }
 }, 1 );
 
@@ -304,12 +318,18 @@ add_filter( 'pre_get_document_title', function( $title ) {
     if ( is_front_page() ) {
         return 'ACAD-CSIRT Indonesia | Academic Computer Security Incident Response Team';
     }
+    if ( is_home() ) {
+        return 'Publikasi & Warta Siber Kampus | ACAD-CSIRT Indonesia';
+    }
     return $title;
 }, 999 );
 
 add_filter( 'wpseo_title', function( $title ) {
     if ( is_front_page() ) {
         return 'ACAD-CSIRT Indonesia | Academic Computer Security Incident Response Team';
+    }
+    if ( is_home() ) {
+        return 'Publikasi & Warta Siber Kampus | ACAD-CSIRT Indonesia';
     }
     return $title;
 }, 999 );
@@ -318,12 +338,18 @@ add_filter( 'wpseo_metadesc', function( $desc ) {
     if ( is_front_page() ) {
         return 'Portal resmi ACAD-CSIRT Indonesia (Academic Computer Security Incident Response Team). Wadah kolaborasi keamanan siber pendidikan tinggi, penanganan insiden, dan ketahanan digital nasional bersama BSSN.';
     }
+    if ( is_home() ) {
+        return 'Publikasi riset ilmiah mutakhir, warta siber kampus, laporan insiden, standardisasi TTIS/BSSN, dan buletin berkala konsorsium keamanan siber nasional ACAD-CSIRT Indonesia.';
+    }
     return $desc;
 }, 999 );
 
 add_filter( 'wpseo_opengraph_title', function( $title ) {
     if ( is_front_page() ) {
         return 'ACAD-CSIRT Indonesia | Academic Computer Security Incident Response Team';
+    }
+    if ( is_home() ) {
+        return 'Publikasi & Warta Siber Kampus | ACAD-CSIRT Indonesia';
     }
     return $title;
 }, 999 );
@@ -332,7 +358,17 @@ add_filter( 'wpseo_opengraph_desc', function( $desc ) {
     if ( is_front_page() ) {
         return 'Portal resmi ACAD-CSIRT Indonesia (Academic Computer Security Incident Response Team). Wadah kolaborasi keamanan siber pendidikan tinggi, penanganan insiden, dan ketahanan digital nasional bersama BSSN.';
     }
+    if ( is_home() ) {
+        return 'Publikasi riset ilmiah mutakhir, warta siber kampus, laporan insiden, standardisasi TTIS/BSSN, dan buletin berkala konsorsium keamanan siber nasional ACAD-CSIRT Indonesia.';
+    }
     return $desc;
+}, 999 );
+
+add_filter( 'wpseo_canonical', function( $canonical ) {
+    if ( is_home() ) {
+        return home_url( '/blog/' );
+    }
+    return $canonical;
 }, 999 );
 
 // Exclude Inotek demo post types from Yoast SEO XML sitemap

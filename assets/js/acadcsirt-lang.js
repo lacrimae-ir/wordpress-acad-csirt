@@ -386,6 +386,7 @@
       { id: "Informasi terbaru, wawasan keamanan siber, kegiatan, dan pengumuman resmi dari ACAD-CSIRT.", en: "The latest official updates, cybersecurity insights, activities, and announcements from ACAD-CSIRT." },
       { id: "Warta & Pengumuman Resmi Konsorsium", en: "ACAD-CSIRT Official News & Announcements" },
       { id: "Seluruh publikasi autentik yang dihimpun dari portal resmi acad-csirt.org (News, Blog, Uncategorized). Klik pada kotak artikel untuk membaca seluruh isi berita.", en: "The latest official updates, cybersecurity insights, activities, and announcements from ACAD-CSIRT." },
+      { id: "Publikasi & Warta", en: "Publications & News" },
       { id: "Publikasi & Warta Siber Kampus", en: "Academic Cyber Publications & News" },
       { id: "Publikasi, Riset & Warta Siber Kampus", en: "Academic Cyber Publications & News" },
       { id: "Himpunan riset ilmiah mutakhir, laporan insiden siber perguruan tinggi, standardisasi TTIS/BSSN, serta buletin berkala konsorsium keamanan siber nasional.", en: "A repository of cutting-edge scientific research, higher education cyber incident reports, TTIS/BSSN compliance blueprints, and national consortium bulletins." },

@@ -47,6 +47,26 @@ if ( $action === 'run_cleanup' ) {
         $results[] = "Berhasil memperbarui Halaman Utama (ID: $front_id) menjadi 'Beranda | ACAD-CSIRT Indonesia' beserta meta SEO resminya.";
     }
 
+    // 1b. Perbarui Halaman Blog / Publikasi (ID 968 atau page_for_posts)
+    $blog_id = get_option( 'page_for_posts' );
+    if ( ! $blog_id ) {
+        $blog_page = get_page_by_path( 'blog' );
+        if ( $blog_page ) {
+            $blog_id = $blog_page->ID;
+            update_option( 'page_for_posts', $blog_id );
+        }
+    }
+    if ( $blog_id ) {
+        wp_update_post( array(
+            'ID'         => $blog_id,
+            'post_title' => 'Publikasi & Warta Siber Kampus | ACAD-CSIRT Indonesia',
+        ) );
+        update_post_meta( $blog_id, '_yoast_wpseo_title', 'Publikasi & Warta Siber Kampus | ACAD-CSIRT Indonesia' );
+        update_post_meta( $blog_id, '_yoast_wpseo_metadesc', 'Publikasi riset ilmiah mutakhir, warta siber kampus, laporan insiden, standardisasi TTIS/BSSN, dan buletin berkala konsorsium keamanan siber nasional ACAD-CSIRT Indonesia.' );
+        update_post_meta( $blog_id, '_yoast_wpseo_focuskw', 'Publikasi & Warta Siber Kampus' );
+        $results[] = "Berhasil memperbarui Halaman Blog / Publikasi (ID: $blog_id) menjadi 'Publikasi & Warta Siber Kampus | ACAD-CSIRT Indonesia' beserta meta SEO resminya.";
+    }
+
     // 2. Daftar ID/Slug Resmi ACAD-CSIRT yang WAJIB DILINDUNGI (Jangan pernah dihapus)
     $protected_slugs = array(
         'beranda', 'home-one', 'blog', 'history', 'direktori-kampus',
