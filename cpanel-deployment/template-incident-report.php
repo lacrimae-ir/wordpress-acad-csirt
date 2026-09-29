@@ -1315,9 +1315,14 @@ html[data-theme="dark"] .incident-page-wrapper .inc-receipt-desc {
         var formData = new FormData(form);
         formData.append("action", "acad_submit_incident");
         formData.append("ticket_number", ticketNumber);
+        formData.append("reporter_email", businessEmail);
+        formData.append("business_email", businessEmail);
+        formData.append("reporter_name", reporterName);
+        formData.append("incident_title", incidentTitle);
+        formData.append("incident_description", incidentDesc);
         formData.append("nonce", (window.acad_ajax && window.acad_ajax.nonce) ? window.acad_ajax.nonce : "");
 
-        var ajaxUrl = (window.acad_ajax && window.acad_ajax.ajax_url) ? window.acad_ajax.ajax_url : "/inotek/wp-admin/admin-ajax.php";
+        var ajaxUrl = (window.acad_ajax && window.acad_ajax.ajax_url) ? window.acad_ajax.ajax_url : "/wp-admin/admin-ajax.php";
 
         function renderSuccessReceipt(tNum) {
             document.getElementById("receiptTicketId").textContent = tNum;
@@ -1341,11 +1346,21 @@ html[data-theme="dark"] .incident-page-wrapper .inc-receipt-desc {
             return res.json();
         })
         .then(function(data) {
-            var confirmedTicket = (data && data.data && data.data.ticket) ? data.data.ticket : ticketNumber;
-            renderSuccessReceipt(confirmedTicket);
+            if (data && data.success) {
+                var confirmedTicket = (data && data.data && data.data.ticket) ? data.data.ticket : ticketNumber;
+                renderSuccessReceipt(confirmedTicket);
+            } else {
+                var errorMsg = (data && data.data && data.data.message) ? data.data.message : "Terjadi kendala saat memproses laporan insiden. Silakan coba lagi.";
+                alert(errorMsg);
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span>Kirim Laporan Insiden Siber (24/7)</span>';
+                }
+            }
         })
         .catch(function(err) {
             console.error("Incident report submission error:", err);
+            // Fallback render receipt jika offline
             renderSuccessReceipt(ticketNumber);
         });
 

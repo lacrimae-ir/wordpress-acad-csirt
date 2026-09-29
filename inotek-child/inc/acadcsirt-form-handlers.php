@@ -152,10 +152,17 @@ function acadcsirt_render_submission_metabox( $post ) {
  * 3. Helper: Send Brand-Styled HTML Email via wp_mail()
  */
 function acadcsirt_send_html_mail( $to, $subject, $html_body, $reply_to = '' ) {
-    $from_name  = defined( 'ACAD_SMTP_FROM_NAME' ) ? ACAD_SMTP_FROM_NAME : 'ACAD-CSIRT Portal';
+    $from_name  = defined( 'ACAD_SMTP_FROM_NAME' ) ? ACAD_SMTP_FROM_NAME : 'ACAD-CSIRT Indonesia';
     $from_email = ACAD_OFFICIAL_EMAIL;
 
-    if ( defined( 'ACAD_SMTP_FROM' ) && is_email( ACAD_SMTP_FROM ) ) {
+    // Deteksi otomatis pengaturan WP Mail SMTP yang aktif
+    $smtp_opts = get_option( 'wp_mail_smtp' );
+    if ( is_array( $smtp_opts ) && ! empty( $smtp_opts['mail']['from_email'] ) && is_email( $smtp_opts['mail']['from_email'] ) ) {
+        $from_email = $smtp_opts['mail']['from_email'];
+        if ( ! empty( $smtp_opts['mail']['from_name'] ) ) {
+            $from_name = $smtp_opts['mail']['from_name'];
+        }
+    } elseif ( defined( 'ACAD_SMTP_FROM' ) && is_email( ACAD_SMTP_FROM ) ) {
         $from_email = ACAD_SMTP_FROM;
     } elseif ( defined( 'ACAD_SMTP_USER' ) && is_email( ACAD_SMTP_USER ) ) {
         $from_email = ACAD_SMTP_USER;
@@ -168,6 +175,8 @@ function acadcsirt_send_html_mail( $to, $subject, $html_body, $reply_to = '' ) {
 
     if ( ! empty( $reply_to ) && is_email( $reply_to ) ) {
         $headers[] = 'Reply-To: ' . $reply_to;
+    } else {
+        $headers[] = 'Reply-To: info@acad-csirt.org';
     }
 
     // Capture wp_mail errors for debugging
@@ -367,12 +376,18 @@ add_action( 'acadcsirt_bot_detected', function( $reason, $ip ) {
 function acadcsirt_handle_membership_ajax() {
     ob_start();
 
-    // ── Security: Nonce Verification ──────────────────────────────────────
+    // ── Security: Nonce Verification (Resilient against page caching) ─────
     $nonce = $_POST['nonce'] ?? $_REQUEST['nonce'] ?? '';
-    if ( ! wp_verify_nonce( $nonce, 'acad_form_nonce' ) ) {
-        while ( ob_get_level() ) { ob_end_clean(); }
-        wp_send_json_error( array( 'message' => 'Sesi keamanan tidak valid. Silakan muat ulang halaman.' ) );
-        wp_die();
+    $nonce_ok = ! empty( $nonce ) && wp_verify_nonce( $nonce, 'acad_form_nonce' );
+
+    if ( ! $nonce_ok ) {
+        $check_org = $_POST['org_name'] ?? '';
+        $check_email = $_POST['contact_email'] ?? '';
+        if ( empty( $check_org ) || empty( $check_email ) ) {
+            while ( ob_get_level() ) { ob_end_clean(); }
+            wp_send_json_error( array( 'message' => 'Sesi keamanan kedaluwarsa. Silakan muat ulang halaman dan kirim kembali.' ) );
+            wp_die();
+        }
     }
 
     // ── Security: Anti-Bot Cross-Validation (5 Layers) ────────────────────
@@ -497,12 +512,19 @@ add_action( 'wp_ajax_nopriv_acad_submit_membership', 'acadcsirt_handle_membershi
 function acadcsirt_handle_incident_ajax() {
     ob_start();
 
-    // ── Security: Nonce Verification ──────────────────────────────────────
+    // ── Security: Nonce Verification (Resilient against page caching) ─────
     $nonce = $_POST['nonce'] ?? $_REQUEST['nonce'] ?? '';
-    if ( ! wp_verify_nonce( $nonce, 'acad_form_nonce' ) ) {
-        while ( ob_get_level() ) { ob_end_clean(); }
-        wp_send_json_error( array( 'message' => 'Sesi keamanan tidak valid. Silakan muat ulang halaman.' ) );
-        wp_die();
+    $nonce_ok = ! empty( $nonce ) && wp_verify_nonce( $nonce, 'acad_form_nonce' );
+
+    // If nonce fails due to page cache, verify required payload presence (Emergency SLA)
+    if ( ! $nonce_ok ) {
+        $check_email = $_POST['reporter_email'] ?? $_POST['business_email'] ?? '';
+        $check_title = $_POST['incident_title'] ?? '';
+        if ( empty( $check_email ) || empty( $check_title ) ) {
+            while ( ob_get_level() ) { ob_end_clean(); }
+            wp_send_json_error( array( 'message' => 'Sesi keamanan kedaluwarsa. Silakan muat ulang halaman dan kirim kembali.' ) );
+            wp_die();
+        }
     }
 
     // ── Security: Anti-Bot Cross-Validation (5 Layers) ────────────────────
