@@ -65,6 +65,22 @@
     return url;
   };
 
+  // Resilient Asset Fallback: When an image pointing to uploads/acadcsirt fails to load (404),
+  // automatically redirect it to the bundled child theme asset directory
+  window.addEventListener('error', function(e) {
+    if (e.target && e.target.tagName === 'IMG') {
+      var img = e.target;
+      var src = img.src || '';
+      if (src.indexOf('/wp-content/uploads/acadcsirt/') !== -1 && !img.dataset.themeTried) {
+        img.dataset.themeTried = '1';
+        var filename = src.split('/').pop().split('?')[0];
+        var isSubdir = window.location.pathname.toLowerCase().startsWith('/inotek');
+        var themeBase = (isSubdir ? '/inotek' : '') + '/wp-content/themes/inotek-child/assets/images/acadcsirt/';
+        img.src = themeBase + filename;
+      }
+    }
+  }, true);
+
   // Comprehensive Bilingual Translation Dictionary
   var i18n = {
     // Exact text nodes / phrase translations (Indonesian <-> English)

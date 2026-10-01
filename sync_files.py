@@ -64,19 +64,23 @@ for src_rel, dst_rel in files_to_sync:
         shutil.copy2(src_file, cpanel_target)
         print(f"Copied to cpanel-deployment: {cpanel_target}")
 
-# 3B. Sync cached images
-cached_src = os.path.join(child_dir, 'assets', 'images', 'acadcsirt-cached')
-if os.path.exists(cached_src):
-    laragon_uploads_cached = r'C:\laragon\www\inotek\wp-content\uploads\acadcsirt\cached'
-    cpanel_uploads_cached = os.path.join(cpanel_dir, 'assets', 'acadcsirt', 'cached')
-    os.makedirs(laragon_uploads_cached, exist_ok=True)
-    os.makedirs(cpanel_uploads_cached, exist_ok=True)
-    for cf in os.listdir(cached_src):
-        c_src_file = os.path.join(cached_src, cf)
-        if os.path.isfile(c_src_file):
-            shutil.copy2(c_src_file, os.path.join(laragon_uploads_cached, cf))
-            shutil.copy2(c_src_file, os.path.join(cpanel_uploads_cached, cf))
-    print("Synced cached images to Laragon uploads and cpanel-deployment.")
+# 3B. Sync acadcsirt image assets across environments
+acadcsirt_img_src = os.path.join(child_dir, 'assets', 'images', 'acadcsirt')
+if os.path.exists(acadcsirt_img_src):
+    for target_base in [
+        os.path.join(laragon_child, 'assets', 'images', 'acadcsirt'),
+        os.path.join(repo_root, 'assets', 'images', 'acadcsirt'),
+        os.path.join(cpanel_dir, 'assets', 'images', 'acadcsirt')
+    ]:
+        os.makedirs(target_base, exist_ok=True)
+        for root_f, _, files_f in os.walk(acadcsirt_img_src):
+            for file_f in files_f:
+                s_file = os.path.join(root_f, file_f)
+                r_path = os.path.relpath(s_file, acadcsirt_img_src)
+                d_file = os.path.join(target_base, r_path)
+                os.makedirs(os.path.dirname(d_file), exist_ok=True)
+                shutil.copy2(s_file, d_file)
+    print("Synced acadcsirt image assets to Laragon, repo root, and cpanel-deployment.")
 
 import zipfile
 

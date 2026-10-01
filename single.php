@@ -125,7 +125,7 @@ $asset_ver = '3.0.' . time();
 
         $is_upcoming = ( $post_id === 4109 || strpos( $post_lower, 'aptikom' ) !== false || strpos( $post_lower, 'ke-3' ) !== false || strpos( $post_lower, 'mendatang' ) !== false );
 
-        $thumb_url = $is_upcoming ? ( home_url( '/wp-content/uploads/acadcsirt/kegiatan-sambutan-pimpinan.png' ) ) : acadcsirt_get_post_thumbnail_url( $post_id, 'full' );
+        $thumb_url = $is_upcoming ? acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' ) : acadcsirt_get_post_thumbnail_url( $post_id, 'full' );
         $post_slug = get_post_field( 'post_name', $post_id );
         $story_id_map = array(
             4093 => 'post-141',
@@ -182,7 +182,7 @@ $asset_ver = '3.0.' . time();
 
             <?php if ( !empty( $thumb_url ) ) : ?>
                 <div style="text-align: center; margin-bottom: 36px;">
-                    <img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo esc_attr( $post_title ); ?>" class="acad-single-featured-img">
+                    <img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo esc_attr( $post_title ); ?>" class="acad-single-featured-img" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/acadcsirt/' ); ?>' + this.src.split('/').pop().split('?')[0];}">
                 </div>
             <?php endif; ?>
 
@@ -198,16 +198,19 @@ $asset_ver = '3.0.' . time();
                     $content = preg_replace( '/<div[^>]*text-align:\s*center[^>]*>\s*<img[^>]+(?:11\.jpg|news-audiensi-bssn|Audiensi ACAD-CSIRT)[^>]*>\s*<\/div>/is', '', $content );
                 }
                 
-                // 2. Map dead remote domain images to local uploads
-                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/11.jpg', home_url( '/wp-content/uploads/acadcsirt/news-audiensi-bssn.jpg' ), $content );
-                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/12.jpg', home_url( '/wp-content/uploads/acadcsirt/news-munas-poster.jpg' ), $content );
-                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/15-1-1024x657.jpg', home_url( '/wp-content/uploads/acadcsirt/cached/15-1-1024x657.jpg' ), $content );
-                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/IMG_1027.jpg', home_url( '/wp-content/uploads/acadcsirt/cached/IMG_1027.jpg' ), $content );
-                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/IMG_7493-scaled.jpg', home_url( '/wp-content/uploads/acadcsirt/cached/IMG_7493-scaled.jpg' ), $content );
-                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-19-at-00.22.32-1.jpeg', home_url( '/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-19-at-00.22.32-1.jpeg' ), $content );
-                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.22-1-1.jpeg', home_url( '/wp-content/uploads/acadcsirt/news-kampus-bahaya-siber.jpg' ), $content );
-                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.22-2-1.jpeg', home_url( '/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.22-2-1.jpeg' ), $content );
-                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg', home_url( '/wp-content/uploads/acadcsirt/cached/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg' ), $content );
+                // 2. Map dead remote domain images to local assets
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/11.jpg', acadcsirt_asset_url( 'news-audiensi-bssn.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/12.jpg', acadcsirt_asset_url( 'news-munas-poster.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/15-1-1024x657.jpg', acadcsirt_asset_url( 'cached/15-1-1024x657.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/IMG_1027.jpg', acadcsirt_asset_url( 'cached/IMG_1027.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/IMG_7493-scaled.jpg', acadcsirt_asset_url( 'cached/IMG_7493-scaled.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-19-at-00.22.32-1.jpeg', acadcsirt_asset_url( 'cached/WhatsApp-Image-2024-06-19-at-00.22.32-1.jpeg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.22-1-1.jpeg', acadcsirt_asset_url( 'news-kampus-bahaya-siber.jpg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.22-2-1.jpeg', acadcsirt_asset_url( 'cached/WhatsApp-Image-2024-06-20-at-21.57.22-2-1.jpeg' ), $content );
+                $content = str_replace( 'https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg', acadcsirt_asset_url( 'cached/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg' ), $content );
+                $content = str_replace( '/wp-content/uploads/acadcsirt/news-mou-bssn-infoguard.jpg', acadcsirt_asset_url( 'news-mou-bssn-infoguard.jpg' ), $content );
+                $content = str_replace( '/wp-content/uploads/acadcsirt/news-mou-bssn-group.jpg', acadcsirt_asset_url( 'news-mou-bssn-group.jpg' ), $content );
+                $content = str_replace( '/wp-content/uploads/acadcsirt/news-mou-bssn-signing.jpg', acadcsirt_asset_url( 'news-mou-bssn-signing.jpg' ), $content );
                 // 3. Remove inline white backgrounds and dark text colors from legacy scraped articles
                 $content = preg_replace( '/background-color:\s*#fcfcfc;?/i', 'background: rgba(255, 255, 255, 0.04); border-left: 4px solid #E06341;', $content );
                 $content = preg_replace( '/background:\s*#f9f9f9;?/i', 'background: rgba(255, 255, 255, 0.04);', $content );

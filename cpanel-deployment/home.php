@@ -206,7 +206,7 @@ $asset_ver = '3.0.' . time();
                         $is_upcoming = ( strpos( $post_lower, 'ke-3' ) !== false || strpos( $post_lower, 'mendatang' ) !== false );
 
                         // Smart Image Mapping for authentic consortium articles
-                        $thumb_url = $is_upcoming ? ( home_url( '/wp-content/uploads/acadcsirt/kegiatan-sambutan-pimpinan.png' ) ) : acadcsirt_get_post_thumbnail_url( $post_id, 'large' );
+                        $thumb_url = $is_upcoming ? acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' ) : acadcsirt_get_post_thumbnail_url( $post_id, 'large' );
 
                         $post_slug = get_post_field( 'post_name', $post_id );
                         $story_id_map = array(
@@ -231,7 +231,7 @@ $asset_ver = '3.0.' . time();
                         <article class="acad-blog-card" data-story-id="<?php echo esc_attr( $assigned_story_id ); ?>" data-post-id="<?php echo esc_attr( $post_id ); ?>" data-post-slug="<?php echo esc_attr( $post_slug ); ?>" data-category="<?php echo esc_attr( $data_category ); ?>" data-tags="<?php echo esc_attr( $data_tags ); ?>">
                             <div class="acad-card-thumb-wrap">
                                 <?php if ( !empty( $thumb_url ) ) : ?>
-                                    <img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo esc_attr( $post_title ); ?>" class="acad-card-thumb-img" loading="lazy" />
+                                    <img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo esc_attr( $post_title ); ?>" class="acad-card-thumb-img" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/acadcsirt/' ); ?>' + this.src.split('/').pop().split('?')[0];}" />
                                 <?php else : ?>
                                     <div class="acad-card-thumb-fallback">
                                         <i class="fa-solid fa-shield-halved acad-fallback-icon"></i>

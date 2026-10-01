@@ -5464,7 +5464,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
             <div class="activities-grid">
                 <div class="activity-card" data-story-id="act-1" role="button" tabindex="0" aria-label="Buka dokumentasi Simulasi & Operasionalisasi SOC Kampus">
                     <div class="activity-img-wrap">
-                        <img src="<?php echo esc_url( home_url( '/wp-content/uploads/acadcsirt/kegiatan-soc-dashboard.png' ) ); ?>" alt="Operasi SOC Kampus">
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-soc-dashboard.png' ) ); ?>" alt="Operasi SOC Kampus">
                         <span class="activity-badge"><i class="fa-solid fa-laptop-code"></i> Triage & Monitoring</span>
                     </div>
                     <div class="activity-content">
@@ -5476,7 +5476,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
                 <div class="activity-card" data-story-id="act-2" role="button" tabindex="0" aria-label="Buka dokumentasi Pertemuan Pimpinan CSIRT & Forum Rektorat">
                     <div class="activity-img-wrap">
-                        <img src="<?php echo esc_url( home_url( '/wp-content/uploads/acadcsirt/kegiatan-summit-delegates.png' ) ); ?>" alt="Forum Rektorat & CSIRT">
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-summit-delegates.png' ) ); ?>" alt="Forum Rektorat & CSIRT">
                         <span class="activity-badge"><i class="fa-solid fa-handshake"></i> Forum Nasional</span>
                     </div>
                     <div class="activity-content">
@@ -5488,7 +5488,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
                 <div class="activity-card" data-story-id="act-3" role="button" tabindex="0" aria-label="Buka dokumentasi Perumusan Standarisasi Lab Forensik Siber">
                     <div class="activity-img-wrap">
-                        <img src="<?php echo esc_url( home_url( '/wp-content/uploads/acadcsirt/kegiatan-soc-lab.png' ) ); ?>" alt="Lab Siber Kampus">
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-soc-lab.png' ) ); ?>" alt="Lab Siber Kampus">
                         <span class="activity-badge"><i class="fa-solid fa-flask-vial"></i> Riset & Forensik</span>
                     </div>
                     <div class="activity-content">
@@ -5500,7 +5500,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
                 <div class="activity-card" data-story-id="act-4" role="button" tabindex="0" aria-label="Buka dokumentasi Konsolidasi Kesiapsiagaan Siber Pendidikan Tinggi">
                     <div class="activity-img-wrap">
-                        <img src="<?php echo esc_url( home_url( '/wp-content/uploads/acadcsirt/kegiatan-sambutan-pimpinan.png' ) ); ?>" alt="Arahan Pimpinan Konsorsium">
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' ) ); ?>" alt="Arahan Pimpinan Konsorsium">
                         <span class="activity-badge"><i class="fa-solid fa-award"></i> Pembinaan BSSN</span>
                     </div>
                     <div class="activity-content">
@@ -5561,7 +5561,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
     <article class="acad-blog-card" data-filter-group="event" data-story-id="post-141" role="button" tabindex="0" aria-label="Buka warta Melampaui Perangkat Teknis: Membangun Ketahanan Nasional Melalui Layanan Keamanan Terkelola &amp; Pertahanan Akademik">
         <div class="blog-card-thumb">
-            <img src="<?php echo esc_url( home_url( '/wp-content/uploads/acadcsirt/news-indosat-gathering.jpg' ) ); ?>" alt="Melampaui Perangkat Teknis: Membangun Ketahanan Nasional Melalui Layanan Keamanan Terkelola &amp; Pertahanan Akademik" loading="lazy">
+            <img src="<?php echo esc_url( acadcsirt_asset_url( 'news-indosat-gathering.jpg' ) ); ?>" alt="Melampaui Perangkat Teknis: Membangun Ketahanan Nasional Melalui Layanan Keamanan Terkelola &amp; Pertahanan Akademik" loading="lazy">
             <span class="blog-card-cat-pill">Event, Kemitraan</span>
         </div>
         <div class="blog-card-body">
@@ -5581,7 +5581,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
     </article>
     <article class="acad-blog-card" data-filter-group="partnership" data-story-id="post-4133" role="button" tabindex="0" aria-label="Buka warta Signing MoU ACAD-CSIRT dan Infoguard di BSSN: Penguatan Layanan SOC &amp; Penanganan Insiden Siber Perguruan Tinggi">
         <div class="blog-card-thumb">
-            <img src="<?php echo esc_url( home_url( '/wp-content/uploads/acadcsirt/news-mou-bssn-infoguard.jpg' ) ); ?>" alt="Signing MoU ACAD-CSIRT dan Infoguard di BSSN: Penguatan Layanan SOC &amp; Penanganan Insiden Siber Perguruan Tinggi" loading="lazy">
+            <img src="<?php echo esc_url( acadcsirt_asset_url( 'news-mou-bssn-infoguard.jpg' ) ); ?>" alt="Signing MoU ACAD-CSIRT dan Infoguard di BSSN: Penguatan Layanan SOC &amp; Penanganan Insiden Siber Perguruan Tinggi" loading="lazy">
             <span class="blog-card-cat-pill">Kemitraan &amp; BSSN</span>
         </div>
         <div class="blog-card-body">
@@ -5601,7 +5601,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
     </article>
     <article class="acad-blog-card" data-filter-group="general" data-story-id="post-108" role="button" tabindex="0" aria-label="Buka warta Web Defacement: Cuma Pamer Hingga Mau Jadi ‘Pahlawan’">
         <div class="blog-card-thumb">
-            <img src="<?php echo esc_url( home_url( '/wp-content/uploads/acadcsirt/news-defacement.jpg' ) ); ?>" alt="Web Defacement: Cuma Pamer Hingga Mau Jadi ‘Pahlawan’" loading="lazy">
+            <img src="<?php echo esc_url( acadcsirt_asset_url( 'news-defacement.jpg' ) ); ?>" alt="Web Defacement: Cuma Pamer Hingga Mau Jadi ‘Pahlawan’" loading="lazy">
             <span class="blog-card-cat-pill">Uncategorized</span>
         </div>
         <div class="blog-card-body">

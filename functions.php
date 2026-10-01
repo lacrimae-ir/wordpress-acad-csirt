@@ -480,6 +480,20 @@ add_action( 'wp_head', function() {
 }, 1 );
 
 /**
+ * ACAD-CSIRT: Resolve Asset URL with Theme Directory Fallback
+ * Mengutamakan gambar resmi yang dibundel di dalam child theme assets/images/acadcsirt/,
+ * lalu jatuh ke uploads/acadcsirt/ jika belum ada.
+ */
+function acadcsirt_asset_url( $filename ) {
+    $clean_file = ltrim( $filename, '/' );
+    $theme_path = get_stylesheet_directory() . '/assets/images/acadcsirt/' . $clean_file;
+    if ( file_exists( $theme_path ) ) {
+        return get_stylesheet_directory_uri() . '/assets/images/acadcsirt/' . $clean_file;
+    }
+    return home_url( '/wp-content/uploads/acadcsirt/' . $clean_file );
+}
+
+/**
  * ACAD-CSIRT: Universal Post Thumbnail & Fallback Image Engine
  * Menjamin setiap artikel/berita/warta selalu menampilkan foto resmi beresolusi tinggi,
  * baik pada homepage, arsip kategori (misal Category: Research), pencarian, maupun single post.
@@ -498,8 +512,6 @@ function acadcsirt_get_post_thumbnail_url( $post_id = null, $size = 'large' ) {
             return $thumb;
         }
     }
-
-    $upload_dir = home_url( '/wp-content/uploads/acadcsirt/' );
 
     // 1. Precise ID Map (Database Production Posts)
     $id_image_map = array(
@@ -521,61 +533,61 @@ function acadcsirt_get_post_thumbnail_url( $post_id = null, $size = 'large' ) {
     );
 
     if ( isset( $id_image_map[$post_id] ) ) {
-        return $upload_dir . $id_image_map[$post_id];
+        return acadcsirt_asset_url( $id_image_map[$post_id] );
     }
 
     // 2. Intelligent Bilingual Title Matching (Indonesian & English)
     $title = strtolower( get_the_title( $post_id ) );
 
     if ( strpos( $title, 'aptikom' ) !== false || strpos( $title, 'keikutsertaan' ) !== false ) {
-        return $upload_dir . 'kegiatan-sambutan-pimpinan.png';
+        return acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' );
     }
 
     if ( strpos( $title, 'mou' ) !== false || strpos( $title, 'infoguard' ) !== false ) {
-        return $upload_dir . 'news-mou-bssn-infoguard.jpg';
+        return acadcsirt_asset_url( 'news-mou-bssn-infoguard.jpg' );
     }
 
     if ( strpos( $title, 'kuantum' ) !== false || strpos( $title, 'quantum' ) !== false || strpos( $title, 'kesalahan' ) !== false || strpos( $title, 'error' ) !== false ) {
-        return $upload_dir . 'kegiatan-soc-dashboard.png';
+        return acadcsirt_asset_url( 'kegiatan-soc-dashboard.png' );
     }
     if ( strpos( $title, 'edge' ) !== false || strpos( $title, 'ai' ) !== false || strpos( $title, 'kecerdasan' ) !== false || strpos( $title, 'framework' ) !== false ) {
-        return $upload_dir . 'kegiatan-soc-lab.png';
+        return acadcsirt_asset_url( 'kegiatan-soc-lab.png' );
     }
     if ( strpos( $title, 'indosat' ) !== false || strpos( $title, 'gathering' ) !== false || strpos( $title, 'perangkat teknis' ) !== false || strpos( $title, 'pilot' ) !== false ) {
-        return $upload_dir . 'news-indosat-gathering.jpg';
+        return acadcsirt_asset_url( 'news-indosat-gathering.jpg' );
     }
     if ( strpos( $title, 'defacement' ) !== false || strpos( $title, 'gravity' ) !== false || strpos( $title, 'hacker' ) !== false ) {
-        return $upload_dir . 'news-defacement.jpg';
+        return acadcsirt_asset_url( 'news-defacement.jpg' );
     }
     if ( strpos( $title, 'audiensi' ) !== false || strpos( $title, 'bssn' ) !== false ) {
-        return $upload_dir . 'news-audiensi-bssn.jpg';
+        return acadcsirt_asset_url( 'news-audiensi-bssn.jpg' );
     }
     if ( strpos( $title, 'maranatha' ) !== false ) {
-        return $upload_dir . 'news-munas-maranatha.jpg';
+        return acadcsirt_asset_url( 'news-munas-maranatha.jpg' );
     }
     if ( strpos( $title, 'munas' ) !== false || strpos( $title, 'musyawarah' ) !== false ) {
-        return $upload_dir . 'news-munas-poster.jpg';
+        return acadcsirt_asset_url( 'news-munas-poster.jpg' );
     }
     if ( strpos( $title, 'pengurus' ) !== false || strpos( $title, 'kepengurusan' ) !== false || strpos( $title, 'sk' ) !== false ) {
-        return $upload_dir . 'news-pengurus-sk.jpg';
+        return acadcsirt_asset_url( 'news-pengurus-sk.jpg' );
     }
     if ( strpos( $title, 'bahaya' ) !== false || strpos( $title, 'ebenezer' ) !== false || strpos( $title, 'jabodetabek' ) !== false ) {
-        return $upload_dir . 'news-kampus-bahaya-siber.jpg';
+        return acadcsirt_asset_url( 'news-kampus-bahaya-siber.jpg' );
     }
     if ( strpos( $title, 'ipv6' ) !== false || strpos( $title, 'apjii' ) !== false ) {
-        return $upload_dir . 'gallery-1.jpg';
+        return acadcsirt_asset_url( 'gallery-1.jpg' );
     }
     if ( strpos( $title, 'honeypot' ) !== false || strpos( $title, 'sensor' ) !== false ) {
-        return $upload_dir . 'gallery-2.jpg';
+        return acadcsirt_asset_url( 'gallery-2.jpg' );
     }
     if ( strpos( $title, 'workshop' ) !== false || strpos( $title, 'soc' ) !== false || strpos( $title, 'triage' ) !== false ) {
-        return $upload_dir . 'kegiatan-soc-dashboard.png';
+        return acadcsirt_asset_url( 'kegiatan-soc-dashboard.png' );
     }
     if ( strpos( $title, 'summit' ) !== false || strpos( $title, 'forum' ) !== false || strpos( $title, 'konferensi' ) !== false || strpos( $title, 'conference' ) !== false ) {
-        return $upload_dir . 'kegiatan-summit-delegates.png';
+        return acadcsirt_asset_url( 'kegiatan-summit-delegates.png' );
     }
 
     // Default Fallback Photo (Selalu foto kegiatan resmi, BUKAN placeholder grid kosong)
-    return $upload_dir . 'kegiatan-sambutan-pimpinan.png';
+    return acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' );
 }
 
