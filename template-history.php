@@ -1095,69 +1095,8 @@ html[data-theme="dark"] .acad-partner-card:hover {
 <!-- ==========================================================================
      Dynamic Island Floating Header Navigation (Reference Image 2 Inspired)
      ========================================================================== -->
-<header class="acad-island-navbar" id="dynamicIsland">
-    <div class="island-inner">
-        <!-- Brand / Identity with Logo Image (Reference Image 1) -->
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-brand" title="Beranda Resmi ACAD-CSIRT Indonesia">
-            <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img" />
-        </a>
-
-        <!-- Right Group: Nav Links + Language + Theme Toggle -->
-        <div class="island-right-group">
-            <nav class="island-nav-menu" role="navigation">
-                <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link active">About</a>
-                <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-link">Community</a>
-                <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-link">Services</a>
-                <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-link">Incident Response</a>
-                <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Research</a>
-                <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-link">Events</a>
-                <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-link">News</a>
-            </nav>
-
-            <div class="island-cta-wrap">
-                <!-- Language Switcher Tab [ ID | EN ] -->
-                <div class="island-lang-tab" id="acadLangTabHist" role="group" aria-label="Ganti Bahasa / Switch Language">
-                    <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
-                    <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage('en')" aria-label="English">EN</button>
-                </div>
-
-                <button type="button" class="island-theme-toggle" id="acadThemeToggle" onclick="__toggleAcadTheme(event)" aria-label="Ganti Tema (Dark/Light)" title="Ganti Mode Tampilan (Dark/Light)">
-                    <i class="fa-solid fa-sun icon-sun"></i>
-                    <i class="fa-solid fa-moon icon-moon"></i>
-                </button>
-                <button type="button" class="island-mobile-toggle" id="islandMobileToggle" aria-label="Buka Menu">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile Drawer Navigation -->
-    <div class="island-mobile-drawer" id="islandMobileDrawer">
-        <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link active">About</a>
-        <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-drawer-link">Community</a>
-        <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-drawer-link">Services</a>
-        <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-drawer-link">Incident Response</a>
-        <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link">Research</a>
-        <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-drawer-link">Events</a>
-        <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-drawer-link">News</a>
-        <hr class="island-drawer-divider">
-        <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
-            <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Bahasa / Language:</span>
-            <div class="island-lang-tab" role="group" aria-label="Ganti Bahasa / Switch Language">
-                <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage('id')">ID</button>
-                <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage('en')">EN</button>
-            </div>
-        </div>
-        <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
-            <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Mode Tampilan:</span>
-            <button type="button" class="island-theme-toggle" id="acadMobileThemeToggle" onclick="__toggleAcadTheme(event)" aria-label="Ganti Tema">
-                <i class="fa-solid fa-sun icon-sun"></i>
-                <i class="fa-solid fa-moon icon-moon"></i>
-            </button>
-        </div>
-    </div>
-</header>
+<!-- Top Shared Island Floating Header Navigation -->
+<?php get_template_part( 'inc/island-navbar' ); ?>
 
 <div class="acad-history-wrapper">
     <!-- Ambient Lighting FX -->

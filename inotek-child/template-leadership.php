@@ -796,57 +796,8 @@ html[data-theme="light"] .doc-modal-box {
 <!-- ==========================================================================
      Dynamic Island Floating Navbar (Matching Gambar 1)
      ========================================================================== -->
-<header class="acad-island-navbar" id="dynamicIsland">
-    <div class="island-inner">
-        <!-- Brand / Logo Image (Reference Image 1) -->
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-brand" title="Beranda Resmi ACAD-CSIRT Indonesia">
-            <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img" />
-        </a>
-
-        <!-- Right Group: 7 Navigation Links + Language Switcher + Theme Toggle -->
-        <div class="island-right-group">
-            <nav class="island-nav-menu" role="navigation">
-                <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link active">About</a>
-                <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-link">Community</a>
-                <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-link">Services</a>
-                <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-link">Incident Response</a>
-                <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Research</a>
-                <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-link">Events</a>
-                <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-link">News</a>
-            </nav>
-
-            <div class="island-cta-wrap">
-                <!-- Language Switcher Tab [ ID | EN ] -->
-                <div class="island-lang-tab" id="acadLangTabLeadership" role="group" aria-label="Ganti Bahasa / Switch Language">
-                    <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
-                    <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage('en')" aria-label="English">EN</button>
-                </div>
-
-                <!-- Theme Toggle Button -->
-                <button type="button" class="island-theme-toggle" id="islandThemeToggleBtn" onclick="__toggleAcadTheme(event)" aria-label="Alihkan Mode Tema Gelap / Terang" title="Alihkan Mode Gelap / Terang">
-                    <i class="fa-solid fa-sun icon-sun"></i>
-                    <i class="fa-solid fa-moon icon-moon"></i>
-                </button>
-
-                <!-- Mobile Toggle -->
-                <button type="button" class="island-mobile-toggle" id="leadershipMobileToggle" aria-label="Buka Menu" onclick="window.__toggleAcadMobileMenu && window.__toggleAcadMobileMenu(this, event)">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile Drawer Navigation -->
-    <div class="island-mobile-drawer" id="leadershipMobileDrawer">
-        <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link active">About</a>
-        <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-drawer-link">Community</a>
-        <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-drawer-link">Services</a>
-        <a href="<?php echo esc_url( home_url( '/#incident' ) ); ?>" class="island-drawer-link">Incident Response</a>
-        <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link">Research</a>
-        <a href="<?php echo esc_url( home_url( '/#activities' ) ); ?>" class="island-drawer-link">Events</a>
-        <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-drawer-link">News</a>
-    </div>
-</header>
+<!-- Top Shared Island Floating Header Navigation -->
+<?php get_template_part( 'inc/island-navbar' ); ?>
 
 <!-- ==========================================================================
      Main Leadership Page Content (Gambar 1)

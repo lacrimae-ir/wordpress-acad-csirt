@@ -453,8 +453,7 @@ html[data-theme="light"] .acad-citation-card {
     // =========================================================================
     // DEDICATED FULL SINGLE RESEARCH ARTICLE VIEW
     // =========================================================================
-    $upload_dir = home_url( '/wp-content/uploads/acadcsirt/' );
-    $thumb_url  = $upload_dir . $current_paper['image'];
+    $thumb_url  = acadcsirt_asset_url( $current_paper['image'] );
     $paper_title = $is_en ? $current_paper['title_en'] : $current_paper['title'];
     $paper_abstract = $is_en ? $current_paper['abstract_en'] : $current_paper['abstract'];
     $paper_pill = $is_en ? $current_paper['badge_pill_en'] : $current_paper['badge_pill'];
@@ -611,9 +610,8 @@ html[data-theme="light"] .acad-citation-card {
         <div class="acad-blog-layout">
             <div class="acad-posts-grid" id="acadPostsGrid">
                 <?php 
-                $upload_dir = home_url( '/wp-content/uploads/acadcsirt/' );
                 foreach ( $research_publications as $rp ) : 
-                    $thumb_url = $upload_dir . $rp['image'];
+                    $thumb_url = acadcsirt_asset_url( $rp['image'] );
                     $data_category = strtolower( $rp['category'] . ' ' . $rp['id'] . ' ' . $rp['cat_name'] );
                     $paper_url = add_query_arg( 'paper', $rp['id'], home_url( '/riset/' ) );
                     $card_title = $is_en ? $rp['title_en'] : $rp['title'];

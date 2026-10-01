@@ -885,52 +885,8 @@ html[data-theme="dark"] .incident-page-wrapper .inc-receipt-desc {
     <!-- ==========================================================================
          Floating Island Navbar
          ========================================================================== -->
-    <header class="acad-island-navbar" id="acadNavbar" role="banner">
-        <div class="island-inner">
-            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-brand" title="Beranda Resmi ACAD-CSIRT Indonesia">
-                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img" />
-            </a>
-
-            <div class="island-right-group">
-                <nav class="island-nav-menu" role="navigation">
-                    <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-link">About</a>
-                    <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-link">Komunitas</a>
-                    <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-link">Layanan</a>
-                    <a href="<?php echo esc_url( home_url( '/lapor-insiden/' ) ); ?>" class="island-link active">Tanggap Insiden</a>
-                    <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-link">Riset</a>
-                    <a href="<?php echo esc_url( home_url( '/#events' ) ); ?>" class="island-link">Agenda &amp; Munas</a>
-                    <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-link">Berita</a>
-                </nav>
-
-                <div class="island-cta-wrap">
-                    <div class="island-lang-tab" id="acadLangTabInc" role="group" aria-label="Ganti Bahasa / Switch Language">
-                        <button type="button" class="lang-tab-btn active" data-lang="id" onclick="window.__setAcadLanguage && window.__setAcadLanguage('id')" title="Bahasa Indonesia">ID</button>
-                        <button type="button" class="lang-tab-btn" data-lang="en" onclick="window.__setAcadLanguage && window.__setAcadLanguage('en')" title="English Language">EN</button>
-                    </div>
-
-                    <button type="button" class="island-theme-toggle" id="islandThemeToggleBtn" onclick="__toggleAcadTheme(event)" aria-label="Alihkan Mode Tema Gelap / Terang" title="Alihkan Mode Gelap / Terang">
-                        <i class="fa-solid fa-sun icon-sun"></i>
-                        <i class="fa-solid fa-moon icon-moon"></i>
-                    </button>
-
-                    <button type="button" class="island-mobile-toggle" id="incMobileToggle" aria-label="Buka Menu" onclick="window.__toggleAcadMobileMenu(this, event)">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Drawer Navigation -->
-        <div class="island-mobile-drawer" id="incMobileDrawer">
-            <a href="<?php echo esc_url( home_url( '/#about' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-info-circle"></i> About</a>
-            <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-building-columns"></i> Komunitas Direktori</a>
-            <a href="<?php echo esc_url( home_url( '/#services' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-shield-halved"></i> Layanan</a>
-            <a href="<?php echo esc_url( home_url( '/lapor-insiden/' ) ); ?>" class="island-drawer-link active" style="color: #EF4444;"><i class="fa-solid fa-file-shield"></i> Lapor Insiden Siber</a>
-            <a href="<?php echo esc_url( home_url( '/#research' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-microscope"></i> Riset</a>
-            <a href="<?php echo esc_url( home_url( '/#events' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-calendar-days"></i> Agenda &amp; Munas</a>
-            <a href="<?php echo esc_url( home_url( '/#news' ) ); ?>" class="island-drawer-link"><i class="fa-solid fa-newspaper"></i> Berita</a>
-        </div>
-    </header>
+    <!-- Top Shared Island Floating Header Navigation -->
+<?php get_template_part( 'inc/island-navbar' ); ?>
 
     <!-- ==========================================================================
          Hero Header Section (Clean & Minimalist - Gambar 3 removed)
