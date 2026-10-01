@@ -186,11 +186,11 @@ document.addEventListener("DOMContentLoaded", function () {
       targetNav = "services";
     } else if (activeId === "incident" || activeId === "workflow") {
       targetNav = "incident";
-    } else if (activeId === "research") {
-      targetNav = "research";
+    } else if (activeId === "research" || activeId === "knowledge") {
+      targetNav = "knowledge";
     } else if (activeId === "activities") {
       targetNav = "activities";
-    } else if (activeId === "knowledge" || activeId === "blog" || activeId === "news" || activeId === "acadBlogDirectSection") {
+    } else if (activeId === "blog" || activeId === "news" || activeId === "acadBlogDirectSection") {
       targetNav = "news";
     } else if (activeId === "leadership") {
       targetNav = "about";
@@ -200,7 +200,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const href = item.getAttribute("href") || "";
       if (href.startsWith("#")) {
         const id = item.getAttribute("data-target") || href.replace("#", "");
-        if (id === targetNav || (targetNav === "services" && (id === "services" || id === "capability" || id === "pillars")) || ((targetNav === "news" || targetNav === "knowledge") && (id === "knowledge" || id === "news" || id === "blog"))) {
+        if (id === targetNav || (targetNav === "services" && (id === "services" || id === "capability" || id === "pillars")) || ((targetNav === "knowledge" || targetNav === "research") && (id === "knowledge" || id === "research"))) {
           item.classList.add("active");
         } else {
           item.classList.remove("active");
@@ -212,7 +212,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const href = item.getAttribute("href") || "";
       if (href.startsWith("#")) {
         const id = item.getAttribute("data-target") || href.replace("#", "");
-        if (id === targetNav || (targetNav === "services" && (id === "services" || id === "capability" || id === "pillars")) || ((targetNav === "news" || targetNav === "knowledge") && (id === "knowledge" || id === "news" || id === "blog"))) {
+        if (id === targetNav || (targetNav === "services" && (id === "services" || id === "capability" || id === "pillars")) || ((targetNav === "knowledge" || targetNav === "research") && (id === "knowledge" || id === "research"))) {
           item.classList.add("active");
         } else {
           item.classList.remove("active");

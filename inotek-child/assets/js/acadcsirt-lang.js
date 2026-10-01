@@ -2290,9 +2290,9 @@
         else if (text === 'Komunitas' || text === 'Komunitas Direktori') newText = (text === 'Komunitas Direktori' ? 'Directory Community' : 'Community');
         else if (text === 'Kapabilitas' || text === 'Layanan' || text === 'Layanan Siber') newText = 'Services';
         else if (text === 'Tanggap Insiden' || text === 'Lapor Insiden Siber') newText = (text === 'Lapor Insiden Siber' ? 'Cyber Incident Report' : 'Incident Response');
-        else if (text === 'Riset') newText = 'Research';
+        else if (text === 'Knowledge' || text === 'Riset') newText = 'Knowledge';
         else if (text === 'Agenda & Munas') newText = 'Events';
-        else if (text === 'Warta & Edukasi' || text === 'Warta Siber' || text === 'Warta' || text === 'Knowledge' || text === 'Berita') newText = 'News';
+        else if (text === 'Warta & Edukasi' || text === 'Warta Siber' || text === 'Warta' || text === 'Berita') newText = 'News';
       } else {
         if (text === 'Publications') newText = 'Publikasi';
         else if (text === 'Home') newText = 'Beranda';
@@ -2302,13 +2302,15 @@
         else if (text === 'Capability' || text === 'Services' || text === 'Kapabilitas') newText = 'Layanan';
         else if (text === 'Incident Response') newText = 'Tanggap Insiden';
         else if (text === 'Cyber Incident Report') newText = 'Lapor Insiden Siber';
-        else if (text === 'Research') newText = 'Riset';
+        else if (text === 'Knowledge' || text === 'Research') newText = 'Knowledge';
         else if (text === 'Events') newText = 'Agenda & Munas';
-        else if (text === 'Knowledge' || text === 'News' || text === 'Warta') newText = 'Berita';
+        else if (text === 'News' || text === 'Warta') newText = 'Warta';
       }
 
       if (newText !== null) {
-        if ($el.find('.services-nav-label').length) {
+        if ($el.find('[data-lang-id]').length) {
+          $el.find('[data-lang-id]').text(newText);
+        } else if ($el.find('.services-nav-label').length) {
           $el.find('.services-nav-label').text(newText);
         } else if ($icon.length) {
           if ($icon.hasClass('island-trigger-arrow') || $icon.hasClass('drawer-sub-toggle') || $icon.hasClass('fa-chevron-down') || $el.hasClass('island-services-trigger')) {
