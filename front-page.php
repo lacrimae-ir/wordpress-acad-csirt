@@ -5332,8 +5332,8 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         <li><i class="fa-solid fa-check"></i> <span data-lang-id="Blueprint SOC Modular Pendidikan Tinggi" data-lang-en="Higher-Ed Modular SOC Blueprint">Blueprint SOC Modular Pendidikan Tinggi</span></li>
                         <li><i class="fa-solid fa-check"></i> <span data-lang-id="Threat Hunting &amp; Log Analytics" data-lang-en="Threat Hunting &amp; Log Analytics">Threat Hunting &amp; Log Analytics</span></li>
                     </ul>
-                    <a href="<?php echo esc_url( home_url( '/services/#pilar-1' ) ); ?>" class="pillar-card-action-link" data-lang-id="Detail Pilar &lt;i class=&quot;fa-solid fa-arrow-right&quot;&gt;&lt;/i&gt;" data-lang-en="Pillar Details &lt;i class=&quot;fa-solid fa-arrow-right&quot;&gt;&lt;/i&gt;">
-                        <span>Detail Pilar</span> <i class="fa-solid fa-arrow-right"></i>
+                    <a href="https://asoc.acad-csirt.org/" target="_blank" rel="noopener noreferrer" class="pillar-card-action-link" data-lang-id="View site &lt;i class=&quot;fa-solid fa-arrow-up-right-from-square&quot;&gt;&lt;/i&gt;" data-lang-en="View site &lt;i class=&quot;fa-solid fa-arrow-up-right-from-square&quot;&gt;&lt;/i&gt;">
+                        <span>View site</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
                 </div>
 
@@ -5350,9 +5350,6 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         <li><i class="fa-solid fa-check"></i> <span data-lang-id="Preservasi Bukti Digital Forensik" data-lang-en="Digital Forensics Evidence Preservation">Preservasi Bukti Digital Forensik</span></li>
                         <li><i class="fa-solid fa-check"></i> <span data-lang-id="Koordinasi Eskalasi Sektoral BSSN" data-lang-en="BSSN Sectoral Escalation Handling">Koordinasi Eskalasi Sektoral BSSN</span></li>
                     </ul>
-                    <a href="<?php echo esc_url( home_url( '/services/#pilar-2' ) ); ?>" class="pillar-card-action-link" data-lang-id="Detail Pilar &lt;i class=&quot;fa-solid fa-arrow-right&quot;&gt;&lt;/i&gt;" data-lang-en="Pillar Details &lt;i class=&quot;fa-solid fa-arrow-right&quot;&gt;&lt;/i&gt;">
-                        <span>Detail Pilar</span> <i class="fa-solid fa-arrow-right"></i>
-                    </a>
                 </div>
 
                 <!-- 3. ADVISORIES -->
@@ -5368,9 +5365,6 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         <li><i class="fa-solid fa-check"></i> <span data-lang-id="Panduan Standardisasi SOP Keamanan" data-lang-en="Standard Operating Procedure Guidelines">Panduan Standardisasi SOP Keamanan</span></li>
                         <li><i class="fa-solid fa-check"></i> <span data-lang-id="Edukasi &amp; Sosialisasi Sivitas Kampus" data-lang-en="Academic Community Security Awareness">Edukasi &amp; Sosialisasi Sivitas Kampus</span></li>
                     </ul>
-                    <a href="<?php echo esc_url( home_url( '/services/#pilar-3' ) ); ?>" class="pillar-card-action-link" data-lang-id="Detail Pilar &lt;i class=&quot;fa-solid fa-arrow-right&quot;&gt;&lt;/i&gt;" data-lang-en="Pillar Details &lt;i class=&quot;fa-solid fa-arrow-right&quot;&gt;&lt;/i&gt;">
-                        <span>Detail Pilar</span> <i class="fa-solid fa-arrow-right"></i>
-                    </a>
                 </div>
 
                 <!-- 4. SECURITY ASSESMENT -->
@@ -5386,9 +5380,6 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         <li><i class="fa-solid fa-check"></i> <span data-lang-id="Review Konfigurasi &amp; Hardening Server" data-lang-en="Server Hardening &amp; Configuration Review">Review Konfigurasi &amp; Hardening Server</span></li>
                         <li><i class="fa-solid fa-check"></i> <span data-lang-id="Laporan Remediasi &amp; Rekomendasi Mitigasi" data-lang-en="Remediation Reports &amp; Actionable Guidance">Laporan Remediasi &amp; Rekomendasi Mitigasi</span></li>
                     </ul>
-                    <a href="<?php echo esc_url( home_url( '/services/#pilar-4' ) ); ?>" class="pillar-card-action-link" data-lang-id="Detail Pilar &lt;i class=&quot;fa-solid fa-arrow-right&quot;&gt;&lt;/i&gt;" data-lang-en="Pillar Details &lt;i class=&quot;fa-solid fa-arrow-right&quot;&gt;&lt;/i&gt;">
-                        <span>Detail Pilar</span> <i class="fa-solid fa-arrow-right"></i>
-                    </a>
                 </div>
             </div>
 
