@@ -21,6 +21,7 @@ files_to_sync = [
     ('template-incident-report.php', 'template-incident-report.php'),
     ('template-leadership.php', 'template-leadership.php'),
     ('template-services.php', 'template-services.php'),
+    ('template-learning.php', 'template-learning.php'),
     (os.path.join('inc', 'acadcsirt-footer.php'), os.path.join('inc', 'acadcsirt-footer.php')),
     (os.path.join('inc', 'acadcsirt-head-engine.php'), os.path.join('inc', 'acadcsirt-head-engine.php')),
     (os.path.join('inc', 'acadcsirt-skeleton-loader.php'), os.path.join('inc', 'acadcsirt-skeleton-loader.php')),

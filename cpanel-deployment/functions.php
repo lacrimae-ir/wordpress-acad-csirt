@@ -70,6 +70,11 @@ function bentol_enqueue_style() {
         wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsirt-home.css', array(), $ver );
     }
 
+    // ── Learning Platform Page ──────────────────────────────────────────────
+    if ( is_page_template( 'template-learning.php' ) || is_page( 'learning' ) || is_page( 'learn' ) ) {
+        wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsirt-home.css', array(), $ver );
+    }
+
     // ── Blog, Archive, Search, Single Post, Research Portal ──────────────────
     if ( is_home() || is_archive() || is_search() || is_singular('post') ||
          is_page_template( 'template-research.php' ) || is_page( 'riset' ) ) {
@@ -114,28 +119,28 @@ add_action( 'wp_head', function() {
 
 // ACAD-CSIRT: Disable HFE templates on custom portal pages
 add_filter( 'enable_hfe_render_footer', function( $enable ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page_template( 'template-learning.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) || is_page( 'learning' ) || is_page( 'learn' ) ) {
         return false;
     }
     return $enable;
 }, 999 );
 
 add_filter( 'hfe_footer_enabled', function( $enabled ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page_template( 'template-learning.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) || is_page( 'learning' ) || is_page( 'learn' ) ) {
         return false;
     }
     return $enabled;
 }, 999 );
 
 add_filter( 'enable_hfe_render_header', function( $enable ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page_template( 'template-learning.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) || is_page( 'learning' ) || is_page( 'learn' ) ) {
         return false;
     }
     return $enable;
 }, 999 );
 
 add_filter( 'hfe_header_enabled', function( $enabled ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page_template( 'template-learning.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) || is_page( 'learning' ) || is_page( 'learn' ) ) {
         return false;
     }
     return $enabled;
@@ -194,6 +199,20 @@ add_action( 'init', function() {
             update_post_meta( $services_id, '_wp_page_template', 'template-services.php' );
         }
     }
+
+    if ( ! get_page_by_path( 'learning' ) && ! get_page_by_path( 'learn' ) ) {
+        $learning_id = wp_insert_post( array(
+            'post_title'     => 'Learn ACAD-CSIRT - Platform Pembelajaran Siber Kampus',
+            'post_name'      => 'learning',
+            'post_status'    => 'publish',
+            'post_type'      => 'page',
+            'post_content'   => '',
+            'comment_status' => 'closed',
+        ) );
+        if ( $learning_id && ! is_wp_error( $learning_id ) ) {
+            update_post_meta( $learning_id, '_wp_page_template', 'template-learning.php' );
+        }
+    }
 } );
 
 // ACAD-CSIRT: Direct Request Parser for Services / Layanan Page (Prevents WP_Post_Type collision)
@@ -243,6 +262,36 @@ add_action( 'template_redirect', function() {
             exit;
         }
     }
+
+    if ( $clean_path === 'learning' || $clean_path === 'learn' || ( function_exists( 'is_page' ) && ( is_page_template( 'template-learning.php' ) || is_page( array( 'learning', 'learn' ) ) ) ) ) {
+        global $wp_query, $post;
+        $page = get_page_by_path( 'learning' );
+        if ( ! $page ) {
+            $page = get_page_by_path( 'learn' );
+        }
+        if ( $page ) {
+            $post = $page;
+            $wp_query->post = $page;
+            $wp_query->posts = array( $page );
+            $wp_query->post_count = 1;
+            $wp_query->queried_object = $page;
+            $wp_query->queried_object_id = $page->ID;
+            setup_postdata( $post );
+        }
+        $wp_query->is_404 = false;
+        $wp_query->is_page = true;
+        $wp_query->is_singular = true;
+        $wp_query->is_archive = false;
+        $wp_query->is_post_type_archive = false;
+        $wp_query->is_home = false;
+        status_header( 200 );
+        
+        $template = get_stylesheet_directory() . '/template-learning.php';
+        if ( file_exists( $template ) ) {
+            include $template;
+            exit;
+        }
+    }
 }, 1 );
 
 add_filter( 'template_include', function( $template ) {
@@ -251,6 +300,12 @@ add_filter( 'template_include', function( $template ) {
         $services_tpl = get_stylesheet_directory() . '/template-services.php';
         if ( file_exists( $services_tpl ) ) {
             return $services_tpl;
+        }
+    }
+    if ( preg_match( '#/(learning|learn)(/|\?|\#|$)#i', $request_uri ) ) {
+        $learning_tpl = get_stylesheet_directory() . '/template-learning.php';
+        if ( file_exists( $learning_tpl ) ) {
+            return $learning_tpl;
         }
     }
     return $template;

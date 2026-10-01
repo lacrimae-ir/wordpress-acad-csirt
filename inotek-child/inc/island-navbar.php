@@ -9,6 +9,8 @@
 $theme_assets_uri  = get_stylesheet_directory_uri();
 $is_services_page  = is_page_template( 'template-services.php' ) || is_page( 'services' ) || is_page( 'layanan' ) || ( isset( $_SERVER['REQUEST_URI'] ) && ( strpos( $_SERVER['REQUEST_URI'], '/services' ) !== false || strpos( $_SERVER['REQUEST_URI'], '/layanan' ) !== false ) );
 $is_research_page  = is_page_template( 'template-research.php' ) || is_page( 'riset' ) || ( isset( $_SERVER['REQUEST_URI'] ) && strpos( $_SERVER['REQUEST_URI'], '/riset/' ) !== false );
+$is_learning_page  = is_page_template( 'template-learning.php' ) || is_page( 'learning' ) || is_page( 'learn' ) || ( isset( $_SERVER['REQUEST_URI'] ) && ( strpos( $_SERVER['REQUEST_URI'], '/learning' ) !== false || strpos( $_SERVER['REQUEST_URI'], '/learn' ) !== false ) );
+$is_knowledge_page = $is_research_page || $is_learning_page;
 $is_blog_page      = is_home() || is_archive() || is_singular( 'post' ) || is_search();
 ?>
 
@@ -318,10 +320,10 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
                 <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="island-link <?php echo $is_services_page ? 'active' : ''; ?>"><span data-lang-id="Layanan" data-lang-en="Services">Services</span></a>
                 <a href="<?php echo esc_url( $home_hash_prefix . '#incident' ); ?>" class="island-link" data-target="incident"><span data-lang-id="Tanggap Insiden" data-lang-en="Incident Response">Incident Response</span></a>
                 
-                <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-link <?php echo $is_research_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</span></a>
+                <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-link <?php echo $is_knowledge_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</span></a>
 
                 <a href="<?php echo esc_url( $home_hash_prefix . '#activities' ); ?>" class="island-link" data-target="activities"><span data-lang-id="Agenda &amp; Munas" data-lang-en="Events">Events</span></a>
-                <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-link <?php echo ( $is_blog_page && ! $is_research_page ) ? 'active' : ''; ?>"><span data-lang-id="Warta" data-lang-en="News">News</span></a>
+                <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-link <?php echo ( $is_blog_page && ! $is_knowledge_page ) ? 'active' : ''; ?>"><span data-lang-id="Warta" data-lang-en="News">News</span></a>
             </nav>
 
             <div class="island-cta-wrap">
@@ -349,10 +351,10 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
         <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="island-drawer-link"><span data-lang-id="Layanan" data-lang-en="Services">Services</span></a>
         <a href="<?php echo esc_url( $home_hash_prefix . '#incident' ); ?>" class="island-drawer-link" data-target="incident"><span data-lang-id="Tanggap Insiden" data-lang-en="Incident Response">Incident Response</span></a>
         
-        <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-drawer-link <?php echo $is_research_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</span></a>
+        <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-drawer-link <?php echo $is_knowledge_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</span></a>
 
         <a href="<?php echo esc_url( $home_hash_prefix . '#activities' ); ?>" class="island-drawer-link" data-target="activities"><span data-lang-id="Agenda &amp; Munas" data-lang-en="Events">Events</span></a>
-        <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-drawer-link <?php echo ( $is_blog_page && ! $is_research_page ) ? 'active' : ''; ?>"><span data-lang-id="Warta" data-lang-en="News">News</span></a>
+        <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-drawer-link <?php echo ( $is_blog_page && ! $is_knowledge_page ) ? 'active' : ''; ?>"><span data-lang-id="Warta" data-lang-en="News">News</span></a>
         <hr class="island-drawer-divider">
         <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
             <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Bahasa / Language:</span>

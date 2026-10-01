@@ -5467,7 +5467,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
             <div class="knowledge-hub-grid">
                 <!-- Card 1: LEARNING -->
-                <div class="knowledge-hub-card" role="button" tabindex="0" onclick="window.openLearningModal();" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.openLearningModal();}">
+                <div class="knowledge-hub-card" role="button" tabindex="0" onclick="window.location.href='<?php echo esc_url( home_url( '/learning/' ) ); ?>';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='<?php echo esc_url( home_url( '/learning/' ) ); ?>';}">
                     <div class="knowledge-hub-thumb">
                         <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-soc-lab.png' ) ); ?>" alt="ACAD-CSIRT Learning Platform" class="knowledge-hub-img" loading="lazy" />
                         <span class="knowledge-hub-badge"><i class="fa-solid fa-graduation-cap"></i> <span data-lang-id="LMS Platform" data-lang-en="LMS Platform">LMS Platform</span></span>
@@ -5487,10 +5487,10 @@ html[data-theme="light"] .acad-footer-brand-logo {
                             </ul>
                         </div>
                         <div class="knowledge-hub-footer">
-                            <button type="button" class="knowledge-btn-cta knowledge-btn-details-trigger" onclick="event.stopPropagation(); window.openLearningModal();" aria-haspopup="dialog">
+                            <a href="<?php echo esc_url( home_url( '/learning/' ) ); ?>" class="knowledge-btn-cta" onclick="event.stopPropagation();">
                                 <span data-lang-id="Details" data-lang-en="Details">Details</span>
-                                <i class="fa-solid fa-circle-info"></i>
-                            </button>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -5526,7 +5526,6 @@ html[data-theme="light"] .acad-footer-brand-logo {
             </div>
         </div>
     </section>
-    <?php get_template_part( 'inc/learning-modal' ); ?>
 
         <!-- ==========================================================================
          Section 4B: Galeri Dokumentasi Kegiatan & Blog Berita Resmi ACAD-CSIRT (Target Nav Blog)
