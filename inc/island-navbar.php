@@ -317,7 +317,7 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
             <nav class="island-nav-menu" role="navigation">
                 <a href="<?php echo esc_url( $home_hash_prefix . '#about' ); ?>" class="island-link" data-target="about"><span data-lang-id="Tentang Kami" data-lang-en="About">About</span></a>
                 <a href="<?php echo esc_url( $home_hash_prefix . '#community' ); ?>" class="island-link" data-target="community"><span data-lang-id="Komunitas" data-lang-en="Community">Community</span></a>
-                <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="island-link <?php echo $is_services_page ? 'active' : ''; ?>"><span data-lang-id="Layanan" data-lang-en="Services">Services</span></a>
+                <a href="<?php echo esc_url( $home_hash_prefix . '#services' ); ?>" class="island-link <?php echo $is_services_page ? 'active' : ''; ?>" data-target="services"><span data-lang-id="Layanan" data-lang-en="Services">Services</span></a>
                 <a href="<?php echo esc_url( $home_hash_prefix . '#incident' ); ?>" class="island-link" data-target="incident"><span data-lang-id="Tanggap Insiden" data-lang-en="Incident Response">Incident Response</span></a>
                 
                 <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-link <?php echo $is_knowledge_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</span></a>
@@ -348,7 +348,7 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
     <div class="island-mobile-drawer" id="homeMobileDrawer">
         <a href="<?php echo esc_url( $home_hash_prefix . '#about' ); ?>" class="island-drawer-link" data-target="about"><span data-lang-id="Tentang Kami" data-lang-en="About">About</span></a>
         <a href="<?php echo esc_url( $home_hash_prefix . '#community' ); ?>" class="island-drawer-link" data-target="community"><span data-lang-id="Komunitas" data-lang-en="Community">Community</span></a>
-        <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="island-drawer-link"><span data-lang-id="Layanan" data-lang-en="Services">Services</span></a>
+        <a href="<?php echo esc_url( $home_hash_prefix . '#services' ); ?>" class="island-drawer-link" data-target="services"><span data-lang-id="Layanan" data-lang-en="Services">Services</span></a>
         <a href="<?php echo esc_url( $home_hash_prefix . '#incident' ); ?>" class="island-drawer-link" data-target="incident"><span data-lang-id="Tanggap Insiden" data-lang-en="Incident Response">Incident Response</span></a>
         
         <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-drawer-link <?php echo $is_knowledge_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</span></a>
