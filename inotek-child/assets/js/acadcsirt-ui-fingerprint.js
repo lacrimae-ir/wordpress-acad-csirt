@@ -458,7 +458,7 @@
 
       // 2. Mobile Card Stacking Enforcement
       if (fp.deviceType === 'mobile') {
-        var multiGrids = document.querySelectorAll('.research-areas-grid, .workflow-steps-grid, .expanded-posts-grid, .acad-posts-grid, .network-campus-grid, #campusCardsContainer');
+        var multiGrids = document.querySelectorAll('.knowledge-hub-grid, .research-areas-grid, .workflow-steps-grid, .expanded-posts-grid, .acad-posts-grid, .network-campus-grid, #campusCardsContainer');
         multiGrids.forEach(function(grid) {
           grid.style.setProperty('grid-template-columns', '1fr', 'important');
         });

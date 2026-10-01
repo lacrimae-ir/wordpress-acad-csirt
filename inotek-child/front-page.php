@@ -1838,6 +1838,190 @@ html[data-theme="light"] .campus-footer {
     }
 }
 
+
+/* =============================================================================
+   Knowledge Hub 2-Card Layout (Matching User Reference Wireframe)
+   ============================================================================= */
+.acad-knowledge-section {
+    padding: 85px 0 65px 0 !important;
+    position: relative !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+html[data-theme="light"] .acad-knowledge-section {
+    border-top-color: rgba(15, 23, 42, 0.08) !important;
+}
+.knowledge-hub-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 32px !important;
+    align-items: stretch !important;
+    margin-top: 10px !important;
+}
+.knowledge-hub-card {
+    background: rgba(15, 23, 42, 0.65) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    cursor: pointer !important;
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.45) !important;
+}
+.knowledge-hub-card:hover {
+    transform: translateY(-8px) !important;
+    border-color: rgba(224, 99, 65, 0.45) !important;
+    box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.6), 0 0 35px -8px rgba(224, 99, 65, 0.22) !important;
+}
+html[data-theme="light"] .knowledge-hub-card {
+    background: #FFFFFF !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 14px 34px -10px rgba(15, 23, 42, 0.08) !important;
+}
+html[data-theme="light"] .knowledge-hub-card:hover {
+    border-color: rgba(224, 99, 65, 0.4) !important;
+    box-shadow: 0 22px 45px -10px rgba(15, 23, 42, 0.12), 0 0 25px -5px rgba(224, 99, 65, 0.18) !important;
+}
+.knowledge-hub-thumb {
+    width: 100% !important;
+    height: 250px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #0B0F19 !important;
+}
+.knowledge-hub-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    display: block !important;
+}
+.knowledge-hub-card:hover .knowledge-hub-img {
+    transform: scale(1.05) !important;
+}
+.knowledge-hub-badge {
+    position: absolute !important;
+    top: 16px !important;
+    left: 16px !important;
+    background: rgba(15, 23, 42, 0.85) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #F8FAFC !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    padding: 6px 14px !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+.knowledge-hub-body {
+    padding: 30px 28px 26px 28px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+    justify-content: space-between !important;
+}
+.knowledge-hub-title {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 1.55rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    color: #FFFFFF !important;
+    margin: 0 0 12px 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+html[data-theme="light"] .knowledge-hub-title {
+    color: #0F172A !important;
+}
+.knowledge-hub-desc {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.92rem !important;
+    line-height: 1.65 !important;
+    color: #94A3B8 !important;
+    margin: 0 0 18px 0 !important;
+}
+html[data-theme="light"] .knowledge-hub-desc {
+    color: #475569 !important;
+}
+.knowledge-hub-features {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 0 24px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+.knowledge-hub-features li {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.88rem !important;
+    color: #CBD5E1 !important;
+}
+.knowledge-hub-features li i {
+    color: var(--csirt-terracotta-bright, #E06341) !important;
+    font-size: 0.88rem !important;
+    flex-shrink: 0 !important;
+}
+html[data-theme="light"] .knowledge-hub-features li {
+    color: #334155 !important;
+}
+.knowledge-hub-footer {
+    margin-top: auto !important;
+    padding-top: 18px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+}
+html[data-theme="light"] .knowledge-hub-footer {
+    border-top-color: rgba(15, 23, 42, 0.08) !important;
+}
+.knowledge-btn-cta {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 22px !important;
+    border-radius: 10px !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    background: #E06341 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #E06341 !important;
+    box-shadow: 0 4px 14px rgba(224, 99, 65, 0.35) !important;
+    transition: all 0.22s ease !important;
+    cursor: pointer !important;
+}
+.knowledge-btn-cta:hover {
+    background: #EA580C !important;
+    border-color: #EA580C !important;
+    color: #FFFFFF !important;
+    transform: translateX(3px) !important;
+    box-shadow: 0 6px 20px rgba(224, 99, 65, 0.5) !important;
+}
+@media (max-width: 860px) {
+    .knowledge-hub-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+    }
+    .knowledge-hub-thumb {
+        height: 200px !important;
+    }
+    .knowledge-hub-body {
+        padding: 24px 20px 20px 20px !important;
+    }
+}
+
 /* Research Cards Equal Height & Responsive Mobile 1-Column */
 .research-areas-grid {
     display: grid !important;
@@ -5271,115 +5455,72 @@ html[data-theme="light"] .acad-footer-brand-logo {
     </section>
 
     <!-- ==========================================================================
-         Section 6: Research & Innovation Repository (#research)
+         Section 6: Knowledge Hub (#knowledge, #research)
          ========================================================================== -->
-    <section class="acad-research-section" id="research">
+    <section class="acad-knowledge-section" id="knowledge">
+        <span id="research" style="position: absolute; margin-top: -120px; display: block; visibility: hidden;"></span>
         <div class="container">
-            <div class="section-header-block">
-                <h2 data-lang-id="Memajukan Keamanan Siber Melalui Riset, Inovasi, dan Kolaborasi" data-lang-en="Advancing Cybersecurity Through Research, Innovation, and Collaboration">Advancing Cybersecurity Through Research, Innovation, and Collaboration</h2>
-                <p data-lang-id="ACAD-CSIRT berfokus pada enam area riset strategis guna menjawab tantangan keamanan siber mutakhir di seluruh komunitas akademik. Kami mengubah tantangan nyata menjadi solusi praktis, perangkat inovatif, dan wawasan terarah yang memperkuat pertahanan serta ketahanan siber." data-lang-en="ACAD-CSIRT focuses on six strategic research areas that address emerging cybersecurity challenges across the academic community. We turn real-world challenges into practical solutions, innovative tools, and actionable knowledge that strengthen cybersecurity and resilience.">ACAD-CSIRT focuses on six strategic research areas that address emerging cybersecurity challenges across the academic community. We turn real-world challenges into practical solutions, innovative tools, and actionable knowledge that strengthen cybersecurity and resilience.</p>
+            <div class="section-header-block" style="text-align: center; max-width: 820px; margin: 0 auto 48px auto;">
+                <h2 data-lang-id="Knowledge" data-lang-en="Knowledge" style="font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px;">Knowledge</h2>
+                <p data-lang-id="Pusat pengembangan kapasitas dan kapabilitas siber perguruan tinggi Indonesia melalui platform edukasi interaktif dan komunitas riset ilmiah kolaboratif." data-lang-en="Advancing higher education cybersecurity capabilities through an interactive learning platform and a collaborative research community.">Advancing higher education cybersecurity capabilities through an interactive learning platform and a collaborative research community.</p>
             </div>
 
-            <div class="research-areas-grid">
-                <!-- Research 1: Cyber Threat Intelligence & Threat Detection -->
-                <div class="research-card" data-research-id="cti-detection">
-                    <div>
-                        <h4 class="research-card-title">Cyber Threat Intelligence &amp; Threat Detection</h4>
-                        <p class="research-card-desc">Mengubah telemetri kampus dan intelijen global menjadi wawasan terarah untuk mendeteksi, memburu, dan mencegah ancaman siber.</p>
-                        <ul class="research-focus-list">
-                            <li><i class="fa-solid fa-angle-right"></i> Intelijen ancaman kampus &amp; pertukaran CTI</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Deteksi akurasi tinggi berbasis ML &amp; analitik telemetri</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Perburuan ancaman proaktif &amp; pemetaan MITRE ATT&amp;CK</li>
-                        </ul>
+            <div class="knowledge-hub-grid">
+                <!-- Card 1: LEARNING -->
+                <div class="knowledge-hub-card" role="button" tabindex="0" onclick="window.open('https://learn.acad-csirt.org/', '_blank');" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open('https://learn.acad-csirt.org/', '_blank');}">
+                    <div class="knowledge-hub-thumb">
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-soc-lab.png' ) ); ?>" alt="ACAD-CSIRT Learning Platform" class="knowledge-hub-img" loading="lazy" />
+                        <span class="knowledge-hub-badge"><i class="fa-solid fa-graduation-cap"></i> <span data-lang-id="LMS Platform" data-lang-en="LMS Platform">LMS Platform</span></span>
                     </div>
-                    <div class="research-card-footer">
-                        <span class="research-status-pill">Intelijen Terarah • CTI</span>
-                        <a href="<?php echo esc_url( home_url( '/riset/?cat=cti' ) ); ?>" class="acad-link-btn">Publikasi <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- Research 2: Incident Response & Digital Forensics -->
-                <div class="research-card" data-research-id="dfir">
-                    <div>
-                        <h4 class="research-card-title">Incident Response &amp; Digital Forensics</h4>
-                        <p class="research-card-desc">Mengurangi waktu dan upaya yang dibutuhkan untuk menginvestigasi serta merespons insiden siber di lingkungan kampus.</p>
-                        <ul class="research-focus-list">
-                            <li><i class="fa-solid fa-angle-right"></i> Triage penanganan insiden cepat berbantuan AI</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Pengumpulan barang bukti &amp; rekonstruksi linimasa serangan</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Analisis malware mendalam &amp; forensik jaringan serta endpoint</li>
-                        </ul>
-                    </div>
-                    <div class="research-card-footer">
-                        <span class="research-status-pill">Investigasi &amp; Pemulihan • DFIR</span>
-                        <a href="<?php echo esc_url( home_url( '/riset/?cat=dfir' ) ); ?>" class="acad-link-btn">Publikasi <i class="fa-solid fa-arrow-right"></i></a>
+                    <div class="knowledge-hub-body">
+                        <div>
+                            <h3 class="knowledge-hub-title">
+                                <span>LEARNING</span>
+                            </h3>
+                            <p class="knowledge-hub-desc" data-lang-id="Platform Learning Management System (LMS) resmi ACAD-CSIRT Indonesia (https://learn.acad-csirt.org/) yang menyediakan kurikulum modular, modul pelatihan hands-on, simulasi cyber drill, serta sertifikasi pertahanan siber terapan untuk kesiapsiagaan seluruh sivitas akademika perguruan tinggi se-Indonesia." data-lang-en="Official ACAD-CSIRT Indonesia cybersecurity education and learning platform (https://learn.acad-csirt.org/). Providing modular curriculums, hands-on lab training, cyber drill simulations, and applied defense certifications to prepare academic talents across Indonesia.">
+                                Platform Learning Management System (LMS) resmi ACAD-CSIRT Indonesia (https://learn.acad-csirt.org/) yang menyediakan kurikulum modular, modul pelatihan hands-on, simulasi cyber drill, serta sertifikasi pertahanan siber terapan untuk kesiapsiagaan seluruh sivitas akademika perguruan tinggi se-Indonesia.
+                            </p>
+                            <ul class="knowledge-hub-features">
+                                <li><i class="fa-solid fa-circle-check"></i> <span data-lang-id="Kurikulum Modular &amp; Hands-on Cyber Range" data-lang-en="Modular Curriculum &amp; Hands-on Cyber Range">Kurikulum Modular &amp; Hands-on Cyber Range</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i> <span data-lang-id="Simulasi Cyber Drill &amp; Kesiapsiagaan Insiden Kampus" data-lang-en="Cyber Drill Simulations &amp; Campus Incident Readiness">Simulasi Cyber Drill &amp; Kesiapsiagaan Insiden Kampus</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i> <span data-lang-id="Sertifikasi Kompetensi Siber SDM Perguruan Tinggi" data-lang-en="Cyber Competency Certification for Higher Ed Staff">Sertifikasi Kompetensi Siber SDM Perguruan Tinggi</span></li>
+                            </ul>
+                        </div>
+                        <div class="knowledge-hub-footer">
+                            <a href="https://learn.acad-csirt.org/" target="_blank" rel="noopener noreferrer" class="knowledge-btn-cta" onclick="event.stopPropagation();">
+                                <span data-lang-id="Details" data-lang-en="Details">Details</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Research 3: Vulnerability & Exposure Management -->
-                <div class="research-card" data-research-id="vulnerability">
-                    <div>
-                        <h4 class="research-card-title">Vulnerability &amp; Exposure Management</h4>
-                        <p class="research-card-desc">Memprioritaskan dan memitigasi risiko nyata berdasarkan ancaman, nilai aset akademik, serta potensi eksploitasi.</p>
-                        <ul class="research-focus-list">
-                            <li><i class="fa-solid fa-angle-right"></i> Analisis kerentanan &amp; intelijen ancaman eksploitasi</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Prioritasi remediasi berbasis risiko &amp; prediksi eksploit</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Manajemen attack surface kampus &amp; pemetaan CVE/CWE</li>
-                        </ul>
+                <!-- Card 2: RESEARCH -->
+                <div class="knowledge-hub-card" role="button" tabindex="0" onclick="window.location.href='<?php echo esc_url( home_url( '/riset/' ) ); ?>';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='<?php echo esc_url( home_url( '/riset/' ) ); ?>';}">
+                    <div class="knowledge-hub-thumb">
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-soc-dashboard.png' ) ); ?>" alt="ACAD-CSIRT Research Community" class="knowledge-hub-img" loading="lazy" />
+                        <span class="knowledge-hub-badge"><i class="fa-solid fa-flask-vial"></i> <span data-lang-id="Research Community" data-lang-en="Research Community">Research Community</span></span>
                     </div>
-                    <div class="research-card-footer">
-                        <span class="research-status-pill">Reduksi Risiko • Ketahanan</span>
-                        <a href="<?php echo esc_url( home_url( '/riset/?cat=vulnerability' ) ); ?>" class="acad-link-btn">Publikasi <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- Research 4: Cyber Deception & Honeypot Research -->
-                <div class="research-card" data-research-id="honeypot">
-                    <div>
-                        <h4 class="research-card-title">Cyber Deception &amp; Honeypot Research</h4>
-                        <p class="research-card-desc">Memanfaatkan teknologi deception untuk mengamati penyerang, mengekstraksi intelijen ancaman, dan memperkuat pertahanan.</p>
-                        <ul class="research-focus-list">
-                            <li><i class="fa-solid fa-angle-right"></i> Penyebaran sensor honeypot &amp; arsitektur honeynet terdistribusi</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Pemodelan perilaku penyerang &amp; ekstraksi taktik (TTP)</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Deception adaptif, umpan IoT/IPv6 &amp; pengukuran efektivitas</li>
-                        </ul>
-                    </div>
-                    <div class="research-card-footer">
-                        <span class="research-status-pill">Observasi &amp; Deception • Lab Aktif</span>
-                        <a href="<?php echo esc_url( home_url( '/riset/?cat=honeypot' ) ); ?>" class="acad-link-btn">Publikasi <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- Research 5: Security Automation, SOC and AI -->
-                <div class="research-card" data-research-id="soc-ai">
-                    <div>
-                        <h4 class="research-card-title">Security Automation, SOC and AI</h4>
-                        <p class="research-card-desc">Mengotomasi konversi data keamanan menjadi keputusan analis menggunakan kecerdasan buatan dan orkestrasi.</p>
-                        <ul class="research-focus-list">
-                            <li><i class="fa-solid fa-angle-right"></i> Penyaringan alert berbasis ML &amp; korelasi multi-sumber data</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Orkestrasi alur kerja SOAR &amp; playbook otomatisasi triage</li>
-                            <li><i class="fa-solid fa-angle-right"></i> SOC berbantuan AI, model LLM keamanan &amp; Explainable AI</li>
-                        </ul>
-                    </div>
-                    <div class="research-card-footer">
-                        <span class="research-status-pill">Otomasi &amp; Korelasi • SOC AI</span>
-                        <a href="<?php echo esc_url( home_url( '/riset/?cat=soc-ai' ) ); ?>" class="acad-link-btn">Publikasi <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <!-- Research 6: Cybersecurity Education & Human Factors -->
-                <div class="research-card" data-research-id="education">
-                    <div>
-                        <h4 class="research-card-title">Cybersecurity Education &amp; Human Factors</h4>
-                        <p class="research-card-desc">Mengembangkan kapasitas individu, membangun budaya sadar keamanan, dan mencetak tenaga kerja keamanan siber yang terampil.</p>
-                        <ul class="research-focus-list">
-                            <li><i class="fa-solid fa-angle-right"></i> Uji kerentanan phishing &amp; peningkatan kesadaran siber sivitas</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Simulasi cyber range efektif &amp; model student-operated SOC</li>
-                            <li><i class="fa-solid fa-angle-right"></i> Pengembangan kurikulum &amp; pemetaan kompetensi NICE + SKKNI</li>
-                        </ul>
-                    </div>
-                    <div class="research-card-footer">
-                        <span class="research-status-pill" style="color: #F97316; background: rgba(249, 115, 22, 0.1);">Kapasitas SDM • Budaya</span>
-                        <a href="<?php echo esc_url( home_url( '/riset/?cat=education' ) ); ?>" class="acad-link-btn">Publikasi <i class="fa-solid fa-arrow-right"></i></a>
+                    <div class="knowledge-hub-body">
+                        <div>
+                            <h3 class="knowledge-hub-title">
+                                <span>RESEARCH</span>
+                            </h3>
+                            <p class="knowledge-hub-desc" data-lang-id="Komunitas riset siber kolaboratif perguruan tinggi yang mendedikasikan inovasi untuk penguatan pertahanan digital. Mengintegrasikan telemetri ancaman kampus, pertukaran intelijen CTI, investigasi forensik digital, serta arsitektur honeynet terdistribusi dalam publikasi ilmiah terkini." data-lang-en="Collaborative academic cybersecurity research community dedicated to digital defense innovation. Integrating campus threat telemetry, CTI intelligence exchange, digital forensics investigations, and distributed honeynet architecture into cutting-edge scientific publications.">
+                                Komunitas riset siber kolaboratif perguruan tinggi yang mendedikasikan inovasi untuk penguatan pertahanan digital. Mengintegrasikan telemetri ancaman kampus, pertukaran intelijen CTI, investigasi forensik digital, serta arsitektur honeynet terdistribusi dalam publikasi ilmiah terkini.
+                            </p>
+                            <ul class="knowledge-hub-features">
+                                <li><i class="fa-solid fa-circle-check"></i> <span data-lang-id="Kolaborasi Riset Ilmiah Siber Antar Perguruan Tinggi" data-lang-en="Inter-University Collaborative Cyber Research">Kolaborasi Riset Ilmiah Siber Antar Perguruan Tinggi</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i> <span data-lang-id="Analisis Ancaman Siber, CTI &amp; Forensik Digital" data-lang-en="Cyber Threat Analysis, CTI &amp; Digital Forensics">Analisis Ancaman Siber, CTI &amp; Forensik Digital</span></li>
+                                <li><i class="fa-solid fa-circle-check"></i> <span data-lang-id="Observasi Honeynet Terdistribusi &amp; Publikasi Terbuka" data-lang-en="Distributed Honeynet Telemetry &amp; Open Publications">Observasi Honeynet Terdistribusi &amp; Publikasi Terbuka</span></li>
+                            </ul>
+                        </div>
+                        <div class="knowledge-hub-footer">
+                            <a href="<?php echo esc_url( home_url( '/riset/' ) ); ?>" class="knowledge-btn-cta" onclick="event.stopPropagation();">
+                                <span data-lang-id="Publications" data-lang-en="Publications">Publications</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -5593,7 +5734,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         <a href="#community" class="island-link" data-target="community" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Community</a>
                         <a href="#services" class="island-link" data-target="services" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Services</a>
                         <a href="#incident" class="island-link" data-target="incident" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Incident Response</a>
-                        <a href="#research" class="island-link" data-target="research" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Research</a>
+                        <a href="#knowledge" class="island-link" data-target="knowledge" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Knowledge</a>
                         <a href="#activities" class="island-link" data-target="activities" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Events</a>
                         <a href="#news" class="island-link active" data-target="news" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">News</a>
                     </nav>
@@ -5625,7 +5766,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 <a href="#community" class="island-drawer-link" data-target="community" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Community</a>
                 <a href="#services" class="island-drawer-link" data-target="services" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Services</a>
                 <a href="#incident" class="island-drawer-link" data-target="incident" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Incident Response</a>
-                <a href="#research" class="island-drawer-link" data-target="research" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Research</a>
+                <a href="#knowledge" class="island-drawer-link" data-target="knowledge" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Knowledge</a>
                 <a href="#activities" class="island-drawer-link" data-target="activities" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Events</a>
                 <a href="#news" class="island-drawer-link" data-target="news" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">News</a>
                 <hr class="island-drawer-divider">
