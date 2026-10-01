@@ -131,7 +131,7 @@ body {
     transform: translateX(-50%) !important;
     z-index: 9999999 !important;
     width: calc(100% - 40px) !important;
-    max-width: 1140px !important;
+    max-width: 1200px !important;
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
@@ -141,7 +141,7 @@ body {
 }
 
 @media (min-width: 1440px) {
-    .acad-island-navbar { max-width: 1140px !important; }
+    .acad-island-navbar { max-width: 1200px !important; }
 }
 
 .acad-island-navbar .island-inner {
@@ -1189,16 +1189,16 @@ html[data-theme="light"] .directory-page-wrapper {
 /* Match homepage container exactly (same as .acad-home-wrapper .container) */
 .directory-page-wrapper .container {
     width: 100% !important;
-    max-width: 1140px !important;
+    max-width: 1200px !important;
     margin-left: auto !important;
     margin-right: auto !important;
-    padding-left: 20px !important;
-    padding-right: 20px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
     box-sizing: border-box;
 }
 @media (min-width: 1440px) {
     .directory-page-wrapper .container {
-        max-width: 1140px !important;
+        max-width: 1200px !important;
     }
 }
 

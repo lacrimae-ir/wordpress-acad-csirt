@@ -65,6 +65,11 @@ function bentol_enqueue_style() {
         wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsirt-home.css', array(), $ver );
     }
 
+    // ── Services & 4 Pillars Page ─────────────────────────────────────────────
+    if ( is_page_template( 'template-services.php' ) || is_page( 'services' ) || is_page( 'layanan' ) ) {
+        wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsirt-home.css', array(), $ver );
+    }
+
     // ── Blog, Archive, Search, Single Post, Research Portal ──────────────────
     if ( is_home() || is_archive() || is_search() || is_singular('post') ||
          is_page_template( 'template-research.php' ) || is_page( 'riset' ) ) {
@@ -109,28 +114,28 @@ add_action( 'wp_head', function() {
 
 // ACAD-CSIRT: Disable HFE templates on custom portal pages
 add_filter( 'enable_hfe_render_footer', function( $enable ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) ) {
         return false;
     }
     return $enable;
 }, 999 );
 
 add_filter( 'hfe_footer_enabled', function( $enabled ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) ) {
         return false;
     }
     return $enabled;
 }, 999 );
 
 add_filter( 'enable_hfe_render_header', function( $enable ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) ) {
         return false;
     }
     return $enable;
 }, 999 );
 
 add_filter( 'hfe_header_enabled', function( $enabled ) {
-    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) ) {
+    if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page_template( 'template-research.php' ) || is_page_template( 'template-services.php' ) || is_page( 'direktori-kampus' ) || is_page( 'riset' ) || is_page( 'services' ) || is_page( 'layanan' ) ) {
         return false;
     }
     return $enabled;
@@ -175,7 +180,82 @@ add_action( 'init', function() {
             update_post_meta( $riset_id, '_wp_page_template', 'template-research.php' );
         }
     }
+
+    if ( ! get_page_by_path( 'services' ) && ! get_page_by_path( 'layanan' ) ) {
+        $services_id = wp_insert_post( array(
+            'post_title'     => 'Layanan & 4 Pilar ACAD-CSIRT',
+            'post_name'      => 'services',
+            'post_status'    => 'publish',
+            'post_type'      => 'page',
+            'post_content'   => '',
+            'comment_status' => 'closed',
+        ) );
+        if ( $services_id && ! is_wp_error( $services_id ) ) {
+            update_post_meta( $services_id, '_wp_page_template', 'template-services.php' );
+        }
+    }
 } );
+
+// ACAD-CSIRT: Direct Request Parser for Services / Layanan Page (Prevents WP_Post_Type collision)
+add_filter( 'request', function( $query_vars ) {
+    if ( isset( $query_vars['post_type'] ) && $query_vars['post_type'] === 'services' && ! isset( $query_vars['name'] ) && ! isset( $query_vars['services'] ) ) {
+        unset( $query_vars['post_type'] );
+        $query_vars['pagename'] = 'services';
+    }
+    return $query_vars;
+} );
+
+// ACAD-CSIRT: Direct template router for Services / Layanan page
+add_action( 'template_redirect', function() {
+    $req_path = parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+    $clean_path = $req_path ? trim( strtolower( $req_path ), '/' ) : '';
+    $home_path = trim( parse_url( home_url(), PHP_URL_PATH ) ?? '', '/' );
+    if ( $home_path && strpos( $clean_path, $home_path ) === 0 ) {
+        $clean_path = trim( substr( $clean_path, strlen( $home_path ) ), '/' );
+    }
+
+    if ( $clean_path === 'services' || $clean_path === 'layanan' || ( function_exists( 'is_page' ) && ( is_page_template( 'template-services.php' ) || is_page( array( 'services', 'layanan' ) ) ) ) ) {
+        global $wp_query, $post;
+        $page = get_page_by_path( 'services' );
+        if ( ! $page ) {
+            $page = get_page_by_path( 'layanan' );
+        }
+        if ( $page ) {
+            $post = $page;
+            $wp_query->post = $page;
+            $wp_query->posts = array( $page );
+            $wp_query->post_count = 1;
+            $wp_query->queried_object = $page;
+            $wp_query->queried_object_id = $page->ID;
+            setup_postdata( $post );
+        }
+        $wp_query->is_404 = false;
+        $wp_query->is_page = true;
+        $wp_query->is_singular = true;
+        $wp_query->is_archive = false;
+        $wp_query->is_post_type_archive = false;
+        $wp_query->is_home = false;
+        status_header( 200 );
+        
+        $template = get_stylesheet_directory() . '/template-services.php';
+        if ( file_exists( $template ) ) {
+            include $template;
+            exit;
+        }
+    }
+}, 1 );
+
+add_filter( 'template_include', function( $template ) {
+    $request_uri = isset( $_SERVER['REQUEST_URI'] ) ? strtolower( $_SERVER['REQUEST_URI'] ) : '';
+    if ( preg_match( '#/(services|layanan)(/|\?|\#|$)#i', $request_uri ) ) {
+        $services_tpl = get_stylesheet_directory() . '/template-services.php';
+        if ( file_exists( $services_tpl ) ) {
+            return $services_tpl;
+        }
+    }
+    return $template;
+}, 99 );
+
 
 
 // ACAD-CSIRT: Redirect legacy Inotek Demo Pages & Taxonomies to Official Portal (301 Permanent SEO Redirects)
@@ -198,10 +278,10 @@ add_action( 'template_redirect', function() {
         exit;
     }
 
-    // 4. Force 404 Page Not Found for demo taxonomies & custom post types (project-category, service-category, projects, services, etc.)
+    // 4. Force 404 Page Not Found for demo taxonomies & custom post types (project-category, service-category, projects, etc.)
     if ( is_tax( array( 'project-category', 'project_category', 'project-tag', 'project_tag', 'service-category', 'service_category', 'service-tag', 'service_tag', 'team-category', 'gallery-category' ) ) 
-        || is_singular( array( 'projects', 'services', 'teams', 'galleries', 'inotek_project', 'inotek_service', 'product' ) ) 
-        || is_post_type_archive( array( 'projects', 'services', 'teams', 'galleries', 'inotek_project', 'inotek_service', 'product' ) ) ) {
+        || is_singular( array( 'projects', 'teams', 'galleries', 'inotek_project', 'inotek_service', 'product' ) ) 
+        || is_post_type_archive( array( 'projects', 'teams', 'galleries', 'inotek_project', 'inotek_service', 'product' ) ) ) {
         global $wp_query;
         $wp_query->set_404();
         status_header( 404 );
@@ -214,9 +294,14 @@ add_action( 'template_redirect', function() {
     $req_path = parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
     if ( $req_path ) {
         $clean_path = trim( strtolower( $req_path ), '/' );
+        $home_path = trim( parse_url( home_url(), PHP_URL_PATH ) ?? '', '/' );
+        if ( $home_path && strpos( $clean_path, $home_path ) === 0 ) {
+            $clean_path = trim( substr( $clean_path, strlen( $home_path ) ), '/' );
+        }
         
-        // Force 404 for demo categories, tags, projects, services, and e-commerce paths
-        if ( preg_match( '#^(project-category|project_category|project-categories|project-tag|project_tag|projects|project|service-category|service_category|service-categories|service-tag|service_tag|services|service|team-category|gallery-category|teams|team|galleries|shop|shop-2|product|products|product-category|product-tag|cart|checkout|wishlist)($|/)#i', $clean_path ) ) {
+        // Force 404 for demo categories, tags, projects, and e-commerce paths (excluding our /services and /layanan page)
+        if ( preg_match( '#^(project-category|project_category|project-categories|project-tag|project_tag|projects|project|service-category|service_category|service-categories|service-tag|service_tag|team-category|gallery-category|teams|team|galleries|shop|shop-2|product|products|product-category|product-tag|cart|checkout|wishlist)($|/)#i', $clean_path ) 
+             || preg_match( '#^(service|services)/.+#i', $clean_path ) ) {
             global $wp_query;
             $wp_query->set_404();
             status_header( 404 );
@@ -431,7 +516,8 @@ function acadcsirt_get_post_thumbnail_url( $post_id = null, $size = 'large' ) {
         4103 => 'gallery-2.jpg',                   // Honeypot Sensor
         4104 => 'kegiatan-sambutan-pimpinan.png',   // SOC Best Practices
         4105 => 'kegiatan-summit-delegates.png',    // Cyber Ranking / Summit
-        4109 => 'news-munas-maranatha.jpg',        // Munas Ke-3
+        4109 => 'kegiatan-sambutan-pimpinan.png',   // Munas APTIKOM / Acara Mendatang
+        4133 => 'news-mou-bssn-infoguard.jpg',     // Signing MoU Infoguard di BSSN
     );
 
     if ( isset( $id_image_map[$post_id] ) ) {
@@ -440,6 +526,14 @@ function acadcsirt_get_post_thumbnail_url( $post_id = null, $size = 'large' ) {
 
     // 2. Intelligent Bilingual Title Matching (Indonesian & English)
     $title = strtolower( get_the_title( $post_id ) );
+
+    if ( strpos( $title, 'aptikom' ) !== false || strpos( $title, 'keikutsertaan' ) !== false ) {
+        return $upload_dir . 'kegiatan-sambutan-pimpinan.png';
+    }
+
+    if ( strpos( $title, 'mou' ) !== false || strpos( $title, 'infoguard' ) !== false ) {
+        return $upload_dir . 'news-mou-bssn-infoguard.jpg';
+    }
 
     if ( strpos( $title, 'kuantum' ) !== false || strpos( $title, 'quantum' ) !== false || strpos( $title, 'kesalahan' ) !== false || strpos( $title, 'error' ) !== false ) {
         return $upload_dir . 'kegiatan-soc-dashboard.png';

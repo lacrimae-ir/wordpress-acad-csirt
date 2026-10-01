@@ -277,10 +277,12 @@
       { id: "Universitas Katolik pertama yang terdaftar resmi dalam ekosistem CSIRT nasional BSSN, mengawal keamanan data riset dan rekam akademik kemahasiswaan.", en: "First Catholic university officially registered in BSSN national CSIRT ecosystem, protecting research data and student academic records." },
       { id: "Entitas koordinasi nirlaba nasional dipimpin Prof. Richardus Eko Indrajit yang memayungi pembinaan, pelatihan, dan advokasi keamanan siber pendidikan tinggi.", en: "National non-profit coordinating entity led by Prof. Richardus Eko Indrajit overseeing guidance, training, and cyber advocacy for higher education." },
 
-      // Section 3: Core Ecosystem Pillars (What We Do)
+      // Section 3: Core Ecosystem Pillars (What We Do / Services)
       { id: "CORE ECOSYSTEM PILLARS", en: "CORE ECOSYSTEM PILLARS" },
-      { id: "Apa yang Dilakukan ACAD-CSIRT?", en: "What Does ACAD-CSIRT Do?" },
-      { id: "Bukan sekadar entitas komersial, melainkan konsorsium akademis yang bertumpu pada pertahanan aktif, peningkatan kapabilitas SDM, dan riset inovasi kolaboratif.", en: "Not a commercial entity, but an academic consortium dedicated to active defense, talent capability development, and collaborative research innovation." },
+      { id: "Layanan ACAD-CSIRT", en: "ACAD CSIRT Services" },
+      { id: "Apa yang Dilakukan ACAD-CSIRT?", en: "ACAD CSIRT Services" },
+      { id: "Konsorsium keamanan siber akademis yang memajukan pertahanan aktif, mengembangkan talenta keamanan siber, dan mendorong riset serta inovasi kolaboratif.", en: "An academic cybersecurity consortium advancing active defense, developing cybersecurity talent, and driving collaborative research and innovation." },
+      { id: "Bukan sekadar entitas komersial, melainkan konsorsium akademis yang bertumpu pada pertahanan aktif, peningkatan kapabilitas SDM, dan riset inovasi kolaboratif.", en: "An academic cybersecurity consortium advancing active defense, developing cybersecurity talent, and driving collaborative research and innovation." },
       { id: "Koordinasi tanggap darurat dan asistensi teknis langsung saat universitas mengalami insiden siber aktif, ransomware, maupun web defacement.", en: "Emergency response coordination and direct technical assistance when universities experience active cyber incidents, ransomware, or web defacement." },
       { id: "ACAD-CSIRT Academy menyediakan silabus pelatihan bertingkat 4 jenjang untuk mencetak analis tanggap insiden dan pengelola TTIS kampus.", en: "ACAD-CSIRT Academy provides a 4-tier structured training syllabus to develop incident response analysts and campus TTIS administrators." },
       { id: "Mendorong kemandirian teknologi pertahanan siber melalui sensor honeynet terdistribusi di kampus-kampus dan riset intelijen ancaman.", en: "Fostering technological self-reliance in cyber defense through distributed campus honeynet sensors and threat intelligence research." },
@@ -720,16 +722,16 @@
       en: 'All Regions'
     },
 
-    // 4. Section 3 Core Pillars (What We Do)
+    // 4. Section 3 Core Pillars (What We Do / Services)
     {
       selector: '.acad-core-pillars-section .section-header-block h2',
-      id: 'Apa yang Dilakukan ACAD-CSIRT?',
-      en: 'What Does ACAD-CSIRT Do?'
+      id: 'Layanan ACAD-CSIRT',
+      en: 'ACAD CSIRT Services'
     },
     {
       selector: '.acad-core-pillars-section .section-header-block p',
-      id: 'Bukan sekadar entitas komersial, melainkan konsorsium akademis yang bertumpu pada pertahanan aktif, peningkatan kapabilitas SDM, dan riset inovasi kolaboratif.',
-      en: 'Not a commercial entity, but an academic consortium dedicated to active defense, talent capability development, and collaborative research innovation.'
+      id: 'Konsorsium keamanan siber akademis yang memajukan pertahanan aktif, mengembangkan talenta keamanan siber, dan mendorong riset serta inovasi kolaboratif.',
+      en: 'An academic cybersecurity consortium advancing active defense, developing cybersecurity talent, and driving collaborative research and innovation.'
     },
     {
       selector: '.core-pillar-card:nth-child(1) .pillar-card-desc',
@@ -2518,8 +2520,14 @@
       }
 
       if (newText !== null) {
-        if ($icon.length) {
-          $el.empty().append($icon).append(' ' + newText);
+        if ($el.find('.services-nav-label').length) {
+          $el.find('.services-nav-label').text(newText);
+        } else if ($icon.length) {
+          if ($icon.hasClass('island-trigger-arrow') || $icon.hasClass('drawer-sub-toggle') || $icon.hasClass('fa-chevron-down') || $el.hasClass('island-services-trigger')) {
+            $el.empty().append($('<span class="services-nav-label"></span>').text(newText)).append(' ').append($icon);
+          } else {
+            $el.empty().append($icon).append(' ' + newText);
+          }
         } else {
           $el.text(newText);
         }

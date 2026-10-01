@@ -138,7 +138,7 @@ $asset_ver = '3.0.' . time();
             <!-- Category Filter Bar (Restored Original Mappings) -->
             <div class="acad-blog-filter-bar">
                 <div class="acad-filter-pills" id="acadFilterPills">
-                    <button type="button" class="acad-filter-pill active" data-filter="all">Semua (13)</button>
+                    <button type="button" class="acad-filter-pill active" data-filter="all">Semua (14)</button>
                     <button type="button" class="acad-filter-pill" data-filter="event">Munas &amp; Event</button>
                     <button type="button" class="acad-filter-pill" data-filter="partnership">Kemitraan &amp; BSSN</button>
                     <button type="button" class="acad-filter-pill" data-filter="tech">Riset &amp; Teknologi</button>
@@ -224,6 +224,7 @@ $asset_ver = '3.0.' . time();
                             4104 => 'post-16',
                             4105 => 'post-17',
                             4109 => 'post-4109',
+                            4133 => 'post-4133',
                         );
                         $assigned_story_id = isset( $story_id_map[$post_id] ) ? $story_id_map[$post_id] : 'post-' . $post_id;
                     ?>

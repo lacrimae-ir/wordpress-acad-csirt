@@ -45,6 +45,52 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Services Mega Menu Dropdown Controller
+  const servicesDropdown = document.getElementById("servicesDropdownWrap");
+  const servicesTrigger = document.getElementById("servicesNavTrigger");
+  if (servicesDropdown && servicesTrigger) {
+    servicesTrigger.addEventListener("click", function(e) {
+      if (window.innerWidth <= 1024 || 'ontouchstart' in window) {
+        e.preventDefault();
+      }
+      servicesDropdown.classList.toggle("open");
+      const isOpen = servicesDropdown.classList.contains("open");
+      servicesTrigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    document.addEventListener("click", function(e) {
+      if (!servicesDropdown.contains(e.target)) {
+        servicesDropdown.classList.remove("open");
+        servicesTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    servicesDropdown.querySelectorAll('[data-action="close-menu"]').forEach(function(link) {
+      link.addEventListener("click", function() {
+        servicesDropdown.classList.remove("open");
+        servicesTrigger.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && servicesDropdown.classList.contains("open")) {
+        servicesDropdown.classList.remove("open");
+        servicesTrigger.setAttribute("aria-expanded", "false");
+        servicesTrigger.focus();
+      }
+    });
+  }
+
+  // Mobile Drawer Services Sub-Menu Accordion Toggle
+  document.querySelectorAll(".drawer-sub-toggle").forEach(function(toggle) {
+    toggle.addEventListener("click", function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const parentGroup = this.closest(".island-drawer-group");
+      if (parentGroup) parentGroup.classList.toggle("open");
+    });
+  });
+
   if (mobileToggle && mobileDrawer) {
     mobileToggle.addEventListener("click", function (e) {
       e.stopPropagation();
@@ -682,12 +728,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function openFullscreenReader(storyId) {
     window.__currentStoryId = storyId;
-    let story = storiesData[storyId];
+    let story = (storiesData && storiesData[storyId]) ? Object.assign({}, storiesData[storyId]) : null;
     const currentLang = document.documentElement.getAttribute("data-lang") || localStorage.getItem("acad_lang") || "id";
     if (window.__getStoryForLanguage) {
       const localized = window.__getStoryForLanguage(storyId, currentLang);
       if (localized) {
-        story = Object.assign({}, story, localized);
+        story = Object.assign({}, story || {}, localized);
+      }
+    }
+    // Fallback: extract info directly from card element if not in storiesData
+    if (!story || !story.title) {
+      const card = document.querySelector(`[data-story-id="${storyId}"]`);
+      if (card) {
+        const titleEl = card.querySelector('.blog-card-title, .acad-card-title, h4, h3');
+        const catEl = card.querySelector('.blog-card-cat-pill, .acad-card-cat, .blog-card-cat');
+        const dateEl = card.querySelector('.blog-meta-date');
+        const imgEl = card.querySelector('.blog-card-thumb img, img');
+        const excerptEl = card.querySelector('.blog-card-excerpt, p');
+        story = {
+          id: storyId,
+          title: titleEl ? titleEl.textContent.trim() : "",
+          category: catEl ? catEl.textContent.trim() : "Warta Siber",
+          date: dateEl ? dateEl.textContent.trim() : "",
+          author: "ACAD-CSIRT Indonesia • Publikasi Resmi",
+          image: imgEl ? (imgEl.getAttribute("src") || "") : "",
+          content: excerptEl ? `<p class="lead-text">${excerptEl.textContent.trim()}</p>` : "",
+          link: window.location.href
+        };
       }
     }
     if (!story || !fullscreenReader) return;
@@ -884,21 +951,28 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Attach click listener to every element with data-story-id (Cards & Activities)
-  document.querySelectorAll("[data-story-id]").forEach(function (el) {
-    el.addEventListener("click", function (e) {
-      if (e.target.closest("a") && !e.target.closest(".blog-read-btn")) return;
-      const id = this.getAttribute("data-story-id");
-      if (id) openFullscreenReader(id);
-    });
+  // Attach click & keydown listener using event delegation for all elements with data-story-id
+  document.addEventListener("click", function (e) {
+    const card = e.target.closest("[data-story-id]");
+    if (!card) return;
+    // Don't intercept if clicking an external link inside the card (unless it's the read button)
+    if (e.target.closest("a") && !e.target.closest(".blog-read-btn")) return;
+    const id = card.getAttribute("data-story-id");
+    if (id) {
+      e.preventDefault();
+      openFullscreenReader(id);
+    }
+  });
 
-    el.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      const card = e.target.closest("[data-story-id]");
+      if (card && (!e.target.closest("a") || e.target.closest(".blog-read-btn"))) {
         e.preventDefault();
-        const id = this.getAttribute("data-story-id");
+        const id = card.getAttribute("data-story-id");
         if (id) openFullscreenReader(id);
       }
-    });
+    }
   });
 
   /* ==========================================================================

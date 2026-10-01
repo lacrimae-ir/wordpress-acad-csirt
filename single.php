@@ -123,7 +123,7 @@ $asset_ver = '3.0.' . time();
         $post_cats = wp_get_post_categories( $post_id, array( 'fields' => 'all' ) );
         $cat_label = !empty( $post_cats ) ? $post_cats[0]->name : 'Warta Siber';
 
-        $is_upcoming = ( strpos( $post_lower, 'ke-3' ) !== false || strpos( $post_lower, 'mendatang' ) !== false );
+        $is_upcoming = ( $post_id === 4109 || strpos( $post_lower, 'aptikom' ) !== false || strpos( $post_lower, 'ke-3' ) !== false || strpos( $post_lower, 'mendatang' ) !== false );
 
         $thumb_url = $is_upcoming ? ( home_url( '/wp-content/uploads/acadcsirt/kegiatan-sambutan-pimpinan.png' ) ) : acadcsirt_get_post_thumbnail_url( $post_id, 'full' );
         $post_slug = get_post_field( 'post_name', $post_id );
@@ -142,6 +142,7 @@ $asset_ver = '3.0.' . time();
             4104 => 'post-16',
             4105 => 'post-17',
             4109 => 'post-4109',
+            4133 => 'post-4133',
         );
         $assigned_story_id = isset( $story_id_map[$post_id] ) ? $story_id_map[$post_id] : 'post-' . $post_id;
     ?>
@@ -168,7 +169,9 @@ $asset_ver = '3.0.' . time();
                 <h1 class="acad-single-title"><?php the_title(); ?></h1>
                 <div class="acad-card-meta" style="justify-content: center; gap: 20px;">
                     <?php if ( $is_upcoming ) : ?>
-                        <span style="font-size: 1.15rem; font-weight: 700; color: #E06341;"><i class="fa-regular fa-calendar-days"></i> Tanggal Mulai: 24 Oktober 2026</span>
+                        <span style="font-size: 1.05rem; font-weight: 700; color: #E06341;"><i class="fa-regular fa-calendar-days"></i> 8–10 Oktober 2026</span>
+                        <span><i class="fa-solid fa-shield"></i> ACAD-CSIRT Indonesia</span>
+                        <span><i class="fa-regular fa-clock"></i> 3 Menit Baca</span>
                     <?php else : ?>
                         <span><i class="fa-regular fa-calendar"></i> <?php echo esc_html( $post_date ); ?></span>
                         <span><i class="fa-solid fa-shield"></i> ACAD-CSIRT Indonesia</span>
@@ -183,7 +186,6 @@ $asset_ver = '3.0.' . time();
                 </div>
             <?php endif; ?>
 
-            <?php if ( ! $is_upcoming ) : ?>
             <div class="acad-single-content">
                 <?php 
                 $content = get_the_content();
@@ -272,7 +274,6 @@ $asset_ver = '3.0.' . time();
                 });
             })();
             </script>
-            <?php endif; ?>
 
             <?php
             $post_tags = get_the_tags( $post_id );

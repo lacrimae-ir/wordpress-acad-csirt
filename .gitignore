@@ -26,3 +26,5 @@ $RECYCLE.BIN/
 
 # Local test artifacts & subagent screenshots
 test-screenshots/
+scratch/
+

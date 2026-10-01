@@ -98,7 +98,7 @@ wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadc
     transform: translateX(-50%) !important;
     z-index: 9999999 !important;
     width: calc(100% - 40px) !important;
-    max-width: 1140px !important;
+    max-width: 1200px !important;
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
@@ -109,7 +109,7 @@ wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadc
 
 @media (min-width: 1440px) {
     .acad-island-navbar {
-        max-width: 1140px !important;
+        max-width: 1200px !important;
     }
 }
 
@@ -888,16 +888,16 @@ html[data-theme="light"] .acad-cta-btn-group .btn-style-one:hover {
 .acad-home-wrapper .container,
 .acad-history-wrapper .container {
     width: 100% !important;
-    max-width: 1140px !important;
+    max-width: 1200px !important;
     margin-left: auto !important;
     margin-right: auto !important;
-    padding-left: 20px !important;
-    padding-right: 20px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
 }
 @media (min-width: 1440px) {
     .acad-home-wrapper .container,
     .acad-history-wrapper .container {
-        max-width: 1140px !important;
+        max-width: 1200px !important;
     }
 }
 

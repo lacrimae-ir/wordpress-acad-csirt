@@ -33,6 +33,8 @@ for m in re.finditer(r'\"([a-zA-Z0-9_-]+)\":\s*\{\s*matches:\s*(\[[^\]]+\])', re
     matches_raw = m.group(2)
     key_matches[key] = eval(matches_raw)
 
+key_matches['post-4133'] = ['post-4133', 'signing mou', 'mou bssn', 'infoguard', 'signing-mou-acad-csirt-infoguard-bssn']
+
 # Research items definition
 research_keys = ['riset-cti', 'riset-dfir', 'riset-vulnerability', 'riset-honeypot', 'riset-soc-ai', 'riset-education']
 research_defs = {}
@@ -52,7 +54,7 @@ lines = ["var newsBilingualRegistry = {"]
 
 # Order of keys
 ordered_keys = [
-    'post-141', 'post-108', 'post-103', 'post-100', 'post-93', 'post-85', 'post-71',
+    'post-141', 'post-108', 'post-4133', 'post-103', 'post-100', 'post-93', 'post-85', 'post-71',
     'post-12', 'post-13', 'post-14', 'post-15', 'post-16', 'post-17', 'post-4109',
     'act-1', 'act-2', 'act-3', 'act-4'
 ]
