@@ -27,6 +27,7 @@ files_to_sync = [
     (os.path.join('inc', 'island-navbar.php'), os.path.join('inc', 'island-navbar.php')),
     (os.path.join('inc', 'services-megamenu.php'), os.path.join('inc', 'services-megamenu.php')),
     (os.path.join('inc', 'join-now-modal.php'), os.path.join('inc', 'join-now-modal.php')),
+    (os.path.join('inc', 'learning-modal.php'), os.path.join('inc', 'learning-modal.php')),
     (os.path.join('inc', 'acadcsirt-form-handlers.php'), os.path.join('inc', 'acadcsirt-form-handlers.php')),
     (os.path.join('assets', 'css', 'acadcsirt-blog.css'), os.path.join('assets', 'css', 'acadcsirt-blog.css')),
     (os.path.join('assets', 'css', 'acadcsirt-home.css'), os.path.join('assets', 'css', 'acadcsirt-home.css')),
