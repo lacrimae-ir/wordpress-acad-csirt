@@ -121,12 +121,25 @@ html[data-theme="light"] .learning-page-wrap {
     z-index: 0;
 }
 
+/* Container sizing identical to Home (.acad-home-wrapper .container) */
+.learning-page-wrap .container,
 .learning-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 24px;
-    position: relative;
-    z-index: 1;
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+@media (min-width: 1440px) {
+    .learning-page-wrap .container,
+    .learning-container {
+        max-width: 1200px !important;
+    }
 }
 
 /* Breadcrumb Navigation */
@@ -865,8 +878,11 @@ html[data-theme="light"] .cta-banner-desc {
 }
 </style>
 
+<!-- Top Shared Island Floating Header Navigation (Identical to Home) -->
+<?php get_template_part( 'inc/island-navbar' ); ?>
+
 <main class="learning-page-wrap" id="mainContent">
-    <div class="learning-container">
+    <div class="container learning-container">
 
         <!-- Breadcrumb -->
         <nav class="learning-breadcrumb" aria-label="Breadcrumb">
@@ -1145,6 +1161,24 @@ html[data-theme="light"] .cta-banner-desc {
 
     </div>
 </main>
+
+<script id="learningNavScript">
+document.addEventListener('DOMContentLoaded', function() {
+    var mobileToggle = document.getElementById('homeMobileToggle');
+    var mobileDrawer = document.getElementById('homeMobileDrawer');
+    if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            mobileDrawer.classList.toggle('open');
+        });
+        document.addEventListener('click', function(e) {
+            if (!mobileDrawer.contains(e.target) && !mobileToggle.contains(e.target)) {
+                mobileDrawer.classList.remove('open');
+            }
+        });
+    }
+});
+</script>
 
 <?php
 get_template_part( 'inc/acadcsirt-footer' );
