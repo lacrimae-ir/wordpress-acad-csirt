@@ -695,8 +695,28 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function resolveAssetUrl(url) {
-    if (window.resolveAssetUrl) return window.resolveAssetUrl(url);
     if (!url) return "";
+    var themeUri = window.ACADCSIRT_THEME_URI || "";
+    if (!themeUri) {
+      const isSubdir = window.location.pathname.toLowerCase().startsWith("/inotek");
+      themeUri = (isSubdir ? "/inotek" : "") + "/wp-content/themes/inotek-child";
+    }
+
+    // Clean query parameters to get raw path
+    var cleanUrl = url.split("?")[0].replace(/\\/g, "/");
+
+    // Any uploads/acadcsirt or uploads/2026 or remote images map to local theme assets where files reside
+    if (cleanUrl.indexOf("acadcsirt/") !== -1 || cleanUrl.indexOf("/uploads/") !== -1 || cleanUrl.indexOf("acad-csirt.org/wp-content/uploads/") !== -1) {
+      var fname = cleanUrl.split("/").pop();
+      if (fname === "11.jpg") fname = "news-audiensi-bssn.jpg";
+      else if (fname === "12.jpg") fname = "news-munas-poster.jpg";
+      else if (fname.indexOf("15-1") !== -1) fname = "news-pengurus-sk.jpg";
+      else if (fname.indexOf("0994") !== -1) fname = "news-munas-maranatha.jpg";
+      else if (fname.indexOf("1027") !== -1) fname = "IMG_1027.jpg";
+      else if (fname.indexOf("7493") !== -1) fname = "IMG_7493-scaled.jpg";
+      return themeUri + "/assets/images/acadcsirt/" + fname;
+    }
+
     if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("//")) {
       return url;
     }
@@ -705,8 +725,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (url.startsWith("/")) {
       return basePath + url;
     }
-    return url;
+    return themeUri + "/assets/images/acadcsirt/" + url;
   }
+  window.resolveAssetUrl = resolveAssetUrl;
 
   // ==========================================================================
   // Fullscreen Immersive Reader Controller (Satu Layar Penuh 100vw x 100vh)
@@ -733,7 +754,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (window.__getStoryForLanguage) {
       const localized = window.__getStoryForLanguage(storyId, currentLang);
       if (localized) {
+        // Preserve image from original story if localized doesn't have one
+        const origImage = story ? story.image : "";
         story = Object.assign({}, story || {}, localized);
+        if (!story.image && origImage) {
+          story.image = origImage;
+        }
       }
     }
     // Fallback: extract info directly from card element if not in storiesData
@@ -759,6 +785,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (!story || !fullscreenReader) return;
 
+    // Additional Fallback: If story doesn't have an image, grab from DOM card
+    if (!story.image) {
+      const card = document.querySelector(`[data-story-id="${storyId}"]`);
+      if (card) {
+        const cardImg = card.querySelector('.acad-blog-thumb img, .activity-card-thumb img, img');
+        if (cardImg && cardImg.src) {
+          story.image = cardImg.src;
+        }
+      }
+    }
+
     const catEl = document.getElementById("readerCategoryBadge");
     const dateEl = document.getElementById("readerDateBadge");
     const titleEl = document.getElementById("readerArticleTitle");
@@ -779,12 +816,30 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (imgEl && mediaWrap) {
+      let finalImgSrc = "";
       if (story.image) {
-        imgEl.src = resolveAssetUrl(story.image);
-        imgEl.alt = story.title;
+        finalImgSrc = resolveAssetUrl(story.image);
+      }
+      if (!finalImgSrc) {
+        const card = document.querySelector(`[data-story-id="${storyId}"]`);
+        const cardImg = card ? card.querySelector('.acad-blog-thumb img, .activity-card-thumb img, img') : null;
+        if (cardImg && cardImg.src) {
+          finalImgSrc = cardImg.src;
+        }
+      }
+
+      if (finalImgSrc) {
+        imgEl.src = finalImgSrc;
+        imgEl.alt = story.title || "Warta ACAD-CSIRT";
         mediaWrap.style.display = "block";
         imgEl.onerror = function () {
-          mediaWrap.style.display = "none";
+          const card = document.querySelector(`[data-story-id="${storyId}"]`);
+          const cardImg = card ? card.querySelector('img') : null;
+          if (cardImg && cardImg.src && cardImg.src !== imgEl.src) {
+            imgEl.src = cardImg.src;
+          } else {
+            mediaWrap.style.display = "none";
+          }
         };
       } else {
         mediaWrap.style.display = "none";
@@ -798,7 +853,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (leadingH1) {
         leadingH1.remove();
       }
-      // Clean up unreplaced placeholders from raw scraped posts
+      // Clean up unreplaced placeholders from raw scraped posts and resolve all image paths
       const contentImgs = bodyEl.querySelectorAll("img");
       contentImgs.forEach(function (cImg) {
         const rawSrc = cImg.getAttribute("src") || "";
@@ -806,11 +861,17 @@ document.addEventListener("DOMContentLoaded", function () {
           cImg.remove();
         } else {
           cImg.src = resolveAssetUrl(rawSrc);
-          cImg.addEventListener("error", function () {
-            this.remove();
-          });
+          cImg.onerror = function () {
+            const fname = rawSrc.split("/").pop().split("?")[0];
+            const themeUri = window.ACADCSIRT_THEME_URI || "/wp-content/themes/inotek-child";
+            const fallback = themeUri + "/assets/images/acadcsirt/" + fname;
+            if (cImg.src !== fallback) {
+              cImg.src = fallback;
+            }
+          };
         }
       });
+
 
       // Clean inline colors in modal reader so CSS handles Dark/Light mode dynamically
       const textEls = bodyEl.querySelectorAll('p, div, span, li, ol, ul, table, tr, td, th, strong, em, i, b, h1, h2, h3, h4, h5, h6, a');

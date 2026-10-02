@@ -1517,6 +1517,7 @@
   // =========================================================================
   var newsBilingualRegistry = {
     "post-141": {
+      image: "news-indosat-gathering.jpg",
       matches: ["post-141", "4093", "indosat-business-acad-csirt-national-resilience", "beyond the toolset", "melampaui perangkat teknis"],
       id: {
         title: "Melampaui Perangkat Teknis: Membangun Ketahanan Nasional Melalui Layanan Keamanan Terkelola & Pertahanan Akademik",
@@ -1536,6 +1537,7 @@
       }
     },
     "post-108": {
+      image: "news-defacement.jpg",
       matches: ["post-108", "4094", "web-defacement-cuma-pamer-hingga-mau-jadi-pahlawan", "web defacement"],
       id: {
         title: "Web Defacement: Cuma Pamer Hingga Mau Jadi ‘Pahlawan’",
@@ -1555,6 +1557,7 @@
       }
     },
     "post-4133": {
+      image: "news-mou-bssn-infoguard.jpg",
       matches: ["post-4133", "signing mou", "mou bssn", "infoguard", "signing-mou-acad-csirt-infoguard-bssn"],
       id: {
         title: "Signing MoU ACAD-CSIRT dan Infoguard di BSSN: Penguatan Layanan SOC & Penanganan Insiden Siber Perguruan Tinggi",
@@ -1574,6 +1577,7 @@
       }
     },
     "post-103": {
+      image: "news-audiensi-bssn.jpg",
       matches: ["post-103", "4095", "journey-to-munas-audiensi-dengan-pihak-bssn", "journey to munas", "audiensi dengan pihak bssn"],
       id: {
         title: "“Journey To Munas” Audiensi Dengan Pihak BSSN",
@@ -1593,6 +1597,7 @@
       }
     },
     "post-100": {
+      image: "news-munas-poster.jpg",
       matches: ["post-100", "4096", "munas-ii-acad-csirt-2022-2", "munas ii acad-csirt 2022"],
       id: {
         title: "MUNAS II ACAD-CSIRT 2022",
@@ -1612,6 +1617,7 @@
       }
     },
     "post-93": {
+      image: "news-munas-maranatha.jpg",
       matches: ["post-93", "4097", "munas-ii-acad-csirt-2022", "universitas kristen maranatha"],
       id: {
         title: "Munas II ACAD-CSIRT 2022 Universitas Kristen Maranatha",
@@ -1631,6 +1637,7 @@
       }
     },
     "post-85": {
+      image: "news-pengurus-sk.jpg",
       matches: ["post-85", "4098", "susunan-kepengurusan-acad-csirt-periode-2022-2026", "susunan kepengurusan"],
       id: {
         title: "Susunan Kepengurusan ACAD-CSIRT Periode 2022-2026",
@@ -1650,6 +1657,7 @@
       }
     },
     "post-71": {
+      image: "news-kampus-bahaya-siber.jpg",
       matches: ["post-71", "4099", "kampus-dalam-bahaya-siber", "kampus dalam bahaya"],
       id: {
         title: "Kampus dalam Bahaya Siber",
@@ -1669,6 +1677,7 @@
       }
     },
     "post-12": {
+      image: "kegiatan-sambutan-pimpinan.png",
       matches: ["post-12", "4100", "breakthrough-quantum-computing", "quantum error correction", "koreksi kesalahan kuantum"],
       id: {
         title: "Tim Riset Raih Terobosan Kunci dalam Koreksi Kesalahan Kuantum",
@@ -1688,6 +1697,7 @@
       }
     },
     "post-13": {
+      image: "kegiatan-soc-dashboard.png",
       matches: ["post-13", "4101", "ai-edge-devices", "edge devices", "perangkat edge"],
       id: {
         title: "Framework AI Baru Memungkinkan Pemrosesan Real-Time pada Perangkat Edge",
@@ -1707,6 +1717,7 @@
       }
     },
     "post-14": {
+      image: "kegiatan-summit-delegates.png",
       matches: ["post-14", "4102", "ipv6-security-report", "ipv6 security", "laporan keamanan ipv6"],
       id: {
         title: "Laporan Keamanan IPv6 Diterbitkan Melalui Kolaborasi Bersama APJII",
@@ -1726,6 +1737,7 @@
       }
     },
     "post-15": {
+      image: "kegiatan-soc-lab.png",
       matches: ["post-15", "4103", "honeypot-conference", "international honeypot conference", "konferensi honeypot internasional"],
       id: {
         title: "ACAD-CSIRT Paparkan Riset Sensor pada Konferensi Honeypot Internasional",
@@ -1745,6 +1757,7 @@
       }
     },
     "post-16": {
+      image: "kegiatan-sambutan-pimpinan.png",
       matches: ["post-16", "4104", "partnership-bssn", "partnership with bssn", "kemitraan strategis baru dengan bssn"],
       id: {
         title: "Kemitraan Strategis Baru dengan BSSN Perkuat Keamanan Siber Nasional",
@@ -1764,6 +1777,7 @@
       }
     },
     "post-17": {
+      image: "kegiatan-soc-dashboard.png",
       matches: ["post-17", "4105", "soc-workshop", "soc best practices workshop", "workshop praktik terbaik soc"],
       id: {
         title: "Workshop Praktik Terbaik SOC Tarik Minat Para Pakar & Pimpinan Industri",
@@ -1783,6 +1797,7 @@
       }
     },
     "post-4109": {
+      image: "kegiatan-summit-delegates.png",
       matches: ["post-4109", "partisipasi-acad-csirt-dalam-munas-aptikom-2026", "munas-acad-csirt-ke-3", "partisipasi acad-csirt dalam munas aptikom 2026", "acad-csirt participating in munas aptikom 2026"],
       id: {
         title: "Partisipasi ACAD-CSIRT dalam Munas APTIKOM 2026",
@@ -1802,6 +1817,7 @@
       }
     },
     "act-1": {
+      image: "kegiatan-soc-dashboard.png",
       matches: ["act-1", "simulasi & operasionalisasi soc kampus", "campus soc simulation"],
       id: {
         title: "Simulasi & Operasionalisasi SOC Kampus",
@@ -1821,6 +1837,7 @@
       }
     },
     "act-2": {
+      image: "kegiatan-summit-delegates.png",
       matches: ["act-2", "pertemuan pimpinan csirt & forum rektorat", "csirt leadership meeting"],
       id: {
         title: "Pertemuan Pimpinan CSIRT & Forum Rektorat",
@@ -1840,6 +1857,7 @@
       }
     },
     "act-3": {
+      image: "kegiatan-soc-lab.png",
       matches: ["act-3", "perumusan standarisasi lab forensik siber", "cyber forensics lab standardization"],
       id: {
         title: "Perumusan Standarisasi Lab Forensik Siber",
@@ -1859,6 +1877,7 @@
       }
     },
     "act-4": {
+      image: "kegiatan-sambutan-pimpinan.png",
       matches: ["act-4", "konsolidasi kesiapsiagaan siber pendidikan tinggi", "consolidation of higher education cyber readiness"],
       id: {
         title: "Konsolidasi Kesiapsiagaan Siber Pendidikan Tinggi",
@@ -1878,6 +1897,7 @@
       }
     },
     "riset-cti": {
+      image: "knowledge-learning-soc.png",
       matches: ["riset-cti", "pertukaran cti kampus", "campus cti exchange", "pertukaran cti"],
       id: {
         title: "Pertukaran CTI Kampus & Deteksi Akurasi Tinggi Berbasis Machine Learning dengan Pemetaan MITRE ATT&CK",
@@ -1899,6 +1919,7 @@
       }
     },
     "riset-dfir": {
+      image: "kegiatan-soc-lab.png",
       matches: ["riset-dfir", "metodologi triage tanggap insiden", "ai-assisted incident triage", "preservasi bukti digital"],
       id: {
         title: "Metodologi Triage Tanggap Insiden Siber Berbantuan AI & Preservasi Bukti Digital Forensik Memori Kampus",
@@ -1920,6 +1941,7 @@
       }
     },
     "riset-vulnerability": {
+      image: "service-security-assessment.jpg",
       matches: ["riset-vulnerability", "manajemen attack surface kampus", "campus attack surface management", "prediksi eksploit"],
       id: {
         title: "Manajemen Attack Surface Kampus & Prioritasi Remediasi Berbasis Risiko Serta Prediksi Eksploit CVE/CWE",
@@ -1941,6 +1963,7 @@
       }
     },
     "riset-honeypot": {
+      image: "kegiatan-soc-dashboard.png",
       matches: ["riset-honeypot", "implementasi high-interaction honeypot", "distributed high-interaction honeypot", "deception adaptif"],
       id: {
         title: "Implementasi High-Interaction Honeypot Terdistribusi & Deception Adaptif pada Jaringan Kampus Nasional",
@@ -1962,6 +1985,7 @@
       }
     },
     "riset-soc-ai": {
+      image: "service-asoc-operations-center.png",
       matches: ["riset-soc-ai", "blueprint arsitektur soc", "ai-assisted modular soc", "orkestrasi alur kerja soar"],
       id: {
         title: "Blueprint Arsitektur SOC Berbantuan AI, Orkestrasi Alur Kerja SOAR & Playbook Otomatisasi Triage Kampus",
@@ -1983,6 +2007,7 @@
       }
     },
     "riset-education": {
+      image: "knowledge-research-collab.jpg",
       matches: ["riset-education", "model student-operated soc", "student-operated soc model", "uji kerentanan phishing"],
       id: {
         title: "Model Student-Operated SOC & Kerangka Uji Kerentanan Phishing Berbasis Kerangka Kerja NICE + SKKNI",
@@ -2032,13 +2057,15 @@
     if (item) {
       var target = isEn ? item.en : item.id;
       if (target) {
+        var img = target.image || item.image || (item.id && item.id.image) || (item.en && item.en.image) || "";
         return {
           title: target.title,
           category: target.category,
           date: target.date,
           author: target.author,
           excerpt: target.excerpt,
-          content: target.content
+          content: target.content,
+          image: img
         };
       }
     }
@@ -2163,8 +2190,19 @@
                 if (window.resolveAssetUrl) { this.src = window.resolveAssetUrl(rawSrc); }
                 var self = this;
                 this.onerror = function() {
-                  var $w = $(self).parent();
-                  if ($w.children().length === 1) { $w.remove(); } else { $(self).remove(); }
+                  var fname = (rawSrc || '').split('/').pop().split('?')[0];
+                  var themeUri = window.ACADCSIRT_THEME_URI || '/wp-content/themes/inotek-child';
+                  var fallback = themeUri + '/assets/images/acadcsirt/' + fname;
+                  if (self.src !== fallback) {
+                    self.src = fallback;
+                  } else {
+                    var $w = $(self).parent();
+                    if ($w.length && $w[0].tagName.toLowerCase() === 'div' && $w.children().length <= 2) {
+                      $w.hide();
+                    } else {
+                      $(self).hide();
+                    }
+                  }
                 };
               }
             });
@@ -2211,6 +2249,11 @@
           $('#readerCategoryBadge').text(rTarget.category);
           $('#readerDateBadge').html('<i class="fa-regular fa-calendar"></i> ' + rTarget.date);
           $('#readerAuthorName').text(rTarget.author || (isEn ? 'ACAD-CSIRT Indonesia • Official Publication' : 'ACAD-CSIRT Indonesia • Publikasi Resmi'));
+          var rImg = rTarget.image || rData.image || (rData.id && rData.id.image) || (rData.en && rData.en.image) || '';
+          if (rImg && window.resolveAssetUrl) {
+            $('#readerHeroImg').attr('src', window.resolveAssetUrl(rImg));
+            $('#readerHeroMediaWrap').show();
+          }
           if (rTarget.content) {
             var $body = $('#readerArticleBody');
             $body.html(rTarget.content);

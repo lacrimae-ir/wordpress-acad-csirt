@@ -17,7 +17,10 @@
 	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8FAFC">
 	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080C14">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
-
+	<script>
+	window.ACADCSIRT_THEME_URI = "<?php echo esc_url( get_stylesheet_directory_uri() ); ?>";
+	window.ACADCSIRT_SITE_URL  = "<?php echo esc_url( home_url( '/' ) ); ?>";
+	</script>
 	<?php
 	// WordPress hook for plugins, scripts, styles, Open Graph engine, and SEO plugins
 	wp_head();

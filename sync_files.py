@@ -75,7 +75,9 @@ if os.path.exists(acadcsirt_img_src):
     for target_base in [
         os.path.join(laragon_child, 'assets', 'images', 'acadcsirt'),
         os.path.join(repo_root, 'assets', 'images', 'acadcsirt'),
-        os.path.join(cpanel_dir, 'assets', 'images', 'acadcsirt')
+        os.path.join(cpanel_dir, 'assets', 'images', 'acadcsirt'),
+        r'C:\laragon\www\inotek\wp-content\uploads\acadcsirt',
+        os.path.join(cpanel_dir, 'wp-content', 'uploads', 'acadcsirt')
     ]:
         os.makedirs(target_base, exist_ok=True)
         for root_f, _, files_f in os.walk(acadcsirt_img_src):
