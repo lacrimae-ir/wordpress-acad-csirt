@@ -208,12 +208,12 @@
       { id: "Pendampingan pemenuhan standar TTIS, RFC 2350, dan kepatuhan UU PDP No. 27/2022.", en: "Guidance on TTIS standards, RFC 2350 profiles, and compliance with PDP Law No. 27/2022." },
       { id: "Kampus Terhubung & Terbina", en: "Connected & Guided Campuses" },
       { id: "Jejaring PTN & PTS aktif di seluruh provinsi Indonesia", en: "Active network of state & private universities across Indonesian provinces" },
-      { id: "Sejarah Panjang Sejak 2011", en: "Long History Since 2011" },
-      { id: "Dari rintisan awal akademisi perintis hingga rekonsiliasi Munas II dan Summit Nasional.", en: "From pioneer academic roots to Munas II reconciliation and National Summits." },
-      { id: "Regulasi Resmi BSSN", en: "Official BSSN Regulations" },
-      { id: "Merujuk Peraturan BSSN No. 10/2020 dan mandat UU No. 27/2022 (PDP).", en: "Aligned with BSSN Regulation No. 10/2020 and mandate of PDP Law No. 27/2022." },
-      { id: "Kepemimpinan Terpercaya", en: "Trusted Leadership" },
-      { id: "Dipimpin Prof. Richardus Eko Indrajit bersama pakar siber universitas se-Indonesia.", en: "Led by Prof. Richardus Eko Indrajit alongside cybersecurity experts nationwide." },
+      { id: "Dibangun Melalui Inisiatif Komunitas Panjang", en: "Established Through a Longstanding Community Effort" },
+      { id: "Berawal dari inisiatif komunitas pada 2009 dan didirikan secara formal di Swiss German University (SGU) pada tahun 2011.", en: "Originating from community initiatives in 2009 and formally established at Swiss German University (SGU) in 2011." },
+      { id: "Selaras dengan Regulasi Keamanan Siber Nasional", en: "Aligned with National Cybersecurity Regulations" },
+      { id: "Selaras dengan Peraturan BSSN No. 10/2020, RFC 2350, serta Undang-Undang Perlindungan Data Pribadi (UU PDP) No. 27/2022.", en: "Aligned with BSSN Regulation No. 10/2020, RFC 2350, and the Personal Data Protection (PDP) Law No. 27/2022." },
+      { id: "Kepemimpinan Keamanan Siber Berpengalaman", en: "Experienced Cybersecurity Leadership" },
+      { id: "Dipimpin oleh Prof. Richardus Eko Indrajit, bersama para pakar dan praktisi keamanan siber dari berbagai penjuru Indonesia.", en: "Led by Prof. Richardus Eko Indrajit, together with cybersecurity experts and practitioners from across Indonesia." },
       { id: "Geser horizontal untuk menjelajah linimasa (2009–2026)", en: "Scroll horizontally to explore timeline (2009–2026)" },
       { id: "Pelajari rekam jejak, kronologi sejarah (2009–2026), & regulasi CSIRT", en: "Explore historical track records (2009–2026) & CSIRT governance" },
 
@@ -649,33 +649,33 @@
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(1) .m-title',
-      id: 'Sejarah Panjang Sejak 2009 & Formal 2011',
-      en: 'Long History Since 2009 & Formally 2011'
+      id: 'Dibangun Melalui Inisiatif Komunitas Panjang',
+      en: 'Established Through a Longstanding Community Effort'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(1) .m-desc',
-      id: 'Berawal dari inisiatif komunitas 2009 dan didirikan secara formal di Swiss German University (SGU) pada tahun 2011.',
-      en: 'Originating from 2009 community initiatives and formally established at Swiss German University (SGU) in 2011.'
+      id: 'Berawal dari inisiatif komunitas pada 2009 dan didirikan secara formal di Swiss German University (SGU) pada tahun 2011.',
+      en: 'Originating from community initiatives in 2009 and formally established at Swiss German University (SGU) in 2011.'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(2) .m-title',
-      id: 'Regulasi Resmi BSSN',
-      en: 'Official BSSN Regulations'
+      id: 'Selaras dengan Regulasi Keamanan Siber Nasional',
+      en: 'Aligned with National Cybersecurity Regulations'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(2) .m-desc',
-      id: 'Merujuk Peraturan BSSN No. 10/2020, RFC 2350, dan mandat UU No. 27/2022 (PDP).',
-      en: 'Aligned with BSSN Regulation No. 10/2020, RFC 2350, and mandate of PDP Law No. 27/2022.'
+      id: 'Selaras dengan Peraturan BSSN No. 10/2020, RFC 2350, serta Undang-Undang Perlindungan Data Pribadi (UU PDP) No. 27/2022.',
+      en: 'Aligned with BSSN Regulation No. 10/2020, RFC 2350, and the Personal Data Protection (PDP) Law No. 27/2022.'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(3) .m-title',
-      id: 'Kepemimpinan Terpercaya',
-      en: 'Trusted Leadership'
+      id: 'Kepemimpinan Keamanan Siber Berpengalaman',
+      en: 'Experienced Cybersecurity Leadership'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(3) .m-desc',
-      id: 'Dipimpin Prof. Richardus Eko Indrajit bersama pakar siber universitas se-Indonesia.',
-      en: 'Led by Prof. Richardus Eko Indrajit alongside cybersecurity experts nationwide.'
+      id: 'Dipimpin oleh Prof. Richardus Eko Indrajit, bersama para pakar dan praktisi keamanan siber dari berbagai penjuru Indonesia.',
+      en: 'Led by Prof. Richardus Eko Indrajit, together with cybersecurity experts and practitioners from across Indonesia.'
     },
     {
       selector: '.mini-tl-hint',

@@ -5110,20 +5110,20 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         <div class="about-meta-list">
                             <div class="meta-item">
                                 <div>
-                                    <span class="m-title">Sejarah Panjang Sejak 2009 & Formal 2011</span>
-                                    <span class="m-desc">Berawal dari inisiatif komunitas 2009 dan didirikan secara formal di Swiss German University (SGU) pada tahun 2011.</span>
+                                    <span class="m-title" data-lang-id="Dibangun Melalui Inisiatif Komunitas Panjang" data-lang-en="Established Through a Longstanding Community Effort">Dibangun Melalui Inisiatif Komunitas Panjang</span>
+                                    <span class="m-desc" data-lang-id="Berawal dari inisiatif komunitas pada 2009 dan didirikan secara formal di Swiss German University (SGU) pada tahun 2011." data-lang-en="Originating from community initiatives in 2009 and formally established at Swiss German University (SGU) in 2011.">Berawal dari inisiatif komunitas pada 2009 dan didirikan secara formal di Swiss German University (SGU) pada tahun 2011.</span>
                                 </div>
                             </div>
                             <div class="meta-item">
                                 <div>
-                                    <span class="m-title">Regulasi Resmi BSSN</span>
-                                    <span class="m-desc">Merujuk Peraturan BSSN No. 10/2020, RFC 2350, dan mandat UU No. 27/2022 (PDP).</span>
+                                    <span class="m-title" data-lang-id="Selaras dengan Regulasi Keamanan Siber Nasional" data-lang-en="Aligned with National Cybersecurity Regulations">Selaras dengan Regulasi Keamanan Siber Nasional</span>
+                                    <span class="m-desc" data-lang-id="Selaras dengan Peraturan BSSN No. 10/2020, RFC 2350, serta Undang-Undang Perlindungan Data Pribadi (UU PDP) No. 27/2022." data-lang-en="Aligned with BSSN Regulation No. 10/2020, RFC 2350, and the Personal Data Protection (PDP) Law No. 27/2022.">Selaras dengan Peraturan BSSN No. 10/2020, RFC 2350, serta Undang-Undang Perlindungan Data Pribadi (UU PDP) No. 27/2022.</span>
                                 </div>
                             </div>
                             <div class="meta-item">
                                 <div>
-                                    <span class="m-title">Kepemimpinan Terpercaya</span>
-                                    <span class="m-desc">Dipimpin Prof. Richardus Eko Indrajit bersama pakar siber universitas se-Indonesia.</span>
+                                    <span class="m-title" data-lang-id="Kepemimpinan Keamanan Siber Berpengalaman" data-lang-en="Experienced Cybersecurity Leadership">Kepemimpinan Keamanan Siber Berpengalaman</span>
+                                    <span class="m-desc" data-lang-id="Dipimpin oleh Prof. Richardus Eko Indrajit, bersama para pakar dan praktisi keamanan siber dari berbagai penjuru Indonesia." data-lang-en="Led by Prof. Richardus Eko Indrajit, together with cybersecurity experts and practitioners from across Indonesia.">Dipimpin oleh Prof. Richardus Eko Indrajit, bersama para pakar dan praktisi keamanan siber dari berbagai penjuru Indonesia.</span>
                                 </div>
                             </div>
                         </div>
