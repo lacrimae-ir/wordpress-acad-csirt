@@ -478,7 +478,7 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
                 <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-link <?php echo $is_knowledge_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</span></a>
 
                 <a href="<?php echo esc_url( $home_hash_prefix . '#activities' ); ?>" class="island-link" data-target="activities"><span data-lang-id="Agenda &amp; Munas" data-lang-en="Events">Events</span></a>
-                <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-link <?php echo ( $is_blog_page && ! $is_knowledge_page ) ? 'active' : ''; ?>"><span data-lang-id="Warta" data-lang-en="News">News</span></a>
+                <a href="<?php echo esc_url( $home_hash_prefix . '#news' ); ?>" class="island-link <?php echo ( $is_blog_page && ! $is_knowledge_page && ! is_front_page() ) ? 'active' : ''; ?>" data-target="news"><span data-lang-id="Warta" data-lang-en="News">News</span></a>
             </nav>
 
             <div class="island-cta-wrap">
@@ -509,7 +509,7 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
         <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-drawer-link <?php echo $is_knowledge_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</span></a>
 
         <a href="<?php echo esc_url( $home_hash_prefix . '#activities' ); ?>" class="island-drawer-link" data-target="activities"><span data-lang-id="Agenda &amp; Munas" data-lang-en="Events">Events</span></a>
-        <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="island-drawer-link <?php echo ( $is_blog_page && ! $is_knowledge_page ) ? 'active' : ''; ?>"><span data-lang-id="Warta" data-lang-en="News">News</span></a>
+        <a href="<?php echo esc_url( $home_hash_prefix . '#news' ); ?>" class="island-drawer-link <?php echo ( $is_blog_page && ! $is_knowledge_page && ! is_front_page() ) ? 'active' : ''; ?>" data-target="news"><span data-lang-id="Warta" data-lang-en="News">News</span></a>
         <hr class="island-drawer-divider">
         <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
             <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Bahasa / Language:</span>

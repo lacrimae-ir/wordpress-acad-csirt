@@ -175,8 +175,16 @@ document.addEventListener("DOMContentLoaded", function () {
       readerDrawer.classList.remove("open");
     }
     const href = link.getAttribute("href") || "";
-    if (href.startsWith("#")) {
-      const targetId = link.getAttribute("data-target") || href.replace("#", "");
+    const hashIdx = href.indexOf("#");
+    const isCurrentPageAnchor = hashIdx !== -1 && (
+      href.startsWith("#") ||
+      href.split("#")[0] === "" ||
+      href.split("#")[0] === window.location.pathname ||
+      href.split("#")[0] === window.location.href.split("#")[0] ||
+      href.split("#")[0] === (window.location.origin + window.location.pathname)
+    );
+    if (isCurrentPageAnchor) {
+      const targetId = link.getAttribute("data-target") || href.substring(hashIdx + 1);
       let targetEl = document.getElementById(targetId);
       if (targetId === "blog" || targetId === "news" || targetId === "knowledge" || targetId === "acadBlogDirectSection") {
         targetEl = document.getElementById("acadBlogDirectSection") || targetEl;
@@ -245,8 +253,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     islandLinks.forEach(function (item) {
       const href = item.getAttribute("href") || "";
-      if (href.startsWith("#")) {
-        const id = item.getAttribute("data-target") || href.replace("#", "");
+      const id = item.getAttribute("data-target") || (href.indexOf("#") !== -1 ? href.split("#")[1] : "");
+      if (id) {
         if (id === targetNav || (targetNav === "services" && (id === "services" || id === "capability" || id === "pillars")) || ((targetNav === "knowledge" || targetNav === "research") && (id === "knowledge" || id === "research"))) {
           item.classList.add("active");
         } else {
@@ -257,8 +265,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     drawerLinks.forEach(function (item) {
       const href = item.getAttribute("href") || "";
-      if (href.startsWith("#")) {
-        const id = item.getAttribute("data-target") || href.replace("#", "");
+      const id = item.getAttribute("data-target") || (href.indexOf("#") !== -1 ? href.split("#")[1] : "");
+      if (id) {
         if (id === targetNav || (targetNav === "services" && (id === "services" || id === "capability" || id === "pillars")) || ((targetNav === "knowledge" || targetNav === "research") && (id === "knowledge" || id === "research"))) {
           item.classList.add("active");
         } else {
