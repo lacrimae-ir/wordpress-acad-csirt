@@ -384,6 +384,14 @@ body {
     min-height: 100vh !important;
     height: auto !important;
 }
+html.reader-open,
+body.reader-open,
+html.modal-open,
+body.modal-open {
+    overflow: hidden !important;
+    overflow-y: hidden !important;
+    height: 100% !important;
+}
 .acad-home-wrapper,
 .directory-page-wrapper,
 .acad-history-wrapper,

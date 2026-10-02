@@ -996,6 +996,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // Display Fullscreen Reader & Lock Body Scroll
     fullscreenReader.classList.add("open");
     fullscreenReader.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("reader-open");
+    document.body.classList.add("reader-open");
     document.body.style.overflow = "hidden";
 
     // Pause Lenis smooth scroll if active so it doesn't intercept wheel events
@@ -1016,6 +1018,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!fullscreenReader) return;
     fullscreenReader.classList.remove("open");
     fullscreenReader.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("reader-open");
+    document.body.classList.remove("reader-open");
     document.body.style.overflow = "";
 
     const rDrawer = document.getElementById("readerMobileDrawer");
@@ -1292,6 +1296,8 @@ document.addEventListener("DOMContentLoaded", function () {
   window.__openIncidentModal = function () {
     if (incidentModal) {
       incidentModal.classList.add("open");
+      document.documentElement.classList.add("modal-open");
+      document.body.classList.add("modal-open");
       document.body.style.overflow = "hidden";
     }
   };
@@ -1299,6 +1305,8 @@ document.addEventListener("DOMContentLoaded", function () {
   window.__closeIncidentModal = function () {
     if (incidentModal) {
       incidentModal.classList.remove("open");
+      document.documentElement.classList.remove("modal-open");
+      document.body.classList.remove("modal-open");
       document.body.style.overflow = "";
     }
   };
@@ -1313,6 +1321,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (joinModal) {
       joinModal.classList.add("open");
+      document.documentElement.classList.add("modal-open");
+      document.body.classList.add("modal-open");
       document.body.style.overflow = "hidden";
       if (presetProfile) {
         const select = document.getElementById("joinProfileSelect");
@@ -1327,6 +1337,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (joinModal) {
       joinModal.classList.remove("open");
+      document.documentElement.classList.remove("modal-open");
+      document.body.classList.remove("modal-open");
       document.body.style.overflow = "";
     }
   };
@@ -1986,6 +1998,7 @@ document.addEventListener("DOMContentLoaded", function () {
     modal.classList.add("open");
     modal.classList.add("active");
     modal.style.display = "flex";
+    document.documentElement.classList.add("modal-open");
     document.body.classList.add("modal-open");
     document.body.style.overflow = "hidden";
 
@@ -2000,6 +2013,7 @@ document.addEventListener("DOMContentLoaded", function () {
     modal.classList.remove("open");
     modal.classList.remove("active");
     modal.style.display = "none";
+    document.documentElement.classList.remove("modal-open");
     document.body.classList.remove("modal-open");
     document.body.style.overflow = "";
     window.activeCampusModalId = null;

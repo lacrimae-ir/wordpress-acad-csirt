@@ -8383,3 +8383,46 @@ html.is-xs .btn-org-secondary {
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   ACAD-CSIRT Modal & Story Reader Striped Scrollbar Consistency
+   ========================================================================== */
+html.reader-open,
+body.reader-open,
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+  overflow-y: hidden !important;
+  height: 100% !important;
+}
+
+.reader-scroll-container::-webkit-scrollbar,
+.story-modal-content::-webkit-scrollbar,
+.acad-modal-dialog::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.reader-scroll-container::-webkit-scrollbar-track,
+.story-modal-content::-webkit-scrollbar-track,
+.acad-modal-dialog::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.reader-scroll-container::-webkit-scrollbar-thumb,
+.story-modal-content::-webkit-scrollbar-thumb,
+.acad-modal-dialog::-webkit-scrollbar-thumb {
+  background-color: var(--dark-color, #0D1117);
+  background-image: -webkit-linear-gradient(45deg, var(--theme-color, #B85035) 25%, transparent 20%, transparent 50%, var(--theme-color, #B85035) 50%, var(--theme-color, #B85035) 75%, transparent 75%, transparent);
+  background-image: linear-gradient(45deg, var(--theme-color, #B85035) 25%, transparent 20%, transparent 50%, var(--theme-color, #B85035) 50%, var(--theme-color, #B85035) 75%, transparent 75%, transparent);
+  border-radius: 3px;
+}
+
+.reader-scroll-container::-webkit-scrollbar-thumb:hover,
+.story-modal-content::-webkit-scrollbar-thumb:hover,
+.acad-modal-dialog::-webkit-scrollbar-thumb:hover {
+  background-color: #000000;
+  background-image: -webkit-linear-gradient(45deg, #FF8F70 25%, transparent 20%, transparent 50%, #FF8F70 50%, #FF8F70 75%, transparent 75%, transparent);
+  background-image: linear-gradient(45deg, #FF8F70 25%, transparent 20%, transparent 50%, #FF8F70 50%, #FF8F70 75%, transparent 75%, transparent);
+}
+

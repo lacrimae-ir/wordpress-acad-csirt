@@ -430,6 +430,7 @@ window.openCampusModal = function(campusId) {
   modal.classList.add("open");
   modal.classList.add("active");
   modal.style.display = "flex";
+  document.documentElement.classList.add("modal-open");
   document.body.classList.add("modal-open");
   document.body.style.overflow = "hidden";
 };
@@ -440,6 +441,7 @@ window.__closeCampusModal = function() {
   modal.classList.remove("open");
   modal.classList.remove("active");
   modal.style.display = "none";
+  document.documentElement.classList.remove("modal-open");
   document.body.classList.remove("modal-open");
   document.body.style.overflow = "";
 };
@@ -3348,11 +3350,20 @@ body.dark-mode .acad-team-photo-wrap {
 }
 
 .story-modal-content::-webkit-scrollbar {
-    width: 6px;
+    width: 8px;
+    height: 8px;
+}
+.story-modal-content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
 }
 .story-modal-content::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
+    background-color: var(--dark-color, #0D1117);
+    background-image: -webkit-linear-gradient(45deg, var(--theme-color, #B85035) 25%, transparent 20%, transparent 50%, var(--theme-color, #B85035) 50%, var(--theme-color, #B85035) 75%, transparent 75%, transparent);
+    background-image: linear-gradient(45deg, var(--theme-color, #B85035) 25%, transparent 20%, transparent 50%, var(--theme-color, #B85035) 50%, var(--theme-color, #B85035) 75%, transparent 75%, transparent);
+    border-radius: 3px;
+}
+.story-modal-content::-webkit-scrollbar-thumb:hover {
+    background-color: #000000;
 }
 
 .story-modal-title {
@@ -4464,21 +4475,36 @@ html[data-theme="light"] .load-more-all-loaded-note {
     padding: 100px 20px 80px 20px !important;
 }
 
+/* Reader Modal Striped Scrollbar & Viewport Scroll Lock */
+html.reader-open,
+body.reader-open,
+html.modal-open,
+body.modal-open {
+    overflow: hidden !important;
+    overflow-y: hidden !important;
+    height: 100% !important;
+}
+
 .reader-scroll-container::-webkit-scrollbar {
     width: 8px;
+    height: 8px;
 }
 
 .reader-scroll-container::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(0, 0, 0, 0.05);
 }
 
 .reader-scroll-container::-webkit-scrollbar-thumb {
-    background: #E06341;
-    border-radius: 4px;
+    background-color: var(--dark-color, #0D1117);
+    background-image: -webkit-linear-gradient(45deg, var(--theme-color, #B85035) 25%, transparent 20%, transparent 50%, var(--theme-color, #B85035) 50%, var(--theme-color, #B85035) 75%, transparent 75%, transparent);
+    background-image: linear-gradient(45deg, var(--theme-color, #B85035) 25%, transparent 20%, transparent 50%, var(--theme-color, #B85035) 50%, var(--theme-color, #B85035) 75%, transparent 75%, transparent);
+    border-radius: 3px;
 }
 
 .reader-scroll-container::-webkit-scrollbar-thumb:hover {
-    background: #FF8F70;
+    background-color: #000000;
+    background-image: -webkit-linear-gradient(45deg, #FF8F70 25%, transparent 20%, transparent 50%, #FF8F70 50%, #FF8F70 75%, transparent 75%, transparent);
+    background-image: linear-gradient(45deg, #FF8F70 25%, transparent 20%, transparent 50%, #FF8F70 50%, #FF8F70 75%, transparent 75%, transparent);
 }
 
 /* Explicit Removal of Pill Badges & Chips Across Home Page */
