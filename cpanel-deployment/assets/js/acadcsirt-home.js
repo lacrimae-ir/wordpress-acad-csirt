@@ -129,6 +129,43 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Reader Mobile Drawer Toggle Controller
+  const readerMobileToggle = document.getElementById("readerMobileToggle");
+  const readerMobileDrawer = document.getElementById("readerMobileDrawer");
+  if (readerMobileToggle && readerMobileDrawer) {
+    readerMobileToggle.addEventListener("click", function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = readerMobileDrawer.classList.contains("open") || readerMobileDrawer.classList.contains("active");
+      if (isOpen) {
+        readerMobileDrawer.classList.remove("open", "active");
+        const icon = readerMobileToggle.querySelector("i");
+        if (icon) {
+          icon.classList.remove("fa-xmark", "fa-times");
+          icon.classList.add("fa-bars");
+        }
+      } else {
+        readerMobileDrawer.classList.add("open", "active");
+        const icon = readerMobileToggle.querySelector("i");
+        if (icon) {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-xmark");
+        }
+      }
+    });
+
+    document.addEventListener("click", function(e) {
+      if (readerMobileDrawer && !readerMobileDrawer.contains(e.target) && !readerMobileToggle.contains(e.target)) {
+        readerMobileDrawer.classList.remove("open", "active");
+        const icon = readerMobileToggle.querySelector("i");
+        if (icon) {
+          icon.classList.remove("fa-xmark", "fa-times");
+          icon.classList.add("fa-bars");
+        }
+      }
+    });
+  }
+
   function handleLinkClick(e, link) {
     if (typeof closeFullscreenReader === "function" && fullscreenReader && fullscreenReader.classList.contains("open")) {
       closeFullscreenReader(false);
@@ -950,6 +987,19 @@ document.addEventListener("DOMContentLoaded", function () {
     fullscreenReader.classList.remove("open");
     fullscreenReader.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+
+    const rDrawer = document.getElementById("readerMobileDrawer");
+    if (rDrawer) {
+      rDrawer.classList.remove("open", "active");
+    }
+    const rToggle = document.getElementById("readerMobileToggle");
+    if (rToggle) {
+      const rIcon = rToggle.querySelector("i");
+      if (rIcon) {
+        rIcon.classList.remove("fa-xmark", "fa-times");
+        rIcon.classList.add("fa-bars");
+      }
+    }
 
     // Resume Lenis smooth scroll
     if (window.lenis && typeof window.lenis.start === "function") {

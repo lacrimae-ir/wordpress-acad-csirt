@@ -4209,11 +4209,74 @@ html[data-theme="light"] .load-more-all-loaded-note {
     width: calc(100% - 40px) !important;
     max-width: 1200px !important;
     display: block !important;
+    pointer-events: auto !important;
+}
+
+.reader-island-navbar .island-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    background: #000000 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 9999px !important;
+    padding: 6px 18px !important;
+    box-sizing: border-box !important;
+    pointer-events: auto !important;
+}
+
+.reader-island-navbar .island-mobile-drawer {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: #000000 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 20px !important;
+    padding: 12px !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    z-index: 100000005 !important;
+    pointer-events: auto !important;
+}
+
+.reader-island-navbar .island-mobile-drawer.open,
+.reader-island-navbar .island-mobile-drawer.active {
+    display: flex !important;
+}
+
+.reader-island-navbar .island-mobile-drawer .island-drawer-link {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    color: #CBD5E1 !important;
+    padding: 10px 14px !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    transition: all 0.2s ease !important;
+}
+
+.reader-island-navbar .island-mobile-drawer .island-drawer-link:hover,
+.reader-island-navbar .island-mobile-drawer .island-drawer-link.active {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.10) !important;
 }
 
 .island-cta-wrap .reader-close-circle-btn {
     width: 34px !important;
     height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
     border-radius: 50% !important;
     background: rgba(255, 255, 255, 0.08) !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
@@ -4225,12 +4288,73 @@ html[data-theme="light"] .load-more-all-loaded-note {
     cursor: pointer !important;
     transition: all 0.2s ease !important;
     box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    pointer-events: auto !important;
 }
 
 .island-cta-wrap .reader-close-circle-btn:hover {
     background: #E06341 !important;
     border-color: #E06341 !important;
     transform: scale(1.08) !important;
+}
+
+@media (max-width: 1080px) {
+    .reader-island-navbar .island-nav-menu,
+    .reader-island-navbar .island-pill-btn {
+        display: none !important;
+    }
+    .reader-island-navbar .island-mobile-toggle {
+        display: inline-flex !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .reader-island-navbar {
+        width: calc(100% - 20px) !important;
+        top: 10px !important;
+    }
+    .reader-island-navbar .island-inner {
+        padding: 5px 10px !important;
+    }
+    .reader-island-navbar .island-brand-img {
+        height: 26px !important;
+        max-width: 100px !important;
+    }
+    .reader-island-navbar .island-cta-wrap {
+        gap: 5px !important;
+    }
+    .reader-island-navbar .island-lang-tab .lang-tab-btn {
+        padding: 2px 6px !important;
+        font-size: 0.70rem !important;
+    }
+    .reader-island-navbar .island-theme-toggle {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        font-size: 0.78rem !important;
+    }
+    .reader-island-navbar .reader-close-circle-btn {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        font-size: 0.85rem !important;
+    }
+    .reader-island-navbar .island-mobile-toggle {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        font-size: 0.85rem !important;
+    }
 }
 
 .reader-reading-time-pill {
@@ -5862,10 +5986,10 @@ html[data-theme="light"] .acad-footer-brand-logo {
                             <i class="fa-solid fa-sun icon-sun"></i>
                             <i class="fa-solid fa-moon icon-moon"></i>
                         </button>
-                        <button type="button" class="reader-close-circle-btn" id="readerCloseBtn" aria-label="Tutup Berita" title="Kembali ke Beranda">
+                        <button type="button" class="reader-close-circle-btn" id="readerCloseBtn" aria-label="Tutup Berita" title="Kembali ke Beranda" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }else{ window.location.href='<?php echo esc_url( home_url( '/' ) ); ?>'; }">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
-                        <button type="button" class="island-mobile-toggle" id="readerMobileToggle" aria-label="Buka Menu" onclick="var d = document.getElementById('readerMobileDrawer'); if(d) { d.classList.toggle('open'); }">
+                        <button type="button" class="island-mobile-toggle" id="readerMobileToggle" aria-label="Buka Menu">
                             <i class="fa-solid fa-bars"></i>
                         </button>
                     </div>
@@ -5874,13 +5998,13 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
             <!-- Mobile Drawer Navigation (Synchronized 7 Pillars & CTAs) -->
             <div class="island-mobile-drawer" id="readerMobileDrawer">
-                <a href="#about" class="island-drawer-link" data-target="about" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">About</a>
-                <a href="#community" class="island-drawer-link" data-target="community" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Community</a>
-                <a href="#services" class="island-drawer-link" data-target="services" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Services</a>
-                <a href="#incident" class="island-drawer-link" data-target="incident" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Incident Response</a>
-                <a href="#knowledge" class="island-drawer-link" data-target="knowledge" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Knowledge</a>
-                <a href="#activities" class="island-drawer-link" data-target="activities" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Events</a>
-                <a href="#news" class="island-drawer-link" data-target="news" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">News</a>
+                <a href="#about" class="island-drawer-link" data-target="about" onclick="var d=document.getElementById('readerMobileDrawer');if(d)d.classList.remove('open','active');if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">About</a>
+                <a href="#community" class="island-drawer-link" data-target="community" onclick="var d=document.getElementById('readerMobileDrawer');if(d)d.classList.remove('open','active');if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Community</a>
+                <a href="#services" class="island-drawer-link" data-target="services" onclick="var d=document.getElementById('readerMobileDrawer');if(d)d.classList.remove('open','active');if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Services</a>
+                <a href="#incident" class="island-drawer-link" data-target="incident" onclick="var d=document.getElementById('readerMobileDrawer');if(d)d.classList.remove('open','active');if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Incident Response</a>
+                <a href="#knowledge" class="island-drawer-link" data-target="knowledge" onclick="var d=document.getElementById('readerMobileDrawer');if(d)d.classList.remove('open','active');if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Knowledge</a>
+                <a href="#activities" class="island-drawer-link" data-target="activities" onclick="var d=document.getElementById('readerMobileDrawer');if(d)d.classList.remove('open','active');if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">Events</a>
+                <a href="#news" class="island-drawer-link" data-target="news" onclick="var d=document.getElementById('readerMobileDrawer');if(d)d.classList.remove('open','active');if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">News</a>
                 <hr class="island-drawer-divider">
                 <div style="padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;">
                     <span style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #CBD5E1;">Bahasa / Language:</span>
