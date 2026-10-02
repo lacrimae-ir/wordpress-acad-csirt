@@ -1130,12 +1130,7 @@ html[data-theme="light"] .banner-text p {
                     <div class="pillar-body-inner">
                         <div class="pillar-overview-box">
                             <div class="pillar-card-image-wrap pillar-detail-image-wrap">
-                                <div class="pillar-image-placeholder">
-                                    <div class="placeholder-inner">
-                                        <i class="fa-regular fa-image placeholder-icon"></i>
-                                        <span class="placeholder-text">IMAGE PLACEHOLDER</span>
-                                    </div>
-                                </div>
+                                <img src="<?php echo esc_url( acadcsirt_asset_url( 'service-advisories.png' ) ); ?>" alt="Advisories - Threat Intelligence &amp; Bulletins" class="pillar-card-img" loading="lazy" />
                             </div>
                             <p class="pillar-long-desc" data-lang-id="Layanan ADVISORIES menghadirkan peringatan dini intelijen ancaman siber dan publikasi buletin kerentanan spesifik yang menargetkan ekosistem perangkat lunak akademik. ACAD-CSIRT membagikan indikator kompromi (IoC) melalui platform MISP, pedoman mitigasi celah zero-day pada LMS/SIAKAD, standarisasi dokumen SOP keamanan, serta panduan kepatuhan terhadap regulasi pelindungan data pribadi (UU PDP No. 27/2022)." data-lang-en="The ADVISORIES service delivers early warning threat intelligence and actionable vulnerability bulletins curated specifically for higher-ed software ecosystems. ACAD-CSIRT disseminates indicators of compromise (IoC) via MISP platforms, zero-day mitigation guides for LMS/SIAKAD systems, standardized security policy SOPs, and compliance guidance for personal data protection regulations.">
                                 Layanan ADVISORIES menghadirkan peringatan dini intelijen ancaman siber dan publikasi buletin kerentanan spesifik yang menargetkan ekosistem perangkat lunak akademik. ACAD-CSIRT membagikan indikator kompromi (IoC) melalui platform MISP, pedoman mitigasi celah zero-day pada LMS/SIAKAD, standarisasi dokumen SOP keamanan, serta panduan kepatuhan terhadap regulasi pelindungan data pribadi (UU PDP No. 27/2022).

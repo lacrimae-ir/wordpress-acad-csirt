@@ -5470,12 +5470,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 <!-- 3. ADVISORIES -->
                 <div class="core-pillar-card" style="--pillar-accent: #F59E0B;">
                     <div class="pillar-card-image-wrap">
-                        <div class="pillar-image-placeholder">
-                            <div class="placeholder-inner">
-                                <i class="fa-regular fa-image placeholder-icon"></i>
-                                <span class="placeholder-text">IMAGE PLACEHOLDER</span>
-                            </div>
-                        </div>
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'service-advisories.png' ) ); ?>" alt="Advisories - Threat Intelligence &amp; Bulletins" class="pillar-card-img" loading="lazy" />
                     </div>
                     <div class="pillar-card-badge"><i class="fa-solid fa-bullhorn"></i> PILAR 3</div>
                     <h3 class="pillar-card-title">ADVISORIES</h3>
