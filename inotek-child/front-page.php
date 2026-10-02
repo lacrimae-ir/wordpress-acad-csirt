@@ -5623,7 +5623,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 <!-- Card 2: RESEARCH -->
                 <div class="knowledge-hub-card" role="button" tabindex="0" onclick="window.location.href='<?php echo esc_url( home_url( '/riset/' ) ); ?>';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='<?php echo esc_url( home_url( '/riset/' ) ); ?>';}">
                     <div class="knowledge-hub-thumb">
-                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-soc-dashboard.png' ) ); ?>" alt="ACAD-CSIRT Research Community" class="knowledge-hub-img" loading="lazy" />
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'knowledge-research-collab.jpg' ) ); ?>" alt="ACAD-CSIRT Research Community" class="knowledge-hub-img" loading="lazy" />
                         <span class="knowledge-hub-badge"><i class="fa-solid fa-flask-vial"></i> <span data-lang-id="Research Community" data-lang-en="Research Community">Research Community</span></span>
                     </div>
                     <div class="knowledge-hub-body">
