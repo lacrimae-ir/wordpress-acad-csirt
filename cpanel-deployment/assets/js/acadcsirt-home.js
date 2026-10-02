@@ -862,8 +862,8 @@ document.addEventListener("DOMContentLoaded", function () {
       readTimeEl.innerHTML = '<i class="fa-regular fa-clock"></i> ' + calculateReadingTime(story.content);
     }
 
+    let finalImgSrc = "";
     if (imgEl && mediaWrap) {
-      let finalImgSrc = "";
       if (story.image) {
         finalImgSrc = resolveAssetUrl(story.image);
       }
@@ -916,6 +916,36 @@ document.addEventListener("DOMContentLoaded", function () {
               cImg.src = fallback;
             }
           };
+        }
+      });
+
+      // Automatic Image Deduplication: Remove any image from the article body that duplicates the hero banner or repeats
+      const seenImgs = new Set();
+      if (finalImgSrc) {
+        const heroResolved = resolveAssetUrl(finalImgSrc);
+        const heroName = heroResolved.split("/").pop().split("?")[0].toLowerCase();
+        if (heroName) {
+          seenImgs.add(heroName);
+        }
+      }
+
+      bodyEl.querySelectorAll("img").forEach(function (cImg) {
+        const rawSrc = cImg.getAttribute("src") || "";
+        const resolvedSrc = resolveAssetUrl(rawSrc);
+        const fname = resolvedSrc.split("/").pop().split("?")[0].toLowerCase();
+        if (!fname) return;
+
+        // If this image duplicates the hero banner or has already appeared in the body
+        if (seenImgs.has(fname)) {
+          // Remove containing figure/div wrapper if it's primarily an image container
+          const wrapper = cImg.closest("figure, div");
+          if (wrapper && wrapper !== bodyEl && wrapper.querySelectorAll("img").length <= 1) {
+            wrapper.remove();
+          } else {
+            cImg.remove();
+          }
+        } else {
+          seenImgs.add(fname);
         }
       });
 

@@ -6476,11 +6476,6 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
 <p>Perjanjian kerja sama tersebut ditandatangani langsung oleh <strong>Prof. Richardus Eko Indrajit</strong>, Ketua Umum ACAD-CSIRT, dan <strong>Indra Toha</strong>, Direktur Infoguard, disaksikan oleh perwakilan pimpinan kedua belah pihak serta pemangku kepentingan keamanan siber nasional. Kolaborasi ini menetapkan kerangka kerja komprehensif untuk pemantauan keamanan siber (cybersecurity monitoring), koordinasi lintas institusi, serta penanganan insiden siber (incident response).</p>
 
-<div style=\"margin: 30px 0; text-align: center;\">
-    <img src=\"/wp-content/uploads/acadcsirt/news-mou-bssn-infoguard.jpg\" alt=\"Penandatanganan MoU ACAD-CSIRT dan Infoguard di BSSN\" style=\"max-width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 10px 30px rgba(0,0,0,0.3);\">
-    <p style=\"font-size: 13px; color: #94A3B8; margin-top: 8px; font-style: italic;\">Prof. Richardus Eko Indrajit (Ketua Umum ACAD-CSIRT) dan Indra Toha (Direktur Infoguard) saat penandatanganan MoU di BSSN.</p>
-</div>
-
 <h3>Ruang Lingkup dan Sinergi Operasional</h3>
 <p>Melalui kolaborasi ini, layanan monitoring <strong>Security Operations Center (SOC)</strong> Infoguard bagi universitas-universitas peserta akan didukung oleh tim tanggap insiden khusus (dedicated incident response team). Sinergi ini memungkinkan pelaksanaan operasional yang terukur:</p>
 <ul>

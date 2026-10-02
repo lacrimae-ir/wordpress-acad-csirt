@@ -134,9 +134,10 @@ $asset_ver = '3.0.' . time();
                 
                 // 1. If post has a featured image, remove any duplicate image matching the featured image or alt text
                 if ( !empty( $thumb_url ) ) {
-                    // Remove top poster image if this is MUNAS II (post-100) or Audiensi (post-103)
+                    // Remove top poster image if this is MUNAS II (post-100), Audiensi (post-103), or MoU Signing (post-4133)
                     $content = preg_replace( '/<div[^>]*text-align:\s*center[^>]*>\s*<img[^>]+(?:12\.jpg|news-munas-poster|Poster MUNAS)[^>]*>\s*<\/div>/is', '', $content );
                     $content = preg_replace( '/<div[^>]*text-align:\s*center[^>]*>\s*<img[^>]+(?:11\.jpg|news-audiensi-bssn|Audiensi ACAD-CSIRT)[^>]*>\s*<\/div>/is', '', $content );
+                    $content = preg_replace( '/<div[^>]*text-align:\s*center[^>]*>\s*<img[^>]+(?:news-mou-bssn-infoguard)[^>]*>.*?<\/div>/is', '', $content );
                 }
                 
                 // 2. Map dead remote domain images to local assets
