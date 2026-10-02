@@ -41,7 +41,7 @@ $theme_uri = get_stylesheet_directory_uri();
                     <a href="<?php echo esc_url( home_url( '/services/#pilar-2' ) ); ?>" class="megamenu-item" data-action="close-menu">
                         <div class="megamenu-item-icon"><i class="fa-solid fa-shield-virus"></i></div>
                         <div class="megamenu-item-content">
-                            <span class="megamenu-item-title" data-lang-id="COORDINATING" data-lang-en="COORDINATING">COORDINATING</span>
+                            <span class="megamenu-item-title" data-lang-id="COORDINATING CENTER" data-lang-en="COORDINATING CENTER">COORDINATING CENTER</span>
                             <span class="megamenu-item-desc" data-lang-id="Tanggap darurat &amp; eskalasi BSSN." data-lang-en="Emergency triage &amp; BSSN escalation.">Emergency triage &amp; BSSN escalation.</span>
                         </div>
                         <i class="fa-solid fa-chevron-right megamenu-item-arrow"></i>

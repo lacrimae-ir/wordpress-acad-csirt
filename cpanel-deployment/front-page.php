@@ -1514,13 +1514,13 @@ html[data-theme="light"] .discover-hint {
 /* =============================================================================
    Card Sizing Harmony & Familiar UI/UX Grid Alignment
    ============================================================================= */
-/* 4 Pillars (What We Do / Our Services): Clean Balanced 4-Column Grid */
+/* 4 Pillars (What We Do / Our Services): Clean Balanced 2x2 Grid matching Wireframe */
 .core-pillars-grid,
 .core-pillars-grid.four-pillars,
 .core-pillars-grid.five-pillars {
     display: grid !important;
-    grid-template-columns: repeat(4, 1fr) !important;
-    gap: 24px !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 28px !important;
     align-items: stretch !important;
 }
 .core-pillars-grid .core-pillar-card,
@@ -1530,51 +1530,153 @@ html[data-theme="light"] .discover-hint {
     display: flex !important;
     flex-direction: column !important;
     height: 100% !important;
-    padding: 28px 22px !important;
+    padding: 24px 22px !important;
     box-sizing: border-box !important;
+    border-radius: 20px !important;
 }
 .core-pillar-card .pillar-card-title {
-    font-size: 1.18rem !important;
+    font-size: 1.25rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.02em !important;
-    min-height: 2.8rem !important;
     display: flex !important;
     align-items: center !important;
     margin-bottom: 12px !important;
 }
 .core-pillar-card .pillar-card-desc {
-    font-size: 0.88rem !important;
-    line-height: 1.6 !important;
-    min-height: 4.8rem !important;
-    margin-bottom: 18px !important;
+    font-size: 0.92rem !important;
+    line-height: 1.65 !important;
+    margin-bottom: 20px !important;
 }
 .core-pillar-card .pillar-feature-list {
     margin-top: auto !important;
-    padding-top: 14px !important;
+    padding-top: 16px !important;
     border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 html[data-theme="light"] .core-pillar-card .pillar-feature-list {
     border-top-color: rgba(15, 23, 42, 0.08) !important;
 }
-@media (max-width: 1024px) {
-    .core-pillars-grid,
-    .core-pillars-grid.four-pillars,
-    .core-pillars-grid.five-pillars {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 20px !important;
-    }
-}
-@media (max-width: 640px) {
+@media (max-width: 768px) {
     .core-pillars-grid,
     .core-pillars-grid.four-pillars,
     .core-pillars-grid.five-pillars {
         grid-template-columns: 1fr !important;
+        gap: 20px !important;
     }
     .core-pillars-grid .core-pillar-card,
     .core-pillars-grid.four-pillars .core-pillar-card,
     .core-pillars-grid.five-pillars .core-pillar-card {
         max-width: 100% !important;
     }
+}
+
+/* Pillar Card Image Placeholder */
+.pillar-card-image-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 175px;
+    max-height: 230px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1.5px dashed rgba(255, 255, 255, 0.16);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+}
+
+.core-pillar-card:hover .pillar-card-image-wrap {
+    border-color: var(--pillar-accent, var(--csirt-terracotta-bright));
+    border-style: solid;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.pillar-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+.core-pillar-card:hover .pillar-image-placeholder {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.025) 100%);
+}
+
+.placeholder-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.placeholder-icon {
+    font-size: 2rem;
+    color: var(--pillar-accent, #94A3B8);
+    opacity: 0.85;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.core-pillar-card:hover .placeholder-icon {
+    transform: scale(1.1);
+}
+
+.placeholder-text {
+    font-family: var(--font-heading, inherit);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--csirt-text-muted, #94A3B8);
+    transition: color 0.3s ease;
+}
+
+.core-pillar-card:hover .placeholder-text {
+    color: var(--csirt-text-light, #FFFFFF);
+}
+
+/* Light Mode matching Wireframe Pinkish/Warm tint */
+html[data-theme="light"] .pillar-card-image-wrap {
+    background: #F8EDED;
+    border: 1.5px dashed #DDC5C5;
+}
+
+html[data-theme="light"] .core-pillar-card:hover .pillar-card-image-wrap {
+    border-color: var(--pillar-accent, #E06341);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="light"] .pillar-image-placeholder {
+    background: linear-gradient(135deg, #FAF0F0 0%, #F4E8E8 100%);
+}
+
+html[data-theme="light"] .core-pillar-card:hover .pillar-image-placeholder {
+    background: linear-gradient(135deg, #FFF5F5 0%, #F8EDED 100%);
+}
+
+html[data-theme="light"] .placeholder-text {
+    color: #4A4A4A;
+}
+
+html[data-theme="light"] .core-pillar-card:hover .placeholder-text {
+    color: #111827;
+}
+
+/* Real image support */
+.pillar-card-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
 }
 
 /* Services Header Centered Layout with Discover More CTA Below Pillars */
@@ -5321,6 +5423,14 @@ html[data-theme="light"] .acad-footer-brand-logo {
             <div class="core-pillars-grid four-pillars">
                 <!-- 1. ASOC -->
                 <div class="core-pillar-card" style="--pillar-accent: #38BDF8;">
+                    <div class="pillar-card-image-wrap">
+                        <div class="pillar-image-placeholder">
+                            <div class="placeholder-inner">
+                                <i class="fa-regular fa-image placeholder-icon"></i>
+                                <span class="placeholder-text">IMAGE PLACEHOLDER</span>
+                            </div>
+                        </div>
+                    </div>
                     <div class="pillar-card-badge"><i class="fa-solid fa-network-wired"></i> PILAR 1</div>
                     <h3 class="pillar-card-title">ASOC</h3>
                     <p class="pillar-card-desc" data-lang-id="Layanan Academic Security Operations Center terintegrasi untuk pemantauan lalu lintas siber 24/7, deteksi dini anomali jaringan, dan respons aktif pertahanan kampus." data-lang-en="Integrated Academic Security Operations Center providing 24/7 continuous network monitoring, early anomaly detection, and proactive campus cyber defense.">
@@ -5337,10 +5447,18 @@ html[data-theme="light"] .acad-footer-brand-logo {
                     </a>
                 </div>
 
-                <!-- 2. COORDINATING -->
+                <!-- 2. COORDINATING CENTER -->
                 <div class="core-pillar-card" style="--pillar-accent: #EF4444;">
+                    <div class="pillar-card-image-wrap">
+                        <div class="pillar-image-placeholder">
+                            <div class="placeholder-inner">
+                                <i class="fa-regular fa-image placeholder-icon"></i>
+                                <span class="placeholder-text">IMAGE PLACEHOLDER</span>
+                            </div>
+                        </div>
+                    </div>
                     <div class="pillar-card-badge"><i class="fa-solid fa-shield-virus"></i> PILAR 2</div>
-                    <h3 class="pillar-card-title">COORDINATING</h3>
+                    <h3 class="pillar-card-title">COORDINATING CENTER</h3>
                     <p class="pillar-card-desc" data-lang-id="Pusat komando dan koordinasi tanggap darurat saat universitas mengalami insiden siber aktif, serangan ransomware, defacement, serta eskalasi penanganan nasional." data-lang-en="Emergency response coordination and direct technical assistance when universities experience active cyber incidents, ransomware, or web defacement.">
                         Pusat komando dan koordinasi tanggap darurat saat universitas mengalami insiden siber aktif, serangan ransomware, defacement, serta eskalasi penanganan nasional.
                     </p>
@@ -5354,6 +5472,14 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
                 <!-- 3. ADVISORIES -->
                 <div class="core-pillar-card" style="--pillar-accent: #F59E0B;">
+                    <div class="pillar-card-image-wrap">
+                        <div class="pillar-image-placeholder">
+                            <div class="placeholder-inner">
+                                <i class="fa-regular fa-image placeholder-icon"></i>
+                                <span class="placeholder-text">IMAGE PLACEHOLDER</span>
+                            </div>
+                        </div>
+                    </div>
                     <div class="pillar-card-badge"><i class="fa-solid fa-bullhorn"></i> PILAR 3</div>
                     <h3 class="pillar-card-title">ADVISORIES</h3>
                     <p class="pillar-card-desc" data-lang-id="Penerbitan buletin kerentanan berkala, peringatan dini ancaman zero-day, pertukaran intelijen ancaman siber (MISP), serta panduan mitigasi kepatuhan keamanan." data-lang-en="Publication of timely vulnerability bulletins, early threat advisories, cyber threat intelligence sharing via MISP, and regulatory compliance guidelines.">
@@ -5369,6 +5495,14 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
                 <!-- 4. SECURITY ASSESMENT -->
                 <div class="core-pillar-card" style="--pillar-accent: #10B981;">
+                    <div class="pillar-card-image-wrap">
+                        <div class="pillar-image-placeholder">
+                            <div class="placeholder-inner">
+                                <i class="fa-regular fa-image placeholder-icon"></i>
+                                <span class="placeholder-text">IMAGE PLACEHOLDER</span>
+                            </div>
+                        </div>
+                    </div>
                     <div class="pillar-card-badge"><i class="fa-solid fa-clipboard-check"></i> PILAR 4</div>
                     <h3 class="pillar-card-title">SECURITY ASSESMENT</h3>
                     <p class="pillar-card-desc" data-lang-id="Layanan evaluasi komprehensif uji penetrasi (pentest), asesmen kerentanan sistem akademik dan website kampus, audit konfigurasi, serta rekomendasi hardening pertahanan siber." data-lang-en="Comprehensive security evaluation including penetration testing, vulnerability assessment of academic systems, configuration audits, and technical posture hardening.">

@@ -433,6 +433,106 @@ html[data-theme="light"] .pillar-body-inner {
     border-top-color: #F1F5F9;
 }
 
+/* Pillar Image Placeholder Banner */
+.pillar-card-image-wrap {
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    min-height: 180px;
+    max-height: 280px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1.5px dashed rgba(255, 255, 255, 0.16);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+}
+
+.pillar-stack-item:hover .pillar-card-image-wrap {
+    border-color: var(--item-accent, #E06341);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.pillar-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+    padding: 24px;
+    box-sizing: border-box;
+    text-align: center;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+.placeholder-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.placeholder-icon {
+    font-size: 2.2rem;
+    color: var(--item-accent, #94A3B8);
+    opacity: 0.85;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pillar-stack-item:hover .placeholder-icon {
+    transform: scale(1.1);
+}
+
+.placeholder-text {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #94A3B8;
+    transition: color 0.3s ease;
+}
+
+.pillar-stack-item:hover .placeholder-text {
+    color: #FFFFFF;
+}
+
+/* Light Mode Support */
+html[data-theme="light"] .pillar-card-image-wrap {
+    background: #F8EDED;
+    border: 1.5px dashed #DDC5C5;
+}
+
+html[data-theme="light"] .pillar-stack-item:hover .pillar-card-image-wrap {
+    border-color: var(--item-accent, #E06341);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="light"] .pillar-image-placeholder {
+    background: linear-gradient(135deg, #FAF0F0 0%, #F4E8E8 100%);
+}
+
+html[data-theme="light"] .placeholder-text {
+    color: #4A4A4A;
+}
+
+html[data-theme="light"] .pillar-stack-item:hover .placeholder-text {
+    color: #111827;
+}
+
+.pillar-card-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+}
+
 /* Detail Section Grid inside expanded card */
 .pillar-overview-box {
     padding-top: 24px;
@@ -746,7 +846,7 @@ html[data-theme="light"] .banner-text p {
                 </button>
                 <button type="button" class="pillar-tab-btn" data-target-pillar="pilar-2" style="--tab-accent: var(--coord-color);">
                     <span class="tab-dot"></span>
-                    <span>02. COORDINATING</span>
+                    <span>02. COORDINATING CENTER</span>
                 </button>
                 <button type="button" class="pillar-tab-btn" data-target-pillar="pilar-3" style="--tab-accent: var(--adv-color);">
                     <span class="tab-dot"></span>
@@ -789,6 +889,14 @@ html[data-theme="light"] .banner-text p {
                 <div class="pillar-stack-body">
                     <div class="pillar-body-inner">
                         <div class="pillar-overview-box">
+                            <div class="pillar-card-image-wrap pillar-detail-image-wrap">
+                                <div class="pillar-image-placeholder">
+                                    <div class="placeholder-inner">
+                                        <i class="fa-regular fa-image placeholder-icon"></i>
+                                        <span class="placeholder-text">IMAGE PLACEHOLDER</span>
+                                    </div>
+                                </div>
+                            </div>
                             <p class="pillar-long-desc" data-lang-id="Layanan Academic Security Operations Center (ASOC) merupakan pusat operasi keamanan siber terdistribusi yang dibangun untuk memantau lalu lintas data jaringan kampus secara kontinu 24/7. Dengan integrasi sensor honeynet terdistribusi, telemetri log SIEM, serta algoritma deteksi kecerdasan buatan, ASOC mampu mengenali upaya intrusi, anomali lalu lintas, dan serangan eksfiltrasi data sebelum melumpuhkan sistem operasional akademik." data-lang-en="The Academic Security Operations Center (ASOC) is a distributed cyber operations hub engineered to continuously monitor campus network traffic 24/7. Through distributed campus honeynet sensors, SIEM log telemetry, and AI-driven anomaly detection algorithms, ASOC identifies intrusions, volumetric anomalies, and data exfiltration attempts before academic operational systems are disrupted.">
                                 Layanan Academic Security Operations Center (ASOC) merupakan pusat operasi keamanan siber terdistribusi yang dibangun untuk memantau lalu lintas data jaringan kampus secara kontinu 24/7. Dengan integrasi sensor honeynet terdistribusi, telemetri log SIEM, serta algoritma deteksi kecerdasan buatan, ASOC mampu mengenali upaya intrusi, anomali lalu lintas, dan serangan eksfiltrasi data sebelum melumpuhkan sistem operasional akademik.
                             </p>
@@ -863,9 +971,9 @@ html[data-theme="light"] .banner-text p {
                                     <span data-lang-id="Terbuka untuk seluruh Perguruan Tinggi Negeri &amp; Swasta di Indonesia." data-lang-en="Open to all Indonesian state and private higher education institutions.">Terbuka untuk seluruh Perguruan Tinggi Negeri &amp; Swasta di Indonesia.</span>
                                 </div>
                                 <div class="pillar-action-btns">
-                                    <a href="<?php echo esc_url( home_url( '/#registration-form' ) ); ?>" class="btn-pillar-primary" onclick="if(window.openAcadcsirtModal){event.preventDefault();openAcadcsirtModal();} return false;">
-                                        <i class="fa-solid fa-paper-plane"></i>
-                                        <span data-lang-id="Konsultasi Integrasi ASOC" data-lang-en="Consult ASOC Integration">Konsultasi Integrasi ASOC</span>
+                                    <a href="https://asoc.acad-csirt.org/" class="btn-pillar-primary" target="_blank" rel="noopener noreferrer">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                        <span data-lang-id="View our ASOC services" data-lang-en="View our ASOC services">View our ASOC services</span>
                                     </a>
                                     <a href="<?php echo esc_url( home_url( '/riset/' ) ); ?>" class="btn-pillar-secondary">
                                         <i class="fa-solid fa-file-lines"></i>
@@ -880,7 +988,7 @@ html[data-theme="light"] .banner-text p {
 
 
             <!-- =================================================================
-                 PILAR 2: COORDINATING (COLLAPSED BY DEFAULT)
+                 PILAR 2: COORDINATING CENTER (COLLAPSED BY DEFAULT)
                  ================================================================= -->
             <article class="pillar-stack-item" id="pilar-2" data-pillar="pilar-2" role="region" aria-expanded="false">
                 <div class="pillar-stack-header" onclick="togglePillar('pilar-2')" role="button" tabindex="0">
@@ -890,7 +998,7 @@ html[data-theme="light"] .banner-text p {
                             <span>PILAR 2</span>
                         </div>
                         <h2 class="pillar-stack-title">
-                            COORDINATING
+                            COORDINATING CENTER
                             <span class="pillar-subtitle-tag" data-lang-id="• Koordinasi Tanggap Insiden &amp; Eskalasi Sektoral" data-lang-en="• Incident Response Coordination &amp; Sectoral Escalation">• Koordinasi Tanggap Insiden &amp; Eskalasi Sektoral</span>
                         </h2>
                     </div>
@@ -904,8 +1012,16 @@ html[data-theme="light"] .banner-text p {
                 <div class="pillar-stack-body">
                     <div class="pillar-body-inner">
                         <div class="pillar-overview-box">
-                            <p class="pillar-long-desc" data-lang-id="Layanan COORDINATING berfungsi sebagai pusat kendali dan asistensi darurat saat kampus mengalami insiden siber kritis seperti serangan ransomware, web defacement pada portal akademik, kebocoran data mahasiswa, hingga kompromi kredensial admin. ACAD-CSIRT memfasilitasi penahanan cepat (containment), isolasi jaringan, preservasi forensik digital, serta pelaporan resmi berjenjang ke CSIRT Sektoral Pendidikan dan BSSN." data-lang-en="The COORDINATING service operates as the command and emergency triage hub when universities face critical incidents like ransomware deployments, student portal web defacements, academic data breaches, and administrator account compromises. ACAD-CSIRT facilitates rapid containment, network isolation, forensic preservation, and structured escalation to the Sectoral CSIRT and BSSN.">
-                                Layanan COORDINATING berfungsi sebagai pusat kendali dan asistensi darurat saat kampus mengalami insiden siber kritis seperti serangan ransomware, web defacement pada portal akademik, kebocoran data mahasiswa, hingga kompromi kredensial admin. ACAD-CSIRT memfasilitasi penahanan cepat (containment), isolasi jaringan, preservasi forensik digital, serta pelaporan resmi berjenjang ke CSIRT Sektoral Pendidikan dan BSSN.
+                            <div class="pillar-card-image-wrap pillar-detail-image-wrap">
+                                <div class="pillar-image-placeholder">
+                                    <div class="placeholder-inner">
+                                        <i class="fa-regular fa-image placeholder-icon"></i>
+                                        <span class="placeholder-text">IMAGE PLACEHOLDER</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="pillar-long-desc" data-lang-id="Layanan COORDINATING CENTER berfungsi sebagai pusat kendali dan asistensi darurat saat kampus mengalami insiden siber kritis seperti serangan ransomware, web defacement pada portal akademik, kebocoran data mahasiswa, hingga kompromi kredensial admin. ACAD-CSIRT memfasilitasi penahanan cepat (containment), isolasi jaringan, preservasi forensik digital, serta pelaporan resmi berjenjang ke CSIRT Sektoral Pendidikan dan BSSN." data-lang-en="The COORDINATING CENTER service operates as the command and emergency triage hub when universities face critical incidents like ransomware deployments, student portal web defacements, academic data breaches, and administrator account compromises. ACAD-CSIRT facilitates rapid containment, network isolation, forensic preservation, and structured escalation to the Sectoral CSIRT and BSSN.">
+                                Layanan COORDINATING CENTER berfungsi sebagai pusat kendali dan asistensi darurat saat kampus mengalami insiden siber kritis seperti serangan ransomware, web defacement pada portal akademik, kebocoran data mahasiswa, hingga kompromi kredensial admin. ACAD-CSIRT memfasilitasi penahanan cepat (containment), isolasi jaringan, preservasi forensik digital, serta pelaporan resmi berjenjang ke CSIRT Sektoral Pendidikan dan BSSN.
                             </p>
 
                             <!-- Sub-features 4 Cards -->
@@ -1015,6 +1131,14 @@ html[data-theme="light"] .banner-text p {
                 <div class="pillar-stack-body">
                     <div class="pillar-body-inner">
                         <div class="pillar-overview-box">
+                            <div class="pillar-card-image-wrap pillar-detail-image-wrap">
+                                <div class="pillar-image-placeholder">
+                                    <div class="placeholder-inner">
+                                        <i class="fa-regular fa-image placeholder-icon"></i>
+                                        <span class="placeholder-text">IMAGE PLACEHOLDER</span>
+                                    </div>
+                                </div>
+                            </div>
                             <p class="pillar-long-desc" data-lang-id="Layanan ADVISORIES menghadirkan peringatan dini intelijen ancaman siber dan publikasi buletin kerentanan spesifik yang menargetkan ekosistem perangkat lunak akademik. ACAD-CSIRT membagikan indikator kompromi (IoC) melalui platform MISP, pedoman mitigasi celah zero-day pada LMS/SIAKAD, standarisasi dokumen SOP keamanan, serta panduan kepatuhan terhadap regulasi pelindungan data pribadi (UU PDP No. 27/2022)." data-lang-en="The ADVISORIES service delivers early warning threat intelligence and actionable vulnerability bulletins curated specifically for higher-ed software ecosystems. ACAD-CSIRT disseminates indicators of compromise (IoC) via MISP platforms, zero-day mitigation guides for LMS/SIAKAD systems, standardized security policy SOPs, and compliance guidance for personal data protection regulations.">
                                 Layanan ADVISORIES menghadirkan peringatan dini intelijen ancaman siber dan publikasi buletin kerentanan spesifik yang menargetkan ekosistem perangkat lunak akademik. ACAD-CSIRT membagikan indikator kompromi (IoC) melalui platform MISP, pedoman mitigasi celah zero-day pada LMS/SIAKAD, standarisasi dokumen SOP keamanan, serta panduan kepatuhan terhadap regulasi pelindungan data pribadi (UU PDP No. 27/2022).
                             </p>
@@ -1126,6 +1250,14 @@ html[data-theme="light"] .banner-text p {
                 <div class="pillar-stack-body">
                     <div class="pillar-body-inner">
                         <div class="pillar-overview-box">
+                            <div class="pillar-card-image-wrap pillar-detail-image-wrap">
+                                <div class="pillar-image-placeholder">
+                                    <div class="placeholder-inner">
+                                        <i class="fa-regular fa-image placeholder-icon"></i>
+                                        <span class="placeholder-text">IMAGE PLACEHOLDER</span>
+                                    </div>
+                                </div>
+                            </div>
                             <p class="pillar-long-desc" data-lang-id="Layanan SECURITY ASSESMENT menyediakan pengujian keamanan menyeluruh yang mencakup Vulnerability Assessment &amp; Penetration Testing (VAPT), audit keamanan kode aplikasi web akademik, evaluasi konfigurasi server/infrastruktur, serta verifikasi hardening perimeter. Tim asesor tersertifikasi mengidentifikasi celah kerentanan kritis sebelum dieksploitasi oleh aktor jahat dan menyajikan rekomendasi remediasi teknis yang teruji." data-lang-en="The SECURITY ASSESMENT service delivers comprehensive security evaluations including Vulnerability Assessment &amp; Penetration Testing (VAPT), academic web application source and blackbox auditing, server configuration benchmarking, and perimeter hardening verification. Certified assessors identify exploitable vulnerabilities before adversaries can compromise critical assets, delivering verified remediation steps.">
                                 Layanan SECURITY ASSESMENT menyediakan pengujian keamanan menyeluruh yang mencakup Vulnerability Assessment &amp; Penetration Testing (VAPT), audit keamanan kode aplikasi web akademik, evaluasi konfigurasi server/infrastruktur, serta verifikasi hardening perimeter. Tim asesor tersertifikasi mengidentifikasi celah kerentanan kritis sebelum dieksploitasi oleh aktor jahat dan menyajikan rekomendasi remediasi teknis yang teruji.
                             </p>
