@@ -5452,12 +5452,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 <!-- 2. COORDINATING CENTER -->
                 <div class="core-pillar-card" style="--pillar-accent: #EF4444;">
                     <div class="pillar-card-image-wrap">
-                        <div class="pillar-image-placeholder">
-                            <div class="placeholder-inner">
-                                <i class="fa-regular fa-image placeholder-icon"></i>
-                                <span class="placeholder-text">IMAGE PLACEHOLDER</span>
-                            </div>
-                        </div>
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'service-coordinating-center.png' ) ); ?>" alt="Coordinating Center - Incident Response Coordination" class="pillar-card-img" loading="lazy" />
                     </div>
                     <div class="pillar-card-badge"><i class="fa-solid fa-shield-virus"></i> PILAR 2</div>
                     <h3 class="pillar-card-title">COORDINATING CENTER</h3>

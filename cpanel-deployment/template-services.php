@@ -1016,12 +1016,7 @@ html[data-theme="light"] .banner-text p {
                     <div class="pillar-body-inner">
                         <div class="pillar-overview-box">
                             <div class="pillar-card-image-wrap pillar-detail-image-wrap">
-                                <div class="pillar-image-placeholder">
-                                    <div class="placeholder-inner">
-                                        <i class="fa-regular fa-image placeholder-icon"></i>
-                                        <span class="placeholder-text">IMAGE PLACEHOLDER</span>
-                                    </div>
-                                </div>
+                                <img src="<?php echo esc_url( acadcsirt_asset_url( 'service-coordinating-center.png' ) ); ?>" alt="Coordinating Center - Incident Response Coordination" class="pillar-card-img" loading="lazy" />
                             </div>
                             <p class="pillar-long-desc" data-lang-id="Layanan COORDINATING CENTER berfungsi sebagai pusat kendali dan asistensi darurat saat kampus mengalami insiden siber kritis seperti serangan ransomware, web defacement pada portal akademik, kebocoran data mahasiswa, hingga kompromi kredensial admin. ACAD-CSIRT memfasilitasi penahanan cepat (containment), isolasi jaringan, preservasi forensik digital, serta pelaporan resmi berjenjang ke CSIRT Sektoral Pendidikan dan BSSN." data-lang-en="The COORDINATING CENTER service operates as the command and emergency triage hub when universities face critical incidents like ransomware deployments, student portal web defacements, academic data breaches, and administrator account compromises. ACAD-CSIRT facilitates rapid containment, network isolation, forensic preservation, and structured escalation to the Sectoral CSIRT and BSSN.">
                                 Layanan COORDINATING CENTER berfungsi sebagai pusat kendali dan asistensi darurat saat kampus mengalami insiden siber kritis seperti serangan ransomware, web defacement pada portal akademik, kebocoran data mahasiswa, hingga kompromi kredensial admin. ACAD-CSIRT memfasilitasi penahanan cepat (containment), isolasi jaringan, preservasi forensik digital, serta pelaporan resmi berjenjang ke CSIRT Sektoral Pendidikan dan BSSN.
