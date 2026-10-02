@@ -283,19 +283,167 @@ html[data-theme="light"] .acad-island-navbar .island-theme-toggle .icon-moon {
     display: inline-block !important;
 }
 
-/* Mobile Toggle */
+/* Mobile Toggle Base Button */
 .acad-island-navbar .island-mobile-toggle {
     display: none !important;
-    background: transparent !important;
-    border: none !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 50% !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
     color: #FFFFFF !important;
-    font-size: 1.1rem !important;
+    font-size: 0.95rem !important;
     cursor: pointer !important;
-    padding: 6px 10px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+    outline: none !important;
 }
 
 html[data-theme="light"] .acad-island-navbar .island-mobile-toggle {
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
     color: #0F172A !important;
+}
+
+.acad-island-navbar .island-mobile-toggle:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-theme="light"] .acad-island-navbar .island-mobile-toggle:hover {
+    background: rgba(0, 0, 0, 0.09) !important;
+}
+
+/* Mobile & Tablet Responsive: Hide desktop menu, show Burger button */
+@media (max-width: 1080px) {
+    .acad-island-navbar .island-nav-menu,
+    .acad-island-navbar .island-pill-btn {
+        display: none !important;
+    }
+    .acad-island-navbar .island-mobile-toggle {
+        display: inline-flex !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .acad-island-navbar {
+        width: calc(100% - 20px) !important;
+        top: 10px !important;
+    }
+    .acad-island-navbar .island-inner {
+        padding: 5px 12px !important;
+    }
+    .acad-island-navbar .island-brand-img {
+        height: 28px !important;
+        max-width: 110px !important;
+    }
+    .acad-island-navbar .island-cta-wrap {
+        gap: 6px !important;
+    }
+    .acad-island-navbar .island-lang-tab .lang-tab-btn {
+        padding: 2px 7px !important;
+        font-size: 0.72rem !important;
+    }
+    .acad-island-navbar .island-theme-toggle {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        font-size: 0.78rem !important;
+    }
+    .acad-island-navbar .island-mobile-toggle {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        font-size: 0.85rem !important;
+    }
+}
+
+/* Mobile Drawer Styles */
+.acad-island-navbar .island-mobile-drawer {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: #000000 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 20px !important;
+    padding: 12px !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    z-index: 9999999 !important;
+}
+
+.acad-island-navbar .island-mobile-drawer.open,
+.acad-island-navbar .island-mobile-drawer.active {
+    display: flex !important;
+}
+
+.acad-island-navbar .island-mobile-drawer .island-drawer-link {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    color: #CBD5E1 !important;
+    padding: 10px 14px !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    transition: all 0.2s ease !important;
+}
+
+.acad-island-navbar .island-mobile-drawer .island-drawer-link:hover,
+.acad-island-navbar .island-mobile-drawer .island-drawer-link.active {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+
+.acad-island-navbar .island-mobile-drawer .island-drawer-divider {
+    border: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+    margin: 6px 0 !important;
+}
+
+html[data-theme="light"] .acad-island-navbar .island-mobile-drawer {
+    background: #FFFFFF !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+html[data-theme="light"] .acad-island-navbar .island-mobile-drawer .island-drawer-link {
+    color: #334155 !important;
+}
+
+html[data-theme="light"] .acad-island-navbar .island-mobile-drawer .island-drawer-link:hover,
+html[data-theme="light"] .acad-island-navbar .island-mobile-drawer .island-drawer-link.active {
+    color: #0F172A !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+html[data-theme="light"] .acad-island-navbar .island-mobile-drawer .island-drawer-divider {
+    border-top-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html[data-theme="light"] .acad-island-navbar .island-mobile-drawer span {
+    color: #334155 !important;
 }
 
 </style>
@@ -337,7 +485,7 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
                     <i class="fa-solid fa-sun icon-sun"></i>
                     <i class="fa-solid fa-moon icon-moon"></i>
                 </button>
-                <button type="button" class="island-mobile-toggle" id="homeMobileToggle" aria-label="Buka Menu">
+                <button type="button" class="island-mobile-toggle" id="homeMobileToggle" aria-label="Buka Menu" onclick="var d=document.getElementById('homeMobileDrawer');if(d){d.classList.toggle('open');var i=this.querySelector('i');if(i){i.classList.toggle('fa-bars');i.classList.toggle('fa-xmark');}}">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
