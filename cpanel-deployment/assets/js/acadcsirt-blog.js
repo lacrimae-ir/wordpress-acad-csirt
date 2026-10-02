@@ -39,13 +39,19 @@
 
     if ($mobileToggle.length && $mobileDrawer.length) {
       $mobileToggle.on('click', function(e) {
+        e.preventDefault();
         e.stopPropagation();
-        $mobileDrawer.toggleClass('open');
+        if (typeof window.__toggleAcadMobileMenu === 'function') {
+          window.__toggleAcadMobileMenu(this, e);
+        } else {
+          $mobileDrawer.toggleClass('open active');
+        }
       });
 
       $(document).on('click', function(e) {
-        if (!$(e.target).closest('#dynamicIslandHome').length) {
-          $mobileDrawer.removeClass('open');
+        if (!$(e.target).closest('#dynamicIslandHome').length && !$(e.target).closest('#homeMobileToggle').length) {
+          $mobileDrawer.removeClass('open active');
+          $mobileToggle.find('i').removeClass('fa-xmark fa-times').addClass('fa-bars');
         }
       });
     }

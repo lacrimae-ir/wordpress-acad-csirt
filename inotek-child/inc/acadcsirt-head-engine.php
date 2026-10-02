@@ -411,9 +411,9 @@ body {
             if (e.preventDefault) e.preventDefault();
             if (e.stopPropagation) e.stopPropagation();
         }
-        btn = btn || (e && e.target && e.target.closest('.island-mobile-toggle')) || document.querySelector('.island-mobile-toggle');
-        var navbar = (btn && btn.closest('.acad-island-navbar')) || document.querySelector('.acad-island-navbar') || document;
-        var drawer = navbar.querySelector('.island-mobile-drawer') || document.querySelector('.island-mobile-drawer');
+        btn = btn || (e && e.target && e.target.closest('.island-mobile-toggle')) || document.getElementById('homeMobileToggle') || document.querySelector('.island-mobile-toggle');
+        var navbar = (btn && btn.closest('.acad-island-navbar')) || document.getElementById('dynamicIslandHome') || document.querySelector('.acad-island-navbar') || document;
+        var drawer = (navbar && navbar.querySelector('.island-mobile-drawer')) || document.getElementById('homeMobileDrawer') || document.querySelector('.island-mobile-drawer');
         if (!drawer) return;
         
         var isOpen = drawer.classList.contains('open') || drawer.classList.contains('active');
@@ -445,7 +445,7 @@ body {
             return;
         }
         var openDrawers = document.querySelectorAll('.island-mobile-drawer.open, .island-mobile-drawer.active');
-        if (openDrawers.length > 0 && !e.target.closest('.island-mobile-drawer')) {
+        if (openDrawers.length > 0 && !e.target.closest('.island-mobile-drawer') && !e.target.closest('.island-mobile-toggle')) {
             openDrawers.forEach(function(d) {
                 d.classList.remove('open', 'active');
             });

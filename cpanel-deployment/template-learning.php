@@ -1162,23 +1162,7 @@ html[data-theme="light"] .cta-banner-desc {
     </div>
 </main>
 
-<script id="learningNavScript">
-document.addEventListener('DOMContentLoaded', function() {
-    var mobileToggle = document.getElementById('homeMobileToggle');
-    var mobileDrawer = document.getElementById('homeMobileDrawer');
-    if (mobileToggle && mobileDrawer) {
-        mobileToggle.addEventListener('click', function(e) {
-            e.stopPropagation();
-            mobileDrawer.classList.toggle('open');
-        });
-        document.addEventListener('click', function(e) {
-            if (!mobileDrawer.contains(e.target) && !mobileToggle.contains(e.target)) {
-                mobileDrawer.classList.remove('open');
-            }
-        });
-    }
-});
-</script>
+
 
 <?php
 get_template_part( 'inc/acadcsirt-footer' );

@@ -93,26 +93,36 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (mobileToggle && mobileDrawer) {
     mobileToggle.addEventListener("click", function (e) {
+      e.preventDefault();
       e.stopPropagation();
-      mobileDrawer.classList.toggle("open");
-      const icon = mobileToggle.querySelector("i");
-      if (icon) {
-        if (mobileDrawer.classList.contains("open")) {
-          icon.classList.remove("fa-bars");
-          icon.classList.add("fa-xmark");
+      if (typeof window.__toggleAcadMobileMenu === "function") {
+        window.__toggleAcadMobileMenu(mobileToggle, e);
+      } else {
+        const isOpen = mobileDrawer.classList.contains("open") || mobileDrawer.classList.contains("active");
+        if (isOpen) {
+          mobileDrawer.classList.remove("open", "active");
+          const icon = mobileToggle.querySelector("i");
+          if (icon) {
+            icon.classList.remove("fa-xmark", "fa-times");
+            icon.classList.add("fa-bars");
+          }
         } else {
-          icon.classList.remove("fa-xmark");
-          icon.classList.add("fa-bars");
+          mobileDrawer.classList.add("open", "active");
+          const icon = mobileToggle.querySelector("i");
+          if (icon) {
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-xmark");
+          }
         }
       }
     });
 
     document.addEventListener("click", function (e) {
-      if (mobileDrawer && !mobileDrawer.contains(e.target) && e.target !== mobileToggle) {
-        mobileDrawer.classList.remove("open");
+      if (mobileDrawer && !mobileDrawer.contains(e.target) && !mobileToggle.contains(e.target)) {
+        mobileDrawer.classList.remove("open", "active");
         const icon = mobileToggle.querySelector("i");
         if (icon) {
-          icon.classList.remove("fa-xmark");
+          icon.classList.remove("fa-xmark", "fa-times");
           icon.classList.add("fa-bars");
         }
       }

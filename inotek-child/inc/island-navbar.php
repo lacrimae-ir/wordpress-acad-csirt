@@ -485,7 +485,7 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
                     <i class="fa-solid fa-sun icon-sun"></i>
                     <i class="fa-solid fa-moon icon-moon"></i>
                 </button>
-                <button type="button" class="island-mobile-toggle" id="homeMobileToggle" aria-label="Buka Menu" onclick="var d=document.getElementById('homeMobileDrawer');if(d){d.classList.toggle('open');var i=this.querySelector('i');if(i){i.classList.toggle('fa-bars');i.classList.toggle('fa-xmark');}}">
+                <button type="button" class="island-mobile-toggle" id="homeMobileToggle" aria-label="Buka Menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
