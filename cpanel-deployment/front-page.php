@@ -2033,7 +2033,7 @@ html[data-theme="light"] .campus-footer {
    Knowledge Hub 2-Card Layout (Matching User Reference Wireframe)
    ============================================================================= */
 .acad-knowledge-section {
-    padding: 85px 0 65px 0 !important;
+    padding: 85px 0 !important;
     position: relative !important;
     border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
@@ -5488,7 +5488,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
          Section 2: Direktori & Ekosistem Komunitas CSIRT Kampus (#community & #network)
          ========================================================================== -->
     <section class="acad-network-section" id="community">
-        <span id="network" style="position: relative; top: -100px; display: block; visibility: hidden;"></span>
+        <span id="network" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
         <div class="container">
             <div class="section-header-block">
                 <h2>Peta Jejaring CSIRT Perguruan Tinggi Indonesia</h2>
@@ -5620,8 +5620,8 @@ html[data-theme="light"] .acad-footer-brand-logo {
          Section 3: What We Do - 5 Pilar Ekosistem Komunitas Sesuai Brief (Services)
          ========================================================================== -->
     <section class="acad-core-pillars-section" id="services">
-        <span id="pillars" style="position: relative; top: -100px; display: block; visibility: hidden;"></span>
-        <span id="capability" style="position: relative; top: -100px; display: block; visibility: hidden;"></span>
+        <span id="pillars" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
+        <span id="capability" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
         <div class="container">
             <div class="services-header-center">
                 <div class="services-header-info">
@@ -5724,7 +5724,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
          Section 5: Alur Tanggap Insiden Resmi (#incident & #workflow)
          ========================================================================== -->
     <section class="acad-workflow-section" id="incident">
-        <span id="workflow" style="position: relative; top: -100px; display: block; visibility: hidden;"></span>
+        <span id="workflow" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
         <div class="container">
             <div class="section-header-block">
                 <h2 data-lang-id="Di Balik Tanggap Insiden Siber ACAD-CSIRT" data-lang-en="Inside ACAD-CSIRT’s Cyber Incident Response">Inside ACAD-CSIRT’s Cyber Incident Response</h2>
@@ -5907,9 +5907,9 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
             <!-- Direct Blog Feed Container (Displays 3 Initial Posts + Load More) -->
             <div class="acad-blog-direct-section" id="acadBlogDirectSection" data-section="blog">
-                <span id="blog" style="position: relative; top: -100px; display: block; visibility: hidden;"></span>
-                <span id="news" style="position: relative; top: -100px; display: block; visibility: hidden;"></span>
-                <span id="knowledge" style="position: relative; top: -100px; display: block; visibility: hidden;"></span>
+                <span id="blog" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
+                <span id="news" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
+                <span id="knowledge" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
                 <div class="expand-header-row">
                     <div class="expand-header-left">
                         <h3 class="expand-heading">Berita &amp; Pengumuman Resmi ACAD-CSIRT</h3>

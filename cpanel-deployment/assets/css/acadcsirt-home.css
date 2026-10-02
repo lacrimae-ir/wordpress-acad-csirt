@@ -104,6 +104,25 @@ html {
   scroll-margin-top: 115px;
 }
 
+/* Ensure anchor spans for navigation consume zero flow space */
+span#pillars,
+span#capability,
+span#network,
+span#workflow,
+span#research,
+span#news,
+span#blog,
+span#knowledge {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  display: block !important;
+}
+
 /* ==========================================================================
    1. Dynamic Island Navbar (High-Contrast, Tactile, Crisp Pill)
    ========================================================================== */
@@ -4564,7 +4583,11 @@ html[data-theme="light"] .island-logo-text .logo-csirt {
 .acad-core-pillars-section {
   padding: 85px 0 !important;
   position: relative;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+html[data-theme="dark"] .acad-core-pillars-section,
+body.dark-theme .acad-core-pillars-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 .core-pillars-grid {
   display: grid;
@@ -5626,10 +5649,21 @@ html[data-theme="light"] .track-footer-btn {
   border: 1px solid #E2E8F0;
   border-radius: 20px;
   padding: 32px 30px;
-  margin-bottom: 45px;
+  margin-bottom: 0 !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
   position: relative;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.acad-network-showcase-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+  border-color: rgba(184, 80, 53, 0.35);
+}
+html[data-theme="dark"] .acad-network-showcase-container:hover,
+body.dark-theme .acad-network-showcase-container:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 /* --- Left Column: Info, Stats & CTA --- */
@@ -6937,8 +6971,8 @@ html[data-theme="light"] .mini-tl-more-toggle:hover {
    Expert Team Powering Goals & Ambitions (Interactive 8-Member Grid)
    ========================================================================== */
 .acad-expert-team-container {
-  margin-top: 55px !important;
-  padding-top: 20px !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
   width: 100% !important;
 }
 .acad-team-header {
