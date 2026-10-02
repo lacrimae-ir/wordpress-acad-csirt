@@ -3999,6 +3999,13 @@ html[data-theme="light"] .alliance-role {
   border-radius: 20px !important;
   padding: 28px !important;
   backdrop-filter: blur(12px) !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform;
+}
+.about-stats-showcase:hover {
+  transform: translateY(-6px) scale(1.015) !important;
+  border-color: rgba(224, 99, 65, 0.4) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(224, 99, 65, 0.15) !important;
 }
 .about-stat-box.stat-primary {
   background: linear-gradient(135deg, rgba(224, 99, 65, 0.2) 0%, rgba(184, 80, 53, 0.05) 100%) !important;
@@ -4007,6 +4014,12 @@ html[data-theme="light"] .alliance-role {
   padding: 24px !important;
   text-align: center !important;
   margin-bottom: 20px !important;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease !important;
+}
+.about-stats-showcase:hover .about-stat-box.stat-primary {
+  border-color: rgba(224, 99, 65, 0.55) !important;
+  box-shadow: 0 10px 25px rgba(224, 99, 65, 0.22) !important;
+  transform: translateY(-2px) !important;
 }
 .about-stat-box .stat-number {
   font-family: var(--font-heading, 'Outfit', sans-serif) !important;
@@ -4014,6 +4027,10 @@ html[data-theme="light"] .alliance-role {
   font-weight: 800 !important;
   color: #FFFFFF !important;
   line-height: 1 !important;
+  transition: transform 0.35s ease !important;
+}
+.about-stats-showcase:hover .about-stat-box .stat-number {
+  transform: scale(1.04) !important;
 }
 .about-stat-box .stat-label {
   font-family: var(--font-heading, 'Outfit', sans-serif) !important;
@@ -4079,9 +4096,17 @@ html[data-theme="light"] .about-stats-showcase {
   background: #FFFFFF !important;
   border: 1px solid rgba(15, 23, 42, 0.1) !important;
 }
+html[data-theme="light"] .about-stats-showcase:hover {
+  border-color: rgba(184, 80, 53, 0.35) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 25px rgba(184, 80, 53, 0.10) !important;
+}
 html[data-theme="light"] .about-stat-box.stat-primary {
   background: linear-gradient(135deg, rgba(224, 99, 65, 0.10) 0%, rgba(241, 245, 249, 0.8) 100%) !important;
   border-color: rgba(224, 99, 65, 0.22) !important;
+}
+html[data-theme="light"] .about-stats-showcase:hover .about-stat-box.stat-primary {
+  border-color: rgba(184, 80, 53, 0.45) !important;
+  box-shadow: 0 10px 24px rgba(184, 80, 53, 0.14) !important;
 }
 html[data-theme="light"] .about-stat-box .stat-number {
   color: #0F172A !important;
