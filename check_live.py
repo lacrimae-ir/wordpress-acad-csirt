@@ -1,23 +1,15 @@
 import urllib.request
 import re
 
-urls = [
-    'https://acad-csirt.org',
-    'https://acad-csirt.org/',
-    'https://acad-csirt.org/?v=new'
-]
+req = urllib.request.Request('https://acad-csirt.org', headers={'User-Agent': 'Mozilla/5.0'})
+html = urllib.request.urlopen(req, timeout=10).read().decode('utf-8')
 
-headers = {
-    'User-Agent': 'WhatsApp/2.21.12.21 A'
-}
-
-for u in urls:
-    req = urllib.request.Request(u, headers=headers)
-    try:
-        with urllib.request.urlopen(req) as resp:
-            html = resp.read().decode('utf-8', errors='ignore')
-            print("URL:", u, "Final:", resp.geturl())
-            for m in re.finditer(r'<meta[^>]+(?:property=[\"\']og:[^\"\']+[\"\']|name=[\"\']description[\"\'])[^>]*>', html, re.I):
-                print(" ", m.group(0))
-    except Exception as e:
-        print("URL:", u, "Error:", e)
+m = re.search(r'<style id="acadIslandNavbarStyle">(.*?)</style>', html, re.DOTALL)
+if m:
+    s = m.group(1)
+    print("Length of acadIslandNavbarStyle on live:", len(s))
+    for line in s.split('\n'):
+        if 'display' in line or 'mobile-toggle' in line or '1080' in line:
+            print(line.strip())
+else:
+    print("acadIslandNavbarStyle NOT found on live!")

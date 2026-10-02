@@ -3394,6 +3394,20 @@ html[data-theme="light"] .footer-copy strong {
   }
 }
 
+@media (max-width: 1080px) {
+  .acad-island-navbar .island-nav-menu,
+  .island-nav-menu,
+  .acad-island-navbar .island-pill-btn,
+  .island-status-pill,
+  .island-btn-cta {
+    display: none !important;
+  }
+  .acad-island-navbar .island-mobile-toggle,
+  .island-mobile-toggle {
+    display: inline-flex !important;
+  }
+}
+
 /* ==========================================================================
    Suppress Legacy Elementor Footer, Newsletter Bar, and Old Theme Header
    ========================================================================== */
