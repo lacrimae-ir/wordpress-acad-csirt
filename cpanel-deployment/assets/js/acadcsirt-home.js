@@ -186,8 +186,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (isCurrentPageAnchor) {
       const targetId = link.getAttribute("data-target") || href.substring(hashIdx + 1);
       let targetEl = document.getElementById(targetId);
-      if (targetId === "blog" || targetId === "news" || targetId === "knowledge" || targetId === "acadBlogDirectSection") {
-        targetEl = document.getElementById("acadBlogDirectSection") || targetEl;
+      if (targetId === "blog" || targetId === "news" || targetId === "acadBlogDirectSection") {
+        targetEl = document.querySelector('.expand-header-row') || document.getElementById('news') || document.getElementById('acadBlogDirectSection');
+      } else if (targetId === "knowledge" || targetId === "research") {
+        targetEl = document.getElementById("knowledge") || document.getElementById("research");
       }
 
       if (targetEl) {
@@ -307,8 +309,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const hashTarget = window.location.hash.replace("#", "");
     setTimeout(function () {
       let targetEl = document.getElementById(hashTarget);
-      if (hashTarget === "blog" || hashTarget === "news" || hashTarget === "knowledge" || hashTarget === "acadBlogDirectSection") {
-        targetEl = document.getElementById("acadBlogDirectSection") || targetEl;
+      if (hashTarget === "blog" || hashTarget === "news" || hashTarget === "acadBlogDirectSection") {
+        targetEl = document.querySelector('.expand-header-row') || document.getElementById('news') || document.getElementById('acadBlogDirectSection');
+      } else if (hashTarget === "knowledge" || hashTarget === "research") {
+        targetEl = document.getElementById("knowledge") || document.getElementById("research");
       }
       if (targetEl) {
         const headerOffset = 85;

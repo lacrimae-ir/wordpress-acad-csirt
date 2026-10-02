@@ -5932,11 +5932,9 @@ html[data-theme="light"] .acad-footer-brand-logo {
             </div>
 
             <!-- Direct Blog Feed Container (Displays 3 Initial Posts + Load More) -->
-            <div class="acad-blog-direct-section" id="acadBlogDirectSection" data-section="blog">
-                <span id="blog" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
-                <span id="news" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
-                <span id="knowledge" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
-                <div class="expand-header-row">
+            <div class="acad-blog-direct-section" id="acadBlogDirectSection" data-section="news">
+                <span id="blog" style="position: absolute; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
+                <div class="expand-header-row" id="news" style="scroll-margin-top: 95px;">
                     <div class="expand-header-left">
                         <h3 class="expand-heading">Berita &amp; Pengumuman Resmi ACAD-CSIRT</h3>
                         <p class="expand-desc">Informasi terbaru, wawasan keamanan siber, kegiatan, dan pengumuman resmi dari ACAD-CSIRT.</p>
