@@ -1671,6 +1671,13 @@ html[data-theme="light"] .core-pillar-card:hover .placeholder-text {
 }
 
 /* Real image support */
+.pillar-card-image-wrap:has(img) {
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+html[data-theme="light"] .pillar-card-image-wrap:has(img) {
+    border-color: rgba(0, 0, 0, 0.08);
+}
 .pillar-card-image-wrap img {
     width: 100%;
     height: 100%;
@@ -5424,12 +5431,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 <!-- 1. ASOC -->
                 <div class="core-pillar-card" style="--pillar-accent: #38BDF8;">
                     <div class="pillar-card-image-wrap">
-                        <div class="pillar-image-placeholder">
-                            <div class="placeholder-inner">
-                                <i class="fa-regular fa-image placeholder-icon"></i>
-                                <span class="placeholder-text">IMAGE PLACEHOLDER</span>
-                            </div>
-                        </div>
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'service-asoc-operations-center.png' ) ); ?>" alt="ASOC - Integrated Academic Security Operations Center" class="pillar-card-img" loading="lazy" />
                     </div>
                     <div class="pillar-card-badge"><i class="fa-solid fa-network-wired"></i> PILAR 1</div>
                     <h3 class="pillar-card-title">ASOC</h3>

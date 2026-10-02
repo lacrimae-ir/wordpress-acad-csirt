@@ -525,6 +525,14 @@ html[data-theme="light"] .pillar-stack-item:hover .placeholder-text {
     color: #111827;
 }
 
+/* Real image support */
+.pillar-card-image-wrap:has(img) {
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+html[data-theme="light"] .pillar-card-image-wrap:has(img) {
+    border-color: rgba(0, 0, 0, 0.08);
+}
 .pillar-card-image-wrap img {
     width: 100%;
     height: 100%;
@@ -890,12 +898,7 @@ html[data-theme="light"] .banner-text p {
                     <div class="pillar-body-inner">
                         <div class="pillar-overview-box">
                             <div class="pillar-card-image-wrap pillar-detail-image-wrap">
-                                <div class="pillar-image-placeholder">
-                                    <div class="placeholder-inner">
-                                        <i class="fa-regular fa-image placeholder-icon"></i>
-                                        <span class="placeholder-text">IMAGE PLACEHOLDER</span>
-                                    </div>
-                                </div>
+                                <img src="<?php echo esc_url( acadcsirt_asset_url( 'service-asoc-operations-center.png' ) ); ?>" alt="ASOC - Integrated Academic Security Operations Center" class="pillar-card-img" loading="lazy" />
                             </div>
                             <p class="pillar-long-desc" data-lang-id="Layanan Academic Security Operations Center (ASOC) merupakan pusat operasi keamanan siber terdistribusi yang dibangun untuk memantau lalu lintas data jaringan kampus secara kontinu 24/7. Dengan integrasi sensor honeynet terdistribusi, telemetri log SIEM, serta algoritma deteksi kecerdasan buatan, ASOC mampu mengenali upaya intrusi, anomali lalu lintas, dan serangan eksfiltrasi data sebelum melumpuhkan sistem operasional akademik." data-lang-en="The Academic Security Operations Center (ASOC) is a distributed cyber operations hub engineered to continuously monitor campus network traffic 24/7. Through distributed campus honeynet sensors, SIEM log telemetry, and AI-driven anomaly detection algorithms, ASOC identifies intrusions, volumetric anomalies, and data exfiltration attempts before academic operational systems are disrupted.">
                                 Layanan Academic Security Operations Center (ASOC) merupakan pusat operasi keamanan siber terdistribusi yang dibangun untuk memantau lalu lintas data jaringan kampus secara kontinu 24/7. Dengan integrasi sensor honeynet terdistribusi, telemetri log SIEM, serta algoritma deteksi kecerdasan buatan, ASOC mampu mengenali upaya intrusi, anomali lalu lintas, dan serangan eksfiltrasi data sebelum melumpuhkan sistem operasional akademik.

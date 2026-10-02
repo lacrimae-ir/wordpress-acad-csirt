@@ -6382,6 +6382,13 @@ html[data-theme="light"] .core-pillar-card:hover .placeholder-text {
 }
 
 /* Real image support */
+.pillar-card-image-wrap:has(img) {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+html[data-theme="light"] .pillar-card-image-wrap:has(img) {
+  border-color: rgba(0, 0, 0, 0.08);
+}
 .pillar-card-image-wrap img {
   width: 100%;
   height: 100%;
