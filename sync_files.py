@@ -41,6 +41,7 @@ files_to_sync = [
     (os.path.join('assets', 'js', 'acadcsirt-antibot.js'), os.path.join('assets', 'js', 'acadcsirt-antibot.js')),
     (os.path.join('assets', 'images', 'hero_indonesia_constellation_map.svg'), os.path.join('assets', 'images', 'hero_indonesia_constellation_map.svg')),
     (os.path.join('assets', 'images', 'og-default.jpg'), os.path.join('assets', 'images', 'og-default.jpg')),
+    (os.path.join('assets', 'images', 'og-acadcsirt-logo.jpg'), os.path.join('assets', 'images', 'og-acadcsirt-logo.jpg')),
     ('screenshot.png', 'screenshot.png')
 ]
 

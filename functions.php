@@ -662,7 +662,7 @@ add_action( 'wp_head', 'acadcsirt_kill_inotek_parent_seo', 0 );
 
 // Override default Inotek OG image theme mod if accessed anywhere
 add_filter( 'theme_mod_inotek_og_image', function( $url ) {
-    return get_stylesheet_directory_uri() . '/assets/images/og-default.jpg';
+    return get_stylesheet_directory_uri() . '/assets/images/og-acadcsirt-logo.jpg?v=20261002';
 } );
 
 // Prevent document title from showing "IT Solutions"
@@ -699,7 +699,7 @@ function acadcsirt_open_graph_meta() {
     $site_desc  = 'Portal resmi ACAD-CSIRT Indonesia (Academic Computer Security Incident Response Team). Wadah kolaborasi keamanan siber pendidikan tinggi, penanganan insiden, dan ketahanan digital nasional bersama BSSN.';
     
     // Official high-resolution ACAD-CSIRT Logo for site preview and general sharing
-    $default_og_image = get_stylesheet_directory_uri() . '/assets/images/og-default.jpg';
+    $default_og_image = get_stylesheet_directory_uri() . '/assets/images/og-acadcsirt-logo.jpg?v=20261002';
 
     if ( is_front_page() || is_home() ) {
         $title = $site_title;
