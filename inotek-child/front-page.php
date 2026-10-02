@@ -1207,10 +1207,66 @@ html:not([data-theme="dark"]) .acad-home-hero {
     background-color: #FFFFFF !important;
 }
 
+/* =============================================================================
+   Uniform Section Height & Gap Standardization (Identical Vertical Spacing: 85px)
+   ============================================================================= */
+.acad-home-hero {
+    position: relative;
+    z-index: 2;
+    padding-top: 115px !important;
+    padding-bottom: 85px !important;
+}
+
+.acad-about-section,
+.acad-network-section,
+.acad-core-pillars-section,
+.acad-workflow-section,
+.acad-knowledge-section,
+.acad-activities-gallery-section,
+.acad-leadership-section {
+    position: relative;
+    padding-top: 85px !important;
+    padding-bottom: 85px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.acad-leadership-section {
+    border-top: none !important;
+}
+
+.acad-blog-direct-section {
+    margin-top: 85px !important;
+    padding-top: 85px !important;
+}
+
+@media (max-width: 768px) {
+    .acad-home-hero {
+        padding-top: 100px !important;
+        padding-bottom: 55px !important;
+    }
+
+    .acad-about-section,
+    .acad-network-section,
+    .acad-core-pillars-section,
+    .acad-workflow-section,
+    .acad-knowledge-section,
+    .acad-activities-gallery-section,
+    .acad-leadership-section {
+        padding-top: 55px !important;
+        padding-bottom: 55px !important;
+    }
+
+    .acad-blog-direct-section {
+        margin-top: 55px !important;
+        padding-top: 55px !important;
+    }
+}
+
 /* About Us Section Styles */
 .acad-about-section {
     position: relative;
-    padding: 85px 0;
+    padding: 85px 0 !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .acad-about-section .about-heading {
@@ -3640,7 +3696,7 @@ html[data-theme="light"] .btn-story-close-action:hover {
    Mini Timeline Horizontal Path Styles (About Us Teaser)
    ========================================================================== */
 .acad-mini-timeline-container {
-    margin: 28px 0 24px 0;
+    margin: 28px 0 0 0 !important;
     position: relative;
     width: 100%;
 }
@@ -4051,8 +4107,8 @@ html[data-theme="light"] .mini-tl-item-meta span {
    Direct Blog Section & Load More Styles
    ========================================================================== */
 .acad-blog-direct-section {
-    margin-top: 50px;
-    padding-top: 40px;
+    margin-top: 85px !important;
+    padding-top: 85px !important;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 

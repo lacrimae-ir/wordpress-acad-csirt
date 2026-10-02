@@ -1020,7 +1020,7 @@ html[data-theme="light"] .megamenu-contact-link:hover {
 .acad-home-hero {
   position: relative;
   z-index: 2;
-  padding: 115px 0 55px 0;
+  padding: 115px 0 85px 0 !important;
   background: linear-gradient(180deg, rgba(13, 19, 33, 0.5) 0%, rgba(8, 12, 20, 1) 100%);
 }
 
@@ -2118,7 +2118,7 @@ html[data-theme="dark"] .hero-callout-lines .leader-signal-flow {
 .acad-network-section {
   position: relative;
   z-index: 2;
-  padding: 90px 0;
+  padding: 85px 0 !important;
   background: rgba(10, 14, 23, 0.65);
 }
 
@@ -2547,7 +2547,7 @@ html[data-theme="dark"] .hero-callout-lines .leader-signal-flow {
 .acad-activities-gallery-section {
   position: relative;
   z-index: 2;
-  padding: 85px 0;
+  padding: 85px 0 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   background: rgba(10, 16, 28, 0.5);
   scroll-margin-top: 115px;
@@ -2684,8 +2684,8 @@ html[data-theme="dark"] .hero-callout-lines .leader-signal-flow {
 .acad-leadership-section {
   position: relative;
   z-index: 2;
-  padding: 85px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 85px 0 !important;
+  border-top: none !important;
 }
 
 .leadership-heading {
@@ -4562,7 +4562,7 @@ html[data-theme="light"] .island-logo-text .logo-csirt {
 
 /* 3. Core Ecosystem Pillars ("What We Do") */
 .acad-core-pillars-section {
-  padding: 85px 0 60px 0;
+  padding: 85px 0 !important;
   position: relative;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -4885,7 +4885,7 @@ html[data-theme="light"] .island-logo-text .logo-csirt {
 /* 6. Knowledge Hub (#knowledge, #research) */
 .acad-research-section,
 .acad-knowledge-section {
-  padding: 85px 0 65px 0;
+  padding: 85px 0 !important;
   position: relative;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
