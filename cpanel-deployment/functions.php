@@ -646,3 +646,135 @@ function acadcsirt_get_post_thumbnail_url( $post_id = null, $size = 'large' ) {
     return acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' );
 }
 
+/**
+ * =========================================================================
+ * ACAD-CSIRT: Disable Inotek Parent Theme Open Graph / Fallback Meta Tags
+ * & Output Official High-Resolution Open Graph and Twitter Cards
+ * =========================================================================
+ */
+function acadcsirt_kill_inotek_parent_seo() {
+    remove_action( 'wp_head', 'inotek_open_graph_meta', 5 );
+    remove_action( 'wp_head', 'inotek_fallback_meta_description', 1 );
+}
+add_action( 'after_setup_theme', 'acadcsirt_kill_inotek_parent_seo', 999 );
+add_action( 'init', 'acadcsirt_kill_inotek_parent_seo', 999 );
+add_action( 'wp_head', 'acadcsirt_kill_inotek_parent_seo', 0 );
+
+// Override default Inotek OG image theme mod if accessed anywhere
+add_filter( 'theme_mod_inotek_og_image', function( $url ) {
+    return acadcsirt_asset_url( 'news-mou-bssn-group.jpg' );
+} );
+
+// Prevent document title from showing "IT Solutions"
+add_filter( 'pre_get_document_title', function( $title ) {
+    if ( is_front_page() || is_home() ) {
+        return 'ACAD-CSIRT Indonesia | Academic Computer Security Incident Response Team';
+    }
+    return $title;
+}, 999 );
+
+add_filter( 'document_title_parts', function( $parts ) {
+    if ( is_front_page() || is_home() ) {
+        $parts['title'] = 'ACAD-CSIRT Indonesia | Academic Computer Security Incident Response Team';
+        unset( $parts['tagline'] );
+        unset( $parts['site'] );
+    } elseif ( isset( $parts['title'] ) && strpos( $parts['title'], 'IT Solutions' ) !== false ) {
+        $parts['title'] = 'ACAD-CSIRT Indonesia';
+    }
+    return $parts;
+}, 999 );
+
+/**
+ * Universal ACAD-CSIRT Open Graph & Twitter Cards Engine
+ * Outputs pristine rich preview metadata for WhatsApp, Telegram, LinkedIn, Facebook, and Twitter.
+ */
+function acadcsirt_open_graph_meta() {
+    // If a dedicated SEO plugin like Yoast or RankMath is active, let it handle meta
+    if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) ) {
+        return;
+    }
+
+    $site_name  = 'ACAD-CSIRT Indonesia';
+    $site_title = 'ACAD-CSIRT Indonesia | Academic Computer Security Incident Response Team';
+    $site_desc  = 'Portal resmi ACAD-CSIRT Indonesia (Academic Computer Security Incident Response Team). Wadah kolaborasi keamanan siber pendidikan tinggi, penanganan insiden, dan ketahanan digital nasional bersama BSSN.';
+    
+    // Official high-resolution ACAD-CSIRT banner for general site sharing
+    $default_og_image = acadcsirt_asset_url( 'news-mou-bssn-group.jpg' );
+
+    if ( is_front_page() || is_home() ) {
+        $title = $site_title;
+        $desc  = $site_desc;
+        $image = $default_og_image;
+        $url   = home_url( '/' );
+        $type  = 'website';
+    } elseif ( is_singular() ) {
+        $post_id = get_queried_object_id();
+        
+        // Safeguard: Check if this singular page is actually the homepage (page 509)
+        $front_page_id = (int) get_option( 'page_on_front' );
+        if ( $front_page_id && $post_id === $front_page_id ) {
+            $title = $site_title;
+            $desc  = $site_desc;
+            $image = $default_og_image;
+            $url   = home_url( '/' );
+            $type  = 'website';
+        } else {
+            $raw_title = get_the_title( $post_id );
+            // Guard against any leftover demo page titles
+            if ( strpos( $raw_title, 'IT Solutions' ) !== false ) {
+                $title = $site_title;
+            } else {
+                $title = $raw_title . ' - ' . $site_name;
+            }
+
+            $excerpt = get_the_excerpt( $post_id );
+            if ( empty( $excerpt ) ) {
+                $raw_content = get_post_field( 'post_content', $post_id );
+                $excerpt = wp_trim_words( $raw_content, 35 );
+            }
+            $desc = ! empty( $excerpt ) ? wp_strip_all_tags( $excerpt ) : $site_desc;
+            
+            // Guard against demo text
+            if ( strpos( $desc, 'Inotek' ) !== false || strpos( $desc, 'TECHNOLOGY BUSINESS SOLUTION' ) !== false ) {
+                $desc = $site_desc;
+            }
+
+            // Intelligent post image engine: matches exact post ID or title keywords
+            $image = function_exists( 'acadcsirt_get_post_image' ) ? acadcsirt_get_post_image( $post_id ) : $default_og_image;
+            $url   = get_permalink( $post_id );
+            $type  = is_single() ? 'article' : 'website';
+        }
+    } else {
+        $title = wp_get_document_title();
+        if ( strpos( $title, 'IT Solutions' ) !== false ) {
+            $title = $site_title;
+        }
+        $desc  = $site_desc;
+        $image = $default_og_image;
+        $url   = home_url( add_query_arg( array(), $GLOBALS['wp']->request ?? '' ) );
+        $type  = 'website';
+    }
+
+    // Absolute fallback check: never allow empty image or default Inotek banner
+    if ( empty( $image ) || strpos( $image, 'og-default.jpg' ) !== false ) {
+        $image = $default_og_image;
+    }
+
+    echo '<meta name="description" content="' . esc_attr( $desc ) . '" />' . "\n";
+    echo '<meta property="og:site_name" content="' . esc_attr( $site_name ) . '" />' . "\n";
+    echo '<meta property="og:title" content="' . esc_attr( $title ) . '" />' . "\n";
+    echo '<meta property="og:description" content="' . esc_attr( $desc ) . '" />' . "\n";
+    echo '<meta property="og:url" content="' . esc_url( $url ) . '" />' . "\n";
+    echo '<meta property="og:type" content="' . esc_attr( $type ) . '" />' . "\n";
+    echo '<meta property="og:image" content="' . esc_url( $image ) . '" />' . "\n";
+    echo '<meta property="og:image:secure_url" content="' . esc_url( $image ) . '" />' . "\n";
+    echo '<meta property="og:image:width" content="1200" />' . "\n";
+    echo '<meta property="og:image:height" content="630" />' . "\n";
+    echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
+    echo '<meta name="twitter:title" content="' . esc_attr( $title ) . '" />' . "\n";
+    echo '<meta name="twitter:description" content="' . esc_attr( $desc ) . '" />' . "\n";
+    echo '<meta name="twitter:image" content="' . esc_url( $image ) . '" />' . "\n";
+}
+add_action( 'wp_head', 'acadcsirt_open_graph_meta', 1 );
+
+

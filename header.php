@@ -19,21 +19,7 @@
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 
 	<?php
-	// Fallback meta description if no SEO plugin is active
-	if ( ! defined( 'WPSEO_VERSION' ) && ! defined( 'RANK_MATH_VERSION' ) ) :
-		if ( is_front_page() ) :
-			echo '<meta name="description" content="Portal resmi ACAD-CSIRT Indonesia (Academic Computer Security Incident Response Team). Wadah kolaborasi keamanan siber pendidikan tinggi, penanganan insiden, dan ketahanan digital nasional bersama BSSN." />' . "\n";
-			echo '<meta property="og:title" content="ACAD-CSIRT Indonesia | Academic Computer Security Incident Response Team" />' . "\n";
-			echo '<meta property="og:description" content="Portal resmi ACAD-CSIRT Indonesia (Academic Computer Security Incident Response Team). Wadah kolaborasi keamanan siber pendidikan tinggi, penanganan insiden, dan ketahanan digital nasional bersama BSSN." />' . "\n";
-			echo '<meta property="og:url" content="' . esc_url( home_url( '/' ) ) . '" />' . "\n";
-			echo '<meta property="og:type" content="website" />' . "\n";
-		else :
-			inotek_fallback_meta_description();
-			inotek_open_graph_meta();
-		endif;
-	endif;
-
-	// WordPress hook for plugins, scripts, styles, and SEO plugins
+	// WordPress hook for plugins, scripts, styles, Open Graph engine, and SEO plugins
 	wp_head();
 	?>
 </head>

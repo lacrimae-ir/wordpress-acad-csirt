@@ -823,6 +823,34 @@ document.addEventListener("DOMContentLoaded", function () {
       origLink.href = story.link || "https://acad-csirt.org/";
     }
 
+    // Setup Direct Link and Copy Link buttons in Reader Toolbar
+    const copyLinkBtn = document.getElementById("readerCopyLinkBtn");
+    const copyLinkText = document.getElementById("readerCopyLinkText");
+    const directLink = document.getElementById("readerExternalLink");
+    const articleFullUrl = story.link || (window.location.origin + window.location.pathname + "#story-" + storyId);
+
+    if (directLink) {
+      directLink.href = articleFullUrl;
+    }
+
+    if (copyLinkBtn) {
+      copyLinkBtn.onclick = function() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(articleFullUrl).then(function() {
+            if (copyLinkText) {
+              const old = copyLinkText.textContent;
+              copyLinkText.textContent = "Tautan Berhasil Disalin! ✓";
+              setTimeout(function() { copyLinkText.textContent = old; }, 2500);
+            }
+          }).catch(function() {
+            window.prompt("Salin tautan warta ini:", articleFullUrl);
+          });
+        } else {
+          window.prompt("Salin tautan warta ini:", articleFullUrl);
+        }
+      };
+    }
+
     // Reset scroll and progress bar
     if (readerScrollContainer) readerScrollContainer.scrollTop = 0;
     if (readerProgressFill) readerProgressFill.style.width = "0%";
@@ -974,6 +1002,36 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   });
+
+  // Auto-open story reader modal if URL has hash (e.g. #story-post-4133 or #story-4133)
+  function checkUrlHashForStory() {
+    const rawHash = (window.location.hash || "").trim();
+    if (!rawHash) return;
+    let storyId = "";
+    if (rawHash.indexOf("#story-") === 0) {
+      storyId = rawHash.replace("#story-", "");
+    } else if (rawHash.indexOf("#post-") === 0) {
+      storyId = rawHash.replace("#", "");
+    }
+    if (storyId) {
+      setTimeout(function () {
+        if (typeof openFullscreenReader === "function") {
+          if ((typeof storiesData !== "undefined" && storiesData[storyId]) || document.querySelector('[data-story-id="' + storyId + '"]')) {
+            openFullscreenReader(storyId);
+          } else if ((typeof storiesData !== "undefined" && storiesData["post-" + storyId]) || document.querySelector('[data-story-id="post-' + storyId + '"]')) {
+            openFullscreenReader("post-" + storyId);
+          }
+        }
+      }, 400);
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", checkUrlHashForStory);
+  } else {
+    checkUrlHashForStory();
+  }
+  window.addEventListener("hashchange", checkUrlHashForStory);
+
 
   /* ==========================================================================
      Mini Timeline Horizontal Path Drag & Scroll Controller

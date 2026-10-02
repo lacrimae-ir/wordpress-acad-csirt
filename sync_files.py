@@ -39,7 +39,9 @@ files_to_sync = [
     (os.path.join('assets', 'js', 'acadcsirt-ui-fingerprint.js'), os.path.join('assets', 'js', 'acadcsirt-ui-fingerprint.js')),
     (os.path.join('assets', 'js', 'acadcsirt-device-detect.js'), os.path.join('assets', 'js', 'acadcsirt-device-detect.js')),
     (os.path.join('assets', 'js', 'acadcsirt-antibot.js'), os.path.join('assets', 'js', 'acadcsirt-antibot.js')),
-    (os.path.join('assets', 'images', 'hero_indonesia_constellation_map.svg'), os.path.join('assets', 'images', 'hero_indonesia_constellation_map.svg'))
+    (os.path.join('assets', 'images', 'hero_indonesia_constellation_map.svg'), os.path.join('assets', 'images', 'hero_indonesia_constellation_map.svg')),
+    (os.path.join('assets', 'images', 'og-default.jpg'), os.path.join('assets', 'images', 'og-default.jpg')),
+    ('screenshot.png', 'screenshot.png')
 ]
 
 for src_rel, dst_rel in files_to_sync:

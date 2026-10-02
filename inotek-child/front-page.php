@@ -5929,6 +5929,23 @@ html[data-theme="light"] .acad-footer-brand-logo {
                     <!-- Full formatted article body injected dynamically -->
                 </div>
 
+                <!-- Article Actions / Share Bar -->
+                <div class="reader-action-toolbar" style="margin-top: 40px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                        <button type="button" class="btn-reader-share" id="readerCopyLinkBtn" style="background: rgba(224,99,65,0.15); border: 1px solid rgba(224,99,65,0.4); color: #FFF; padding: 10px 22px; border-radius: 9999px; font-weight: 600; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-share-nodes"></i>
+                            <span id="readerCopyLinkText">Salin Tautan Berita</span>
+                        </button>
+                        <a href="#" id="readerExternalLink" target="_blank" rel="noopener noreferrer" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #FFF; padding: 10px 22px; border-radius: 9999px; font-weight: 600; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Buka Halaman Lengkap</span>
+                        </a>
+                    </div>
+                    <button type="button" class="btn-reader-close-bottom" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: #CBD5E1; padding: 10px 22px; border-radius: 9999px; font-weight: 600; font-size: 0.9rem; cursor: pointer;">
+                        <i class="fa-solid fa-chevron-left"></i> Kembali ke Beranda
+                    </button>
+                </div>
+
 
             </article>
         </main>
