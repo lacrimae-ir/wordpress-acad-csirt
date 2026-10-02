@@ -5594,7 +5594,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 <!-- Card 1: LEARNING -->
                 <div class="knowledge-hub-card" role="button" tabindex="0" onclick="window.location.href='<?php echo esc_url( home_url( '/learning/' ) ); ?>';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='<?php echo esc_url( home_url( '/learning/' ) ); ?>';}">
                     <div class="knowledge-hub-thumb">
-                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-soc-lab.png' ) ); ?>" alt="ACAD-CSIRT Learning Platform" class="knowledge-hub-img" loading="lazy" />
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'knowledge-learning-soc.png' ) ); ?>" alt="ACAD-CSIRT Learning Platform" class="knowledge-hub-img" loading="lazy" />
                         <span class="knowledge-hub-badge"><i class="fa-solid fa-graduation-cap"></i> <span data-lang-id="LMS Platform" data-lang-en="LMS Platform">LMS Platform</span></span>
                     </div>
                     <div class="knowledge-hub-body">
