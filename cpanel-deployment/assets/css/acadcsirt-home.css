@@ -112,14 +112,15 @@ html {
   top: 16px !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
-  z-index: 999999 !important;
+  z-index: 9999999 !important;
   width: calc(100% - 40px) !important;
   max-width: 1200px !important;
   opacity: 1 !important;
   visibility: visible !important;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
   pointer-events: auto !important;
   margin: 0 auto !important;
+  box-sizing: border-box !important;
 }
 
 .island-inner {
@@ -127,25 +128,24 @@ html {
   align-items: center !important;
   justify-content: space-between !important;
   gap: 8px !important;
-  background: rgba(14, 21, 38, 0.98) !important; /* Rich Navy Slate for maximum contrast against dark background */
-  border: 2px solid rgba(255, 255, 255, 0.65) !important; /* Crisp, luminous white border */
+  width: 100% !important;
+  background: #000000 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   border-radius: 9999px !important;
-  padding: 5px 8px 5px 16px !important;
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.95),
-              0 0 0 1px rgba(255, 255, 255, 0.3),
-              0 0 35px rgba(224, 99, 65, 0.55) !important;
+  padding: 6px 20px !important;
+  box-shadow: none !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-sizing: border-box !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .acad-island-navbar.island-compact .island-inner {
-  background: rgba(10, 15, 28, 0.98) !important;
-  border-color: rgba(224, 99, 65, 0.85) !important;
-  padding: 4px 6px 4px 14px !important;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.95),
-              0 0 35px rgba(224, 99, 65, 0.65) !important;
-  gap: 6px !important;
+  background: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  padding: 5px 18px !important;
+  box-shadow: none !important;
+  gap: 8px !important;
 }
 
 .island-brand {

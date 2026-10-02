@@ -50,11 +50,18 @@ $is_blog_page      = is_home() || is_archive() || is_singular( 'post' ) || is_se
     background: #000000 !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
     border-radius: 9999px !important;
-    padding: 6px 18px !important;
+    padding: 6px 20px !important;
     box-shadow: none !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
     box-sizing: border-box !important;
+}
+
+.acad-island-navbar.island-compact .island-inner {
+    background: #000000 !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
+    padding: 5px 18px !important;
+    box-shadow: none !important;
 }
 
 html[data-theme="light"] .acad-island-navbar .island-inner {
@@ -520,3 +527,23 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
         </div>
     </div>
 </header>
+
+<script id="acadIslandNavbarScrollScript">
+(function() {
+    function checkSharedIslandScroll() {
+        var island = document.getElementById('dynamicIslandHome') || document.querySelector('.acad-island-navbar');
+        if (!island) return;
+        if (window.scrollY > 40) {
+            island.classList.add('island-compact');
+        } else {
+            island.classList.remove('island-compact');
+        }
+    }
+    window.addEventListener('scroll', checkSharedIslandScroll, { passive: true });
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkSharedIslandScroll);
+    } else {
+        checkSharedIslandScroll();
+    }
+})();
+</script>

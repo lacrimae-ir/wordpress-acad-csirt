@@ -82,10 +82,16 @@ wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsi
     min-height: 100vh;
     background-color: var(--csirt-bg-obsidian, #07090E);
     color: var(--csirt-text-light, #E2E8F0);
-    padding-top: 130px;
+    padding-top: 115px !important;
     padding-bottom: 100px;
     position: relative;
     overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .services-page-wrap {
+        padding-top: 100px !important;
+    }
 }
 
 html[data-theme="light"] .services-page-wrap {
@@ -255,6 +261,7 @@ html[data-theme="light"] .pillar-tab-btn.active {
     overflow: hidden;
     transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
     backdrop-filter: blur(12px);
+    scroll-margin-top: 100px !important;
 }
 
 html[data-theme="light"] .pillar-stack-item {

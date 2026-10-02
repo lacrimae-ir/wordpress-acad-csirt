@@ -4221,7 +4221,7 @@ html[data-theme="light"] .load-more-all-loaded-note {
     background: #000000 !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
     border-radius: 9999px !important;
-    padding: 6px 18px !important;
+    padding: 6px 20px !important;
     box-sizing: border-box !important;
     pointer-events: auto !important;
 }
