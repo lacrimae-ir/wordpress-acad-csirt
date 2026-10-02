@@ -5488,12 +5488,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 <!-- 4. SECURITY ASSESMENT -->
                 <div class="core-pillar-card" style="--pillar-accent: #10B981;">
                     <div class="pillar-card-image-wrap">
-                        <div class="pillar-image-placeholder">
-                            <div class="placeholder-inner">
-                                <i class="fa-regular fa-image placeholder-icon"></i>
-                                <span class="placeholder-text">IMAGE PLACEHOLDER</span>
-                            </div>
-                        </div>
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'service-security-assessment.jpg' ) ); ?>" alt="Security Assessment - Vulnerability Assessment &amp; Pentest" class="pillar-card-img" loading="lazy" />
                     </div>
                     <div class="pillar-card-badge"><i class="fa-solid fa-clipboard-check"></i> PILAR 4</div>
                     <h3 class="pillar-card-title">SECURITY ASSESMENT</h3>
