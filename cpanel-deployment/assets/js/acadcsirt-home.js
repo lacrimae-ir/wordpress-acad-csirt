@@ -2542,37 +2542,3 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-/* ==========================================================================
-   Universal Desktop Mouse Wheel Scroll Engine (Zero-Lock Guarantee)
-   ========================================================================== */
-(function() {
-    if (window.__acadUniversalWheelEngineInitialized) return;
-    window.__acadUniversalWheelEngineInitialized = true;
-
-    window.addEventListener('wheel', function(e) {
-        var activeModal = document.querySelector(
-            '.acad-modal-backdrop.open, .acad-modal-backdrop.active, ' +
-            '.adigsi-fullscreen-page-overlay.is-active, ' +
-            '.acad-fullscreen-reader.open'
-        );
-        if (activeModal) return;
-
-        var t = e.target;
-        while (t && t !== document.body && t !== document.documentElement) {
-            if (t.classList && (
-                t.classList.contains('dir-region-pills-scroll') || 
-                t.classList.contains('dir-region-left-group') || 
-                t.classList.contains('mini-tl-scroll')
-            )) {
-                return;
-            }
-            t = t.parentElement;
-        }
-
-        var delta = e.deltaY;
-        if (delta) {
-            var factor = e.deltaMode === 1 ? 33 : (e.deltaMode === 2 ? window.innerHeight : 1);
-            window.scrollBy({ top: delta * factor, behavior: 'auto' });
-        }
-    }, { passive: true });
-})();

@@ -64,7 +64,7 @@ body.page-template-template-history .sticky-header,
 
 /* Smooth Scrolling & Universal Offset for Floating Island */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 .acad-history-hero,

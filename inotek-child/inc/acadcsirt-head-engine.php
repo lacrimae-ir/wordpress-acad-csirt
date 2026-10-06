@@ -372,15 +372,15 @@ svg, img, canvas, picture, video, iframe,
 <style id="acad-zero-lock-scroll-architecture">
 html {
     width: 100% !important;
-    overflow-x: visible !important;
-    overflow-y: scroll !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
     height: auto !important;
-    scroll-behavior: smooth;
+    scroll-behavior: auto !important;
 }
 body {
     width: 100% !important;
-    overflow-x: visible !important;
-    overflow-y: visible !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
     min-height: 100vh !important;
     height: auto !important;
 }

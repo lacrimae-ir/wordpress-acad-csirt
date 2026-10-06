@@ -3049,29 +3049,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }, { passive: false });
     }
 
-    // Active Desktop Mouse Wheel Scroll Engine - Guaranteed Window Scrolling
-    window.addEventListener("wheel", function (e) {
-        if (campusModalEl && (campusModalEl.classList.contains("open") || campusModalEl.classList.contains("active") || campusModalEl.style.display === "flex")) {
-            return;
-        }
-        var joinModal = document.getElementById("acadcsirtRegistrationModal");
-        if (joinModal && (joinModal.classList.contains("is-active") || joinModal.style.visibility === "visible")) {
-            return;
-        }
-        var t = e.target;
-        while (t && t !== document.body && t !== document.documentElement) {
-            if (t.classList && (t.classList.contains("dir-region-pills-scroll") || t.classList.contains("dir-region-left-group"))) {
-                return;
-            }
-            t = t.parentElement;
-        }
-        var delta = e.deltaY;
-        if (delta) {
-            var factor = e.deltaMode === 1 ? 33 : (e.deltaMode === 2 ? window.innerHeight : 1);
-            window.scrollBy({ top: delta * factor, behavior: 'auto' });
-        }
-    }, { passive: true });
-
     // 10. Check URL Parameters for Initial Filter (e.g. ?region=jawa)
     try {
         var urlParams = new URLSearchParams(window.location.search);
