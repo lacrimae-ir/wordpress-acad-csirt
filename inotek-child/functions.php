@@ -540,12 +540,24 @@ add_action( 'wp_head', function() {
  * lalu jatuh ke uploads/acadcsirt/ jika belum ada.
  */
 function acadcsirt_asset_url( $filename ) {
-    $clean_file = ltrim( $filename, '/' );
+    $parts = explode( '?', $filename, 2 );
+    $clean_file = ltrim( $parts[0], '/' );
+    $custom_query = isset( $parts[1] ) ? $parts[1] : '';
+
     $theme_path = get_stylesheet_directory() . '/assets/images/acadcsirt/' . $clean_file;
     if ( file_exists( $theme_path ) ) {
-        return get_stylesheet_directory_uri() . '/assets/images/acadcsirt/' . $clean_file;
+        $base_url = get_stylesheet_directory_uri() . '/assets/images/acadcsirt/' . $clean_file;
+        $ver = filemtime( $theme_path );
+    } else {
+        $base_url = home_url( '/wp-content/uploads/acadcsirt/' . $clean_file );
+        $upload_path = defined( 'WP_CONTENT_DIR' ) ? WP_CONTENT_DIR . '/uploads/acadcsirt/' . $clean_file : '';
+        $ver = ( $upload_path && file_exists( $upload_path ) ) ? filemtime( $upload_path ) : time();
     }
-    return home_url( '/wp-content/uploads/acadcsirt/' . $clean_file );
+
+    if ( ! empty( $custom_query ) ) {
+        return $base_url . '?' . $custom_query;
+    }
+    return $base_url . ( $ver ? '?v=' . $ver : '' );
 }
 
 /**
@@ -583,7 +595,7 @@ function acadcsirt_get_post_thumbnail_url( $post_id = null, $size = 'large' ) {
         4103 => 'gallery-2.jpg',                   // Honeypot Sensor
         4104 => 'kegiatan-sambutan-pimpinan.png',   // SOC Best Practices
         4105 => 'kegiatan-summit-delegates.png',    // Cyber Ranking / Summit
-        4109 => 'kegiatan-sambutan-pimpinan.png',   // Munas APTIKOM / Acara Mendatang
+        4109 => 'news-munas-aptikom-2026.jpg',   // Munas APTIKOM / Acara Mendatang
         4133 => 'news-mou-bssn-infoguard.jpg',     // Signing MoU Infoguard di BSSN
     );
 
@@ -595,7 +607,7 @@ function acadcsirt_get_post_thumbnail_url( $post_id = null, $size = 'large' ) {
     $title = strtolower( get_the_title( $post_id ) );
 
     if ( strpos( $title, 'aptikom' ) !== false || strpos( $title, 'keikutsertaan' ) !== false ) {
-        return acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' );
+        return acadcsirt_asset_url( 'news-munas-aptikom-2026.jpg' );
     }
 
     if ( strpos( $title, 'mou' ) !== false || strpos( $title, 'infoguard' ) !== false ) {

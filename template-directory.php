@@ -283,8 +283,9 @@ body {
     cursor: pointer !important;
     transition: all 0.2s ease !important;
 }
-.lang-tab-btn.active {
-    background: #E06341 !important;
+.lang-tab-btn.active,
+.lang-tab-btn.active:hover {
+    background: #B85035 !important;
     color: #FFFFFF !important;
 }
 
@@ -423,8 +424,9 @@ html[data-theme="light"] .island-lang-tab {
     border-color: rgba(15,23,42,0.12) !important;
 }
 html[data-theme="light"] .lang-tab-btn { color: #64748B !important; }
-html[data-theme="light"] .lang-tab-btn.active {
-    background: #E06341 !important;
+html[data-theme="light"] .lang-tab-btn.active,
+html[data-theme="light"] .lang-tab-btn.active:hover {
+    background: #B85035 !important;
     color: #FFFFFF !important;
 }
 html[data-theme="light"] .acad-island-navbar .island-theme-toggle {

@@ -128,7 +128,7 @@ span#knowledge {
    ========================================================================== */
 .acad-island-navbar {
   position: fixed !important;
-  top: 16px !important;
+  top: 54px !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
   z-index: 9999999 !important;
@@ -1039,7 +1039,7 @@ html[data-theme="light"] .megamenu-contact-link:hover {
 .acad-home-hero {
   position: relative;
   z-index: 2;
-  padding: 115px 0 85px 0 !important;
+  padding: 135px 0 85px 0 !important;
   background: linear-gradient(180deg, rgba(13, 19, 33, 0.5) 0%, rgba(8, 12, 20, 1) 100%);
 }
 
@@ -2137,7 +2137,7 @@ html[data-theme="dark"] .hero-callout-lines .leader-signal-flow {
 .acad-network-section {
   position: relative;
   z-index: 2;
-  padding: 85px 0 !important;
+  padding: 85px 0;
   background: rgba(10, 14, 23, 0.65);
 }
 
@@ -2566,7 +2566,7 @@ html[data-theme="dark"] .hero-callout-lines .leader-signal-flow {
 .acad-activities-gallery-section {
   position: relative;
   z-index: 2;
-  padding: 85px 0 !important;
+  padding: 85px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   background: rgba(10, 16, 28, 0.5);
   scroll-margin-top: 115px;
@@ -2703,7 +2703,7 @@ html[data-theme="dark"] .hero-callout-lines .leader-signal-flow {
 .acad-leadership-section {
   position: relative;
   z-index: 2;
-  padding: 85px 0 !important;
+  padding: 85px 0;
   border-top: none !important;
 }
 
@@ -3937,7 +3937,7 @@ html[data-theme="light"] .alliance-role {
 }
 .about-pillars-grid {
   display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
+  grid-template-columns: 1fr !important;
   gap: 16px !important;
   margin-bottom: 32px !important;
 }
@@ -4581,7 +4581,7 @@ html[data-theme="light"] .island-logo-text .logo-csirt {
 
 /* 3. Core Ecosystem Pillars ("What We Do") */
 .acad-core-pillars-section {
-  padding: 85px 0 !important;
+  padding: 85px 0;
   position: relative;
   border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
 }
@@ -4908,7 +4908,7 @@ body.dark-theme .acad-core-pillars-section {
 /* 6. Knowledge Hub (#knowledge, #research) */
 .acad-research-section,
 .acad-knowledge-section {
-  padding: 85px 0 !important;
+  padding: 85px 0;
   position: relative;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -8425,4 +8425,194 @@ body.modal-open {
   background-image: -webkit-linear-gradient(45deg, #FF8F70 25%, transparent 20%, transparent 50%, #FF8F70 50%, #FF8F70 75%, transparent 75%, transparent);
   background-image: linear-gradient(45deg, #FF8F70 25%, transparent 20%, transparent 50%, #FF8F70 50%, #FF8F70 75%, transparent 75%, transparent);
 }
+
+/* =============================================================================
+   MASTER MOBILE SECTION GAP HARMONIZATION & ALIGNMENT (Consistent Spacing)
+   ============================================================================= */
+@media (max-width: 768px) {
+  section.acad-home-hero,
+  .acad-home-hero {
+    padding-top: 92px !important;
+    padding-bottom: 48px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  section.acad-about-section,
+  .acad-about-section,
+  section.acad-network-section,
+  .acad-network-section,
+  section.acad-core-pillars-section,
+  .acad-core-pillars-section,
+  section.acad-workflow-section,
+  .acad-workflow-section,
+  section.acad-knowledge-section,
+  .acad-knowledge-section,
+  section.acad-activities-gallery-section,
+  .acad-activities-gallery-section,
+  section.acad-leadership-section,
+  .acad-leadership-section,
+  section.acad-expert-team-section,
+  .acad-expert-team-section,
+  .acad-adigsi-footer,
+  footer.acad-adigsi-footer {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* 2. Harmonize ACAD-CSIRT Official News & Announcements Sub-Section */
+  .acad-blog-direct-section {
+    margin-top: 48px !important;
+    padding-top: 48px !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+  html[data-theme="light"] .acad-blog-direct-section {
+    border-top-color: #E2E8F0 !important;
+  }
+
+  /* 3. Harmonize Section Headers across all sections */
+  .section-header-block,
+  .services-header-center,
+  .acad-team-header,
+  .knowledge-header-center,
+  .expand-header-row,
+  .acad-knowledge-section .section-header-block {
+    margin-top: 0 !important;
+    margin-bottom: 24px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .section-header-block h2,
+  .services-section-title,
+  .acad-team-title,
+  .knowledge-header-center h2,
+  .expand-heading,
+  .acad-about-section .about-heading {
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+    font-size: 1.65rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .section-header-block p,
+  .services-section-desc,
+  .knowledge-header-center p,
+  .expand-desc,
+  .acad-about-section .about-lead,
+  .acad-about-section .about-desc {
+    margin-bottom: 0 !important;
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+  }
+
+  .event-announcement-wrapper {
+    margin: 0 0 20px 0 !important;
+  }
+
+  /* 4. Harmonize Card Gaps on Mobile */
+  .core-pillars-grid,
+  .core-pillars-grid.four-pillars,
+  .knowledge-hub-grid,
+  .activities-grid,
+  .expanded-posts-grid,
+  .acad-team-grid {
+    gap: 16px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* 5. Harmonize Bottom CTA / Actions in each section */
+  .about-action-row,
+  .services-discover-wrap,
+  .acad-team-action,
+  .gallery-view-more,
+  .acad-knowledge-bottom-action,
+  .acad-load-more-row {
+    margin-top: 24px !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* 6. Zero-out rogue margins and paddings on inner containers */
+  .acad-expert-team-container {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  section > .container > *:last-child,
+  .acad-home-hero > .container > *:last-child,
+  .acad-about-section > .container > *:last-child,
+  .acad-network-section > .container > *:last-child,
+  .acad-core-pillars-section > .container > *:last-child,
+  .acad-workflow-section > .container > *:last-child,
+  .acad-knowledge-section > .container > *:last-child,
+  .acad-activities-gallery-section > .container > *:last-child,
+  .acad-leadership-section > .container > *:last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  section.acad-home-hero,
+  .acad-home-hero {
+    padding-top: 86px !important;
+    padding-bottom: 40px !important;
+  }
+
+  section.acad-about-section,
+  .acad-about-section,
+  section.acad-network-section,
+  .acad-network-section,
+  section.acad-core-pillars-section,
+  .acad-core-pillars-section,
+  section.acad-workflow-section,
+  .acad-workflow-section,
+  section.acad-knowledge-section,
+  .acad-knowledge-section,
+  section.acad-activities-gallery-section,
+  .acad-activities-gallery-section,
+  section.acad-leadership-section,
+  .acad-leadership-section,
+  section.acad-expert-team-section,
+  .acad-expert-team-section,
+  .acad-adigsi-footer,
+  footer.acad-adigsi-footer {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .acad-blog-direct-section {
+    margin-top: 40px !important;
+    padding-top: 40px !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .section-header-block,
+  .services-header-center,
+  .acad-team-header,
+  .knowledge-header-center,
+  .expand-header-row,
+  .acad-knowledge-section .section-header-block {
+    margin-bottom: 20px !important;
+  }
+
+  .section-header-block h2,
+  .services-section-title,
+  .acad-team-title,
+  .knowledge-header-center h2,
+  .expand-heading,
+  .acad-about-section .about-heading {
+    font-size: 1.48rem !important;
+  }
+
+  .acad-load-more-row {
+    margin-top: 20px !important;
+  }
+}
+
 

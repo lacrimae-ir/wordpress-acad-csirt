@@ -66,7 +66,7 @@ $asset_ver = '3.0.' . time();
 
         $is_upcoming = ( $post_id === 4109 || strpos( $post_lower, 'aptikom' ) !== false || strpos( $post_lower, 'ke-3' ) !== false || strpos( $post_lower, 'mendatang' ) !== false );
 
-        $thumb_url = $is_upcoming ? acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' ) : acadcsirt_get_post_thumbnail_url( $post_id, 'full' );
+        $thumb_url = ( $post_id === 4109 || strpos( $post_lower, 'aptikom' ) !== false ) ? acadcsirt_asset_url( 'news-munas-aptikom-2026.jpg' ) : ( $is_upcoming ? acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' ) : acadcsirt_get_post_thumbnail_url( $post_id, 'full' ) );
         $post_slug = get_post_field( 'post_name', $post_id );
         $story_id_map = array(
             4093 => 'post-141',
@@ -95,14 +95,13 @@ $asset_ver = '3.0.' . time();
             </div>
 
             <header class="acad-single-header">
-                <div style="margin-bottom: 12px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <div style="margin-bottom: 12px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; align-items: center;">
                     <?php if ( $is_upcoming ) : ?>
-                        <span style="display: inline-flex; align-items: center; gap: 6px; background: #E06341; color: #FFFFFF; font-family: var(--font-heading); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 5px 14px; border-radius: 9999px;">
-                            <i class="fa-solid fa-calendar-check"></i> Acara Mendatang
-                        </span>
-                    <?php endif; ?>
-                    <?php if ( !empty( $post_cats ) ) : ?>
-                        <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="acad-cat-pill-link acad-pill-<?php echo esc_attr( strtolower( $post_cats[0]->slug ) ); ?>" style="font-size: 0.82rem; padding: 5px 14px; text-decoration: none;">
+                        <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="acad-upcoming-badge" style="display: inline-flex; align-items: center; gap: 6px; background: #E06341; color: #FFFFFF !important; font-family: var(--font-heading); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 5px 14px; border-radius: 9999px; text-decoration: none !important; vertical-align: middle; transition: all 0.2s ease;">
+                            <i class="fa-solid fa-calendar-check" style="color: #FFFFFF !important;"></i> <span class="acad-upcoming-badge-text">Acara Mendatang</span>
+                        </a>
+                    <?php elseif ( !empty( $post_cats ) ) : ?>
+                        <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="acad-cat-pill-link acad-pill-<?php echo esc_attr( strtolower( $post_cats[0]->slug ) ); ?>">
                             <i class="fa-solid fa-folder-open"></i> <?php echo esc_html( $post_cats[0]->name ); ?>
                         </a>
                     <?php endif; ?>
@@ -110,7 +109,7 @@ $asset_ver = '3.0.' . time();
                 <h1 class="acad-single-title"><?php the_title(); ?></h1>
                 <div class="acad-card-meta" style="justify-content: center; gap: 20px;">
                     <?php if ( $is_upcoming ) : ?>
-                        <span style="font-size: 1.05rem; font-weight: 700; color: #E06341;"><i class="fa-regular fa-calendar-days"></i> 8–10 Oktober 2026</span>
+                        <span style="font-size: 1.05rem; font-weight: 700; color: #E06341;"><i class="fa-regular fa-calendar-days"></i> 8&ndash;9 Oktober 2026</span>
                         <span><i class="fa-solid fa-shield"></i> ACAD-CSIRT Indonesia</span>
                         <span><i class="fa-regular fa-clock"></i> 3 Menit Baca</span>
                     <?php else : ?>
@@ -181,6 +180,9 @@ $asset_ver = '3.0.' . time();
                 function syncArticleColors() {
                     var textNodes = container.querySelectorAll('p, div, span, li, ol, ul, table, tr, td, th, strong, em, i, b, h1, h2, h3, h4, h5, h6, a');
                     textNodes.forEach(function(el) {
+                        if (el.closest('.acad-promo-cta-grid') || el.closest('a[style*="background"]') || el.closest('[style*="background: #E06341"]') || el.closest('[style*="background: rgba"]')) {
+                            return;
+                        }
                         el.style.removeProperty('color');
                     });
                 }

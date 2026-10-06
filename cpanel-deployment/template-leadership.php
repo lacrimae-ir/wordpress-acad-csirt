@@ -271,8 +271,9 @@ html[data-theme="dark"] .island-lang-tab {
     background: rgba(15, 23, 42, 0.05) !important;
 }
 
-.lang-tab-btn.active {
-    background: #E06341 !important;
+.lang-tab-btn.active,
+.lang-tab-btn.active:hover {
+    background: #B85035 !important;
     color: #FFFFFF !important;
 }
 
@@ -285,8 +286,9 @@ html[data-theme="dark"] .lang-tab-btn:hover {
     background: rgba(255, 255, 255, 0.10) !important;
 }
 
-html[data-theme="dark"] .lang-tab-btn.active {
-    background: #E06341 !important;
+html[data-theme="dark"] .lang-tab-btn.active,
+html[data-theme="dark"] .lang-tab-btn.active:hover {
+    background: #B85035 !important;
     color: #FFFFFF !important;
 }
 

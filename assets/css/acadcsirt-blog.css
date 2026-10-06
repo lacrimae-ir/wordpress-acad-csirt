@@ -223,10 +223,13 @@ body {
   background: rgba(255, 255, 255, 0.10) !important;
 }
 
-.island-lang-tab .lang-tab-btn.active {
-  background: var(--csirt-terracotta) !important;
+.island-lang-tab .lang-tab-btn.active,
+.island-lang-tab .lang-tab-btn.active:hover,
+.acad-island-navbar .island-lang-tab .lang-tab-btn.active,
+.acad-island-navbar .island-lang-tab .lang-tab-btn.active:hover {
+  background: var(--csirt-terracotta, #B85035) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 2px 8px var(--csirt-terracotta-glow) !important;
+  box-shadow: 0 2px 8px var(--csirt-terracotta-glow, rgba(184, 80, 53, 0.45)) !important;
 }
 
 .acad-island-navbar .island-theme-toggle {
@@ -385,8 +388,11 @@ html[data-theme="light"] .island-lang-tab .lang-tab-btn:hover {
   background: rgba(15, 23, 42, 0.05) !important;
 }
 
-html[data-theme="light"] .island-lang-tab .lang-tab-btn.active {
-  background: var(--csirt-terracotta) !important;
+html[data-theme="light"] .island-lang-tab .lang-tab-btn.active,
+html[data-theme="light"] .island-lang-tab .lang-tab-btn.active:hover,
+html[data-theme="light"] .acad-island-navbar .island-lang-tab .lang-tab-btn.active,
+html[data-theme="light"] .acad-island-navbar .island-lang-tab .lang-tab-btn.active:hover {
+  background: var(--csirt-terracotta, #B85035) !important;
   color: #FFFFFF !important;
   box-shadow: 0 2px 8px rgba(184, 80, 53, 0.25) !important;
 }
@@ -1540,63 +1546,233 @@ html[data-theme="light"] .acad-card-taxonomies {
 
 .acad-cat-pill-link {
   font-family: var(--font-heading);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  text-decoration: none;
-  padding: 2px 10px;
-  border-radius: 999px;
-  transition: all 0.2s ease;
-  display: inline-block;
+  text-decoration: none !important;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-sizing: border-box;
+  vertical-align: middle;
 }
 
-.acad-pill-event-munas {
-  background: rgba(224, 99, 65, 0.15);
-  color: #F97316;
-  border: 1px solid rgba(249, 115, 22, 0.3);
+/* Default / Dark Mode Fallback */
+html:not([data-theme="light"]) .acad-cat-pill-link,
+html[data-theme="dark"] .acad-cat-pill-link {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
 }
-.acad-pill-event-munas:hover {
-  background: #F97316;
-  color: #FFFFFF;
+html:not([data-theme="light"]) .acad-cat-pill-link i,
+html[data-theme="dark"] .acad-cat-pill-link i {
+  color: #38BDF8 !important;
 }
-
-.acad-pill-kemitraan-bssn {
-  background: rgba(37, 99, 235, 0.15);
-  color: #3B82F6;
-  border: 1px solid rgba(59, 130, 246, 0.3);
-}
-.acad-pill-kemitraan-bssn:hover {
-  background: #2563EB;
-  color: #FFFFFF;
+html:not([data-theme="light"]) .acad-cat-pill-link:hover,
+html[data-theme="dark"] .acad-cat-pill-link:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: #FFFFFF !important;
 }
 
-.acad-pill-riset-inovasi {
-  background: rgba(16, 185, 129, 0.15);
-  color: #10B981;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+/* Default / Light Mode Fallback */
+html[data-theme="light"] .acad-cat-pill-link {
+  background: #F1F5F9 !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
 }
-.acad-pill-riset-inovasi:hover {
-  background: #10B981;
-  color: #FFFFFF;
+html[data-theme="light"] .acad-cat-pill-link i {
+  color: #0284C7 !important;
 }
-
-.acad-pill-teknologi-soc {
-  background: rgba(6, 182, 212, 0.15);
-  color: #06B6D4;
-  border: 1px solid rgba(6, 182, 212, 0.3);
-}
-.acad-pill-teknologi-soc:hover {
-  background: #06B6D4;
-  color: #FFFFFF;
+html[data-theme="light"] .acad-cat-pill-link:hover {
+  background: #E2E8F0 !important;
+  border-color: #94A3B8 !important;
+  color: #0284C7 !important;
 }
 
-.acad-pill-warta-konsorsium {
-  background: rgba(139, 92, 246, 0.15);
-  color: #A855F7;
-  border: 1px solid rgba(168, 85, 247, 0.3);
+/* Specific Category Variants: Event / Munas / Acara Mendatang */
+html:not([data-theme="light"]) .acad-pill-event,
+html:not([data-theme="light"]) .acad-pill-event-munas,
+html:not([data-theme="light"]) .acad-pill-acara-mendatang,
+html:not([data-theme="light"]) .acad-pill-upcoming-event,
+html[data-theme="dark"] .acad-pill-event,
+html[data-theme="dark"] .acad-pill-event-munas,
+html[data-theme="dark"] .acad-pill-acara-mendatang,
+html[data-theme="dark"] .acad-pill-upcoming-event {
+  background: rgba(224, 99, 65, 0.2) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(251, 146, 60, 0.5) !important;
 }
-.acad-pill-warta-konsorsium:hover {
-  background: #8B5CF6;
-  color: #FFFFFF;
+html:not([data-theme="light"]) .acad-pill-event i,
+html:not([data-theme="light"]) .acad-pill-event-munas i,
+html:not([data-theme="light"]) .acad-pill-acara-mendatang i,
+html:not([data-theme="light"]) .acad-pill-upcoming-event i,
+html[data-theme="dark"] .acad-pill-event i,
+html[data-theme="dark"] .acad-pill-event-munas i,
+html[data-theme="dark"] .acad-pill-acara-mendatang i,
+html[data-theme="dark"] .acad-pill-upcoming-event i {
+  color: #FB923C !important;
+}
+html:not([data-theme="light"]) .acad-pill-event:hover,
+html:not([data-theme="light"]) .acad-pill-event-munas:hover,
+html[data-theme="dark"] .acad-pill-event:hover,
+html[data-theme="dark"] .acad-pill-event-munas:hover {
+  background: #E06341 !important;
+  color: #FFFFFF !important;
+  border-color: #E06341 !important;
+}
+html:not([data-theme="light"]) .acad-pill-event:hover i,
+html:not([data-theme="light"]) .acad-pill-event-munas:hover i,
+html[data-theme="dark"] .acad-pill-event:hover i,
+html[data-theme="dark"] .acad-pill-event-munas:hover i {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .acad-pill-event,
+html[data-theme="light"] .acad-pill-event-munas,
+html[data-theme="light"] .acad-pill-acara-mendatang,
+html[data-theme="light"] .acad-pill-upcoming-event {
+  background: rgba(224, 99, 65, 0.12) !important;
+  color: #9A3412 !important;
+  border: 1px solid rgba(224, 99, 65, 0.35) !important;
+}
+html[data-theme="light"] .acad-pill-event i,
+html[data-theme="light"] .acad-pill-event-munas i,
+html[data-theme="light"] .acad-pill-acara-mendatang i,
+html[data-theme="light"] .acad-pill-upcoming-event i {
+  color: #EA580C !important;
+}
+html[data-theme="light"] .acad-pill-event:hover,
+html[data-theme="light"] .acad-pill-event-munas:hover {
+  background: #E06341 !important;
+  color: #FFFFFF !important;
+  border-color: #E06341 !important;
+}
+html[data-theme="light"] .acad-pill-event:hover i,
+html[data-theme="light"] .acad-pill-event-munas:hover i {
+  color: #FFFFFF !important;
+}
+
+/* Specific Category Variants: Kemitraan & BSSN */
+html:not([data-theme="light"]) .acad-pill-kemitraan-bssn,
+html[data-theme="dark"] .acad-pill-kemitraan-bssn {
+  background: rgba(37, 99, 235, 0.2) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(59, 130, 246, 0.5) !important;
+}
+html:not([data-theme="light"]) .acad-pill-kemitraan-bssn i,
+html[data-theme="dark"] .acad-pill-kemitraan-bssn i {
+  color: #60A5FA !important;
+}
+html:not([data-theme="light"]) .acad-pill-kemitraan-bssn:hover,
+html[data-theme="dark"] .acad-pill-kemitraan-bssn:hover {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .acad-pill-kemitraan-bssn {
+  background: rgba(37, 99, 235, 0.1) !important;
+  color: #1D4ED8 !important;
+  border: 1px solid rgba(37, 99, 235, 0.35) !important;
+}
+html[data-theme="light"] .acad-pill-kemitraan-bssn i {
+  color: #2563EB !important;
+}
+html[data-theme="light"] .acad-pill-kemitraan-bssn:hover {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+/* Specific Category Variants: Riset & Inovasi */
+html:not([data-theme="light"]) .acad-pill-riset-inovasi,
+html[data-theme="dark"] .acad-pill-riset-inovasi {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(16, 185, 129, 0.5) !important;
+}
+html:not([data-theme="light"]) .acad-pill-riset-inovasi i,
+html[data-theme="dark"] .acad-pill-riset-inovasi i {
+  color: #34D399 !important;
+}
+html:not([data-theme="light"]) .acad-pill-riset-inovasi:hover,
+html[data-theme="dark"] .acad-pill-riset-inovasi:hover {
+  background: #10B981 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .acad-pill-riset-inovasi {
+  background: rgba(16, 185, 129, 0.1) !important;
+  color: #047857 !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+}
+html[data-theme="light"] .acad-pill-riset-inovasi i {
+  color: #059669 !important;
+}
+html[data-theme="light"] .acad-pill-riset-inovasi:hover {
+  background: #10B981 !important;
+  color: #FFFFFF !important;
+}
+
+/* Specific Category Variants: Teknologi & SOC */
+html:not([data-theme="light"]) .acad-pill-teknologi-soc,
+html[data-theme="dark"] .acad-pill-teknologi-soc {
+  background: rgba(6, 182, 212, 0.2) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(6, 182, 212, 0.5) !important;
+}
+html:not([data-theme="light"]) .acad-pill-teknologi-soc i,
+html[data-theme="dark"] .acad-pill-teknologi-soc i {
+  color: #22D3EE !important;
+}
+html:not([data-theme="light"]) .acad-pill-teknologi-soc:hover,
+html[data-theme="dark"] .acad-pill-teknologi-soc:hover {
+  background: #06B6D4 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .acad-pill-teknologi-soc {
+  background: rgba(6, 182, 212, 0.1) !important;
+  color: #0E7490 !important;
+  border: 1px solid rgba(6, 182, 212, 0.35) !important;
+}
+html[data-theme="light"] .acad-pill-teknologi-soc i {
+  color: #0891B2 !important;
+}
+html[data-theme="light"] .acad-pill-teknologi-soc:hover {
+  background: #06B6D4 !important;
+  color: #FFFFFF !important;
+}
+
+/* Specific Category Variants: Warta Konsorsium */
+html:not([data-theme="light"]) .acad-pill-warta-konsorsium,
+html[data-theme="dark"] .acad-pill-warta-konsorsium {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(168, 85, 247, 0.5) !important;
+}
+html:not([data-theme="light"]) .acad-pill-warta-konsorsium i,
+html[data-theme="dark"] .acad-pill-warta-konsorsium i {
+  color: #C084FC !important;
+}
+html:not([data-theme="light"]) .acad-pill-warta-konsorsium:hover,
+html[data-theme="dark"] .acad-pill-warta-konsorsium:hover {
+  background: #8B5CF6 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .acad-pill-warta-konsorsium {
+  background: rgba(139, 92, 246, 0.1) !important;
+  color: #6D28D9 !important;
+  border: 1px solid rgba(139, 92, 246, 0.35) !important;
+}
+html[data-theme="light"] .acad-pill-warta-konsorsium i {
+  color: #7C3AED !important;
+}
+html[data-theme="light"] .acad-pill-warta-konsorsium:hover {
+  background: #8B5CF6 !important;
+  color: #FFFFFF !important;
 }
 
 /* Card Tags Wrap & Interactive Tag Chips */
@@ -2092,7 +2268,7 @@ html:not([data-theme="light"]) .reader-article-body h4 {
 }
 
 /* Article Links in Dark Mode */
-html:not([data-theme="light"]) .acad-single-content a,
+html:not([data-theme="light"]) .acad-single-content a:not(.acad-promo-cta-btn):not(.acad-promo-event-btn):not([class*="acad-promo"]),
 html:not([data-theme="light"]) .reader-article-body a {
   color: #38BDF8 !important;
   text-decoration: underline;
@@ -2186,7 +2362,7 @@ html[data-theme="light"] .reader-article-body h4 {
   color: #0F172A !important;
 }
 
-html[data-theme="light"] .acad-single-content a,
+html[data-theme="light"] .acad-single-content a:not(.acad-promo-cta-btn):not(.acad-promo-event-btn):not([class*="acad-promo"]),
 html[data-theme="light"] .reader-article-body a {
   color: #0284C7 !important;
 }
@@ -2496,3 +2672,152 @@ body {
   box-sizing: border-box !important;
 }
 
+
+
+
+
+/* ==========================================================================
+   ACAD-CSIRT Promotional Cards & Icon Badges (Both Light & Dark Modes)
+   ========================================================================== */
+.acad-promo-cta-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 20px !important;
+  margin: 36px 0 32px 0 !important;
+}
+
+.acad-promo-card {
+  border-radius: 14px !important;
+  padding: 26px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html[data-theme="light"] .acad-single-content .acad-promo-card-learn {
+  background: linear-gradient(145deg, #F0F9FF, #E0F2FE) !important;
+  border: 1px solid rgba(14, 165, 233, 0.35) !important;
+  box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.12) !important;
+}
+html[data-theme="light"] .acad-single-content .acad-promo-card-asoc {
+  background: linear-gradient(145deg, #FFF7ED, #FFEDD5) !important;
+  border: 1px solid rgba(224, 99, 65, 0.35) !important;
+  box-shadow: 0 10px 25px -5px rgba(224, 99, 65, 0.12) !important;
+}
+
+html:not([data-theme="light"]) .acad-single-content .acad-promo-card-learn {
+  background: linear-gradient(145deg, rgba(14, 165, 233, 0.12), rgba(2, 132, 199, 0.05)) !important;
+  border: 1px solid rgba(14, 165, 233, 0.35) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25) !important;
+}
+html:not([data-theme="light"]) .acad-single-content .acad-promo-card-asoc {
+  background: linear-gradient(145deg, rgba(224, 99, 65, 0.12), rgba(220, 38, 38, 0.05)) !important;
+  border: 1px solid rgba(224, 99, 65, 0.35) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Icon Badge Boxes - Deep vibrant backgrounds ensuring pure white icons stand out */
+.acad-promo-icon,
+.acad-single-content .acad-promo-icon,
+html[data-theme="light"] .acad-single-content .acad-promo-icon,
+html:not([data-theme="light"]) .acad-single-content .acad-promo-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 12px !important;
+  margin-bottom: 16px !important;
+  font-size: 1.4rem !important;
+  border: none !important;
+}
+
+.acad-promo-icon-learn,
+.acad-single-content .acad-promo-icon-learn,
+html[data-theme="light"] .acad-single-content .acad-promo-icon-learn,
+html:not([data-theme="light"]) .acad-single-content .acad-promo-icon-learn {
+  background: #0284C7 !important;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.45) !important;
+}
+
+.acad-promo-icon-asoc,
+.acad-single-content .acad-promo-icon-asoc,
+html[data-theme="light"] .acad-single-content .acad-promo-icon-asoc,
+html:not([data-theme="light"]) .acad-single-content .acad-promo-icon-asoc {
+  background: #E06341 !important;
+  box-shadow: 0 6px 16px rgba(224, 99, 65, 0.45) !important;
+}
+
+/* Icon glyphs inside the badge boxes */
+.acad-promo-icon i,
+.acad-single-content .acad-promo-icon i,
+html[data-theme="light"] .acad-single-content .acad-promo-icon i,
+html:not([data-theme="light"]) .acad-single-content .acad-promo-icon i {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-size: 1.4rem !important;
+  line-height: 1 !important;
+}
+
+/* Titles & Subtitles */
+html[data-theme="light"] .acad-single-content .acad-promo-title-learn {
+  color: #0369A1 !important;
+}
+html[data-theme="light"] .acad-single-content .acad-promo-title-asoc {
+  color: #C2410C !important;
+}
+html:not([data-theme="light"]) .acad-single-content .acad-promo-title-learn {
+  color: #38BDF8 !important;
+}
+html:not([data-theme="light"]) .acad-single-content .acad-promo-title-asoc {
+  color: #F97316 !important;
+}
+
+/* CTA Action Buttons */
+.acad-promo-cta-btn,
+.acad-promo-event-btn,
+.acad-single-content .acad-promo-cta-btn,
+.acad-single-content .acad-promo-event-btn,
+.acad-single-content a.acad-promo-cta-btn,
+.acad-single-content a.acad-promo-event-btn,
+html[data-theme="light"] .acad-single-content a.acad-promo-cta-btn,
+html:not([data-theme="light"]) .acad-single-content a.acad-promo-cta-btn,
+html[data-theme="light"] .acad-single-content a.acad-promo-event-btn,
+html:not([data-theme="light"]) .acad-single-content a.acad-promo-event-btn {
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+.acad-promo-cta-btn *,
+.acad-promo-event-btn *,
+.acad-single-content .acad-promo-cta-btn *,
+.acad-single-content .acad-promo-event-btn *,
+.acad-single-content a.acad-promo-cta-btn *,
+.acad-single-content a.acad-promo-event-btn *,
+html[data-theme="light"] .acad-single-content a.acad-promo-cta-btn *,
+html:not([data-theme="light"]) .acad-single-content a.acad-promo-cta-btn *,
+html[data-theme="light"] .acad-single-content a.acad-promo-event-btn *,
+html:not([data-theme="light"]) .acad-single-content a.acad-promo-event-btn * {
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.acad-promo-btn-learn {
+  background: linear-gradient(135deg, #0284c7, #0369a1) !important;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4) !important;
+}
+
+.acad-promo-btn-asoc {
+  background: linear-gradient(135deg, #E06341, #c2410c) !important;
+  box-shadow: 0 6px 18px rgba(224, 99, 65, 0.4) !important;
+}
+
+.acad-promo-cta-btn:hover,
+.acad-promo-cta-btn:hover * {
+  opacity: 0.95 !important;
+  transform: translateY(-2px);
+}

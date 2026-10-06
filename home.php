@@ -181,7 +181,7 @@ $asset_ver = '3.0.' . time();
                             <div class="acad-card-body">
                                 <div class="acad-card-meta">
                                     <?php if ( $is_upcoming ) : ?>
-                                        <span style="color: #E06341; font-weight: 700;"><i class="fa-regular fa-calendar-days"></i> 24 Oktober 2026</span>
+                                        <span style="color: #E06341; font-weight: 700;"><i class="fa-regular fa-calendar-days"></i> 8&ndash;9 Oktober 2026</span>
                                     <?php else : ?>
                                         <span><i class="fa-regular fa-calendar"></i> <?php echo esc_html( $post_date ); ?></span>
                                     <?php endif; ?>

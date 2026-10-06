@@ -362,8 +362,9 @@ wp_enqueue_script( 'acadcsirt-history-js', $theme_assets_uri . '/assets/js/acadc
     color: #FFFFFF !important;
     background: rgba(255, 255, 255, 0.10) !important;
 }
-.lang-tab-btn.active {
-    background: #E06341 !important;
+.lang-tab-btn.active,
+.lang-tab-btn.active:hover {
+    background: #B85035 !important;
     color: #FFFFFF !important;
 }
 
@@ -549,8 +550,9 @@ html[data-theme="light"] .lang-tab-btn:hover {
     color: #0F172A !important;
     background: rgba(15, 23, 42, 0.05) !important;
 }
-html[data-theme="light"] .lang-tab-btn.active {
-    background: #E06341 !important;
+html[data-theme="light"] .lang-tab-btn.active,
+html[data-theme="light"] .lang-tab-btn.active:hover {
+    background: #B85035 !important;
     color: #FFFFFF !important;
 }
 html[data-theme="light"] .acad-island-navbar .island-dropdown-content {
@@ -1372,14 +1374,14 @@ html[data-theme="dark"] .acad-partner-card:hover {
                 <!-- Module 8 -->
                 <div class="acad-analysis-card" data-module="8">
                     <div class="acad-analysis-card-header">
-                        <h3>Collaborations & Capacity Building</h3>
+                        <h3>MOU Signing ACAD CSIRT and Infoguard</h3>
                     </div>
                     <p>
-                        Continuous international and national cross-training fortifies incident responder skills. Key programs include JICA’s partnership with IDCare (Universitas Indonesia) in 2024–25, APNIC technical engagements, and the annual <em>Cyber Jawara</em> national hacking and defense competition run by CSIRT.ID to cultivate academic cyber talent.
+                        In March 2026, ACAD-CSIRT and Infoguard formalized a strategic partnership through an MoU signed at BSSN headquarters. The collaboration establishes an integrated framework for cybersecurity monitoring, incident coordination, threat response, containment, forensic analysis, and recovery, strengthening the resilience and security of Indonesia’s higher education sector.
                     </p>
                     <div class="acad-card-footer">
-                        <span class="acad-card-tag">Talent Pipeline</span>
-                        <span class="acad-citation-badge">JICA, IDCare & Cyber Jawara</span>
+                        <span class="acad-card-tag">Strategic Partnership</span>
+                        <span class="acad-citation-badge">ACAD-CSIRT & Infoguard</span>
                     </div>
                 </div>
             </div>

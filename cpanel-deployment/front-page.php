@@ -666,7 +666,7 @@ window.clearDirectorySearch = function() {
 <style id="acad-critical-island-navbar">
 .acad-island-navbar {
     position: fixed !important;
-    top: 16px !important;
+    top: 54px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
     z-index: 9999999 !important;
@@ -941,7 +941,10 @@ window.clearDirectorySearch = function() {
     background: rgba(255, 255, 255, 0.10) !important;
 }
 
-.island-lang-tab .lang-tab-btn.active {
+.island-lang-tab .lang-tab-btn.active,
+.island-lang-tab .lang-tab-btn.active:hover,
+.acad-island-navbar .island-lang-tab .lang-tab-btn.active,
+.acad-island-navbar .island-lang-tab .lang-tab-btn.active:hover {
     background: #B85035 !important;
     color: #FFFFFF !important;
     box-shadow: 0 2px 8px rgba(184, 80, 53, 0.45) !important;
@@ -1152,7 +1155,10 @@ html[data-theme="light"] .island-lang-tab .lang-tab-btn:hover {
     background: rgba(15, 23, 42, 0.05) !important;
 }
 
-html[data-theme="light"] .island-lang-tab .lang-tab-btn.active {
+html[data-theme="light"] .island-lang-tab .lang-tab-btn.active,
+html[data-theme="light"] .island-lang-tab .lang-tab-btn.active:hover,
+html[data-theme="light"] .acad-island-navbar .island-lang-tab .lang-tab-btn.active,
+html[data-theme="light"] .acad-island-navbar .island-lang-tab .lang-tab-btn.active:hover {
     background: #B85035 !important;
     color: #FFFFFF !important;
     box-shadow: 0 2px 8px rgba(184, 80, 53, 0.25) !important;
@@ -1215,7 +1221,7 @@ html:not([data-theme="dark"]) .acad-home-hero {
 .acad-home-hero {
     position: relative;
     z-index: 2;
-    padding-top: 115px !important;
+    padding-top: 135px !important;
     padding-bottom: 85px !important;
 }
 
@@ -1268,7 +1274,6 @@ html:not([data-theme="dark"]) .acad-home-hero {
 /* About Us Section Styles */
 .acad-about-section {
     position: relative;
-    padding: 85px 0 !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .acad-about-section .about-heading {
@@ -1297,7 +1302,7 @@ html:not([data-theme="dark"]) .acad-home-hero {
 }
 .about-pillars-grid {
     display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
+    grid-template-columns: 1fr !important;
     gap: 16px !important;
     margin-bottom: 32px !important;
 }
@@ -2035,7 +2040,6 @@ html[data-theme="light"] .campus-footer {
    Knowledge Hub 2-Card Layout (Matching User Reference Wireframe)
    ============================================================================= */
 .acad-knowledge-section {
-    padding: 85px 0 !important;
     position: relative !important;
     border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
@@ -2502,8 +2506,8 @@ html[data-theme="light"] .research-card-footer {
    Expert Team Powering Goals & Ambitions (Interactive 8-Member Grid)
    ========================================================================== */
 .acad-expert-team-container {
-    margin-top: 55px !important;
-    padding-top: 20px !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
     width: 100% !important;
 }
 .acad-team-header {
@@ -2744,7 +2748,6 @@ body.dark-mode .acad-team-photo-wrap {
    ========================================================================== */
 .acad-activities-gallery-section {
     position: relative;
-    padding: 85px 0 70px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -3363,7 +3366,7 @@ body.dark-mode .acad-team-photo-wrap {
     border-radius: 3px;
 }
 .story-modal-content::-webkit-scrollbar-thumb:hover {
-    background-color: #000000;
+    background-000;
 }
 
 .story-modal-title {
@@ -4273,14 +4276,14 @@ html[data-theme="light"] .load-more-all-loaded-note {
     opacity: 1;
 }
 
-/* Progress Track at very top of screen */
+/* Progress Track right below Top Promo Banner */
 .reader-progress-track {
     position: fixed !important;
-    top: 0 !important;
+    top: 42px !important;
     left: 0 !important;
     width: 100vw !important;
     height: 3px !important;
-    z-index: 100000001 !important;
+    z-index: 100000004 !important;
     background: rgba(255, 255, 255, 0.05);
 }
 
@@ -4294,7 +4297,7 @@ html[data-theme="light"] .load-more-all-loaded-note {
 /* Floating Island Navbar inside Reader (Exact Same as Home) */
 .reader-island-navbar {
     position: fixed !important;
-    top: 16px !important;
+    top: 54px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
     z-index: 100000000 !important;
@@ -4401,10 +4404,22 @@ html[data-theme="light"] .load-more-all-loaded-note {
     }
 }
 
+@media (max-width: 768px) {
+    .reader-progress-track {
+        top: 38px !important;
+    }
+    .reader-island-navbar {
+        top: 48px !important;
+    }
+    .reader-scroll-container {
+        padding: 115px 16px 80px 16px !important;
+    }
+}
+
 @media (max-width: 480px) {
     .reader-island-navbar {
         width: calc(100% - 20px) !important;
-        top: 10px !important;
+        top: 48px !important;
     }
     .reader-island-navbar .island-inner {
         padding: 5px 10px !important;
@@ -4472,7 +4487,7 @@ html[data-theme="light"] .load-more-all-loaded-note {
     overscroll-behavior: contain !important;
     -webkit-overflow-scrolling: touch !important;
     touch-action: pan-y !important;
-    padding: 100px 20px 80px 20px !important;
+    padding: 135px 20px 80px 20px !important;
 }
 
 /* Reader Modal Striped Scrollbar & Viewport Scroll Lock */
@@ -4502,7 +4517,7 @@ body.modal-open {
 }
 
 .reader-scroll-container::-webkit-scrollbar-thumb:hover {
-    background-color: #000000;
+    background-000;
     background-image: -webkit-linear-gradient(45deg, #FF8F70 25%, transparent 20%, transparent 50%, #FF8F70 50%, #FF8F70 75%, transparent 75%, transparent);
     background-image: linear-gradient(45deg, #FF8F70 25%, transparent 20%, transparent 50%, #FF8F70 50%, #FF8F70 75%, transparent 75%, transparent);
 }
@@ -5021,6 +5036,211 @@ html[data-theme="light"] .acad-footer-brand-logo {
     box-shadow: none !important;
 }
 
+/* Knowledge Header Center Desktop Base */
+.knowledge-header-center {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 48px auto;
+}
+.knowledge-header-center h2 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+}
+
+/* =============================================================================
+   MASTER MOBILE SECTION GAP HARMONIZATION & ALIGNMENT (Consistent Spacing)
+   Ensures identical, balanced vertical gaps between every section on mobile viewports.
+   ============================================================================= */
+@media (max-width: 768px) {
+    /* 1. Harmonize ALL Section Paddings to Exactly 48px Top & Bottom */
+    section.acad-home-hero,
+    .acad-home-hero {
+        padding-top: 92px !important;  /* Space for floating island header */
+        padding-bottom: 48px !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    section.acad-about-section,
+    .acad-about-section,
+    section.acad-network-section,
+    .acad-network-section,
+    section.acad-core-pillars-section,
+    .acad-core-pillars-section,
+    section.acad-workflow-section,
+    .acad-workflow-section,
+    section.acad-knowledge-section,
+    .acad-knowledge-section,
+    section.acad-activities-gallery-section,
+    .acad-activities-gallery-section,
+    section.acad-leadership-section,
+    .acad-leadership-section,
+    section.acad-expert-team-section,
+    .acad-expert-team-section,
+    .acad-adigsi-footer,
+    footer.acad-adigsi-footer {
+        padding-top: 48px !important;
+        padding-bottom: 48px !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* 2. Harmonize ACAD-CSIRT Official News & Announcements Sub-Section */
+    .acad-blog-direct-section {
+        margin-top: 48px !important;
+        padding-top: 48px !important;
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    html[data-theme="light"] .acad-blog-direct-section {
+        border-top-color: #E2E8F0 !important;
+    }
+
+    /* 3. Harmonize Section Headers across all sections */
+    .section-header-block,
+    .services-header-center,
+    .acad-team-header,
+    .knowledge-header-center,
+    .expand-header-row,
+    .acad-knowledge-section .section-header-block {
+        margin-top: 0 !important;
+        margin-bottom: 24px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .section-header-block h2,
+    .services-section-title,
+    .acad-team-title,
+    .knowledge-header-center h2,
+    .expand-heading,
+    .acad-about-section .about-heading {
+        margin-top: 0 !important;
+        margin-bottom: 8px !important;
+        font-size: 1.65rem !important;
+        line-height: 1.25 !important;
+    }
+
+    .section-header-block p,
+    .services-section-desc,
+    .knowledge-header-center p,
+    .expand-desc,
+    .acad-about-section .about-lead,
+    .acad-about-section .about-desc {
+        margin-bottom: 0 !important;
+        font-size: 0.92rem !important;
+        line-height: 1.6 !important;
+    }
+
+    .event-announcement-wrapper {
+        margin: 0 0 20px 0 !important;
+    }
+
+    /* 4. Harmonize Card Gaps on Mobile */
+    .core-pillars-grid,
+    .core-pillars-grid.four-pillars,
+    .knowledge-hub-grid,
+    .activities-grid,
+    .expanded-posts-grid,
+    .acad-team-grid {
+        gap: 16px !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* 5. Harmonize Bottom CTA / Actions in each section */
+    .about-action-row,
+    .services-discover-wrap,
+    .acad-team-action,
+    .gallery-view-more,
+    .acad-knowledge-bottom-action,
+    .acad-load-more-row {
+        margin-top: 24px !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* 6. Zero-out rogue margins and paddings on inner containers */
+    .acad-expert-team-container {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+    section > .container > *:last-child,
+    .acad-home-hero > .container > *:last-child,
+    .acad-about-section > .container > *:last-child,
+    .acad-network-section > .container > *:last-child,
+    .acad-core-pillars-section > .container > *:last-child,
+    .acad-workflow-section > .container > *:last-child,
+    .acad-knowledge-section > .container > *:last-child,
+    .acad-activities-gallery-section > .container > *:last-child,
+    .acad-leadership-section > .container > *:last-child {
+        margin-bottom: 0 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Refined compact spacing for smaller phone screens (360px - 480px) */
+    section.acad-home-hero,
+    .acad-home-hero {
+        padding-top: 86px !important;
+        padding-bottom: 40px !important;
+    }
+
+    section.acad-about-section,
+    .acad-about-section,
+    section.acad-network-section,
+    .acad-network-section,
+    section.acad-core-pillars-section,
+    .acad-core-pillars-section,
+    section.acad-workflow-section,
+    .acad-workflow-section,
+    section.acad-knowledge-section,
+    .acad-knowledge-section,
+    section.acad-activities-gallery-section,
+    .acad-activities-gallery-section,
+    section.acad-leadership-section,
+    .acad-leadership-section,
+    section.acad-expert-team-section,
+    .acad-expert-team-section,
+    .acad-adigsi-footer,
+    footer.acad-adigsi-footer {
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
+    }
+
+    .acad-blog-direct-section {
+        margin-top: 40px !important;
+        padding-top: 40px !important;
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .section-header-block,
+    .services-header-center,
+    .acad-team-header,
+    .knowledge-header-center,
+    .expand-header-row,
+    .acad-knowledge-section .section-header-block {
+        margin-bottom: 20px !important;
+    }
+
+    .section-header-block h2,
+    .services-section-title,
+    .acad-team-title,
+    .knowledge-header-center h2,
+    .expand-heading,
+    .acad-about-section .about-heading {
+        font-size: 1.48rem !important;
+    }
+
+    .acad-load-more-row {
+        margin-top: 20px !important;
+    }
+}
+
 </style>
 
 <!-- Top Shared Island Floating Header Navigation -->
@@ -5105,23 +5325,6 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         Melalui kolaborasi regional dan global, ACAD CSIRT mendedikasikan kepakaran Indonesia bagi komunitas keamanan siber yang lebih luas serta bekerja menuju terciptanya ekosistem keamanan siber pendidikan tinggi yang saling terhubung, andal, inovatif, dan tangguh.
                     </p>
 
-                    <!-- Core Value Cards -->
-                    <div class="about-pillars-grid">
-                        <div class="about-pillar-card">
-                            <div class="pillar-icon"><i class="fa-solid fa-people-roof"></i></div>
-                            <div class="pillar-text">
-                                <h5>Gotong Royong Nasional</h5>
-                                <span>Mitigasi kolektif serangan siber dan perlindungan repositori karya ilmiah kampus.</span>
-                            </div>
-                        </div>
-                        <div class="about-pillar-card">
-                            <div class="pillar-icon"><i class="fa-solid fa-certificate"></i></div>
-                            <div class="pillar-text">
-                                <h5>Standarisasi Resmi BSSN</h5>
-                                <span>Pendampingan pemenuhan standar TTIS, RFC 2350, dan kepatuhan UU PDP No. 27/2022.</span>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Right Column: Credibility Highlights & Key Info (Gambar Pertama: Aligned from Top of Heading) -->
@@ -5803,8 +6006,8 @@ html[data-theme="light"] .acad-footer-brand-logo {
     <section class="acad-knowledge-section" id="knowledge">
         <span id="research" style="position: absolute; margin-top: -120px; display: block; visibility: hidden;"></span>
         <div class="container">
-            <div class="section-header-block" style="text-align: center; max-width: 820px; margin: 0 auto 48px auto;">
-                <h2 data-lang-id="Knowledge" data-lang-en="Knowledge" style="font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px;">Knowledge</h2>
+            <div class="section-header-block knowledge-header-center">
+                <h2 data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</h2>
                 <p data-lang-id="Pusat pengembangan kapasitas dan kapabilitas siber perguruan tinggi Indonesia melalui platform edukasi interaktif dan komunitas riset ilmiah kolaboratif." data-lang-en="Advancing higher education cybersecurity capabilities through an interactive learning platform and a collaborative research community.">Advancing higher education cybersecurity capabilities through an interactive learning platform and a collaborative research community.</p>
             </div>
 
@@ -5882,14 +6085,14 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
             <!-- 4 Featured Activity Cards (Clickable for Full Story) -->
             <div class="activities-grid">
-                <div class="activity-card" data-story-id="act-1" role="button" tabindex="0" aria-label="Buka dokumentasi Simulasi & Operasionalisasi SOC Kampus">
+                <div class="activity-card" data-story-id="act-1" role="button" tabindex="0" aria-label="Buka dokumentasi ACAD CSIRT Summit 2025">
                     <div class="activity-img-wrap">
-                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-soc-dashboard.png' ) ); ?>" alt="Operasi SOC Kampus">
-                        <span class="activity-badge"><i class="fa-solid fa-laptop-code"></i> Triage & Monitoring</span>
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'news-munas-maranatha.jpg' ) ); ?>" alt="ACAD CSIRT Summit 2025">
+                        <span class="activity-badge"><i class="fa-solid fa-calendar-check"></i> Konferensi Nasional</span>
                     </div>
                     <div class="activity-content">
-                        <h4>Simulasi & Operasionalisasi SOC Kampus</h4>
-                        <p>Pelatihan teknis analisis lalu lintas anomali, isolasi server, dan pelaporan ancaman berstandar BSSN bersama para engineer dan mahasiswa perwakilan kampus.</p>
+                        <h4>ACAD CSIRT Summit 2025</h4>
+                        <p>Konferensi nasional dan pelatihan respons insiden siber pada 10–12 Juli 2025 di Universitas Kristen Maranatha Bandung yang menghadirkan 1.500 praktisi, BSSN, dan perguruan tinggi.</p>
                         <span class="activity-click-hint">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></span>
                     </div>
                 </div>
@@ -5954,7 +6157,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                             </span>
                             <h4 class="announcement-title">Partisipasi ACAD-CSIRT dalam Munas APTIKOM 2026</h4>
                             <div class="announcement-meta-date">
-                                <i class="fa-regular fa-calendar"></i> 8–10 Oktober 2026
+                                <i class="fa-regular fa-calendar"></i> 8&ndash;9 Oktober 2026
                             </div>
                         </div>
                         <div class="announcement-action">
@@ -6159,17 +6362,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 </div>
 
                 <!-- Article Actions / Share Bar -->
-                <div class="reader-action-toolbar" style="margin-top: 40px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;">
-                    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-                        <button type="button" class="btn-reader-share" id="readerCopyLinkBtn" style="background: rgba(224,99,65,0.15); border: 1px solid rgba(224,99,65,0.4); color: #FFF; padding: 10px 22px; border-radius: 9999px; font-weight: 600; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
-                            <i class="fa-solid fa-share-nodes"></i>
-                            <span id="readerCopyLinkText">Salin Tautan Berita</span>
-                        </button>
-                        <a href="#" id="readerExternalLink" target="_blank" rel="noopener noreferrer" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #FFF; padding: 10px 22px; border-radius: 9999px; font-weight: 600; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            <span>Buka Halaman Lengkap</span>
-                        </a>
-                    </div>
+                <div class="reader-action-toolbar" style="margin-top: 40px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center;">
                     <button type="button" class="btn-reader-close-bottom" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: #CBD5E1; padding: 10px 22px; border-radius: 9999px; font-weight: 600; font-size: 0.9rem; cursor: pointer;">
                         <i class="fa-solid fa-chevron-left"></i> Kembali ke Beranda
                     </button>
@@ -6182,19 +6375,26 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
     <!-- Complete Stories JSON Data -->
     <script type="application/json" id="acadAllStoriesData">
-{"act-1": {"id": "act-1", "title": "Simulasi & Operasionalisasi SOC Kampus", "category": "Triage & Monitoring", "category_slug": "tech", "date": "15 September 2026", "author": "Divisi Operasional SOC & Lab Keamanan Siber ACAD-CSIRT", "image": "/wp-content/uploads/acadcsirt/kegiatan-soc-dashboard.png", "excerpt": "Pelatihan teknis analisis lalu lintas anomali, isolasi server terinfeksi, dan pelaporan ancaman berstandar BSSN bersama para engineer dan mahasiswa perwakilan kampus.", "content": "
-      <p class=\"lead-text\">Pelatihan teknis dan simulasi operasional Security Operation Center (SOC) kampus merupakan program pembinaan intensif ACAD-CSIRT Indonesia guna melatih kesiapsiagaan sumber daya manusia perguruan tinggi dalam menghadapi serangan siber secara langsung.</p>
-      
-      <h3>Fokus Pelatihan & Metodologi Triage:</h3>
+{"act-1": {"id": "act-1", "title": "ACAD CSIRT Summit 2025", "category": "Konferensi Nasional", "category_slug": "event", "date": "10–12 Juli 2025", "author": "Panitia Penyelenggara ACAD CSIRT & Universitas Kristen Maranatha", "image": "/wp-content/uploads/acadcsirt/news-munas-maranatha.jpg", "excerpt": "Konferensi puncak dan pelatihan kesiapsiagaan siber nasional di Universitas Kristen Maranatha Bandung yang menyinergikan industri, pemerintah (BSSN & Kemendiktisaintek), dan perguruan tinggi.", "content": "
+      <p class=\"lead-text\">ACAD CSIRT Summit 2025 merupakan konferensi akbar dan gerakan kolaborasi strategis berskala nasional yang diselenggarakan pada <strong>10–12 Juli 2025</strong> di <strong>Universitas Kristen Maranatha, Bandung, Jawa Barat</strong>. Mengusung tema utama <em>\"Building a Strong National Cyber Resilience Ecosystem through Strategic Collaboration between Industry, Government, and Academia\"</em>, acara ini menyatukan lebih dari 1.500 pemangku kepentingan untuk memperkokoh ekosistem ketahanan siber Indonesia.</p>
+
+      <h3>Tujuan Pokok & Misi Strategis Summit:</h3>
       <ul>
-        <li><strong>Analisis Telemetri & Log Siber:</strong> Pengumpulan dan korelasi log lalu lintas data SIEM dari server SIAKAD, firewall kampus, dan domain repository riset.</li>
-        <li><strong>Isolasi Cepat & Segmentasi:</strong> Prosedur isolasi darurat host terinfeksi ransomware untuk mencegah perambatan lateral ke subnet akademik lainnya.</li>
-        <li><strong>Standarisasi Eskalasi Insiden:</strong> Pembuatan tiket insiden terstandarisasi yang terhubung dengan notifikasi BSSN sesuai regulasi keamanan nasional.</li>
-        <li><strong>Keterlibatan Talenta Mahasiswa:</strong> Melibatkan mahasiswa tingkat akhir program studi Teknik Informatika dan Keamanan Siber sebagai analis SOC lapis pertama (Tier-1 Analysts).</li>
+        <li><strong>Sinergi Pentahelix Ketahanan Siber:</strong> Membangun kolaborasi nyata antara industri teknologi terkemuka, kementerian/lembaga negara (BSSN, Kemendiktisaintek, Komdigi), dan perguruan tinggi se-Indonesia dalam menghadapi ancaman siber yang terus berevolusi.</li>
+        <li><strong>Akselerasi CSIRT Perguruan Tinggi:</strong> Mendukung penguatan dan pendirian Tim Tanggap Insiden Siber (TTIS/CSIRT) di kampus-kampus sesuai regulasi BSSN No. 10/2020 dan profil standar RFC 2350.</li>
+        <li><strong>Peningkatan Kapabilitas Teknis & Talenta:</strong> Menyelenggarakan pelatihan langsung (hands-on) incident response terstandarisasi, simulasi respons krisis siber, dan babak grand final kompetisi peretasan etis nasional.</li>
+        <li><strong>Penandatanganan Nota Kesepahaman (MoU):</strong> Mengukuhkan kemitraan strategis formal antar-institusi dan mitra industri guna pertukaran intelijen ancaman (threat intelligence) dan riset keamanan digital bersama.</li>
       </ul>
 
-      <p>Melalui operasionalisasi lab SOC ini, kampus-kampus anggota konsorsium kini memiliki kemampuan deteksi ancaman 24/7 mandiri tanpa harus bergantung pada penyedia layanan eksternal komersial yang berbiaya tinggi.</p>
-    ", "link": "https://acad-csirt.org/"}, "act-2": {"id": "act-2", "title": "Pertemuan Pimpinan CSIRT & Forum Rektorat", "category": "Forum Nasional", "category_slug": "event", "date": "Musyawarah Kerja Nasional", "author": "Sekretariat Konsorsium & Presidium Rektorat", "image": "/wp-content/uploads/acadcsirt/kegiatan-summit-delegates.png", "excerpt": "Musyawarah kerja pimpinan universitas dalam menyatukan protokol pertahanan siber dan kepatuhan UU No. 27/2022 tentang Pelindungan Data Pribadi.", "content": "
+      <h3>Rangkaian Agenda 3 Hari:</h3>
+      <ul>
+        <li><strong>Hari 1 (Kamis, 10 Juli 2025):</strong> <em>Cyber Security Incident Response Training (CSIRT)</em> intensif mencakup framework NIST/SANS/ISO 27035, investigasi telemetri log & malware, serta tabletop simulation, bersamaan dengan Grand Final <em>Cyber Competition</em>.</li>
+        <li><strong>Hari 2 (Jumat, 11 Juli 2025):</strong> Konferensi Utama (Keynote Speech BSSN & Kemendiktisaintek, 3 Sesi Panel Pakar Industri, Pengumuman Juara Kompetisi) dilanjutkan 4 Workshop Paralel (Strategi CSIRT Kampus, Hibah Riset Siber, Operasional SOC, dan Sensor Honeypot).</li>
+        <li><strong>Hari 3 (Sabtu, 12 Juli 2025):</strong> Penandatanganan MoU Strategis Lintas Sektor serta kunjungan delegasi (Command Center Pemprov Jabar/Kota Bandung, fasilitas Data Center & Internet Exchange, dan laboratorium riset).</li>
+      </ul>
+
+      <p>Melalui perhelatan ACAD CSIRT Summit 2025, sektor pendidikan tinggi ditegaskan sebagai benteng krusial pertahanan digital dan pusat inkubasi talenta siber masa depan bangsa.</p>
+    ", "link": "https://summit.acad-csirt.org/"}, "act-2": {"id": "act-2", "title": "Pertemuan Pimpinan CSIRT & Forum Rektorat", "category": "Forum Nasional", "category_slug": "event", "date": "Musyawarah Kerja Nasional", "author": "Sekretariat Konsorsium & Presidium Rektorat", "image": "/wp-content/uploads/acadcsirt/kegiatan-summit-delegates.png", "excerpt": "Musyawarah kerja pimpinan universitas dalam menyatukan protokol pertahanan siber dan kepatuhan UU No. 27/2022 tentang Pelindungan Data Pribadi.", "content": "
       <p class=\"lead-text\">Forum Pimpinan CSIRT dan Pertemuan Rektorat Perguruan Tinggi se-Indonesia menjadi pilar strategis dalam menyamakan visi kepemimpinan akademik terhadap ancaman kejahatan siber lintas-wilayah.</p>
 
       <h3>Hasil Kesepakatan & Agenda Utama:</h3>
@@ -6295,7 +6495,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 <p>Jalan menuju ketahanan nasional menuntut lebih dari sekadar peranti lunak; dibutuhkan ekosistem kolaboratif dengan operator ahli yang siap bertindak. Melalui kemitraan strategis Indosat Business, ACAD-CSIRT, dan otoritas nasional BSSN, ekosistem pendidikan tinggi Indonesia bergerak dari postur reaktif menuju masa depan siber yang proaktif dan tangguh.</p>
 <p><strong><em>\"Bersama, kita wujudkan ekosistem ketahanan siber yang lebih kokoh dan berdaulat bagi Indonesia.\"</em></strong></p>
 ", "link": "https://acad-csirt.org/141-2/"}, "post-108": {"id": "post-108", "title": "Web Defacement: Cuma Pamer Hingga Mau Jadi ‘Pahlawan’", "category": "Warta Konsorsium", "category_slug": "general", "date": "12 Maret 2026", "author": "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)", "image": "/wp-content/uploads/acadcsirt/news-defacement.jpg", "excerpt": "Web Defacement atau biasa disebut Web Gravity adalah sebuah kegiatan hacking yang sangat digemari oleh anak-anak muda saat ini di belahan dunia manapun untuk mencari popularitas di dunia underground.", "content": "
-<div style=\"max-width: 850px; margin: auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.8; color: #333; padding: 10px;\">
+<div style=\"max-width: 850px; margin: auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.8; padding: 10px;\">
 
     
 
@@ -6306,7 +6506,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
         <p>Web Defacement atau Web Gravity merupakan sebuah kegiatan &#8216;mencorat-coret&#8217; web orang/institusi. &#8216;Corat-coret&#8217; ini bisa dalam bentuk warna-warni, inject kata-kata umpatan yang tidak semestinya (menghujat), kata-kata proklamasi si hacker misalkan <em>&#8216;hacked by Dr. Kruzz&#8217;</em> atau sekadar mengganti web asli dengan web bajakan si hacker.</p>
     </div>
 
-    <h3 style=\"border-bottom: 1px solid #ddd; padding-bottom: 10px; color: #444;\">5 Tujuan Web Defacement:</h3>
+    <h3 style=\"border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; \">5 Tujuan Web Defacement:</h3>
 
     <div style=\"margin-top: 25px;\">
         <h4>1. Mengejar Popularitas</h4>
@@ -6337,15 +6537,15 @@ html[data-theme="light"] .acad-footer-brand-logo {
         
     </div>
 
-    <hr style=\"margin: 50px 0 30px 0; border: 0; border-top: 1px solid #eee;\">
+    <hr style=\"margin: 50px 0 30px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1);\">
 
-    <div style=\"background: #f9f9f9; padding: 20px; border-radius: 8px; display: flex; align-items: center; gap: 20px;\">
+    <div style=\"background: rgba(255, 255, 255, 0.04); padding: 20px; border-radius: 8px; display: flex; align-items: center; gap: 20px;\">
         <div style=\"flex-shrink: 0;\">
             
         </div>
         <div>
             <h4 style=\"margin: 0 0 5px 0;\">Tentang Penulis</h4>
-            <p style=\"margin: 0; font-size: 14px; color: #555;\">
+            <p style=\"margin: 0; font-size: 14px; \">
                 <strong>IGN Mantra</strong>, Dosen &#038; Peneliti Cyber Security, Cyber Defence dan Cyber War. Saat ini bekerja sebagai Ketua Indonesia Academic CERT/CSIRT, Monitoring Control dan Incident Handling @Lab. Cyber Security ABFII Perbanas, Jakarta, DCC Lampung. <br>
                 Email: <a href=\"mailto:mantra@acad-csirt.or.id\" style=\"color: #b22222;\">mantra@acad-csirt.or.id</a>
             </p>
@@ -6354,12 +6554,12 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
 </div>
 ", "link": "https://acad-csirt.org/web-defacement-cuma-pamer-hingga-mau-jadi-pahlawan/"}, "post-103": {"id": "post-103", "title": "“Journey To Munas” Audiensi Dengan Pihak BSSN", "category": "Warta Konsorsium", "category_slug": "general", "date": "15 Februari 2026", "author": "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)", "image": "/wp-content/uploads/acadcsirt/news-audiensi-bssn.jpg", "excerpt": "Panitia Munas ACAD-CSIRT ke-2 yang diwakili oleh Bpk. Solikin, Bpk. Rony, Bpk. Hadi, dan Bpk. Ahsani dalam kesempatan ini melakukan audiensi dengan pihak BSSN untuk persiapan musyawarah nasional.", "content": "
-<div style=\"max-width: 800px; margin: auto; color: #333; line-height: 1.6; font-family: sans-serif;\">
+<div style=\"max-width: 800px; margin: auto; line-height: 1.6; font-family: sans-serif;\">
     <div style=\"text-align: center; margin-bottom: 30px;\">
-        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/11.jpg\" alt=\"Audiensi ACAD-CSIRT dengan BSSN\" style=\"max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #ddd; padding: 5px;\">
+        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/11.jpg\" alt=\"Audiensi ACAD-CSIRT dengan BSSN\" style=\"max-width: 100%; height: auto; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px;\">
     </div>
 
-    <div style=\"padding: 10px 25px; border-left: 4px solid #444; text-align: justify; background-color: #fcfcfc;\">
+    <div style=\"padding: 10px 25px; border-left: 4px solid #E06341; text-align: justify; background: rgba(255, 255, 255, 0.04); border-left: 4px solid #E06341;\">
         <p style=\"margin: 0;\">
             Panitia Munas ACAD-CSIRT ke-2 yang diwakili oleh <strong>Bpk. Solikin, Bpk. Rony, Bpk. Hadi, dan Bpk. Ahsani</strong> dalam kesempatan ini melakukan audiensi dengan pihak <strong>BSSN</strong> yang diterima oleh <strong>Bpk. Awan Giyanto Awan</strong> selaku Direktur Keamanan Siber dan Sandi Pembangunan Manusia.
         </p>
@@ -6375,9 +6575,9 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
 <p class=\"wp-block-paragraph\"></p>
 ", "link": "https://acad-csirt.org/journey-to-munas-audiensi-dengan-pihak-bssn/"}, "post-100": {"id": "post-100", "title": "MUNAS II ACAD-CSIRT 2022", "category": "Warta Konsorsium", "category_slug": "general", "date": "15 Februari 2026", "author": "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)", "image": "/wp-content/uploads/acadcsirt/news-munas-poster.jpg", "excerpt": "Undangan resmi kepada seluruh Rektor, Dekan, Direktur, dan Kepala Pusat IT Perguruan Tinggi se-Indonesia untuk menghadiri Musyawarah Nasional (MUNAS) II ACAD-CSIRT di Universitas Kristen Maranatha Bandung.", "content": "
-<div style=\"max-width: 800px; margin: auto; color: #333; line-height: 1.6;\">
+<div style=\"max-width: 800px; margin: auto; line-height: 1.6;\">
     <div style=\"text-align: center; margin-bottom: 30px;\">
-        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/12.jpg\" alt=\"Poster MUNAS II ACAD-CSIRT\" style=\"max-width: 100%; height: auto; border: 1px solid #ddd;\">
+        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/12.jpg\" alt=\"Poster MUNAS II ACAD-CSIRT\" style=\"max-width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12);\">
     </div>
 
     <p>Yang Terhormat Bpk/Ibu/Sdr. :</p>
@@ -6388,7 +6588,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
     <p>Dengan ini kami mengundang dengan hormat Bpk/Ibu/Sdr. untuk menghadiri Kegiatan <strong>Musyawarah Nasional (MUNAS) II ACAD-CSIRT 2022</strong> yang akan diselenggarakan pada :</p>
 
-    <div style=\"margin: 20px 0; padding-left: 20px; border-left: 3px solid #333;\">
+    <div style=\"margin: 20px 0; padding-left: 20px; border-left: 3px solid #E06341;\">
         <p style=\"margin: 5px 0;\">📆 <strong>SABTU, 29 OKTOBER 2022</strong></p>
         <p style=\"margin: 5px 0;\">🏢 <strong>Gedung B lantai 2, Universitas Kristen Maranatha</strong><br>
         Jl. Prof. drg.Suria Sumantri no. 65 Bandung, Jawa Barat.</p>
@@ -6418,12 +6618,12 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
 <p class=\"wp-block-paragraph\"></p>
 ", "link": "https://acad-csirt.org/munas-ii-acad-csirt-2022-2/"}, "post-93": {"id": "post-93", "title": "Munas II ACAD-CSIRT 2022 Universitas Kristen Maranatha", "category": "Warta Konsorsium", "category_slug": "general", "date": "15 Februari 2026", "author": "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)", "image": "/wp-content/uploads/acadcsirt/news-munas-maranatha.jpg", "excerpt": "29 Oktober 2022 merupakan hari bersejarah bagi ACAD-CSIRT dengan terselenggaranya Munas ke-2 di UK Maranatha Bandung, dihadiri 300 delegasi dari 74 perguruan tinggi dan memilih Prof. Richardus Eko Indrajit sebagai Ketua Umum.", "content": "
-<div style=\"max-width: 850px; margin: auto; font-family: sans-serif; line-height: 1.6; color: #000; padding: 10px;\">
+<div style=\"max-width: 850px; margin: auto; font-family: sans-serif; line-height: 1.6; padding: 10px;\">
     <div style=\"margin-bottom: 30px; text-align: justify;\">
         <p>29 Oktober 2022 merupakan hari berserajarah bagi ACAD-CSIRT. Sudah 11 tahun organisasi ACAD-CSIRT akhirnya melaksanakan Munas yang ke-2. Munas ke-2 diadakan di Universitas Kristen Maranatha Bandung dengan jumlah peserta 300 orang yang terdiri dari 74 perguruan tinggi di seluruh Indonesia. Tema Munas ke-2 kali ini adalah <strong>&#8220;Building National Academy- CSIRT in the Challenging Times&#8221;</strong>.</p>
     </div>
 
-    <div style=\"margin-bottom: 30px; text-align: center; background: #f4f4f4; padding: 10px; border: 1px solid #ddd;\">
+    <div style=\"margin-bottom: 30px; text-align: center; background: rgba(255, 255, 255, 0.04); padding: 10px; border: 1px solid rgba(255, 255, 255, 0.12);\">
         <div style=\"position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;\">
             <iframe src=\"https://www.youtube.com/embed/UHy13Xt6mFY\" style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;\" allowfullscreen></iframe>
         </div>
@@ -6431,7 +6631,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
     </div>
 
     <div style=\"margin-bottom: 30px; text-align: center;\">
-        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/IMG_1027.jpg\" style=\"max-width: 100%; height: auto; border: 1px solid #ddd;\">
+        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/IMG_1027.jpg\" style=\"max-width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12);\">
     </div>
 
     <div style=\"margin-bottom: 30px;\">
@@ -6450,7 +6650,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
     </div>
 
     <div style=\"margin-bottom: 30px; text-align: center;\">
-        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/IMG_7493-scaled.jpg\" style=\"max-width: 100%; height: auto; border: 1px solid #ddd;\">
+        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/IMG_7493-scaled.jpg\" style=\"max-width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12);\">
     </div>
 
     <div style=\"margin-bottom: 30px; text-align: justify;\">
@@ -6458,14 +6658,14 @@ html[data-theme="light"] .acad-footer-brand-logo {
     </div>
 
     <div style=\"margin-bottom: 30px; text-align: center;\">
-        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/IMG_0994-scaled.jpeg\" style=\"max-width: 100%; height: auto; border: 1px solid #ddd;\">
+        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/IMG_0994-scaled.jpeg\" style=\"max-width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12);\">
     </div>
 
-    <div style=\"margin-bottom: 40px; text-align: center; border-top: 1px solid #eee; padding-top: 20px;\">
+    <div style=\"margin-bottom: 40px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px;\">
         <p>Kami panitia mengucapkan terima kasih kepada pihak-pihak yang mendukung terselenggaranya acara ini. Sampai bertemu pada acara ACAD-CSIRT berikutnya.</p>
     </div>
 
-    <div style=\"background-color: #f9f9f9; padding: 15px; border-left: 5px solid #004085;\">
+    <div style=\"background: rgba(255, 255, 255, 0.04); padding: 15px; border-left: 4px solid #E06341;\">
         <p style=\"margin: 0; font-weight: bold;\">Liputan berita kegiatan :</p>
         <a href=\"https://jabar.tribunnews.com/2022/10/29/acad-csirt-gelar-seminar-nasional-dan-munas-di-kampus-universitas-kristen-maranatha\" target=\"_blank\" style=\"color: #004085; text-decoration: underline;\">
             Baca selengkapnya di TribunNews Jabar
@@ -6482,7 +6682,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 </div>
 
 
-<div style=\"max-width: 800px; margin: auto; font-family: sans-serif; line-height: 1.5; color: #000;\">
+<div style=\"max-width: 800px; margin: auto; font-family: sans-serif; line-height: 1.5; \">
     <div style=\"margin-bottom: 20px;\">
         <p><strong>Chairman :</strong><br>
         Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., MBA., MA., M.Phil., M.Si.</p>
@@ -6497,7 +6697,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
     <table style=\"width: 100%; border-collapse: collapse; margin-bottom: 30px;\">
         <tbody>
             <tr>
-                <td colspan=\"2\" style=\"padding: 10px 0; border-bottom: 1px solid #000;\"><strong>1. Deputy Chief of Organisation :</strong></td>
+                <td colspan=\"2\" style=\"padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.15);\"><strong>1. Deputy Chief of Organisation :</strong></td>
             </tr>
             <tr>
                 <td style=\"padding: 8px 0 8px 20px; width: 40%; vertical-align: top;\">a) Deputy 1 (Secretary Generale)</td>
@@ -6512,7 +6712,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                 <td style=\"padding: 8px 0;\">: Djoni Setiawan K., S.T., M.T.</td>
             </tr>
             <tr>
-                <td colspan=\"2\" style=\"padding: 20px 0 10px 0; border-bottom: 1px solid #000;\"><strong>2. Deputy Chief of Operation :</strong></td>
+                <td colspan=\"2\" style=\"padding: 20px 0 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.15);\"><strong>2. Deputy Chief of Operation :</strong></td>
             </tr>
             <tr>
                 <td style=\"padding: 8px 0 8px 20px; vertical-align: top;\">a) Deputy 1 (Collaboration, IR Team Operation, Curriculum Lead)</td>
@@ -6529,18 +6729,18 @@ html[data-theme="light"] .acad-footer-brand-logo {
         </tbody>
     </table>
 
-    <div style=\"border-top: 1px solid #000; padding-top: 20px; text-align: center;\">
-        <a href=\"https://drive.google.com/file/d/1Jh8aofr7Hv7NTC-b27qaUrOBfi2Y_R40/view?usp=sharing\" target=\"_blank\" style=\"color: #000; font-weight: bold; text-decoration: underline;\">
+    <div style=\"border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 20px; text-align: center;\">
+        <a href=\"https://drive.google.com/file/d/1Jh8aofr7Hv7NTC-b27qaUrOBfi2Y_R40/view?usp=sharing\" target=\"_blank\" style=\"font-weight: bold; text-decoration: underline;\">
             Download File SK Kepengurusan
         </a>
     </div>
 
 </div>
 ", "link": "https://acad-csirt.org/susunan-kepengurusan-acad-csirt-periode-2022-2026/"}, "post-71": {"id": "post-71", "title": "Kampus dalam Bahaya Siber", "category": "Warta Konsorsium", "category_slug": "general", "date": "14 Februari 2026", "author": "ACAD-CSIRT Indonesia (Portal Resmi: acad-csirt.org)", "image": "/wp-content/uploads/acadcsirt/news-kampus-bahaya-siber.jpg", "excerpt": "Kegiatan ACAD-CSIRT pada tanggal 20 Juni 2024 bertempat di Ebenezer Building mengusung tema “Kampus dalam Bahaya Siber”. Acara ini juga menjadi momentum penting bagi pembentukan komunitas kolaboratif CSIRT Jabodetabek.", "content": "
-<div style=\"max-width: 800px; margin: auto; font-family: sans-serif; line-height: 1.6; color: #000;\">
+<div style=\"max-width: 800px; margin: auto; font-family: sans-serif; line-height: 1.6; \">
 
     <div style=\"text-align: center; margin-bottom: 30px;\">
-        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-19-at-00.22.32-1.jpeg\" alt=\"Poster Kampus dalam Bahaya Siber\" style=\"max-width: 400px; width: 100%; height: auto; border: 1px solid #ddd; padding: 5px;\">
+        <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-19-at-00.22.32-1.jpeg\" alt=\"Poster Kampus dalam Bahaya Siber\" style=\"max-width: 400px; width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px;\">
     </div>
 
     <div style=\"margin-bottom: 40px; text-align: justify;\">
@@ -6550,25 +6750,25 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
     <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 15px;\">
         
-        <div style=\"border: 1px solid #ddd; padding: 5px; height: 250px;\">
+        <div style=\"border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;\">
             <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg\" alt=\"Kegiatan 1\" style=\"width: 100%; height: 100%; object-fit: cover; display: block;\">
         </div>
 
-        <div style=\"border: 1px solid #ddd; padding: 5px; height: 250px;\">
+        <div style=\"border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;\">
             <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.22-1-1.jpeg\" alt=\"Kegiatan 2\" style=\"width: 100%; height: 100%; object-fit: cover; display: block;\">
         </div>
 
-        <div style=\"border: 1px solid #ddd; padding: 5px; height: 250px;\">
+        <div style=\"border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;\">
             <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.22-2-1.jpeg\" alt=\"Kegiatan 3\" style=\"width: 100%; height: 100%; object-fit: cover; display: block;\">
         </div>
 
-        <div style=\"border: 1px solid #ddd; padding: 5px; height: 250px;\">
+        <div style=\"border: 1px solid rgba(255, 255, 255, 0.12); padding: 5px; height: 250px;\">
             <img decoding=\"async\" src=\"https://acad-csirt.org/wp-content/uploads/2026/02/WhatsApp-Image-2024-06-20-at-21.57.23-1-1.jpeg\" alt=\"Kegiatan 4\" style=\"width: 100%; height: 100%; object-fit: cover; display: block;\">
         </div>
 
     </div>
 
-    <p style=\"font-size: 12px; color: #666; font-style: italic; margin-top: 15px; text-align: center;\">
+    <p style=\"font-size: 12px; font-style: italic; margin-top: 15px; text-align: center;\">
         Dokumentasi kegiatan pembentukan komunitas kolaboratif CSIRT wilayah JABODETABEK.
     </p>
 
