@@ -696,8 +696,6 @@ window.clearDirectorySearch = function() {
     border-radius: 9999px !important;
     padding: 6px 20px 6px 20px !important;
     box-shadow: none !important; /* Hilangkan shadow completely as requested */
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
 }
 
 .acad-island-navbar.island-compact .island-inner {
@@ -1378,11 +1376,10 @@ html:not([data-theme="dark"]) .acad-home-hero {
     line-height: 1.4 !important;
 }
 .about-stats-showcase {
-    background: rgba(15, 23, 42, 0.6) !important;
+    background: rgba(15, 23, 42, 0.92) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
     border-radius: 20px !important;
     padding: 28px !important;
-    backdrop-filter: blur(12px) !important;
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
     will-change: transform;
 }
@@ -2099,9 +2096,7 @@ html[data-theme="light"] .knowledge-hub-card:hover {
     position: absolute !important;
     top: 16px !important;
     left: 16px !important;
-    background: rgba(15, 23, 42, 0.85) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
+    background: rgba(15, 23, 42, 0.95) !important;
     border: 1px solid rgba(255, 255, 255, 0.15) !important;
     color: #F8FAFC !important;
     font-size: 0.72rem !important;
@@ -3167,9 +3162,7 @@ body.dark-mode .acad-team-photo-wrap {
     position: absolute;
     top: 12px;
     left: 12px;
-    background: rgba(8, 12, 20, 0.82);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(8, 12, 20, 0.95);
     border: 1px solid rgba(255, 255, 255, 0.16);
     color: #F8FAFC;
     font-family: 'Outfit', sans-serif;
@@ -4334,8 +4327,6 @@ html[data-theme="light"] .load-more-all-loaded-note {
     flex-direction: column !important;
     gap: 4px !important;
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
     z-index: 100000005 !important;
     pointer-events: auto !important;
 }
@@ -6087,7 +6078,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
             <div class="activities-grid">
                 <div class="activity-card" data-story-id="act-1" role="button" tabindex="0" aria-label="Buka dokumentasi ACAD CSIRT Summit 2025">
                     <div class="activity-img-wrap">
-                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'news-munas-maranatha.jpg' ) ); ?>" alt="ACAD CSIRT Summit 2025">
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'news-munas-maranatha.jpg' ) ); ?>" alt="ACAD CSIRT Summit 2025" loading="lazy" decoding="async">
                         <span class="activity-badge"><i class="fa-solid fa-calendar-check"></i> Konferensi Nasional</span>
                     </div>
                     <div class="activity-content">
@@ -6099,7 +6090,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
                 <div class="activity-card" data-story-id="act-2" role="button" tabindex="0" aria-label="Buka dokumentasi Pertemuan Pimpinan CSIRT & Forum Rektorat">
                     <div class="activity-img-wrap">
-                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-summit-delegates.png' ) ); ?>" alt="Forum Rektorat & CSIRT">
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-summit-delegates.png' ) ); ?>" alt="Forum Rektorat & CSIRT" loading="lazy" decoding="async">
                         <span class="activity-badge"><i class="fa-solid fa-handshake"></i> Forum Nasional</span>
                     </div>
                     <div class="activity-content">
@@ -6111,7 +6102,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
                 <div class="activity-card" data-story-id="act-3" role="button" tabindex="0" aria-label="Buka dokumentasi Perumusan Standarisasi Lab Forensik Siber">
                     <div class="activity-img-wrap">
-                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-soc-lab.png' ) ); ?>" alt="Lab Siber Kampus">
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-soc-lab.png' ) ); ?>" alt="Lab Siber Kampus" loading="lazy" decoding="async">
                         <span class="activity-badge"><i class="fa-solid fa-flask-vial"></i> Riset & Forensik</span>
                     </div>
                     <div class="activity-content">
@@ -6123,7 +6114,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
                 <div class="activity-card" data-story-id="act-4" role="button" tabindex="0" aria-label="Buka dokumentasi Konsolidasi Kesiapsiagaan Siber Pendidikan Tinggi">
                     <div class="activity-img-wrap">
-                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' ) ); ?>" alt="Arahan Pimpinan Konsorsium">
+                        <img src="<?php echo esc_url( acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' ) ); ?>" alt="Arahan Pimpinan Konsorsium" loading="lazy" decoding="async">
                         <span class="activity-badge"><i class="fa-solid fa-award"></i> Pembinaan BSSN</span>
                     </div>
                     <div class="activity-content">

@@ -23,7 +23,8 @@ function bentol_enqueue_style() {
     wp_enqueue_style( "parent-style" , get_parent_theme_file_uri( "/style.css" ) );
 
     $theme_assets_uri = get_stylesheet_directory_uri();
-    $ver = '3.0.' . time();
+    // Static version to enable aggressive browser caching and avoid re-downloading CSS/JS on every request
+    $ver = '3.1.0';
 
     // ── GLOBAL: Adaptive UI Engine (device detect + dark/light mode) ─────────
     // Load di HEAD (in_footer=false) agar class & theme tersedia sebelum CSS render
@@ -83,6 +84,46 @@ function bentol_enqueue_style() {
     }
 }
 add_action( 'wp_enqueue_scripts', 'bentol_enqueue_style', 20 );
+
+/**
+ * ACAD-CSIRT Performance Optimization:
+ * Dequeue heavy parent theme scripts & styles that are not needed on ACAD-CSIRT portal pages.
+ * Eliminates Three.js 3D WebGL context overhead (~600KB), Lenis continuous RAF scroll-hijacking,
+ * mousemove-tracking cursor animations, and unused sliders (Owl, Swiper, Isotope, Fancybox).
+ */
+function acadcsirt_dequeue_heavy_parent_assets() {
+    $heavy_scripts = array(
+        'three-js',
+        'hover',
+        'lenis',
+        'vanilla-tilt',
+        'splite',
+        'owl',
+        'swiper',
+        'isotope',
+        'jquery-fancybox',
+        'jquery-odometer',
+        'tv-components',
+        'inotek',
+    );
+    foreach ( $heavy_scripts as $handle ) {
+        wp_dequeue_script( $handle );
+        wp_deregister_script( $handle );
+    }
+
+    $heavy_styles = array(
+        'fancybox',
+        'swiper',
+        'odometer',
+        'owl-min',
+        'select2',
+    );
+    foreach ( $heavy_styles as $handle ) {
+        wp_dequeue_style( $handle );
+        wp_deregister_style( $handle );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'acadcsirt_dequeue_heavy_parent_assets', 100 );
 
 // ACAD-CSIRT: Early Client Fingerprinting & UI Auto-Correction Engine (Priority 1 in <head>)
 add_action( 'wp_head', function() {
