@@ -11,6 +11,7 @@ $is_services_page  = is_page_template( 'template-services.php' ) || is_page( 'se
 $is_research_page  = is_page_template( 'template-research.php' ) || is_page( 'riset' ) || ( isset( $_SERVER['REQUEST_URI'] ) && strpos( $_SERVER['REQUEST_URI'], '/riset/' ) !== false );
 $is_learning_page  = is_page_template( 'template-learning.php' ) || is_page( 'learning' ) || is_page( 'learn' ) || ( isset( $_SERVER['REQUEST_URI'] ) && ( strpos( $_SERVER['REQUEST_URI'], '/learning' ) !== false || strpos( $_SERVER['REQUEST_URI'], '/learn' ) !== false ) );
 $is_knowledge_page = $is_research_page || $is_learning_page;
+$is_directory_page = is_page_template( 'template-directory.php' ) || is_page( 'direktori-kampus' ) || is_page( 'directory' ) || ( isset( $_SERVER['REQUEST_URI'] ) && ( strpos( $_SERVER['REQUEST_URI'], '/direktori-kampus' ) !== false || strpos( $_SERVER['REQUEST_URI'], '/directory' ) !== false ) );
 $is_blog_page      = is_home() || is_archive() || is_singular( 'post' ) || is_search();
 ?>
 
@@ -613,7 +614,7 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
         <div class="island-right-group">
             <nav class="island-nav-menu" role="navigation">
                 <a href="<?php echo esc_url( $home_hash_prefix . '#about' ); ?>" class="island-link" data-target="about"><span data-lang-id="Tentang Kami" data-lang-en="About">About</span></a>
-                <a href="<?php echo esc_url( $home_hash_prefix . '#community' ); ?>" class="island-link" data-target="community"><span data-lang-id="Komunitas" data-lang-en="Community">Community</span></a>
+                <a href="<?php echo esc_url( $is_directory_page ? home_url( '/direktori-kampus/' ) : ( $home_hash_prefix . '#community' ) ); ?>" class="island-link <?php echo $is_directory_page ? 'active' : ''; ?>" data-target="community"><span data-lang-id="Komunitas" data-lang-en="Community">Community</span></a>
                 <a href="<?php echo esc_url( $home_hash_prefix . '#services' ); ?>" class="island-link <?php echo $is_services_page ? 'active' : ''; ?>" data-target="services"><span data-lang-id="Layanan" data-lang-en="Services">Services</span></a>
                 <a href="<?php echo esc_url( $home_hash_prefix . '#incident' ); ?>" class="island-link" data-target="incident"><span data-lang-id="Tanggap Insiden" data-lang-en="Incident Response">Incident Response</span></a>
                 
@@ -634,7 +635,7 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
                     <i class="fa-solid fa-sun icon-sun"></i>
                     <i class="fa-solid fa-moon icon-moon"></i>
                 </button>
-                <button type="button" class="island-mobile-toggle" id="homeMobileToggle" aria-label="Buka Menu">
+                <button type="button" class="island-mobile-toggle" id="homeMobileToggle" aria-label="Buka Menu" onclick="if(window.__toggleAcadMobileMenu){window.__toggleAcadMobileMenu(this,event);}else{var d=document.getElementById('homeMobileDrawer');if(d)d.classList.toggle('open');}">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
@@ -644,7 +645,7 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
     <!-- Mobile Drawer Navigation -->
     <div class="island-mobile-drawer" id="homeMobileDrawer">
         <a href="<?php echo esc_url( $home_hash_prefix . '#about' ); ?>" class="island-drawer-link" data-target="about"><span data-lang-id="Tentang Kami" data-lang-en="About">About</span></a>
-        <a href="<?php echo esc_url( $home_hash_prefix . '#community' ); ?>" class="island-drawer-link" data-target="community"><span data-lang-id="Komunitas" data-lang-en="Community">Community</span></a>
+        <a href="<?php echo esc_url( $is_directory_page ? home_url( '/direktori-kampus/' ) : ( $home_hash_prefix . '#community' ) ); ?>" class="island-drawer-link <?php echo $is_directory_page ? 'active' : ''; ?>" data-target="community"><span data-lang-id="Komunitas" data-lang-en="Community">Community</span></a>
         <a href="<?php echo esc_url( $home_hash_prefix . '#services' ); ?>" class="island-drawer-link" data-target="services"><span data-lang-id="Layanan" data-lang-en="Services">Services</span></a>
         <a href="<?php echo esc_url( $home_hash_prefix . '#incident' ); ?>" class="island-drawer-link" data-target="incident"><span data-lang-id="Tanggap Insiden" data-lang-en="Incident Response">Incident Response</span></a>
         
@@ -672,6 +673,20 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
 
 <script id="acadIslandNavbarScrollScript">
 (function() {
+    window.__toggleAcadMobileMenu = function(btn, e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        var drawer = document.getElementById('homeMobileDrawer') || document.querySelector('.island-mobile-drawer');
+        if (!drawer) return;
+        var isOpen = drawer.classList.contains('open') || drawer.classList.contains('active');
+        if (isOpen) {
+            drawer.classList.remove('open', 'active');
+            if (btn) { var icon = btn.querySelector('i'); if (icon) icon.className = 'fa-solid fa-bars'; }
+        } else {
+            drawer.classList.add('open', 'active');
+            if (btn) { var icon = btn.querySelector('i'); if (icon) icon.className = 'fa-solid fa-xmark'; }
+        }
+    };
+
     function checkSharedIslandScroll() {
         var island = document.getElementById('dynamicIslandHome') || document.querySelector('.acad-island-navbar');
         if (!island) return;
