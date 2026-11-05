@@ -9125,20 +9125,16 @@ html[data-theme="light"] .btn-why-csirt-ghost {
 
 .acad-top-promo-banner { display: none !important; height: 0 !important; visibility: hidden !important; pointer-events: none !important; }
 
-/* Dual Theme Navbar Brand Logo Support */
-.acad-island-navbar .island-brand-img.logo-theme-light,
-.reader-island-navbar .island-brand-img.logo-theme-light {
-  display: none !important;
-}
-.acad-island-navbar .island-brand-img.logo-theme-dark,
-.reader-island-navbar .island-brand-img.logo-theme-dark {
+/* Crisp White Badge Navbar Brand Logo (Reference Image 2) */
+.acad-island-navbar .island-brand-img,
+.reader-island-navbar .island-brand-img,
+.island-brand-img {
+  height: 32px !important;
+  width: auto !important;
+  max-width: 155px !important;
+  border-radius: 4px !important;
+  background: #FFFFFF !important;
   display: block !important;
-}
-html[data-theme="light"] .acad-island-navbar .island-brand-img.logo-theme-light,
-html[data-theme="light"] .reader-island-navbar .island-brand-img.logo-theme-light {
-  display: block !important;
-}
-html[data-theme="light"] .acad-island-navbar .island-brand-img.logo-theme-dark,
-html[data-theme="light"] .reader-island-navbar .island-brand-img.logo-theme-dark {
-  display: none !important;
+  object-fit: contain !important;
+  transition: transform 0.2s ease !important;
 }

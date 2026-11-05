@@ -30,6 +30,9 @@ wp_enqueue_script( 'acadcsirt-home-js', $theme_assets_uri . '/assets/js/acadcsir
         document.documentElement.setAttribute('data-theme', theme);
         document.documentElement.style.colorScheme = theme;
         document.documentElement.style.setProperty('color-scheme', 'only ' + theme);
+
+        var lang = localStorage.getItem('acad_lang') || 'id';
+        document.documentElement.setAttribute('data-lang', lang);
     } catch(e) {}
 })();
 </script>
@@ -2936,34 +2939,16 @@ window.clearDirectorySearch = function() {
     flex-shrink: 0 !important;
 }
 
-.acad-island-navbar .island-brand-img {
-    height: 34px !important;
+.acad-island-navbar .island-brand-img,
+.reader-island-navbar .island-brand-img {
+    height: 32px !important;
     width: auto !important;
     max-width: 160px !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+    border-radius: 4px !important;
+    background: #FFFFFF !important;
     display: block !important;
     object-fit: contain !important;
     transition: transform 0.2s ease !important;
-}
-
-.acad-island-navbar .island-brand-img.logo-theme-light,
-.reader-island-navbar .island-brand-img.logo-theme-light {
-    display: none !important;
-}
-.acad-island-navbar .island-brand-img.logo-theme-dark,
-.reader-island-navbar .island-brand-img.logo-theme-dark {
-    display: block !important;
-}
-html[data-theme="light"] .acad-island-navbar .island-brand-img.logo-theme-light,
-html[data-theme="light"] .reader-island-navbar .island-brand-img.logo-theme-light {
-    display: block !important;
-}
-html[data-theme="light"] .acad-island-navbar .island-brand-img.logo-theme-dark,
-html[data-theme="light"] .reader-island-navbar .island-brand-img.logo-theme-dark {
-    display: none !important;
 }
 
 .acad-island-navbar .island-brand:hover .island-brand-img {
@@ -8583,8 +8568,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
             <div class="island-inner">
                 <!-- Brand / Identity with Logo Image (Reference Image 1) -->
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-brand" title="Beranda Resmi ACAD-CSIRT Indonesia" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">
-                    <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/acadcsirt/logo-acadcsirt-white.png?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img logo-theme-dark" />
-                    <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img logo-theme-light" />
+                    <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img" />
                 </a>
 
                 <!-- Right Group: 7 Pillars Nav Links + Action Buttons + Theme Toggle + Close Button -->
