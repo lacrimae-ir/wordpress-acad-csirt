@@ -64,9 +64,15 @@ $asset_ver = '3.0.' . time();
         $post_cats = wp_get_post_categories( $post_id, array( 'fields' => 'all' ) );
         $cat_label = !empty( $post_cats ) ? $post_cats[0]->name : 'Warta Siber';
 
-        $is_upcoming = ( $post_id === 4109 || strpos( $post_lower, 'aptikom' ) !== false || strpos( $post_lower, 'ke-3' ) !== false || strpos( $post_lower, 'mendatang' ) !== false );
+        $is_upcoming = ( $post_id === 4137 || strpos( $post_lower, 'munas iii' ) !== false || strpos( $post_lower, 'munas 3' ) !== false || strpos( $post_lower, 'ke-3' ) !== false );
 
-        $thumb_url = ( $post_id === 4109 || strpos( $post_lower, 'aptikom' ) !== false ) ? acadcsirt_asset_url( 'news-munas-aptikom-2026.jpg' ) : ( $is_upcoming ? acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' ) : acadcsirt_get_post_thumbnail_url( $post_id, 'full' ) );
+        if ( $post_id === 4137 || strpos( $post_lower, 'munas iii' ) !== false || strpos( $post_lower, 'ke-3' ) !== false ) {
+            $thumb_url = acadcsirt_asset_url( 'news-munas-acad-csirt-2026.jpg' );
+        } elseif ( $post_id === 4109 || strpos( $post_lower, 'aptikom' ) !== false ) {
+            $thumb_url = acadcsirt_asset_url( 'news-munas-aptikom-2026.jpg' );
+        } else {
+            $thumb_url = acadcsirt_get_post_thumbnail_url( $post_id, 'full' );
+        }
         $post_slug = get_post_field( 'post_name', $post_id );
         $story_id_map = array(
             4093 => 'post-141',
@@ -84,6 +90,7 @@ $asset_ver = '3.0.' . time();
             4105 => 'post-17',
             4109 => 'post-4109',
             4133 => 'post-4133',
+            4137 => 'post-4137',
         );
         $assigned_story_id = isset( $story_id_map[$post_id] ) ? $story_id_map[$post_id] : 'post-' . $post_id;
     ?>
@@ -109,7 +116,7 @@ $asset_ver = '3.0.' . time();
                 <h1 class="acad-single-title"><?php the_title(); ?></h1>
                 <div class="acad-card-meta" style="justify-content: center; gap: 20px;">
                     <?php if ( $is_upcoming ) : ?>
-                        <span style="font-size: 1.05rem; font-weight: 700; color: #E06341;"><i class="fa-regular fa-calendar-days"></i> 8&ndash;9 Oktober 2026</span>
+                        <span style="font-size: 1.05rem; font-weight: 700; color: #E06341;"><i class="fa-regular fa-calendar-days"></i> Senin, 30 November 2026 &bull; Mabes TNI Cilangkap, Jakarta</span>
                         <span><i class="fa-solid fa-shield"></i> ACAD-CSIRT Indonesia</span>
                         <span><i class="fa-regular fa-clock"></i> 3 Menit Baca</span>
                     <?php else : ?>
@@ -238,12 +245,7 @@ $asset_ver = '3.0.' . time();
             </div>
             <?php endif; ?>
 
-            <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--csirt-card-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-                <div>
-                    <span class="acad-single-share-label" style="font-family: var(--font-heading); font-size: 0.90rem; font-weight: 700; color: var(--csirt-text-muted);" data-lang-id="Bagikan Artikel:" data-lang-en="Share Article:">Bagikan Artikel:</span>
-                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo urlencode( get_permalink() ); ?>" target="_blank" rel="noopener" style="margin-left: 10px; color: var(--csirt-terracotta-bright); font-size: 1.2rem;"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://twitter.com/intent/tweet?url=<?php echo urlencode( get_permalink() ); ?>&text=<?php echo urlencode( get_the_title() ); ?>" target="_blank" rel="noopener" style="margin-left: 10px; color: var(--csirt-terracotta-bright); font-size: 1.2rem;"><i class="fa-brands fa-x-twitter"></i></a>
-                </div>
+            <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--csirt-card-border); display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 16px;">
                 <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="acad-filter-pill">
                     <i class="fa-solid fa-list"></i> Lihat Publikasi Lainnya
                 </a>

@@ -633,118 +633,361 @@
     <path d="M952.117,89.89    l-0.101,0.102l-0.3,0.3l0.101,0.3l0.399,0.102l0.5-0.302l-0.2-0.398L952.117,89.89" />
   </g>
     <!-- Cyber Network Arcs connecting 13 CSIRT STR nodes -->
+    <!-- Cyber Telemetry Inter-Campus Arcs (Pentahelix Network Backbones) -->
   <g class="network-arcs-layer" fill="none" pointer-events="none">
-    <!-- Banda Aceh (UBBG) -> Jakarta Central Hub -->
-    <path class="net-arc-line arc-teal" d="M 62.0 73.6 Q 188.5 198.5 315.0 323.5" stroke="url(#arcTealGrad)" stroke-width="1.4" stroke-dasharray="4, 3" />
-    <!-- Jakarta -> Bogor (Poltek SSN) -->
-    <path class="net-arc-line arc-orange" d="M 315.0 323.5 L 316.0 338.0" stroke="url(#arcOrangeGrad)" stroke-width="1.2" />
-    <!-- Jakarta -> Karawang (UBP Karawang) -->
-    <path class="net-arc-line arc-orange" d="M 315.0 323.5 L 332.0 332.0" stroke="url(#arcOrangeGrad)" stroke-width="1.2" />
-    <!-- Karawang -> Bandung (UK Maranatha) -->
-    <path class="net-arc-line arc-orange" d="M 332.0 332.0 L 344.4 345.4" stroke="url(#arcOrangeGrad)" stroke-width="1.2" />
-    <!-- Bandung -> Cirebon (IKMI) -->
-    <path class="net-arc-line arc-teal" d="M 344.4 345.4 L 378.0 342.0" stroke="url(#arcTealGrad)" stroke-width="1.2" stroke-dasharray="4, 3" />
-    <!-- Cirebon -> Kuningan (UNIKU) -->
-    <path class="net-arc-line arc-orange" d="M 378.0 342.0 L 383.0 349.0" stroke="url(#arcOrangeGrad)" stroke-width="1.2" />
-    <!-- Kuningan -> Yogyakarta / Sleman (UII) -->
-    <path class="net-arc-line arc-teal" d="M 383.0 349.0 L 409.7 372.0" stroke="url(#arcTealGrad)" stroke-width="1.2" stroke-dasharray="4, 3" />
-    <!-- Sleman (UII) -> Malang (UMM) -->
-    <path class="net-arc-line arc-orange" d="M 409.7 372.0 L 475.0 375.0" stroke="url(#arcOrangeGrad)" stroke-width="1.4" />
-    <!-- Malang (UMM) -> Madura / Pamekasan (IAIN Madura) -->
-    <path class="net-arc-line arc-teal" d="M 475.0 375.0 L 508.0 355.0" stroke="url(#arcTealGrad)" stroke-width="1.2" stroke-dasharray="4, 3" />
+    <!-- Sumatra Backbone -->
+    <path class="net-arc-line arc-teal" d="M 62.0 73.6 Q 103.5 116.8 145.0 160.0" stroke="url(#arcTealGrad)" stroke-width="1.3" stroke-dasharray="4, 3" />
+    <path class="net-arc-line arc-orange" d="M 145.0 160.0 Q 170.0 197.5 195.0 235.0" stroke="url(#arcOrangeGrad)" stroke-width="1.3" />
+    <path class="net-arc-line arc-teal" d="M 195.0 235.0 L 218.0 238.0" stroke="url(#arcTealGrad)" stroke-width="1.2" stroke-dasharray="4, 3" />
+    <path class="net-arc-line arc-orange" d="M 218.0 238.0 Q 233.0 261.5 248.0 285.0" stroke="url(#arcOrangeGrad)" stroke-width="1.3" />
+    <path class="net-arc-line arc-teal" d="M 248.0 285.0 Q 280.0 303.0 312.0 321.0" stroke="url(#arcTealGrad)" stroke-width="1.5" stroke-dasharray="4, 3" />
+
+    <!-- Java Backbone -->
+    <path class="net-arc-line arc-orange" d="M 312.0 321.0 L 316.0 338.0" stroke="url(#arcOrangeGrad)" stroke-width="1.2" />
+    <path class="net-arc-line arc-orange" d="M 316.0 338.0 L 341.0 343.0" stroke="url(#arcOrangeGrad)" stroke-width="1.3" />
+    <path class="net-arc-line arc-teal" d="M 341.0 343.0 L 378.0 342.0" stroke="url(#arcTealGrad)" stroke-width="1.3" stroke-dasharray="4, 3" />
+    <path class="net-arc-line arc-orange" d="M 378.0 342.0 L 425.0 352.0" stroke="url(#arcOrangeGrad)" stroke-width="1.3" />
+    <path class="net-arc-line arc-teal" d="M 425.0 352.0 L 414.0 371.0" stroke="url(#arcTealGrad)" stroke-width="1.3" stroke-dasharray="4, 3" />
+    <path class="net-arc-line arc-orange" d="M 414.0 371.0 L 486.0 358.0" stroke="url(#arcOrangeGrad)" stroke-width="1.4" />
+    <path class="net-arc-line arc-orange" d="M 486.0 358.0 L 475.0 375.0" stroke="url(#arcOrangeGrad)" stroke-width="1.4" />
+
+    <!-- Kalimantan Cross-Island Link -->
+    <path class="net-arc-line arc-teal" d="M 312.0 321.0 Q 378.5 281.5 445.0 242.0" stroke="url(#arcTealGrad)" stroke-width="1.3" stroke-dasharray="4, 3" />
+    <path class="net-arc-line arc-orange" d="M 445.0 242.0 L 515.0 218.0" stroke="url(#arcOrangeGrad)" stroke-width="1.3" />
+
+    <!-- Sulawesi Cross-Island Link -->
+    <path class="net-arc-line arc-teal" d="M 486.0 358.0 Q 532.0 333.0 578.0 308.0" stroke="url(#arcTealGrad)" stroke-width="1.4" stroke-dasharray="4, 3" />
+    <path class="net-arc-line arc-orange" d="M 578.0 308.0 L 585.0 288.0" stroke="url(#arcOrangeGrad)" stroke-width="1.2" />
+
+    <!-- Bali & Nusa Tenggara Link -->
+    <path class="net-arc-line arc-teal" d="M 486.0 358.0 Q 523.0 368.0 560.0 378.0" stroke="url(#arcTealGrad)" stroke-width="1.4" stroke-dasharray="4, 3" />
   </g>
 
-  <!-- Academic CSIRT Radar Nodes (ONLY 13 Official STR BSSN Registered Campuses from Directory) -->
+  <!-- Academic CSIRT Radar Nodes (All 54 Institutions: 43 STR BSSN Active + 11 Developing TTIS) -->
   <g class="network-nodes-layer">
-    <!-- 01 ACAD UMM (Malang, Jawa Timur) -->
-    <g class="net-node-item node-type-hub" id="node-umm" data-region="jawa" data-name="ACAD UMM CSIRT (Malang)" data-city="Malang, Jawa Timur • STR01 ACAD (BSSN)" transform="translate(475.0, 375.0)" tabindex="0" role="button" aria-label="ACAD UMM CSIRT (Malang)">
-      <circle class="node-outer-ring" r="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" />
-      <circle class="node-core" r="4.2" fill="#0D9488" />
-      <title>01 ACAD UMM (Universitas Muhammadiyah Malang • STR01 ACAD)</title>
+    <!-- 01 AKPER HKJ-CSIRT (Akademi Keperawatan Husada Karya Jaya) -->
+    <g class="net-node-item node-type-csirt" id="node-akperhuskaya" data-region="jawa" data-campus-id="akperhuskaya" data-name="AKPER HKJ-CSIRT - Akademi Keperawatan Husada Karya Jaya" data-city="Jakarta Utara, DKI Jakarta &bull; Proses TTIS (Belum STR)" transform="translate(305.0, 319.0)" tabindex="0" role="button" aria-label="AKPER HKJ-CSIRT">
+      <circle class="node-outer-ring" r="4.8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="node-core" r="3.0" fill="#F59E0B" />
+      <title>1. Akademi Keperawatan Husada Karya Jaya - AKPER HKJ-CSIRT &bull; Proses TTIS (Belum STR)</title>
     </g>
-
-    <!-- 02 ACAD UNM (Jakarta) -->
-    <g class="net-node-item node-type-csirt" id="node-unm" data-region="jawa" data-name="ACAD UNM CSIRT (Jakarta)" data-city="Jakarta • STR ACAD (BSSN)" transform="translate(312.0, 321.0)" tabindex="0" role="button" aria-label="ACAD UNM CSIRT (Jakarta)">
-      <circle class="node-outer-ring" r="5.5" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4" />
-      <circle class="node-core" r="3.8" fill="#10B981" />
-      <title>02 ACAD UNM (Univ. Nusa Mandiri • STR ACAD)</title>
+    <!-- 02 IAIN Bone CSIRT (Institut Agama Islam Negeri Bone) -->
+    <g class="net-node-item node-type-csirt" id="node-iainbone" data-region="sulawesi" data-campus-id="iainbone" data-name="IAIN Bone CSIRT - Institut Agama Islam Negeri Bone" data-city="Watampone, Bone, Sulawesi Selatan &bull; Proses TTIS (Belum STR)" transform="translate(585.0, 288.0)" tabindex="0" role="button" aria-label="IAIN Bone CSIRT">
+      <circle class="node-outer-ring" r="4.8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="node-core" r="3.0" fill="#F59E0B" />
+      <title>2. Institut Agama Islam Negeri Bone - IAIN Bone CSIRT &bull; Proses TTIS (Belum STR)</title>
     </g>
-
-    <!-- 03 ACAD UBP Karawang (Karawang, Jawa Barat) -->
-    <g class="net-node-item node-type-csirt" id="node-ubpkarawang" data-region="jawa" data-name="ACAD UBP Karawang CSIRT" data-city="Karawang, Jawa Barat • STR ACAD (BSSN)" transform="translate(332.0, 332.0)" tabindex="0" role="button" aria-label="ACAD UBP Karawang CSIRT">
-      <circle class="node-outer-ring" r="5.5" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4" />
-      <circle class="node-core" r="3.8" fill="#10B981" />
-      <title>03 ACAD UBP Karawang (Univ. Buana Perjuangan • STR ACAD)</title>
+    <!-- 03 IAIN Curup CSIRT (Institut Agama Islam Negeri Curup) -->
+    <g class="net-node-item node-type-csirt" id="node-iaincurup" data-region="sumatera" data-campus-id="iaincurup" data-name="IAIN Curup CSIRT - Institut Agama Islam Negeri Curup" data-city="Curup, Rejang Lebong, Bengkulu &bull; Aktif (STR BSSN)" transform="translate(195.0, 235.0)" tabindex="0" role="button" aria-label="IAIN Curup CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>3. Institut Agama Islam Negeri Curup - IAIN Curup CSIRT &bull; Aktif (STR BSSN)</title>
     </g>
-
-    <!-- 04 ACAD IKMI (Cirebon, Jawa Barat) -->
-    <g class="net-node-item node-type-csirt" id="node-ikmi" data-region="jawa" data-name="ACAD IKMI CSIRT (Cirebon)" data-city="Cirebon, Jawa Barat • STR ACAD (BSSN)" transform="translate(378.0, 342.0)" tabindex="0" role="button" aria-label="ACAD IKMI CSIRT (Cirebon)">
-      <circle class="node-outer-ring" r="5.5" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4" />
-      <circle class="node-core" r="3.8" fill="#10B981" />
-      <title>04 ACAD IKMI (STMIK IKMI Cirebon • STR ACAD)</title>
+    <!-- 04 Darmajaya-CSIRT (Institut Informatika dan Bisnis Darmaja) -->
+    <g class="net-node-item node-type-hub" id="node-darmajaya" data-region="sumatera" data-campus-id="darmajaya" data-name="Darmajaya-CSIRT - Institut Informatika dan Bisnis Darmaja" data-city="Bandar Lampung, Lampung &bull; Aktif (STR BSSN)" transform="translate(248.0, 285.0)" tabindex="0" role="button" aria-label="Darmajaya-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>4. Institut Informatika dan Bisnis Darmaja - Darmajaya-CSIRT &bull; Aktif (STR BSSN)</title>
     </g>
-
-    <!-- 05 ACAD Pol SSN (Bogor, Jawa Barat) -->
-    <g class="net-node-item node-type-hub" id="node-poltekssn" data-region="jawa" data-name="ACAD Pol SSN CSIRT (Bogor)" data-city="Bogor, Jawa Barat • STR ACAD (BSSN)" transform="translate(316.0, 338.0)" tabindex="0" role="button" aria-label="ACAD Pol SSN CSIRT (Bogor)">
-      <circle class="node-outer-ring" r="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" />
-      <circle class="node-core" r="4.2" fill="#0D9488" />
-      <title>05 ACAD Pol SSN (Politeknik Siber dan Sandi Negara • STR ACAD)</title>
+    <!-- 05 ITB-CSIRT (Institut Teknologi Bandung) -->
+    <g class="net-node-item node-type-hub" id="node-itb" data-region="jawa" data-campus-id="itb" data-name="ITB-CSIRT - Institut Teknologi Bandung" data-city="Bandung, Jawa Barat &bull; Aktif (STR BSSN)" transform="translate(341.0, 343.0)" tabindex="0" role="button" aria-label="ITB-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>5. Institut Teknologi Bandung - ITB-CSIRT &bull; Aktif (STR BSSN)</title>
     </g>
-
-    <!-- 06 ACAD UK Maranatha (Bandung, Jawa Barat) -->
-    <g class="net-node-item node-type-csirt" id="node-maranatha" data-region="jawa" data-name="ACAD UK Maranatha CSIRT (Bandung)" data-city="Bandung, Jawa Barat • STR ACAD (BSSN)" transform="translate(344.4, 345.4)" tabindex="0" role="button" aria-label="ACAD UK Maranatha CSIRT (Bandung)">
-      <circle class="node-outer-ring" r="5.5" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4" />
-      <circle class="node-core" r="3.8" fill="#10B981" />
-      <title>06 ACAD UK Maranatha (Univ. Kristen Maranatha • STR ACAD)</title>
+    <!-- 06 ITS-CSIRT (Institut Teknologi Sepuluh Nopember) -->
+    <g class="net-node-item node-type-hub" id="node-its" data-region="jawa" data-campus-id="its" data-name="ITS-CSIRT - Institut Teknologi Sepuluh Nopember" data-city="Surabaya, Jawa Timur &bull; Aktif (STR BSSN)" transform="translate(486.0, 358.0)" tabindex="0" role="button" aria-label="ITS-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>6. Institut Teknologi Sepuluh Nopember - ITS-CSIRT &bull; Aktif (STR BSSN)</title>
     </g>
-
-    <!-- 07 ACAD UBL (Jakarta Selatan, DKI Jakarta) -->
-    <g class="net-node-item node-type-csirt" id="node-budiluhur" data-region="jawa" data-name="ACAD UBL CSIRT (Jakarta Selatan)" data-city="Jakarta Selatan, DKI Jakarta • STR ACAD (BSSN)" transform="translate(309.0, 327.0)" tabindex="0" role="button" aria-label="ACAD UBL CSIRT (Jakarta Selatan)">
-      <circle class="node-outer-ring" r="5.5" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4" />
-      <circle class="node-core" r="3.8" fill="#10B981" />
-      <title>07 ACAD UBL (Univ. Budi Luhur • STR ACAD)</title>
+    <!-- 07 PNJ-CSIRT (Politeknik Negeri Jakarta) -->
+    <g class="net-node-item node-type-csirt" id="node-pnj" data-region="jawa" data-campus-id="pnj" data-name="PNJ-CSIRT - Politeknik Negeri Jakarta" data-city="Depok, Jawa Barat &bull; Aktif (STR BSSN)" transform="translate(314.0, 326.0)" tabindex="0" role="button" aria-label="PNJ-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>7. Politeknik Negeri Jakarta - PNJ-CSIRT &bull; Aktif (STR BSSN)</title>
     </g>
-
-    <!-- 08 ACAD UBSI (Jakarta Timur, DKI Jakarta) -->
-    <g class="net-node-item node-type-hub" id="node-bsi" data-region="jawa" data-name="ACAD UBSI CSIRT (Jakarta Timur)" data-city="Jakarta Timur, DKI Jakarta • STR ACAD (BSSN)" transform="translate(318.0, 324.0)" tabindex="0" role="button" aria-label="ACAD UBSI CSIRT (Jakarta Timur)">
-      <circle class="node-outer-ring" r="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" />
-      <circle class="node-core" r="4.2" fill="#0D9488" />
-      <title>08 ACAD UBSI (Univ. BSI • SOC 24/7 • STR ACAD)</title>
+    <!-- 08 Poltek Sahid CSIRT (Politeknik Sahid) -->
+    <g class="net-node-item node-type-csirt" id="node-polteksahid" data-region="jawa" data-campus-id="polteksahid" data-name="Poltek Sahid CSIRT - Politeknik Sahid" data-city="Tangerang Selatan, Banten &bull; Proses TTIS (Belum STR)" transform="translate(302.0, 328.0)" tabindex="0" role="button" aria-label="Poltek Sahid CSIRT">
+      <circle class="node-outer-ring" r="4.8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="node-core" r="3.0" fill="#F59E0B" />
+      <title>8. Politeknik Sahid - Poltek Sahid CSIRT &bull; Proses TTIS (Belum STR)</title>
     </g>
-
-    <!-- 09 CSIRT UBBG (Banda Aceh, Aceh) -->
-    <g class="net-node-item node-type-hub" id="node-ubbg" data-region="sumatera" data-name="CSIRT UBBG (Banda Aceh)" data-city="Banda Aceh, Aceh • STR BSSN" transform="translate(62.0, 73.6)" tabindex="0" role="button" aria-label="CSIRT UBBG (Banda Aceh)">
-      <circle class="node-outer-ring" r="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" />
-      <circle class="node-core" r="4.2" fill="#0D9488" />
-      <title>09 CSIRT UBBG (Universitas Bina Bangsa Getsempena • STR BSSN)</title>
+    <!-- 09 Poltek SSN CSIRT (Politeknik Siber dan Sandi Negara) -->
+    <g class="net-node-item node-type-hub" id="node-poltekssn" data-region="jawa" data-campus-id="poltekssn" data-name="Poltek SSN CSIRT - Politeknik Siber dan Sandi Negara" data-city="Bogor, Jawa Barat &bull; Aktif (STR BSSN)" transform="translate(316.0, 338.0)" tabindex="0" role="button" aria-label="Poltek SSN CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>9. Politeknik Siber dan Sandi Negara - Poltek SSN CSIRT &bull; Aktif (STR BSSN)</title>
     </g>
-
-    <!-- 10 IAIN Madura / UIN Madura (Pamekasan, Madura, Jawa Timur) -->
-    <g class="net-node-item node-type-csirt" id="node-iainmadura" data-region="jawa" data-name="IAIN Madura CSIRT (Pamekasan)" data-city="Pamekasan, Madura, Jawa Timur • STR BSSN" transform="translate(508.0, 355.0)" tabindex="0" role="button" aria-label="IAIN Madura CSIRT (Pamekasan)">
-      <circle class="node-outer-ring" r="5.5" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4" />
-      <circle class="node-core" r="3.8" fill="#10B981" />
-      <title>10 IAIN Madura / UIN Madura (Direktori CSIRT BSSN)</title>
+    <!-- 10 ACAD IKMI CSIRT (Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon) -->
+    <g class="net-node-item node-type-csirt" id="node-ikmi" data-region="jawa" data-campus-id="ikmi" data-name="ACAD IKMI CSIRT - Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon" data-city="Cirebon, Jawa Barat &bull; Aktif (STR BSSN)" transform="translate(378.0, 342.0)" tabindex="0" role="button" aria-label="ACAD IKMI CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>10. Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon - ACAD IKMI CSIRT &bull; Aktif (STR BSSN)</title>
     </g>
-
-    <!-- 11 UII-CSIRT (Sleman, D.I. Yogyakarta) -->
-    <g class="net-node-item node-type-hub" id="node-uii" data-region="jawa" data-name="UII-CSIRT (Sleman, Yogyakarta)" data-city="Sleman, D.I. Yogyakarta • STR BSSN" transform="translate(409.7, 372.0)" tabindex="0" role="button" aria-label="UII-CSIRT (Sleman, Yogyakarta)">
-      <circle class="node-outer-ring" r="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" />
-      <circle class="node-core" r="4.2" fill="#0D9488" />
-      <title>11 UII-CSIRT (Universitas Islam Indonesia • SOC 24/7 • STR BSSN)</title>
+    <!-- 11 STPN-CSIRT (Sekolah Tinggi Pertanahan Nasional) -->
+    <g class="net-node-item node-type-csirt" id="node-stpn" data-region="jawa" data-campus-id="stpn" data-name="STPN-CSIRT - Sekolah Tinggi Pertanahan Nasional" data-city="Sleman, D.I. Yogyakarta &bull; Aktif (STR BSSN)" transform="translate(412.0, 369.0)" tabindex="0" role="button" aria-label="STPN-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>11. Sekolah Tinggi Pertanahan Nasional - STPN-CSIRT &bull; Aktif (STR BSSN)</title>
     </g>
-
-    <!-- 12 UNIKU-CSIRT (Kuningan, Jawa Barat) -->
-    <g class="net-node-item node-type-csirt" id="node-uniku" data-region="jawa" data-name="UNIKU-CSIRT (Kuningan)" data-city="Kuningan, Jawa Barat • STR BSSN" transform="translate(383.0, 349.0)" tabindex="0" role="button" aria-label="UNIKU-CSIRT (Kuningan)">
-      <circle class="node-outer-ring" r="5.5" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4" />
-      <circle class="node-core" r="3.8" fill="#10B981" />
-      <title>12 UNIKU-CSIRT (Universitas Kuningan • STR BSSN)</title>
+    <!-- 12 STTB-CSIRT (Sekolah Tinggi Teknologi Bandung STT Bandung) -->
+    <g class="net-node-item node-type-csirt" id="node-sttbandung" data-region="jawa" data-campus-id="sttbandung" data-name="STTB-CSIRT - Sekolah Tinggi Teknologi Bandung STT Bandung" data-city="Bandung, Jawa Barat &bull; Proses TTIS (Belum STR)" transform="translate(346.0, 347.0)" tabindex="0" role="button" aria-label="STTB-CSIRT">
+      <circle class="node-outer-ring" r="4.8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="node-core" r="3.0" fill="#F59E0B" />
+      <title>12. Sekolah Tinggi Teknologi Bandung STT Bandung - STTB-CSIRT &bull; Proses TTIS (Belum STR)</title>
     </g>
-
-    <!-- 13 CSIRT UBHARA JAYA (Bekasi & Jakarta Selatan) -->
-    <g class="net-node-item node-type-csirt" id="node-ubharajaya" data-region="jawa" data-name="CSIRT UBHARA JAYA (Bekasi &amp; Jakarta)" data-city="Bekasi &amp; Jakarta Selatan • STR BSSN No: 393" transform="translate(325.0, 326.0)" tabindex="0" role="button" aria-label="CSIRT UBHARA JAYA (Bekasi &amp; Jakarta)">
-      <circle class="node-outer-ring" r="5.5" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4" />
-      <circle class="node-core" r="3.8" fill="#10B981" />
-      <title>13 CSIRT UBHARA JAYA (STR BSSN No: 393/CSIRT.01.05/BSSN/08/2024)</title>
+    <!-- 13 STTI NIIT CSIRT (Sekolah Tinggi Teknologi Informasi NIIT) -->
+    <g class="net-node-item node-type-csirt" id="node-sttiniit" data-region="jawa" data-campus-id="sttiniit" data-name="STTI NIIT CSIRT - Sekolah Tinggi Teknologi Informasi NIIT" data-city="Jakarta Selatan, DKI Jakarta &bull; Proses TTIS (Belum STR)" transform="translate(311.0, 324.0)" tabindex="0" role="button" aria-label="STTI NIIT CSIRT">
+      <circle class="node-outer-ring" r="4.8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="node-core" r="3.0" fill="#F59E0B" />
+      <title>13. Sekolah Tinggi Teknologi Informasi NIIT - STTI NIIT CSIRT &bull; Proses TTIS (Belum STR)</title>
+    </g>
+    <!-- 14 UTA45-CSIRT (Universitas 17 Agustus 1945 Jakarta) -->
+    <g class="net-node-item node-type-csirt" id="node-uta45" data-region="jawa" data-campus-id="uta45" data-name="UTA45-CSIRT - Universitas 17 Agustus 1945 Jakarta" data-city="Jakarta Utara, DKI Jakarta &bull; Aktif (STR BSSN)" transform="translate(310.0, 318.0)" tabindex="0" role="button" aria-label="UTA45-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>14. Universitas 17 Agustus 1945 Jakarta - UTA45-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 15 UAD-CSIRT (Universitas Ahmad Dahlan) -->
+    <g class="net-node-item node-type-csirt" id="node-uad" data-region="jawa" data-campus-id="uad" data-name="UAD-CSIRT - Universitas Ahmad Dahlan" data-city="Yogyakarta, D.I. Yogyakarta &bull; Aktif (STR BSSN)" transform="translate(416.0, 373.0)" tabindex="0" role="button" aria-label="UAD-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>15. Universitas Ahmad Dahlan - UAD-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 16 UNAIR-CSIRT (Universitas Airlangga) -->
+    <g class="net-node-item node-type-hub" id="node-unair" data-region="jawa" data-campus-id="unair" data-name="UNAIR-CSIRT - Universitas Airlangga" data-city="Surabaya, Jawa Timur &bull; Aktif (STR BSSN)" transform="translate(484.0, 361.0)" tabindex="0" role="button" aria-label="UNAIR-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>16. Universitas Airlangga - UNAIR-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 17 UAP-CSIRT (Universitas Aisyah Pringsewu) -->
+    <g class="net-node-item node-type-csirt" id="node-uap" data-region="sumatera" data-campus-id="uap" data-name="UAP-CSIRT - Universitas Aisyah Pringsewu" data-city="Pringsewu, Lampung &bull; Aktif (STR BSSN)" transform="translate(238.0, 280.0)" tabindex="0" role="button" aria-label="UAP-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>17. Universitas Aisyah Pringsewu - UAP-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 18 CSIRT UBHARA JAYA (Universitas Bhayangkara Jakarta Raya) -->
+    <g class="net-node-item node-type-csirt" id="node-ubharajaya" data-region="jawa" data-campus-id="ubharajaya" data-name="CSIRT UBHARA JAYA - Universitas Bhayangkara Jakarta Raya" data-city="Bekasi, Jawa Barat &bull; Aktif (STR BSSN)" transform="translate(325.0, 326.0)" tabindex="0" role="button" aria-label="CSIRT UBHARA JAYA">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>18. Universitas Bhayangkara Jakarta Raya - CSIRT UBHARA JAYA &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 19 CSIRT UBBG (Universitas Bina Bangsa Getsempena) -->
+    <g class="net-node-item node-type-hub" id="node-ubbg" data-region="sumatera" data-campus-id="ubbg" data-name="CSIRT UBBG - Universitas Bina Bangsa Getsempena" data-city="Banda Aceh, Aceh &bull; Aktif (STR BSSN)" transform="translate(62.0, 73.6)" tabindex="0" role="button" aria-label="CSIRT UBBG">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>19. Universitas Bina Bangsa Getsempena - CSIRT UBBG &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 20 UBD-CSIRT (Universitas Bina Darma) -->
+    <g class="net-node-item node-type-csirt" id="node-binadarma" data-region="sumatera" data-campus-id="binadarma" data-name="UBD-CSIRT - Universitas Bina Darma" data-city="Palembang, Sumatera Selatan &bull; Aktif (STR BSSN)" transform="translate(218.0, 238.0)" tabindex="0" role="button" aria-label="UBD-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>20. Universitas Bina Darma - UBD-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 21 ACAD UBSI CSIRT (Universitas Bina Sarana Informatika) -->
+    <g class="net-node-item node-type-csirt" id="node-bsi" data-region="jawa" data-campus-id="bsi" data-name="ACAD UBSI CSIRT - Universitas Bina Sarana Informatika" data-city="Jakarta Timur, DKI Jakarta &bull; Aktif (STR BSSN)" transform="translate(318.0, 324.0)" tabindex="0" role="button" aria-label="ACAD UBSI CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>21. Universitas Bina Sarana Informatika - ACAD UBSI CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 22 UB-CSIRT (Universitas Brawijaya) -->
+    <g class="net-node-item node-type-csirt" id="node-ub" data-region="jawa" data-campus-id="ub" data-name="UB-CSIRT - Universitas Brawijaya" data-city="Malang, Jawa Timur &bull; Aktif (STR BSSN)" transform="translate(472.0, 373.0)" tabindex="0" role="button" aria-label="UB-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>22. Universitas Brawijaya - UB-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 23 ACAD UBP Karawang CSIRT (Universitas Buana Perjuangan Karawang) -->
+    <g class="net-node-item node-type-csirt" id="node-ubpkarawang" data-region="jawa" data-campus-id="ubpkarawang" data-name="ACAD UBP Karawang CSIRT - Universitas Buana Perjuangan Karawang" data-city="Karawang, Jawa Barat &bull; Proses TTIS (Belum STR)" transform="translate(332.0, 332.0)" tabindex="0" role="button" aria-label="ACAD UBP Karawang CSIRT">
+      <circle class="node-outer-ring" r="4.8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="node-core" r="3.0" fill="#F59E0B" />
+      <title>23. Universitas Buana Perjuangan Karawang - ACAD UBP Karawang CSIRT &bull; Proses TTIS (Belum STR)</title>
+    </g>
+    <!-- 24 ACAD UBL CSIRT (Universitas Budi Luhur) -->
+    <g class="net-node-item node-type-csirt" id="node-budiluhur" data-region="jawa" data-campus-id="budiluhur" data-name="ACAD UBL CSIRT - Universitas Budi Luhur" data-city="Jakarta Selatan, DKI Jakarta &bull; Aktif (STR BSSN)" transform="translate(309.0, 327.0)" tabindex="0" role="button" aria-label="ACAD UBL CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>24. Universitas Budi Luhur - ACAD UBL CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 25 UDINUS-CSIRT (Universitas Dian Nuswantoro) -->
+    <g class="net-node-item node-type-csirt" id="node-udinus" data-region="jawa" data-campus-id="udinus" data-name="UDINUS-CSIRT - Universitas Dian Nuswantoro" data-city="Semarang, Jawa Tengah &bull; Aktif (STR BSSN)" transform="translate(425.0, 352.0)" tabindex="0" role="button" aria-label="UDINUS-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>25. Universitas Dian Nuswantoro - UDINUS-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 26 UNDIP-CSIRT (Universitas Diponegoro) -->
+    <g class="net-node-item node-type-csirt" id="node-undip" data-region="jawa" data-campus-id="undip" data-name="UNDIP-CSIRT - Universitas Diponegoro" data-city="Semarang, Jawa Tengah &bull; Aktif (STR BSSN)" transform="translate(427.0, 355.0)" tabindex="0" role="button" aria-label="UNDIP-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>26. Universitas Diponegoro - UNDIP-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 27 UGM-CSIRT (Universitas Gadjah Mada) -->
+    <g class="net-node-item node-type-hub" id="node-ugm" data-region="jawa" data-campus-id="ugm" data-name="UGM-CSIRT - Universitas Gadjah Mada" data-city="Sleman, D.I. Yogyakarta &bull; Aktif (STR BSSN)" transform="translate(414.0, 371.0)" tabindex="0" role="button" aria-label="UGM-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>27. Universitas Gadjah Mada - UGM-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 28 UNHAS-CSIRT (Universitas Hasanuddin) -->
+    <g class="net-node-item node-type-hub" id="node-unhas" data-region="sulawesi" data-campus-id="unhas" data-name="UNHAS-CSIRT - Universitas Hasanuddin" data-city="Makassar, Sulawesi Selatan &bull; Aktif (STR BSSN)" transform="translate(578.0, 308.0)" tabindex="0" role="button" aria-label="UNHAS-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>28. Universitas Hasanuddin - UNHAS-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 29 UI-CSIRT (Universitas Indonesia) -->
+    <g class="net-node-item node-type-hub" id="node-ui" data-region="jawa" data-campus-id="ui" data-name="UI-CSIRT - Universitas Indonesia" data-city="Depok, Jawa Barat &bull; Aktif (STR BSSN)" transform="translate(313.0, 327.0)" tabindex="0" role="button" aria-label="UI-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>29. Universitas Indonesia - UI-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 30 UII-CSIRT (Universitas Islam Indonesia) -->
+    <g class="net-node-item node-type-csirt" id="node-uii" data-region="jawa" data-campus-id="uii" data-name="UII-CSIRT - Universitas Islam Indonesia" data-city="Sleman, D.I. Yogyakarta &bull; Aktif (STR BSSN)" transform="translate(409.7, 372.0)" tabindex="0" role="button" aria-label="UII-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>30. Universitas Islam Indonesia - UII-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 31 UIN SAIZU CSIRT (Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto) -->
+    <g class="net-node-item node-type-csirt" id="node-uinsaizu" data-region="jawa" data-campus-id="uinsaizu" data-name="UIN SAIZU CSIRT - Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto" data-city="Purwokerto, Jawa Tengah &bull; Aktif (STR BSSN)" transform="translate(395.0, 366.0)" tabindex="0" role="button" aria-label="UIN SAIZU CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>31. Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto - UIN SAIZU CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 32 UINSI-CSIRT (Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda) -->
+    <g class="net-node-item node-type-hub" id="node-uinsi" data-region="kalimantan" data-campus-id="uinsi" data-name="UINSI-CSIRT - Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda" data-city="Samarinda, Kalimantan Timur &bull; Aktif (STR BSSN)" transform="translate(515.0, 218.0)" tabindex="0" role="button" aria-label="UINSI-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>32. Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda - UINSI-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 33 UIN Jurai Siwo CSIRT (Universitas Islam Negeri Jurai Siwo Lampung) -->
+    <g class="net-node-item node-type-csirt" id="node-uinjuraisiwo" data-region="sumatera" data-campus-id="uinjuraisiwo" data-name="UIN Jurai Siwo CSIRT - Universitas Islam Negeri Jurai Siwo Lampung" data-city="Lampung &bull; Proses TTIS (Belum STR)" transform="translate(252.0, 278.0)" tabindex="0" role="button" aria-label="UIN Jurai Siwo CSIRT">
+      <circle class="node-outer-ring" r="4.8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="node-core" r="3.0" fill="#F59E0B" />
+      <title>33. Universitas Islam Negeri Jurai Siwo Lampung - UIN Jurai Siwo CSIRT &bull; Proses TTIS (Belum STR)</title>
+    </g>
+    <!-- 34 UIN Ponorogo CSIRT (Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo) -->
+    <g class="net-node-item node-type-csirt" id="node-uinponorogo" data-region="jawa" data-campus-id="uinponorogo" data-name="UIN Ponorogo CSIRT - Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo" data-city="Ponorogo, Jawa Timur &bull; Proses TTIS (Belum STR)" transform="translate(448.0, 373.0)" tabindex="0" role="button" aria-label="UIN Ponorogo CSIRT">
+      <circle class="node-outer-ring" r="4.8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="node-core" r="3.0" fill="#F59E0B" />
+      <title>34. Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo - UIN Ponorogo CSIRT &bull; Proses TTIS (Belum STR)</title>
+    </g>
+    <!-- 35 UIN Palangka Raya CSIRT (Universitas Islam Negeri Palangka Raya) -->
+    <g class="net-node-item node-type-csirt" id="node-uinpalangka" data-region="kalimantan" data-campus-id="uinpalangka" data-name="UIN Palangka Raya CSIRT - Universitas Islam Negeri Palangka Raya" data-city="Palangka Raya, Kalimantan Tengah &bull; Proses TTIS (Belum STR)" transform="translate(445.0, 242.0)" tabindex="0" role="button" aria-label="UIN Palangka Raya CSIRT">
+      <circle class="node-outer-ring" r="4.8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="node-core" r="3.0" fill="#F59E0B" />
+      <title>35. Universitas Islam Negeri Palangka Raya - UIN Palangka Raya CSIRT &bull; Proses TTIS (Belum STR)</title>
+    </g>
+    <!-- 36 UIN Suska CSIRT (Universitas Islam Negeri Sultan Syarif Kasim Riau) -->
+    <g class="net-node-item node-type-csirt" id="node-uinsuska" data-region="sumatera" data-campus-id="uinsuska" data-name="UIN Suska CSIRT - Universitas Islam Negeri Sultan Syarif Kasim Riau" data-city="Pekanbaru, Riau &bull; Aktif (STR BSSN)" transform="translate(145.0, 160.0)" tabindex="0" role="button" aria-label="UIN Suska CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>36. Universitas Islam Negeri Sultan Syarif Kasim Riau - UIN Suska CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 37 UIN SGD CSIRT (Universitas Islam Negeri Sunan Gunung Djati Bandung) -->
+    <g class="net-node-item node-type-csirt" id="node-uinsgd" data-region="jawa" data-campus-id="uinsgd" data-name="UIN SGD CSIRT - Universitas Islam Negeri Sunan Gunung Djati Bandung" data-city="Bandung, Jawa Barat &bull; Aktif (STR BSSN)" transform="translate(345.0, 346.0)" tabindex="0" role="button" aria-label="UIN SGD CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>37. Universitas Islam Negeri Sunan Gunung Djati Bandung - UIN SGD CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 38 UIN Maliki TTIS/CSIRT (Universitas Islam Negeri Maulana Malik Ibrahim Malang) -->
+    <g class="net-node-item node-type-csirt" id="node-uinmaliki" data-region="jawa" data-campus-id="uinmaliki" data-name="UIN Maliki TTIS/CSIRT - Universitas Islam Negeri Maulana Malik Ibrahim Malang" data-city="Malang, Jawa Timur &bull; Aktif (STR BSSN)" transform="translate(476.0, 376.0)" tabindex="0" role="button" aria-label="UIN Maliki TTIS/CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>38. Universitas Islam Negeri Maulana Malik Ibrahim Malang - UIN Maliki TTIS/CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 39 UNIJI-CSIRT (Universitas Jakarta Internasional) -->
+    <g class="net-node-item node-type-csirt" id="node-uniji" data-region="jawa" data-campus-id="uniji" data-name="UNIJI-CSIRT - Universitas Jakarta Internasional" data-city="Jakarta Barat, DKI Jakarta &bull; Proses TTIS (Belum STR)" transform="translate(308.0, 322.0)" tabindex="0" role="button" aria-label="UNIJI-CSIRT">
+      <circle class="node-outer-ring" r="4.8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="node-core" r="3.0" fill="#F59E0B" />
+      <title>39. Universitas Jakarta Internasional - UNIJI-CSIRT &bull; Proses TTIS (Belum STR)</title>
+    </g>
+    <!-- 40 Atma Jaya CSIRT (Universitas Katolik Atma Jaya) -->
+    <g class="net-node-item node-type-csirt" id="node-atmajaya" data-region="jawa" data-campus-id="atmajaya" data-name="Atma Jaya CSIRT - Universitas Katolik Atma Jaya" data-city="Jakarta Selatan, DKI Jakarta &bull; Aktif (STR BSSN)" transform="translate(312.0, 323.0)" tabindex="0" role="button" aria-label="Atma Jaya CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>40. Universitas Katolik Atma Jaya - Atma Jaya CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 41 ACAD UK Maranatha CSIRT (Universitas Kristen Maranatha Bandung) -->
+    <g class="net-node-item node-type-csirt" id="node-maranatha" data-region="jawa" data-campus-id="maranatha" data-name="ACAD UK Maranatha CSIRT - Universitas Kristen Maranatha Bandung" data-city="Bandung, Jawa Barat &bull; Aktif (STR BSSN)" transform="translate(344.4, 345.4)" tabindex="0" role="button" aria-label="ACAD UK Maranatha CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>41. Universitas Kristen Maranatha Bandung - ACAD UK Maranatha CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 42 Petra-CSIRT (Universitas Kristen Petra) -->
+    <g class="net-node-item node-type-csirt" id="node-ukpetra" data-region="jawa" data-campus-id="ukpetra" data-name="Petra-CSIRT - Universitas Kristen Petra" data-city="Surabaya, Jawa Timur &bull; Aktif (STR BSSN)" transform="translate(485.0, 360.0)" tabindex="0" role="button" aria-label="Petra-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>42. Universitas Kristen Petra - Petra-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 43 UKSW-CSIRT (Universitas Kristen Satya Wacana) -->
+    <g class="net-node-item node-type-csirt" id="node-uksw" data-region="jawa" data-campus-id="uksw" data-name="UKSW-CSIRT - Universitas Kristen Satya Wacana" data-city="Salatiga, Jawa Tengah &bull; Aktif (STR BSSN)" transform="translate(423.0, 363.0)" tabindex="0" role="button" aria-label="UKSW-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>43. Universitas Kristen Satya Wacana - UKSW-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 44 UNIKU-CSIRT (Universitas Kuningan) -->
+    <g class="net-node-item node-type-csirt" id="node-uniku" data-region="jawa" data-campus-id="uniku" data-name="UNIKU-CSIRT - Universitas Kuningan" data-city="Kuningan, Jawa Barat &bull; Aktif (STR BSSN)" transform="translate(383.0, 349.0)" tabindex="0" role="button" aria-label="UNIKU-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>44. Universitas Kuningan - UNIKU-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 45 UNMA-CSIRT (Universitas Majalengka) -->
+    <g class="net-node-item node-type-csirt" id="node-unma" data-region="jawa" data-campus-id="unma" data-name="UNMA-CSIRT - Universitas Majalengka" data-city="Majalengka, Jawa Barat &bull; Proses TTIS (Belum STR)" transform="translate(368.0, 348.0)" tabindex="0" role="button" aria-label="UNMA-CSIRT">
+      <circle class="node-outer-ring" r="4.8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="node-core" r="3.0" fill="#F59E0B" />
+      <title>45. Universitas Majalengka - UNMA-CSIRT &bull; Proses TTIS (Belum STR)</title>
+    </g>
+    <!-- 46 UNRAM-CSIRT (Universitas Mataram) -->
+    <g class="net-node-item node-type-hub" id="node-unram" data-region="bali-nusra" data-campus-id="unram" data-name="UNRAM-CSIRT - Universitas Mataram" data-city="Mataram, Nusa Tenggara Barat &bull; Aktif (STR BSSN)" transform="translate(560.0, 378.0)" tabindex="0" role="button" aria-label="UNRAM-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>46. Universitas Mataram - UNRAM-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 47 UMM-CSIRT (Universitas Muhammadiyah Malang) -->
+    <g class="net-node-item node-type-hub" id="node-umm" data-region="jawa" data-campus-id="umm" data-name="UMM-CSIRT - Universitas Muhammadiyah Malang" data-city="Malang, Jawa Timur &bull; Aktif (STR BSSN)" transform="translate(475.0, 375.0)" tabindex="0" role="button" aria-label="UMM-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>47. Universitas Muhammadiyah Malang - UMM-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 48 UM Metro CSIRT (Universitas Muhammadiyah Metro) -->
+    <g class="net-node-item node-type-csirt" id="node-ummetro" data-region="sumatera" data-campus-id="ummetro" data-name="UM Metro CSIRT - Universitas Muhammadiyah Metro" data-city="Metro, Lampung &bull; Aktif (STR BSSN)" transform="translate(249.0, 272.0)" tabindex="0" role="button" aria-label="UM Metro CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>48. Universitas Muhammadiyah Metro - UM Metro CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 49 UMY-CSIRT (Universitas Muhammadiyah Yogyakarta) -->
+    <g class="net-node-item node-type-csirt" id="node-umy" data-region="jawa" data-campus-id="umy" data-name="UMY-CSIRT - Universitas Muhammadiyah Yogyakarta" data-city="Bantul, D.I. Yogyakarta &bull; Aktif (STR BSSN)" transform="translate(411.0, 374.0)" tabindex="0" role="button" aria-label="UMY-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>49. Universitas Muhammadiyah Yogyakarta - UMY-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 50 MDP-CSIRT (Universitas Multi Data Palembang) -->
+    <g class="net-node-item node-type-csirt" id="node-mdp" data-region="sumatera" data-campus-id="mdp" data-name="MDP-CSIRT - Universitas Multi Data Palembang" data-city="Palembang, Sumatera Selatan &bull; Aktif (STR BSSN)" transform="translate(222.0, 235.0)" tabindex="0" role="button" aria-label="MDP-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>50. Universitas Multi Data Palembang - MDP-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 51 UNY-CSIRT (Universitas Negeri Yogyakarta) -->
+    <g class="net-node-item node-type-csirt" id="node-uny" data-region="jawa" data-campus-id="uny" data-name="UNY-CSIRT - Universitas Negeri Yogyakarta" data-city="Sleman, D.I. Yogyakarta &bull; Aktif (STR BSSN)" transform="translate(415.0, 370.0)" tabindex="0" role="button" aria-label="UNY-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>51. Universitas Negeri Yogyakarta - UNY-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 52 ACAD UNM CSIRT (Universitas Nusa Mandiri) -->
+    <g class="net-node-item node-type-csirt" id="node-unm" data-region="jawa" data-campus-id="unm" data-name="ACAD UNM CSIRT - Universitas Nusa Mandiri" data-city="Jakarta Timur, DKI Jakarta &bull; Aktif (STR BSSN)" transform="translate(312.0, 321.0)" tabindex="0" role="button" aria-label="ACAD UNM CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>52. Universitas Nusa Mandiri - ACAD UNM CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 53 UTI-CSIRT (Universitas Teknokrat Indonesia) -->
+    <g class="net-node-item node-type-csirt" id="node-uti" data-region="sumatera" data-campus-id="uti" data-name="UTI-CSIRT - Universitas Teknokrat Indonesia" data-city="Bandar Lampung, Lampung &bull; Aktif (STR BSSN)" transform="translate(246.0, 286.0)" tabindex="0" role="button" aria-label="UTI-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>53. Universitas Teknokrat Indonesia - UTI-CSIRT &bull; Aktif (STR BSSN)</title>
+    </g>
+    <!-- 54 UT-CSIRT (Universitas Terbuka) -->
+    <g class="net-node-item node-type-csirt" id="node-ut" data-region="jawa" data-campus-id="ut" data-name="UT-CSIRT - Universitas Terbuka" data-city="Tangerang Selatan, Banten &bull; Aktif (STR BSSN)" transform="translate(305.0, 326.0)" tabindex="0" role="button" aria-label="UT-CSIRT">
+      <circle class="node-outer-ring" r="6.0" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+      <circle class="node-core" r="4.0" fill="#0D9488" />
+      <title>54. Universitas Terbuka - UT-CSIRT &bull; Aktif (STR BSSN)</title>
     </g>
   </g>
 </svg>

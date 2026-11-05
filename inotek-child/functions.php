@@ -10,12 +10,10 @@ if ( ! function_exists( 'inotek_preloader' ) ) {
     }
 }
 
-// Disable parent theme header on ACAD-CSIRT portal pages (front page, history, blog, archive, search, single, directory)
+// Disable parent theme header completely on ACAD-CSIRT portal (prevents legacy commercial Inotek header)
 if ( ! function_exists( 'inotek_nav_area' ) ) {
     function inotek_nav_area() {
-        if ( is_front_page() || is_home() || is_archive() || is_search() || is_singular('post') || is_page_template( 'front-page.php' ) || is_page_template( 'template-history.php' ) || is_page_template( 'template-directory.php' ) || is_page( 'direktori-kampus' ) ) {
-            return;
-        }
+        return;
     }
 }
 
@@ -265,7 +263,7 @@ add_filter( 'request', function( $query_vars ) {
     return $query_vars;
 } );
 
-// ACAD-CSIRT: Direct template router for Services / Layanan page
+// ACAD-CSIRT: Direct template router & redirect engine for Services / Layanan (Redirects to Image 2: #services)
 add_action( 'template_redirect', function() {
     $req_path = parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
     $clean_path = $req_path ? trim( strtolower( $req_path ), '/' ) : '';
@@ -274,7 +272,23 @@ add_action( 'template_redirect', function() {
         $clean_path = trim( substr( $clean_path, strlen( $home_path ) ), '/' );
     }
 
-    if ( $clean_path === 'services' || $clean_path === 'layanan' || ( function_exists( 'is_page' ) && ( is_page_template( 'template-services.php' ) || is_page( array( 'services', 'layanan' ) ) ) ) ) {
+    $is_detail_view = ( isset( $_GET['view'] ) && $_GET['view'] === 'detail' ) || isset( $_GET['detail'] );
+
+    // 1. Core Redirect: /service, /service/, /layanan, /layanan/, page 974, or legacy service CPT archive
+    // Redirects directly to the 4 Pillars Services section on homepage (Reference Image 2)
+    if ( $clean_path === 'service' || $clean_path === 'layanan' || ( function_exists( 'is_page' ) && ( is_page( 'service' ) || is_page( 974 ) || is_page( 'layanan' ) ) ) || is_post_type_archive( 'services' ) || is_post_type_archive( 'service' ) ) {
+        wp_safe_redirect( home_url( '/#services' ), 301 );
+        exit;
+    }
+
+    // 2. /services or /services/: If detail view is NOT requested, redirect to #services on homepage (Image 2)
+    if ( ( $clean_path === 'services' || ( function_exists( 'is_page' ) && is_page( 'services' ) ) ) && ! $is_detail_view ) {
+        wp_safe_redirect( home_url( '/#services' ), 301 );
+        exit;
+    }
+
+    // 3. /services/?view=detail: Render template-services.php (full expandable accordion stack)
+    if ( ( $clean_path === 'services' || ( function_exists( 'is_page' ) && ( is_page_template( 'template-services.php' ) || is_page( 'services' ) ) ) ) && $is_detail_view ) {
         global $wp_query, $post;
         $page = get_page_by_path( 'services' );
         if ( ! $page ) {
@@ -337,7 +351,8 @@ add_action( 'template_redirect', function() {
 
 add_filter( 'template_include', function( $template ) {
     $request_uri = isset( $_SERVER['REQUEST_URI'] ) ? strtolower( $_SERVER['REQUEST_URI'] ) : '';
-    if ( preg_match( '#/(services|layanan)(/|\?|\#|$)#i', $request_uri ) ) {
+    $is_detail_view = ( isset( $_GET['view'] ) && $_GET['view'] === 'detail' ) || isset( $_GET['detail'] );
+    if ( preg_match( '#/services(/|\?|\#|$)#i', $request_uri ) && $is_detail_view ) {
         $services_tpl = get_stylesheet_directory() . '/template-services.php';
         if ( file_exists( $services_tpl ) ) {
             return $services_tpl;
@@ -351,6 +366,29 @@ add_filter( 'template_include', function( $template ) {
     }
     return $template;
 }, 99 );
+
+// ACAD-CSIRT: Dynamically rewrite legacy /service/ or /services/ navigation menu URLs to /#services (Image 2)
+add_filter( 'wp_nav_menu_objects', function( $items ) {
+    if ( empty( $items ) || ! is_array( $items ) ) {
+        return $items;
+    }
+    foreach ( $items as $item ) {
+        if ( isset( $item->object_id ) && (int) $item->object_id === 974 ) {
+            $item->url = home_url( '/#services' );
+        } elseif ( isset( $item->url ) && preg_match( '#/(service|layanan)/?$#i', parse_url( $item->url, PHP_URL_PATH ) ?? '' ) ) {
+            $item->url = home_url( '/#services' );
+        }
+    }
+    return $items;
+}, 20 );
+
+add_filter( 'nav_menu_link_attributes', function( $atts, $item ) {
+    if ( isset( $atts['href'] ) && preg_match( '#/(service|layanan)/?$#i', parse_url( $atts['href'], PHP_URL_PATH ) ?? '' ) ) {
+        $atts['href'] = home_url( '/#services' );
+    }
+    return $atts;
+}, 20, 2 );
+
 
 
 
@@ -372,6 +410,14 @@ add_action( 'template_redirect', function() {
     if ( is_page( 'gallery' ) ) {
         wp_safe_redirect( home_url( '/#activities' ), 301 );
         exit;
+    }
+
+    // 3b. Service / Layanan legacy redirects directly to Services section on homepage (Reference Image 2)
+    if ( is_page( array( 'service', 'layanan' ) ) || is_page( 974 ) || is_post_type_archive( array( 'services', 'service' ) ) ) {
+        if ( ! ( isset( $_GET['view'] ) && $_GET['view'] === 'detail' ) && ! isset( $_GET['detail'] ) ) {
+            wp_safe_redirect( home_url( '/#services' ), 301 );
+            exit;
+        }
     }
 
     // 4. Force 404 Page Not Found for demo taxonomies & custom post types (project-category, service-category, projects, etc.)
@@ -403,6 +449,12 @@ add_action( 'template_redirect', function() {
             status_header( 404 );
             nocache_headers();
             include( get_query_template( '404' ) );
+            exit;
+        }
+
+        // Match service / services / layanan -> Redirect to #services on homepage (Image 2)
+        if ( preg_match( '#^(service|layanan)($|/)#i', $clean_path ) || ( preg_match( '#^services($|/)#i', $clean_path ) && ! ( isset( $_GET['view'] ) && $_GET['view'] === 'detail' ) && ! isset( $_GET['detail'] ) ) ) {
+            wp_safe_redirect( home_url( '/#services' ), 301 );
             exit;
         }
 

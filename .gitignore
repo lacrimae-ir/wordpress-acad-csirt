@@ -28,3 +28,8 @@ $RECYCLE.BIN/
 test-screenshots/
 scratch/
 
+
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+*$py.class

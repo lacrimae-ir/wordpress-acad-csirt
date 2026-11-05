@@ -100,6 +100,13 @@ Untuk melakukan migrasi dari lokal ke server hosting live:
 
 ---
 
+## 📖 Dokumentasi Lengkap
+Untuk panduan arsitektur mendalam, spesifikasi modul PHP, integrasi anti-bot, sistem ticketing form, serta daftar skrip otomasi, silakan baca:
+👉 [`DOKUMENTASI_PROYEK.md`](DOKUMENTASI_PROYEK.md)
+
+---
+
 ## 🛡️ Lisensi & Hak Cipta
 - Tema dasar oleh ThemeVally (Inotek Theme).
 - Penyesuaian, desain tata letak, dan konten spesifik dikembangkan untuk **ACAD-CSIRT Indonesia**.
+

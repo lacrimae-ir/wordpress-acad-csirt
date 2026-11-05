@@ -93,7 +93,7 @@ $theme_uri = get_stylesheet_directory_uri();
                         </div>
                         <i class="fa-solid fa-chevron-right megamenu-item-arrow"></i>
                     </a>
-                    <a href="<?php echo esc_url( home_url( '/partisipasi-acad-csirt-dalam-munas-aptikom-2026/' ) ); ?>" class="megamenu-item" data-action="close-menu">
+                    <a href="<?php echo esc_url( home_url( '/munas-iii-acad-csirt-2026/' ) ); ?>" class="megamenu-item" data-action="close-menu">
                         <div class="megamenu-item-icon"><i class="fa-solid fa-globe"></i></div>
                         <div class="megamenu-item-content">
                             <span class="megamenu-item-title" data-lang-id="Global Summit" data-lang-en="Global Summit">Global Summit</span>

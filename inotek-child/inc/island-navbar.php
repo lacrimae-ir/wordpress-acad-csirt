@@ -19,7 +19,7 @@ $is_blog_page      = is_home() || is_archive() || is_singular( 'post' ) || is_se
 /* =============================================================================
    ACAD-CSIRT Top Announcement Promo Banner - Reference Matching
    ============================================================================= */
-.acad-top-promo-banner {
+.acad-top-promo-banner { display: none !important;
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -100,27 +100,38 @@ $is_blog_page      = is_home() || is_archive() || is_singular( 'post' ) || is_se
 }
 
 @media (max-width: 768px) {
-    .acad-top-promo-banner {
-        height: auto !important;
+    .acad-top-promo-banner { display: none !important;
+        height: 38px !important;
         min-height: 38px !important;
-        padding: 5px 12px !important;
+        max-height: 38px !important;
+        padding: 0 12px !important;
     }
     .acad-top-promo-banner .promo-banner-inner {
         gap: 8px !important;
         justify-content: space-between !important;
+        height: 100% !important;
     }
     .acad-top-promo-banner .promo-banner-text-group {
         font-size: 11px !important;
         white-space: nowrap !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+    .acad-top-promo-banner .promo-banner-text {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        display: block !important;
     }
     .acad-top-promo-banner .promo-banner-btn {
-        padding: 3px 10px !important;
+        padding: 4px 10px !important;
         font-size: 10.5px !important;
+        flex-shrink: 0 !important;
     }
     .acad-island-navbar {
-        top: 48px !important;
+        top: 16px !important;
     }
 }
 
@@ -129,7 +140,7 @@ $is_blog_page      = is_home() || is_archive() || is_singular( 'post' ) || is_se
    ============================================================================= */
 .acad-island-navbar {
     position: fixed !important;
-    top: 54px !important;
+    top: 16px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
     z-index: 9999999 !important;
@@ -456,9 +467,25 @@ html[data-theme="light"] .acad-island-navbar .island-mobile-toggle:hover {
 }
 
 @media (max-width: 480px) {
+    .acad-top-promo-banner { display: none !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        padding: 0 10px !important;
+    }
+    .acad-top-promo-banner .promo-banner-inner {
+        gap: 6px !important;
+    }
+    .acad-top-promo-banner .promo-banner-text-group {
+        font-size: 10.5px !important;
+    }
+    .acad-top-promo-banner .promo-banner-btn {
+        padding: 3px 9px !important;
+        font-size: 10px !important;
+    }
     .acad-island-navbar {
         width: calc(100% - 20px) !important;
-        top: 10px !important;
+        top: 16px !important;
     }
     .acad-island-navbar .island-inner {
         padding: 5px 12px !important;
@@ -573,22 +600,6 @@ html[data-theme="light"] .acad-island-navbar .island-mobile-drawer span {
 <?php
 $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
 ?>
-
-<!-- Top Announcement Promo Banner (Pixel-Perfect Matching Reference Image) -->
-<div class="acad-top-promo-banner" id="acadTopPromoBanner">
-    <div class="promo-banner-inner">
-        <div class="promo-banner-text-group">
-            <span class="promo-banner-text" 
-                  data-lang-id="Tingkatkan Keahlian Keamanan Siber Anda! Promosi Pelatihan Eksklusif untuk Anggota ACAD-CSIRT." 
-                  data-lang-en="Level Up Your Cybersecurity Expertise! Exclusive Training Promotion for ACAD-CSIRT Members.">
-                Tingkatkan Keahlian Keamanan Siber Anda! Promosi Pelatihan Eksklusif untuk Anggota ACAD-CSIRT.
-            </span>
-        </div>
-        <a href="https://acad-csirt.org/promo" class="promo-banner-btn" id="promoBannerBtn" title="Get Promo ACAD-CSIRT">
-            <span>Get Promo</span>
-        </a>
-    </div>
-</div>
 
 <!-- Dynamic Island Floating Header Navigation (Matching Reference Image 2 & Knowledge Redesign) -->
 <header class="acad-island-navbar" id="dynamicIslandHome">

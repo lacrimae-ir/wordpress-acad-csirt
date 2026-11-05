@@ -618,11 +618,6 @@
       en: 'Through regional and global collaboration, ACAD CSIRT contributes Indonesian expertise to the broader cybersecurity community and works toward a connected, capable, innovative, and resilient higher-education cybersecurity ecosystem.'
     },
     {
-      selector: '.promo-banner-text',
-      id: 'Tingkatkan Keahlian Keamanan Siber Anda! Promosi Pelatihan Eksklusif untuk Anggota ACAD-CSIRT.',
-      en: 'Level Up Your Cybersecurity Expertise! Exclusive Training Promotion for ACAD-CSIRT Members.'
-    },
-    {
       selector: '.about-stat-box .stat-label',
       id: 'Kampus Terhubung & Terbina',
       en: 'Connected & Guided Campuses'
@@ -1781,6 +1776,34 @@
         content: "<p class=\"lead-text\">A hands-on Security Operations Center (SOC) best practices workshop convened by ACAD-CSIRT attracted over 100 security professionals, academic lecturers, and university IT directors from across Indonesia.</p><p>The workshop featured live-fire labs in open-source SIEM engineering, automated ransomware response playbooks, and regulatory compliance under Indonesia's Personal Data Protection Act.</p>"
       }
     },
+        "post-4137": {
+      "image": "news-munas-acad-csirt-2026.jpg",
+      "matches": [
+        "post-4137",
+        "4137",
+        "munas-iii-acad-csirt-2026",
+        "munas-acad-csirt-2026",
+        "munas-acad-csirt-ke-3",
+        "munas iii acad csirt 2026 jakarta",
+        "munas iii acad csirt"
+      ],
+      "id": {
+        "title": "Munas III ACAD CSIRT 2026 Jakarta: Sinergi Pentahelix untuk Ketahanan Siber Berbasis AI",
+        "excerpt": "Musyawarah Nasional (MUNAS) III ACAD CSIRT 2026 diselenggarakan pada Senin, 30 November 2026 di Mabes TNI Cilangkap Jakarta, mengangkat tema Sinergi Pentahelix untuk Ketahanan Siber Berbasis AI bersama SATSIBER TNI, BSSN, APTIKOM, dan APTISI.",
+        "category": "Acara Mendatang",
+        "date": "Senin, 30 November 2026",
+        "author": "Sekretariat Panitia Munas III ACAD CSIRT 2026",
+        "content": "<p class=\"lead-text\">Musyawarah Nasional (MUNAS) III ACAD CSIRT 2026 diselenggarakan secara resmi pada <strong>Senin, 30 November 2026</strong> bertempat di <strong>Markas Besar Tentara Nasional Indonesia (Mabes TNI) Cilangkap, Jakarta</strong>. Mengusung tema strategis <em>\"Sinergi Pentahelix untuk Ketahanan Siber Berbasis Artificial Intelligence\"</em>, perhelatan akbar ini menjadi tonggak sejarah konsolidasi kedaulatan dan kesiapsiagaan siber nasional di sektor pertahanan dan pendidikan tinggi Indonesia.</p><div style=\"text-align: center; margin: 28px 0;\"><img src=\"/wp-content/uploads/acadcsirt/news-munas-acad-csirt-2026.jpg\" alt=\"Poster Resmi MUNAS III ACAD CSIRT 2026 Jakarta\" style=\"max-width: 580px; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);\" loading=\"lazy\"></div><h3>Kolaborasi Sinergi Pentahelix</h3><p>MUNAS III ACAD CSIRT 2026 menyatukan lima pilar ekosistem pertahanan dan keamanan siber Indonesia: <strong>Pemerintah (BSSN)</strong>, <strong>Pertahanan &amp; Keamanan (SATSIBER TNI)</strong>, <strong>Akademia (ACAD-CSIRT, APTIKOM, APTISI)</strong>, <strong>Industri Keamanan Siber</strong>, dan <strong>Komunitas serta Media</strong>.</p><h3>Pimpinan &amp; Tokoh Kunci Pembicara</h3><ul><li><strong>Brigadir Jenderal (Brigjen) TNI Juinta Omboh Sembiring, S.H., S.E., M.M.</strong> &mdash; Komandan SATSIBER TNI</li><li><strong>Letnan Jenderal TNI Nugroho Sulistyo Budi</strong> &mdash; Kepala BSSN</li><li><strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., M.B.A., M.Phil., M.A.</strong> &mdash; Chairman ACAD CSIRT</li><li><strong>Prof. Husni Teja Sukmana, S.T., M.Sc., Ph.D.</strong> &mdash; Ketua Umum APTIKOM</li><li><strong>Prof. Dr. Ir. H. M. Budi Djatmiko, M.Si., M.E.I.</strong> &mdash; Ketua Umum APTISI</li></ul><h3>Agenda Strategis &amp; Pokok Bahasan</h3><ul><li><strong>Integrasi AI dalam Deteksi &amp; Respon Insiden Siber:</strong> Pemanfaatan AI dan automated behavioral analytics untuk deteksi ancaman real-time.</li><li><strong>Penguatan Security Operations Center (ASOC):</strong> Standardisasi telemetri sensor siber kampus terhubung pusat komando nasional.</li><li><strong>Penyelarasan Regulasi BSSN No. 10/2020 &amp; RFC 2350:</strong> Akselerasi sertifikasi Surat Tanda Registrasi (STR) untuk CSIRT perguruan tinggi se-Indonesia.</li><li><strong>Pengembangan Talenta &amp; Live Cyber Drill:</strong> Simulasi penanganan krisis siber gabungan antara taruna militer dan analis siber kampus.</li></ul><div style=\"margin: 28px 0; padding: 22px; background: rgba(224, 99, 65, 0.1); border-left: 4px solid #E06341; border-radius: 8px;\"><h4 style=\"margin: 0 0 8px; color: #E06341; font-family: var(--font-heading, inherit); font-size: 1.1rem;\">Informasi Pendaftaran &amp; Delegasi</h4><p style=\"margin: 0; font-size: 0.94rem; line-height: 1.6;\">Pendaftaran delegasi perguruan tinggi dan undangan resmi dapat menghubungi Sekretariat Panitia Pelaksana MUNAS III ACAD CSIRT 2026 di <strong>info@acad-csirt.org</strong>.</p></div>"
+      },
+      "en": {
+        "title": "MUNAS III ACAD CSIRT 2026 Jakarta: Pentahelix Synergy for AI-Driven Cyber Resilience",
+        "excerpt": "The 3rd National Congress (MUNAS III) of ACAD CSIRT 2026 will be held on Monday, November 30, 2026 at TNI Headquarters Cilangkap, Jakarta, focusing on Pentahelix Synergy for AI-Driven Cyber Resilience with SATSIBER TNI, BSSN, APTIKOM, and APTISI.",
+        "category": "Upcoming Event",
+        "date": "Monday, November 30, 2026",
+        "author": "MUNAS III ACAD CSIRT 2026 Organizing Secretariat",
+        "content": "<p class=\"lead-text\">The 3rd National Congress (MUNAS III) of ACAD CSIRT 2026 will officially convene on <strong>Monday, November 30, 2026</strong> at the <strong>Indonesian National Armed Forces Headquarters (Mabes TNI) in Cilangkap, Jakarta</strong>. Under the strategic banner <em>\"Pentahelix Synergy for AI-Driven Cyber Resilience\"</em>, this landmark summit unites the defense and higher education sectors to forge sovereign, intelligence-driven cyber defense capabilities across Indonesia.</p><div style=\"text-align: center; margin: 28px 0;\"><img src=\"/wp-content/uploads/acadcsirt/news-munas-acad-csirt-2026.jpg\" alt=\"Official Poster of MUNAS III ACAD CSIRT 2026 Jakarta\" style=\"max-width: 580px; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);\" loading=\"lazy\"></div><h3>Pentahelix Collaboration Model</h3><p>MUNAS III ACAD CSIRT 2026 brings together five foundational pillars of Indonesia's national cybersecurity ecosystem: <strong>Government (BSSN)</strong>, <strong>Defense &amp; Security (SATSIBER TNI)</strong>, <strong>Academia (ACAD-CSIRT, APTIKOM, APTISI)</strong>, <strong>Industry</strong>, and <strong>Community &amp; Media</strong>.</p><h3>Keynote Dignitaries &amp; Leadership</h3><ul><li><strong>Brigadier General (Brigjen) TNI Juinta Omboh Sembiring, S.H., S.E., M.M.</strong> &mdash; Commander of SATSIBER TNI</li><li><strong>Lieutenant General TNI Nugroho Sulistyo Budi</strong> &mdash; Head of BSSN</li><li><strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., M.B.A., M.Phil., M.A.</strong> &mdash; Chairman of ACAD CSIRT</li><li><strong>Prof. Husni Teja Sukmana, S.T., M.Sc., Ph.D.</strong> &mdash; President of APTIKOM</li><li><strong>Prof. Dr. Ir. H. M. Budi Djatmiko, M.Si., M.E.I.</strong> &mdash; President of APTISI</li></ul><h3>Summit Highlights &amp; Strategic Objectives</h3><ul><li><strong>AI Integration in Cyber Threat Detection:</strong> Applying machine learning and behavioral telemetry to counter advanced threats.</li><li><strong>Campus Security Operations Center (ASOC) Expansion:</strong> Standardizing university telemetry feeds to integrate with national monitoring.</li><li><strong>BSSN Regulation No. 10/2020 &amp; RFC 2350 Compliance:</strong> Accelerating formal STR certification for campus CSIRTs nationwide.</li><li><strong>Joint Cyber Defense Drills &amp; Talent Pipeline:</strong> Live response exercises bridging military analysts and academic researchers.</li></ul><div style=\"margin: 28px 0; padding: 22px; background: rgba(224, 99, 65, 0.1); border-left: 4px solid #E06341; border-radius: 8px;\"><h4 style=\"margin: 0 0 8px; color: #E06341; font-family: var(--font-heading, inherit); font-size: 1.1rem;\">Delegation &amp; Registration Details</h4><p style=\"margin: 0; font-size: 0.94rem; line-height: 1.6;\">University delegations and official attendees can secure attendance through the MUNAS III ACAD CSIRT 2026 Secretariat at <strong>info@acad-csirt.org</strong>.</p></div>"
+      }
+    },
     "post-4109": {
       "image": "news-munas-aptikom-2026.jpg",
       "matches": [
@@ -1794,7 +1817,7 @@
       "id": {
             "title": "Partisipasi ACAD-CSIRT dalam Munas APTIKOM 2026",
             "excerpt": "Sebagai bagian dari partisipasi aktifnya dalam Musyawarah Nasional (MUNAS) VII APTIKOM 2026 yang diselenggarakan pada 8–9 Oktober 2026 di Universitas Atma Jaya Yogyakarta, ACAD-CSIRT Indonesia memperkuat kapabilitas pertahanan siber nasional di lingkungan pendidikan tinggi melalui ACAD CSIRT Learning Platform dan Academy SOC (ASOC).",
-            "category": "Acara Mendatang",
+            "category": "Munas & Event",
             "date": "8–9 Oktober 2026",
             "author": "Sekretariat ACAD-CSIRT Indonesia",
             "content": "<p class=\"lead-text\">Sebagai bagian dari partisipasi aktifnya dalam Musyawarah Nasional (MUNAS) VII APTIKOM 2026 yang diselenggarakan pada 8–9 Oktober 2026 di Universitas Atma Jaya Yogyakarta, ACAD-CSIRT Indonesia memperkuat kapabilitas pertahanan siber nasional di lingkungan pendidikan tinggi melalui dua platform unggulan: <strong>ACAD CSIRT Learning Platform</strong> dan <strong>Academy SOC (ASOC)</strong>. Bersama-sama, kedua platform ini menghubungkan pembelajaran akademik dengan operasional keamanan siber tingkat industri, memajukan visi ACAD-CSIRT Indonesia dalam mengembangkan praktisi keamanan siber kelas dunia di seluruh Indonesia.</p>\n\n<p><strong>Call to Action:</strong> Mulailah membangun kapabilitas keamanan siber Anda hari ini. Kunjungi <strong>ACAD CSIRT Learning Platform</strong> di <a href=\"https://learn.acad-csirt.org\" target=\"_blank\" rel=\"noopener noreferrer\">learn.acad-csirt.org</a> untuk memilih jalur belajar dan mengembangkan keahlian yang diakui industri, kemudian lanjutkan ke <strong>Academy SOC (ASOC)</strong> di <a href=\"https://asoc.acad-csirt.org/\" target=\"_blank\" rel=\"noopener noreferrer\">asoc.acad-csirt.org</a> untuk pelatihan SOC langsung dengan perangkat dan skenario riil. Bekali dosen, mahasiswa, serta tim TI Anda dengan kapabilitas praktis, siapkan mereka untuk pertahanan siber di dunia nyata, dan bergabunglah bersama ACAD-CSIRT Indonesia dalam memperkuat ekosistem keamanan siber pendidikan tinggi Indonesia.</p>\n\n<div class=\"acad-promo-cta-grid\">\n    <div class=\"acad-promo-card acad-promo-card-learn\">\n        <div>\n            <div class=\"acad-promo-icon acad-promo-icon-learn\"><i class=\"fa-solid fa-graduation-cap\"></i></div>\n            <h4 class=\"acad-promo-title-learn\" style=\"margin: 0 0 8px; font-size: 1.25rem; font-weight: 700; font-family: var(--font-heading, inherit);\">ACAD CSIRT Learning Platform</h4>\n            <div style=\"font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #0284c7; margin-bottom: 12px;\">Build Your Cybersecurity Competence</div>\n            <p style=\"margin: 0 0 20px; font-size: 0.94rem; line-height: 1.6; color: inherit; opacity: 0.9;\">Pilih jalur belajar terstruktur, raih sertifikasi yang diakui industri, dapatkan bimbingan mentor ahli, dan nikmati fleksibilitas akses daring penuh di learn.acad-csirt.org.</p>\n        </div>\n        <div>\n            <a href=\"https://learn.acad-csirt.org\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"acad-promo-cta-btn acad-promo-btn-learn\" style=\"display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 22px; border-radius: 9px; font-size: 0.98rem;\"><span style=\"color: #ffffff !important;\">Kunjungi Learn ACAD-CSIRT</span> <i class=\"fa-solid fa-arrow-up-right-from-square\" style=\"font-size: 0.9rem; color: #ffffff !important;\"></i></a>\n        </div>\n    </div>\n\n    <div class=\"acad-promo-card acad-promo-card-asoc\">\n        <div>\n            <div class=\"acad-promo-icon acad-promo-icon-asoc\"><i class=\"fa-solid fa-shield-halved\"></i></div>\n            <h4 class=\"acad-promo-title-asoc\" style=\"margin: 0 0 8px; font-size: 1.25rem; font-weight: 700; font-family: var(--font-heading, inherit);\">Academy SOC (ASOC)</h4>\n            <div style=\"font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #E06341; margin-bottom: 12px;\">From Learning to Real-World SOC</div>\n            <p style=\"margin: 0 0 20px; font-size: 0.94rem; line-height: 1.6; color: inherit; opacity: 0.9;\">Lanjutkan ke pelatihan Security Operations Center praktis berbasis skenario ancaman riil industri, telemetri live, dan pendampingan analis karier di asoc.acad-csirt.org.</p>\n        </div>\n        <div>\n            <a href=\"https://asoc.acad-csirt.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"acad-promo-cta-btn acad-promo-btn-asoc\" style=\"display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 22px; border-radius: 9px; font-size: 0.98rem;\"><span style=\"color: #ffffff !important;\">Kunjungi Academy SOC</span> <i class=\"fa-solid fa-arrow-up-right-from-square\" style=\"font-size: 0.9rem; color: #ffffff !important;\"></i></a>\n        </div>\n    </div>\n</div>\n\n<div style=\"margin: 28px 0; padding: 20px; background: rgba(224, 99, 65, 0.08); border-left: 4px solid #E06341; border-radius: 8px;\">\n    <h4 style=\"margin: 0 0 8px; color: #E06341; font-family: var(--font-heading, inherit); font-size: 1.05rem;\">Informasi Kegiatan Munas VII APTIKOM 2026</h4>\n    <p style=\"margin: 0 0 14px; font-size: 0.92rem; line-height: 1.6;\"><strong>Jadwal &amp; Lokasi:</strong> 8–9 Oktober 2026 di Universitas Atma Jaya Yogyakarta, D.I. Yogyakarta, Indonesia. Kunjungi portal resmi konferensi untuk informasi susunan agenda, pendaftaran delegasi, serta sesi persidangan:</p>\n    <a href=\"https://munasaptikom2026.uajy.ac.id/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"acad-promo-event-btn\" style=\"display: inline-flex; align-items: center; gap: 8px; background: #E06341; color: #FFFFFF !important; padding: 10px 18px; border-radius: 6px; text-decoration: none !important; font-weight: 700; font-size: 0.92rem; box-shadow: 0 3px 10px rgba(224, 99, 65, 0.25);\"><span style=\"color: #ffffff !important;\">Kunjungi Portal Resmi Munas APTIKOM 2026</span> <i class=\"fa-solid fa-arrow-up-right-from-square\" style=\"color: #ffffff !important;\"></i></a>\n</div>"
@@ -1802,7 +1825,7 @@
       "en": {
             "title": "ACAD-CSIRT Participating in Munas APTIKOM 2026",
             "excerpt": "As part of its active participation in the 7th APTIKOM National Summit (MUNAS VII APTIKOM 2026), held October 8-9, 2026 at Universitas Atma Jaya Yogyakarta, ACAD-CSIRT Indonesia strengthens national cyber defense capabilities in higher education through the ACAD CSIRT Learning Platform and Academy SOC (ASOC).",
-            "category": "Upcoming Event",
+            "category": "Munas & Event",
             "date": "October 8–9, 2026",
             "author": "ACAD-CSIRT National Secretariat",
             "content": "<p class=\"lead-text\">As part of its active participation in the 7th APTIKOM National Summit (MUNAS VII APTIKOM 2026), held October 8-9, 2026 at Universitas Atma Jaya Yogyakarta, ACAD-CSIRT Indonesia is strengthening national cyber defense capabilities in higher education through two premier platforms: <strong>ACAD CSIRT Learning Platform</strong> and <strong>Academy SOC (ASOC)</strong>. Together, these platforms connect academic learning with enterprise-grade cybersecurity operations, advancing ACAD-CSIRT Indonesia’s vision of developing world-class cybersecurity practitioners across Indonesia.</p>\n\n<p><strong>Call to Action:</strong> Start building your cybersecurity capabilities today. Explore the <strong>ACAD CSIRT Learning Platform</strong> at <a href=\"https://learn.acad-csirt.org\" target=\"_blank\" rel=\"noopener noreferrer\">learn.acad-csirt.org</a> to select a learning path and develop industry-recognized skills, then advance to <strong>Academy SOC (ASOC)</strong> at <a href=\"https://asoc.acad-csirt.org/\" target=\"_blank\" rel=\"noopener noreferrer\">asoc.acad-csirt.org</a> for hands-on SOC training with real tools and scenarios. Equip your faculty, students, and IT teams with practical capabilities, prepare them for real-world cyber defense, and join ACAD-CSIRT Indonesia in strengthening Indonesia’s higher-education cybersecurity ecosystem.</p>\n\n<div class=\"acad-promo-cta-grid\">\n    <div class=\"acad-promo-card acad-promo-card-learn\">\n        <div>\n            <div class=\"acad-promo-icon acad-promo-icon-learn\"><i class=\"fa-solid fa-graduation-cap\"></i></div>\n            <h4 class=\"acad-promo-title-learn\" style=\"margin: 0 0 8px; font-size: 1.25rem; font-weight: 700; font-family: var(--font-heading, inherit);\">ACAD CSIRT Learning Platform</h4>\n            <div style=\"font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #0284c7; margin-bottom: 12px;\">Build Your Cybersecurity Competence</div>\n            <p style=\"margin: 0 0 20px; font-size: 0.94rem; line-height: 1.6; color: inherit; opacity: 0.9;\">Explore structured learning paths, trusted certifications, expert mentorship, and flexible online access at learn.acad-csirt.org.</p>\n        </div>\n        <div>\n            <a href=\"https://learn.acad-csirt.org\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"acad-promo-cta-btn acad-promo-btn-learn\" style=\"display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 22px; border-radius: 9px; font-size: 0.98rem;\"><span style=\"color: #ffffff !important;\">Visit Learn ACAD-CSIRT</span> <i class=\"fa-solid fa-arrow-up-right-from-square\" style=\"font-size: 0.9rem; color: #ffffff !important;\"></i></a>\n        </div>\n    </div>\n\n    <div class=\"acad-promo-card acad-promo-card-asoc\">\n        <div>\n            <div class=\"acad-promo-icon acad-promo-icon-asoc\"><i class=\"fa-solid fa-shield-halved\"></i></div>\n            <h4 class=\"acad-promo-title-asoc\" style=\"margin: 0 0 8px; font-size: 1.25rem; font-weight: 700; font-family: var(--font-heading, inherit);\">Academy SOC (ASOC)</h4>\n            <div style=\"font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #E06341; margin-bottom: 12px;\">From Learning to Real-World SOC</div>\n            <p style=\"margin: 0 0 20px; font-size: 0.94rem; line-height: 1.6; color: inherit; opacity: 0.9;\">Advance to hands-on SOC training with real tools, authentic attack scenarios, and dedicated cybersecurity analyst mentoring.</p>\n        </div>\n        <div>\n            <a href=\"https://asoc.acad-csirt.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"acad-promo-cta-btn acad-promo-btn-asoc\" style=\"display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 22px; border-radius: 9px; font-size: 0.98rem;\"><span style=\"color: #ffffff !important;\">Visit Academy SOC</span> <i class=\"fa-solid fa-arrow-up-right-from-square\" style=\"font-size: 0.9rem; color: #ffffff !important;\"></i></a>\n        </div>\n    </div>\n</div>\n\n<div style=\"margin: 28px 0; padding: 20px; background: rgba(224, 99, 65, 0.08); border-left: 4px solid #E06341; border-radius: 8px;\">\n    <h4 style=\"margin: 0 0 8px; color: #E06341; font-family: var(--font-heading, inherit); font-size: 1.05rem;\">MUNAS VII APTIKOM 2026 Information</h4>\n    <p style=\"margin: 0 0 14px; font-size: 0.92rem; line-height: 1.6;\"><strong>Dates &amp; Venue:</strong> October 8–9, 2026 at Universitas Atma Jaya Yogyakarta, D.I. Yogyakarta, Indonesia. Visit the official summit portal for agenda details, delegation registration, and session schedules:</p>\n    <a href=\"https://munasaptikom2026.uajy.ac.id/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"acad-promo-event-btn\" style=\"display: inline-flex; align-items: center; gap: 8px; background: #E06341; color: #FFFFFF !important; padding: 10px 18px; border-radius: 6px; text-decoration: none !important; font-weight: 700; font-size: 0.92rem; box-shadow: 0 3px 10px rgba(224, 99, 65, 0.25);\"><span style=\"color: #ffffff !important;\">Visit Official Munas APTIKOM 2026 Portal</span> <i class=\"fa-solid fa-arrow-up-right-from-square\" style=\"color: #ffffff !important;\"></i></a>\n</div>"
@@ -2323,9 +2346,44 @@
   function applyLanguage(lang) {
     if (lang !== 'en') lang = 'id';
     document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
 
     try {
       localStorage.setItem('acad_lang', lang);
+    } catch(e) {}
+
+    var isCurrentEn = (lang === 'en');
+
+    // 0. Universal Bilingual Element Processor (All [data-lang-id][data-lang-en] across entire site)
+    $('[data-lang-id][data-lang-en]').each(function() {
+      var $el = $(this);
+      if ($el.hasClass('campus-status-pill') || $el.hasClass('cp-status-active')) return;
+      var langText = isCurrentEn ? $el.attr('data-lang-en') : $el.attr('data-lang-id');
+      if (langText !== undefined && langText !== null && langText !== '') {
+        if (langText.indexOf('<') !== -1) {
+          $el.html(langText);
+        } else {
+          $el.text(langText);
+        }
+      }
+    });
+
+    // 0b. Universal Attributes Processor (placeholders & titles)
+    $('[data-lang-placeholder-id][data-lang-placeholder-en]').each(function() {
+      var $el = $(this);
+      var pText = isCurrentEn ? $el.attr('data-lang-placeholder-en') : $el.attr('data-lang-placeholder-id');
+      if (pText) $el.attr('placeholder', pText);
+    });
+
+    $('[data-lang-title-id][data-lang-title-en]').each(function() {
+      var $el = $(this);
+      var tText = isCurrentEn ? $el.attr('data-lang-title-en') : $el.attr('data-lang-title-id');
+      if (tText) $el.attr('title', tText);
+    });
+
+    // Notify custom components
+    try {
+      window.dispatchEvent(new CustomEvent('acadLanguageChanged', { detail: { lang: lang, isEn: isCurrentEn } }));
     } catch(e) {}
 
     // 1. Synchronize UI Language Tab Buttons
@@ -2478,12 +2536,12 @@
       $('.join-role-options label[for="role-student"] .role-desc').text('Tier-1 SOC Training & Cyber Jawara Drills');
       $('.join-submit-btn span').text('Submit Registration');
 
-      // Upcoming Event Announcement Card
-      $('.event-announcement-card .date-badge-day').text('08');
-      $('.event-announcement-card .date-badge-month').text('OCT');
+      // Upcoming Event Announcement Card: Munas III ACAD CSIRT 2026 Jakarta
+      $('.event-announcement-card .date-badge-day').text('30');
+      $('.event-announcement-card .date-badge-month').text('NOV');
       $('.event-announcement-card .announcement-kicker').html('<i class="fa-solid fa-calendar-check"></i> Upcoming Event');
-      $('.event-announcement-card .announcement-title').text('ACAD-CSIRT Participating in Munas APTIKOM 2026');
-      $('.event-announcement-card .announcement-meta-date').html('<i class="fa-regular fa-calendar"></i> October 8–9, 2026');
+      $('.event-announcement-card .announcement-title').text('MUNAS III ACAD CSIRT 2026 Jakarta: Pentahelix Synergy for AI-Driven Cyber Resilience');
+      $('.event-announcement-card .announcement-meta-date').html('<i class="fa-regular fa-calendar"></i> Monday, November 30, 2026 &bull; <i class="fa-solid fa-location-dot"></i> TNI Headquarters Cilangkap, Jakarta');
       $('.event-announcement-card .announcement-cta-btn').html('View Details <i class="fa-solid fa-arrow-right"></i>');
       
     } else {
@@ -2555,12 +2613,12 @@
       $('.join-role-options label[for="role-student"] .role-desc').text('Pelatihan Tier-1 SOC & Cyber Jawara Drills');
       $('.join-submit-btn span').text('Kirim Pendaftaran');
 
-      // Upcoming Event Announcement Card
-      $('.event-announcement-card .date-badge-day').text('08');
-      $('.event-announcement-card .date-badge-month').text('OKT');
+      // Upcoming Event Announcement Card: Munas III ACAD CSIRT 2026 Jakarta
+      $('.event-announcement-card .date-badge-day').text('30');
+      $('.event-announcement-card .date-badge-month').text('NOV');
       $('.event-announcement-card .announcement-kicker').html('<i class="fa-solid fa-calendar-check"></i> Acara Mendatang');
-      $('.event-announcement-card .announcement-title').text('Partisipasi ACAD-CSIRT dalam Munas APTIKOM 2026');
-      $('.event-announcement-card .announcement-meta-date').html('<i class="fa-regular fa-calendar"></i> 8–9 Oktober 2026');
+      $('.event-announcement-card .announcement-title').text('Munas III ACAD CSIRT 2026 Jakarta: Sinergi Pentahelix untuk Ketahanan Siber Berbasis AI');
+      $('.event-announcement-card .announcement-meta-date').html('<i class="fa-regular fa-calendar"></i> Senin, 30 November 2026 &bull; <i class="fa-solid fa-location-dot"></i> Mabes TNI Cilangkap, Jakarta');
       $('.event-announcement-card .announcement-cta-btn').html('Lihat Detail <i class="fa-solid fa-arrow-right"></i>');
     }
 

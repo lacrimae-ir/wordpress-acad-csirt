@@ -473,36 +473,247 @@ html[data-theme="light"] .cp-csirt-link:hover {
     margin-bottom: 0 !important;
 }
 
+
 /* =========================================================
-   Campus Directory Grid: 3-Col Desktop -> 2-Col Tablet -> 1-Col Mobile
+   ROBUST UNIFORM GRID & CARD ARCHITECTURE (Zero Distortions)
    ========================================================= */
 .network-campus-grid,
 #campusCardsContainer {
     display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 24px !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 22px !important;
     align-items: stretch !important;
     width: 100% !important;
+    max-width: 100% !important;
     box-sizing: border-box !important;
 }
 
 .campus-card {
     display: flex !important;
     flex-direction: column !important;
-    height: 100% !important;
     justify-content: space-between !important;
-    padding: 24px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
     box-sizing: border-box !important;
-    border-radius: 18px !important;
-    background: rgba(18, 26, 43, 0.85);
-    border: 1px solid var(--csirt-card-border, rgba(255, 255, 255, 0.12));
-    transition: all 0.3s ease;
+    overflow: hidden !important;
+    padding: 22px !important;
+    border-radius: 16px !important;
+    background: rgba(18, 26, 43, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+    transition: all 0.25s ease !important;
 }
 
 html[data-theme="light"] .campus-card {
     background: #FFFFFF !important;
     border-color: rgba(15, 23, 42, 0.12) !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+}
+
+.campus-card-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.campus-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.campus-univ-logo-wrap {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 52px !important;
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    padding: 4px !important;
+    background: #FFFFFF !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.campus-univ-logo {
+    max-height: 44px !important;
+    max-width: 44px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+.campus-status-pill {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    line-height: 1.2 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+
+.campus-name {
+    font-family: var(--font-heading) !important;
+    font-size: 1.08rem !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    margin: 0 0 10px 0 !important;
+    min-height: 48px !important;
+    color: #FFFFFF !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    word-break: break-word !important;
+}
+
+html[data-theme="light"] .campus-name {
+    color: #0F172A !important;
+}
+
+.campus-points-box {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px !important;
+    padding: 10px 12px !important;
+    margin: 8px 0 10px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html[data-theme="light"] .campus-points-box {
+    background: rgba(241, 245, 249, 0.75) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.campus-point-row {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    font-size: 0.80rem !important;
+    line-height: 1.35 !important;
+    padding-bottom: 5px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html[data-theme="light"] .campus-point-row {
+    border-bottom-color: rgba(15, 23, 42, 0.06) !important;
+}
+
+.campus-point-row:last-child {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+}
+
+.campus-point-row .cp-label {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-weight: 600 !important;
+    color: #94A3B8 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+html[data-theme="light"] .campus-point-row .cp-label {
+    color: #64748B !important;
+}
+
+.campus-point-row .cp-val {
+    text-align: right !important;
+    min-width: 0 !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    font-weight: 600 !important;
+}
+
+.campus-point-row.cp-services-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+}
+
+.cp-services-list {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    width: 100% !important;
+}
+
+.cp-svc-tag {
+    font-size: 0.70rem !important;
+    font-weight: 500 !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #E2E8F0 !important;
+    white-space: nowrap !important;
+}
+
+html[data-theme="light"] .cp-svc-tag {
+    background: #FFFFFF !important;
+    border-color: rgba(15, 23, 42, 0.14) !important;
+    color: #334155 !important;
+}
+
+.campus-desc {
+    font-size: 0.80rem !important;
+    line-height: 1.4 !important;
+    color: #94A3B8 !important;
+    margin: 8px 0 0 0 !important;
+    min-height: 38px !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    word-break: break-word !important;
+}
+
+html[data-theme="light"] .campus-desc {
+    color: #64748B !important;
+}
+
+@media (max-width: 1100px) {
+    .network-campus-grid,
+    #campusCardsContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 18px !important;
+    }
+}
+
+@media (max-width: 720px) {
+    .network-campus-grid,
+    #campusCardsContainer {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
 }
 
 /* =========================================================
@@ -1413,19 +1624,19 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                 <div class="dir-stats-summary-bar">
                     <div class="dir-stat-badge" id="dirStatMembers">
                         <i class="fa-solid fa-graduation-cap"></i>
-                        <span>Total Anggota: <strong>13 Kampus Terverifikasi</strong></span>
+                        <span>Total Anggota: <strong>54 Perguruan Tinggi</strong></span>
                     </div>
                     <div class="dir-stat-badge" id="dirStatBssn">
                         <i class="fa-solid fa-certificate"></i>
-                        <span>Sertifikasi BSSN: <strong>13 CSIRT STR</strong></span>
+                        <span>Sertifikasi BSSN: <strong>43 CSIRT STR</strong></span>
                     </div>
                     <div class="dir-stat-badge" id="dirStatCoverage">
                         <i class="fa-solid fa-map-location-dot"></i>
-                        <span>Cakupan: <strong>Jawa &amp; Sumatera</strong></span>
+                        <span>Cakupan: <strong>5 Wilayah Nasional</strong></span>
                     </div>
                     <div class="dir-stat-badge" id="dirStatOps">
                         <i class="fa-solid fa-shield-halved"></i>
-                        <span>Status Operasional: <strong>100% Aktif</strong></span>
+                        <span>Status: <strong>43 STR &bull; 11 Proses TTIS</strong></span>
                     </div>
                 </div>
             </div>
@@ -1455,16 +1666,18 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             <div class="dir-select-wrap">
                                 <label for="dirStatusSelect" class="dir-select-label" id="dirStatusLabel"><i class="fa-solid fa-certificate"></i> Status:</label>
                                 <select id="dirStatusSelect" class="dir-select-pill" onchange="filterDirectory()">
-                                    <option value="all" id="optStatusAll">Semua Status</option>
-                                    <option value="active" id="optStatusActive">Aktif (STR BSSN)</option>
+                                    <option value="all" id="optStatusAll">Semua Status (54)</option>
+                                    <option value="active" id="optStatusActive">Aktif (STR BSSN) (43)</option>
+                                    <option value="developing" id="optStatusDev">Proses TTIS (Belum STR) (11)</option>
                                 </select>
                             </div>
                             <div class="dir-select-wrap">
                                 <label for="dirTypeSelect" class="dir-select-label" id="dirTypeLabel"><i class="fa-solid fa-building-columns"></i> Tipe:</label>
                                 <select id="dirTypeSelect" class="dir-select-pill" onchange="filterDirectory()">
-                                    <option value="all" id="optTypeAll">Semua Tipe</option>
-                                    <option value="ptn" id="optTypePtn">PTN (Negeri)</option>
-                                    <option value="pts" id="optTypePts">PTS (Swasta)</option>
+                                    <option value="all" id="optTypeAll">Semua Tipe (54)</option>
+                                    <option value="ptn" id="optTypePtn">PTN (Negeri) (14)</option>
+                                    <option value="pts" id="optTypePts">PTS (Swasta) (29)</option>
+                                    <option value="ptkin" id="optTypePtkin">PTKIN (Keagamaan) (11)</option>
                                 </select>
                             </div>
                         </div>
@@ -1478,13 +1691,22 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                                 <span class="dir-region-label" id="dirRegionLabel"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</span>
                                 <div class="dir-region-pills-scroll" id="dirRegionPills">
                                     <button type="button" class="dir-pill-btn active" data-region="all" onclick="activateRegion('all')">
-                                        <i class="fa-solid fa-globe"></i> <span class="pill-text">Semua</span> <span class="pill-count">13</span>
+                                        <i class="fa-solid fa-globe"></i> <span class="pill-text">Semua</span> <span class="pill-count">54</span>
                                     </button>
                                     <button type="button" class="dir-pill-btn" data-region="jawa" onclick="activateRegion('jawa')">
-                                        <i class="fa-solid fa-mountain-city"></i> <span class="pill-text">Jawa</span> <span class="pill-count">12</span>
+                                        <i class="fa-solid fa-mountain-city"></i> <span class="pill-text">Jawa &amp; DIY</span> <span class="pill-count">39</span>
                                     </button>
                                     <button type="button" class="dir-pill-btn" data-region="sumatera" onclick="activateRegion('sumatera')">
-                                        <i class="fa-solid fa-tree"></i> <span class="pill-text">Sumatera</span> <span class="pill-count">1</span>
+                                        <i class="fa-solid fa-tree"></i> <span class="pill-text">Sumatera</span> <span class="pill-count">10</span>
+                                    </button>
+                                    <button type="button" class="dir-pill-btn" data-region="kalimantan" onclick="activateRegion('kalimantan')">
+                                        <i class="fa-solid fa-mountain"></i> <span class="pill-text">Kalimantan</span> <span class="pill-count">2</span>
+                                    </button>
+                                    <button type="button" class="dir-pill-btn" data-region="sulawesi" onclick="activateRegion('sulawesi')">
+                                        <i class="fa-solid fa-water"></i> <span class="pill-text">Sulawesi</span> <span class="pill-count">2</span>
+                                    </button>
+                                    <button type="button" class="dir-pill-btn" data-region="bali-nusra" onclick="activateRegion('bali-nusra')">
+                                        <i class="fa-solid fa-umbrella-beach"></i> <span class="pill-text">Bali &amp; Nusa Tenggara</span> <span class="pill-count">1</span>
                                     </button>
                                 </div>
                             </div>
@@ -1493,16 +1715,19 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             <div class="dir-select-wrap dir-region-select-mobile">
                                 <label for="dirRegionSelect" class="dir-select-label" id="dirMobileRegionLabel"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</label>
                                 <select id="dirRegionSelect" class="dir-select-pill" onchange="activateRegion(this.value)">
-                                    <option value="all" id="optMobRegionAll">Semua Wilayah (13)</option>
-                                    <option value="jawa" id="optMobRegionJawa">Jawa (12)</option>
-                                    <option value="sumatera" id="optMobRegionSumatera">Sumatera (1)</option>
+                                    <option value="all">Semua Wilayah (54)</option>
+                                    <option value="jawa">Jawa &amp; DIY (39)</option>
+                                    <option value="sumatera">Sumatera (10)</option>
+                                    <option value="kalimantan">Kalimantan (2)</option>
+                                    <option value="sulawesi">Sulawesi (2)</option>
+                                    <option value="bali-nusra">Bali &amp; Nusa Tenggara (1)</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="dir-results-summary-row">
                             <div class="dir-result-counter">
-                                <i class="fa-solid fa-circle-check" style="color: #10B981;"></i> <strong id="dirFilteredCount">13</strong> <span id="dirResultUnit">CSIRT</span>
+                                <i class="fa-solid fa-circle-check" style="color: #10B981;"></i> <strong id="dirFilteredCount">54</strong> <span id="dirResultUnit">Kampus</span>
                             </div>
                             <button type="button" id="dirResetFiltersBtn" class="dir-reset-btn" onclick="resetDirectoryFilters()" style="display: none;">
                                 <i class="fa-solid fa-rotate-left"></i> <span id="dirResetText">Reset</span>
@@ -1516,32 +1741,102 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
 
             <div class="network-campus-grid" id="campusCardsContainer">
 
-                <!-- Universitas Muhammadiyah Malang (UMM) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('umm')" data-campus-id="umm" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UMM-CSIRT">
+                <!-- Akademi Keperawatan Husada Karya Jaya -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('akperhuskaya')" data-campus-id="akperhuskaya" data-type="pts" data-region="jawa" data-status="developing" role="button" tabindex="0" title="Klik untuk melihat profil resmi AKPER HKJ-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umm.svg?v=20260919" alt="Logo Universitas Muhammadiyah Malang (UMM)" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-akperhuskaya.png?v=20261105_v3" alt="Logo Akademi Keperawatan Husada Karya Jaya" class="campus-univ-logo" loading="lazy" />
                             </div>
-                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                            <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
-                        <h4 class="campus-name">Universitas Muhammadiyah Malang (UMM)</h4>
+                        <h4 class="campus-name" title="Akademi Keperawatan Husada Karya Jaya">Akademi Keperawatan Husada Karya Jaya</h4>
                         
                         <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
                             <div class="campus-point-row cp-services-row">
                                 <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
                                 <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span>
-                                    <span class="cp-svc-tag">Koordinasi Penanganan Insiden</span>
-                                    <span class="cp-svc-tag">Pemantauan Jaringan</span>
-                                    <span class="cp-svc-tag">Edukasi & Imbauan</span>
-                                    <span class="cp-svc-tag">Pemulihan Sistem Elektronik</span>
+                                    <span class="cp-svc-tag">Pengamanan Internal</span><span class="cp-svc-tag">Persiapan TTIS</span><span class="cp-svc-tag">Sosialisasi Siber</span><span class="cp-svc-tag">Asistensi BSSN</span>
                                 </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">STR01 ACAD / Terdaftar Resmi BSSN</span>
+                                <span class="cp-val">Proses Pembentukan TTIS</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-dev"><i class="fa-solid fa-hourglass-half"></i> Tahap Registrasi</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Jakarta Utara, DKI Jakarta. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN." data-lang-en="Jakarta Utara, DKI Jakarta. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.">Jakarta Utara, DKI Jakarta. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.</p>
+                    </div>
+                </div>
+
+                <!-- Institut Agama Islam Negeri Bone -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('iainbone')" data-campus-id="iainbone" data-type="ptkin" data-region="sulawesi" data-status="developing" role="button" tabindex="0" title="Klik untuk melihat profil resmi IAIN Bone CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-iainbone.png?v=20261105_v3" alt="Logo Institut Agama Islam Negeri Bone" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
+                        </div>
+                        <h4 class="campus-name" title="Institut Agama Islam Negeri Bone">Institut Agama Islam Negeri Bone</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Pengamanan Internal</span><span class="cp-svc-tag">Persiapan TTIS</span><span class="cp-svc-tag">Sosialisasi Siber</span><span class="cp-svc-tag">Asistensi BSSN</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">Proses Pembentukan TTIS</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-dev"><i class="fa-solid fa-hourglass-half"></i> Tahap Registrasi</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Watampone, Bone, Sulawesi Selatan. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN." data-lang-en="Watampone, Bone, Sulawesi Selatan. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.">Watampone, Bone, Sulawesi Selatan. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.</p>
+                    </div>
+                </div>
+
+                <!-- Institut Agama Islam Negeri Curup -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('iaincurup')" data-campus-id="iaincurup" data-type="ptkin" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi IAIN Curup CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-iaincurup.png?v=20261105_v3" alt="Logo Institut Agama Islam Negeri Curup" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Institut Agama Islam Negeri Curup">Institut Agama Islam Negeri Curup</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
@@ -1549,359 +1844,36 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://csirt.umm.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.umm.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                                <span class="cp-val"><a href="https://tipd.iaincurup.ac.id/csirt/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">tipd.iaincurup.ac.id/csirt <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc" data-lang-id="Malang, Jawa Timur. Unit tanggap insiden siber resmi perguruan tinggi pertama di ACAD-CSIRT yang telah meraih registrasi STR BSSN." data-lang-en="Malang, East Java. The first university's official cyber incident response unit in ACAD-CSIRT to obtain BSSN STR registration.">Malang, Jawa Timur. Unit tanggap insiden siber resmi perguruan tinggi pertama di ACAD-CSIRT yang telah meraih registrasi STR BSSN.</p>
+                        <p class="campus-desc" data-lang-id="Curup, Rejang Lebong, Bengkulu. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Curup, Rejang Lebong, Bengkulu. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Curup, Rejang Lebong, Bengkulu. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
                     </div>
                 </div>
 
-                <!-- Universitas Nusa Mandiri (UNM) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('nusamandiri')" data-campus-id="nusamandiri" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNM-CSIRT">
+                <!-- Institut Informatika dan Bisnis Darmaja -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('darmajaya')" data-campus-id="darmajaya" data-type="pts" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi Darmajaya-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unm.png?v=20260919_user" alt="Logo Universitas Nusa Mandiri (UNM)" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-darmajaya.png?v=20261105_v3" alt="Logo Institut Informatika dan Bisnis Darmaja" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
-                        <h4 class="campus-name">Universitas Nusa Mandiri (UNM)</h4>
+                        <h4 class="campus-name" title="Institut Informatika dan Bisnis Darmaja">Institut Informatika dan Bisnis Darmaja</h4>
                         
                         <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
                             <div class="campus-point-row cp-services-row">
                                 <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
                                 <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response 24/7</span>
-                                    <span class="cp-svc-tag">Forensik Digital</span>
-                                    <span class="cp-svc-tag">Monitoring & Analisis Ancaman</span>
-                                    <span class="cp-svc-tag">Pelatihan Keamanan Siber</span>
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
                                 </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active" data-lang-id="Aktif" data-lang-en="Active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://csirt.nusamandiri.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.nusamandiri.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc" data-lang-id="Jakarta. Siaga 24/7 dalam respons insiden siber, investigasi forensik digital, monitoring ancaman, dan pelatihan sivitas akademika." data-lang-en="Jakarta. On standby 24/7 for cyber incident response, digital forensic investigations, threat monitoring, and academic community training.">Jakarta. Siaga 24/7 dalam respons insiden siber, investigasi forensik digital, monitoring ancaman, dan pelatihan sivitas akademika.</p>
-                    </div>
-                </div>
-
-                <!-- Univ. Buana Perjuangan Karawang (UBP) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ubpkarawang')" data-campus-id="ubpkarawang" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UBP-CSIRT">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubpkarawang.png?v=20260919" alt="Logo Univ. Buana Perjuangan Karawang (UBP)" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Univ. Buana Perjuangan Karawang (UBP)</h4>
-                        
-                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Pengelolaan SIAKAD Internal</span>
-                                    <span class="cp-svc-tag">Penanganan Insiden Siber</span>
-                                    <span class="cp-svc-tag">Pemeliharaan Keandalan IT</span>
-                                </div>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active" data-lang-id="Aktif" data-lang-en="Active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><span style="color: #94A3B8; font-style: italic; font-size: 0.82rem;">Unavailable</span></span>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc" data-lang-id="Karawang, Jawa Barat. Fokus pada keandalan sistem informasi akademik internal serta koordinasi penanganan insiden siber kampus." data-lang-en="Karawang, West Java. Focused on internal academic information system reliability and coordinating campus cyber incident response.">Karawang, Jawa Barat. Fokus pada keandalan sistem informasi akademik internal serta koordinasi penanganan insiden siber kampus.</p>
-                    </div>
-                </div>
-
-                <!-- STMIK IKMI Cirebon -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ikmi')" data-campus-id="ikmi" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi IKMI-CSIRT">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ikmi.png?v=20260919" alt="Logo STMIK IKMI Cirebon" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">STMIK IKMI Cirebon</h4>
-                        
-                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Triage Laporan Insiden</span>
-                                    <span class="cp-svc-tag">Anti-Malware</span>
-                                    <span class="cp-svc-tag">Ransomware Mitigation</span>
-                                    <span class="cp-svc-tag">Anti-Phishing</span>
-                                    <span class="cp-svc-tag">Social Engineering Defense</span>
-                                </div>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active" data-lang-id="Aktif" data-lang-en="Active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://acad-csirt.ikmi.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">acad-csirt.ikmi.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc" data-lang-id="Cirebon, Jawa Barat. Menangani dan meninjau laporan insiden siber, proteksi malware, ransomware, serta serangan rekayasa sosial." data-lang-en="Cirebon, West Java. Handles and reviews cyber incident reports, malware protection, ransomware mitigation, and social engineering defense.">Cirebon, Jawa Barat. Menangani dan meninjau laporan insiden siber, proteksi malware, ransomware, serta serangan rekayasa sosial.</p>
-                    </div>
-                </div>
-
-                <!-- Politeknik Siber dan Sandi Negara (Poltek SSN) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('poltekssn')" data-campus-id="poltekssn" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi PoltekSSN-CSIRT">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-poltekssn.png?v=20260919" alt="Logo Politeknik Siber dan Sandi Negara (Poltek SSN)" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Politeknik Siber dan Sandi Negara (Poltek SSN)</h4>
-                        
-                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Digital Forensics</span>
-                                    <span class="cp-svc-tag">Investigasi Insiden Siber</span>
-                                    <span class="cp-svc-tag">Audit Keamanan Siber</span>
-                                    <span class="cp-svc-tag">Mitigasi Ancaman</span>
-                                    <span class="cp-svc-tag">Riset Pertahanan Siber</span>
-                                </div>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active" data-lang-id="Aktif" data-lang-en="Active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://csirt.poltekssn.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.poltekssn.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc" data-lang-id="Bogor, Jawa Barat. Lembaga pendidikan kedinasan BSSN dengan kapabilitas digital forensics, audit keamanan, dan riset pertahanan siber." data-lang-en="Bogor, West Java. BSSN official education institution with digital forensics, security auditing, and cyber defense research capabilities.">Bogor, Jawa Barat. Lembaga pendidikan kedinasan BSSN dengan kapabilitas digital forensics, audit keamanan, dan riset pertahanan siber.</p>
-                    </div>
-                </div>
-
-                <!-- Universitas Kristen Maranatha -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('maranatha')" data-campus-id="maranatha" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi Maranatha-CSIRT">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-maranatha.png?v=20260919" alt="Logo Universitas Kristen Maranatha" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Universitas Kristen Maranatha</h4>
-                        
-                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Penanganan Insiden Internal</span>
-                                    <span class="cp-svc-tag">Infrastruktur IT</span>
-                                    <span class="cp-svc-tag">Pemantauan Jaringan</span>
-                                </div>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active" data-lang-id="Aktif" data-lang-en="Active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><span style="color: #94A3B8; font-style: italic; font-size: 0.82rem;">Unavailable</span></span>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc" data-lang-id="Bandung, Jawa Barat. Tuan rumah Munas II ACAD-CSIRT dengan fokus mitigasi insiden siber internal dan pemantauan operasional jaringan." data-lang-en="Bandung, West Java. Host of ACAD-CSIRT Munas II, focused on internal cyber incident mitigation and operational network monitoring.">Bandung, Jawa Barat. Tuan rumah Munas II ACAD-CSIRT dengan fokus mitigasi insiden siber internal dan pemantauan operasional jaringan.</p>
-                    </div>
-                </div>
-
-                <!-- Universitas Budi Luhur (UBL) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('budiluhur')" data-campus-id="budiluhur" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UBL-CSIRT">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-budiluhur.png?v=20260919" alt="Logo Universitas Budi Luhur (UBL)" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Universitas Budi Luhur (UBL)</h4>
-                        
-                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Respon Insiden Siber</span>
-                                    <span class="cp-svc-tag">Pengelolaan Jaringan</span>
-                                    <span class="cp-svc-tag">Pemantauan Keamanan Data</span>
-                                </div>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active" data-lang-id="Aktif" data-lang-en="Active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://csirt.budiluhur.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.budiluhur.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc" data-lang-id="Jakarta Selatan, DKI Jakarta. Pengelolaan jaringan aman, monitoring data internal kampus, dan kesiapsiagaan respon insiden siber." data-lang-en="South Jakarta, DKI Jakarta. Secure network management, internal campus data monitoring, and cyber incident response readiness.">Jakarta Selatan, DKI Jakarta. Pengelolaan jaringan aman, monitoring data internal kampus, dan kesiapsiagaan respon insiden siber.</p>
-                    </div>
-                </div>
-
-                <!-- Universitas Bina Sarana Informatika (UBSI) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('bsi')" data-campus-id="bsi" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UBSI-CSIRT">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-bsi.png?v=20260919" alt="Logo Universitas Bina Sarana Informatika (UBSI)" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Universitas Bina Sarana Informatika (UBSI)</h4>
-                        
-                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Defense (AI & ML)</span>
-                                    <span class="cp-svc-tag">SOC 24/7 Monitoring</span>
-                                    <span class="cp-svc-tag">Incident Response & Forensik</span>
-                                    <span class="cp-svc-tag">Threat Intelligence</span>
-                                    <span class="cp-svc-tag">Vulnerability Assessment</span>
-                                    <span class="cp-svc-tag">Audit Compliance</span>
-                                </div>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">STR ACAD / Terdaftar BSSN</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active" data-lang-id="Aktif" data-lang-en="Active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://csirt.bsi.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.bsi.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc" data-lang-id="Jakarta Timur, DKI Jakarta. Pertahanan siber mutakhir berbasis AI &amp; ML, pengawasan 24/7 SOC, forensik digital, dan audit kepatuhan." data-lang-en="East Jakarta, DKI Jakarta. Advanced AI &amp; ML-powered cyber defense, 24/7 SOC surveillance, digital forensics, and compliance auditing.">Jakarta Timur, DKI Jakarta. Pertahanan siber mutakhir berbasis AI &amp; ML, pengawasan 24/7 SOC, forensik digital, dan audit kepatuhan.</p>
-                    </div>
-                </div>
-
-                <!-- Universitas Bina Bangsa Getsempena (UBBG) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ubbg')" data-campus-id="ubbg" data-type="pts" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UBBG-CSIRT">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubbg.png?v=20260919" alt="Logo Universitas Bina Bangsa Getsempena (UBBG)" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">Universitas Bina Bangsa Getsempena (UBBG)</h4>
-                        
-                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Penanganan Insiden Siber</span>
-                                    <span class="cp-svc-tag">Pencegahan Ancaman</span>
-                                    <span class="cp-svc-tag">Pemantauan Sistem Informasi</span>
-                                    <span class="cp-svc-tag">Imbauan Keamanan Siber</span>
-                                </div>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">Terdaftar Resmi di BSSN</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active" data-lang-id="Aktif" data-lang-en="Active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://csirt.bbg.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.bbg.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
-                            </div>
-                        </div>
-
-                        <p class="campus-desc" data-lang-id="Banda Aceh, Aceh. Simpul pertahanan siber akademik ujung barat Indonesia terdaftar di BSSN untuk penanganan dan pencegahan insiden." data-lang-en="Banda Aceh, Aceh. Indonesia's westernmost academic cyber defense node, BSSN-registered for incident handling and prevention.">Banda Aceh, Aceh. Simpul pertahanan siber akademik ujung barat Indonesia terdaftar di BSSN untuk penanganan dan pencegahan insiden.</p>
-                    </div>
-                </div>
-
-                <!-- IAIN Madura (UIN Madura) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('iainmadura')" data-campus-id="iainmadura" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi IAINMadura-CSIRT">
-                    <div class="campus-card-inner">
-                        <div class="campus-top">
-                            <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-iainmadura.png?v=20260919" alt="Logo IAIN Madura (UIN Madura)" class="campus-univ-logo" loading="lazy" />
-                            </div>
-                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
-                        </div>
-                        <h4 class="campus-name">IAIN Madura (UIN Madura)</h4>
-                        
-                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
-                        <div class="campus-points-box">
-                            <div class="campus-point-row cp-services-row">
-                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
-                                <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Tanggap Insiden Siber Internal</span>
-                                    <span class="cp-svc-tag">Pengelolaan Infrastruktur TI</span>
-                                    <span class="cp-svc-tag">Mitigasi Risiko Ancaman Data</span>
-                                </div>
-                            </div>
-                            <div class="campus-point-row">
-                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">Terdaftar Direktori CSIRT BSSN</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
@@ -1909,130 +1881,1861 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://csirt.or.id/member/2b54234a-b669-4860-9aef-18e0ddd75d4a" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.or.id/iainmadura <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                                <span class="cp-val"><a href="https://csirt.darmajaya.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.darmajaya.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc" data-lang-id="Pamekasan, Madura, Jawa Timur. Terdaftar resmi direktori CSIRT BSSN untuk perlindungan aset digital dan mitigasi risiko ancaman data." data-lang-en="Pamekasan, Madura, East Java. Officially listed in the BSSN CSIRT directory for digital asset protection and data threat risk mitigation.">Pamekasan, Madura, Jawa Timur. Terdaftar resmi direktori CSIRT BSSN untuk perlindungan aset digital dan mitigasi risiko ancaman data.</p>
+                        <p class="campus-desc" data-lang-id="Bandar Lampung, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Bandar Lampung, Lampung. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Bandar Lampung, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
                     </div>
                 </div>
 
-                <!-- Universitas Islam Indonesia (UII) -->
+                <!-- Institut Teknologi Bandung -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('itb')" data-campus-id="itb" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi ITB-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-itb.png?v=20261105_v3" alt="Logo Institut Teknologi Bandung" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Institut Teknologi Bandung">Institut Teknologi Bandung</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.itb.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.itb.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Bandung, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Bandung, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Bandung, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Institut Teknologi Sepuluh Nopember -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('its')" data-campus-id="its" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi ITS-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-its.svg?v=20261105_v3" alt="Logo Institut Teknologi Sepuluh Nopember" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Institut Teknologi Sepuluh Nopember">Institut Teknologi Sepuluh Nopember</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Surabaya, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Surabaya, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Surabaya, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Politeknik Negeri Jakarta -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('pnj')" data-campus-id="pnj" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi PNJ-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-pnj.png?v=20261105_v3" alt="Logo Politeknik Negeri Jakarta" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Politeknik Negeri Jakarta">Politeknik Negeri Jakarta</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.pnj.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.pnj.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Depok, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Depok, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Depok, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Politeknik Sahid -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('polteksahid')" data-campus-id="polteksahid" data-type="pts" data-region="jawa" data-status="developing" role="button" tabindex="0" title="Klik untuk melihat profil resmi Poltek Sahid CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-polteksahid.png?v=20261105_v3" alt="Logo Politeknik Sahid" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
+                        </div>
+                        <h4 class="campus-name" title="Politeknik Sahid">Politeknik Sahid</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Pengamanan Internal</span><span class="cp-svc-tag">Persiapan TTIS</span><span class="cp-svc-tag">Sosialisasi Siber</span><span class="cp-svc-tag">Asistensi BSSN</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">Proses Pembentukan TTIS</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-dev"><i class="fa-solid fa-hourglass-half"></i> Tahap Registrasi</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Tangerang Selatan, Banten. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN." data-lang-en="Tangerang Selatan, Banten. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.">Tangerang Selatan, Banten. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.</p>
+                    </div>
+                </div>
+
+                <!-- Politeknik Siber dan Sandi Negara -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('poltekssn')" data-campus-id="poltekssn" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi Poltek SSN CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-poltekssn.png?v=20261105_v3" alt="Logo Politeknik Siber dan Sandi Negara" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Politeknik Siber dan Sandi Negara">Politeknik Siber dan Sandi Negara</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Bogor, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Bogor, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Bogor, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ikmi')" data-campus-id="ikmi" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi ACAD IKMI CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ikmi.png?v=20261105_v3" alt="Logo Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon">Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://acad-csirt.ikmi.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">acad-csirt.ikmi.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Cirebon, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Cirebon, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Cirebon, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Sekolah Tinggi Pertanahan Nasional -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('stpn')" data-campus-id="stpn" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi STPN-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-stpn.svg?v=20261105_v3" alt="Logo Sekolah Tinggi Pertanahan Nasional" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Sekolah Tinggi Pertanahan Nasional">Sekolah Tinggi Pertanahan Nasional</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://stpn.ac.id/teknologi-informasi-dan-komunikasi/csirt" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">stpn.ac.id/teknologi-informasi-dan-komunikasi/csirt <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Sleman, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Sekolah Tinggi Teknologi Bandung STT Bandung -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('sttbandung')" data-campus-id="sttbandung" data-type="pts" data-region="jawa" data-status="developing" role="button" tabindex="0" title="Klik untuk melihat profil resmi STTB-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-sttbandung.png?v=20261105_v3" alt="Logo Sekolah Tinggi Teknologi Bandung STT Bandung" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
+                        </div>
+                        <h4 class="campus-name" title="Sekolah Tinggi Teknologi Bandung STT Bandung">Sekolah Tinggi Teknologi Bandung STT Bandung</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Pengamanan Internal</span><span class="cp-svc-tag">Persiapan TTIS</span><span class="cp-svc-tag">Sosialisasi Siber</span><span class="cp-svc-tag">Asistensi BSSN</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">Proses Pembentukan TTIS</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-dev"><i class="fa-solid fa-hourglass-half"></i> Tahap Registrasi</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Bandung, Jawa Barat. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN." data-lang-en="Bandung, Jawa Barat. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.">Bandung, Jawa Barat. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.</p>
+                    </div>
+                </div>
+
+                <!-- Sekolah Tinggi Teknologi Informasi NIIT -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('sttiniit')" data-campus-id="sttiniit" data-type="pts" data-region="jawa" data-status="developing" role="button" tabindex="0" title="Klik untuk melihat profil resmi STTI NIIT CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-sttiniit.jpg?v=20261105_v3" alt="Logo Sekolah Tinggi Teknologi Informasi NIIT" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
+                        </div>
+                        <h4 class="campus-name" title="Sekolah Tinggi Teknologi Informasi NIIT">Sekolah Tinggi Teknologi Informasi NIIT</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Pengamanan Internal</span><span class="cp-svc-tag">Persiapan TTIS</span><span class="cp-svc-tag">Sosialisasi Siber</span><span class="cp-svc-tag">Asistensi BSSN</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">Proses Pembentukan TTIS</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-dev"><i class="fa-solid fa-hourglass-half"></i> Tahap Registrasi</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Jakarta Selatan, DKI Jakarta. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN." data-lang-en="Jakarta Selatan, DKI Jakarta. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.">Jakarta Selatan, DKI Jakarta. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas 17 Agustus 1945 Jakarta -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uta45')" data-campus-id="uta45" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UTA45-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uta45.jpg?v=20261105_v3" alt="Logo Universitas 17 Agustus 1945 Jakarta" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas 17 Agustus 1945 Jakarta">Universitas 17 Agustus 1945 Jakarta</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://www.uta45jakarta.ac.id/csirt-uta45-jakarta/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">www.uta45jakarta.ac.id/csirt-uta45-jakarta <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Jakarta Utara, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Jakarta Utara, DKI Jakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Jakarta Utara, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Ahmad Dahlan -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uad')" data-campus-id="uad" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UAD-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uad.png?v=20261105_v3" alt="Logo Universitas Ahmad Dahlan" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Ahmad Dahlan">Universitas Ahmad Dahlan</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.uad.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.uad.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Yogyakarta, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Yogyakarta, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Yogyakarta, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Airlangga -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('unair')" data-campus-id="unair" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNAIR-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unair.png?v=20261105_v3" alt="Logo Universitas Airlangga" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Airlangga">Universitas Airlangga</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.unair.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.unair.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Surabaya, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Surabaya, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Surabaya, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Aisyah Pringsewu -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uap')" data-campus-id="uap" data-type="pts" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UAP-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uap.png?v=20261105_v3" alt="Logo Universitas Aisyah Pringsewu" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Aisyah Pringsewu">Universitas Aisyah Pringsewu</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Pringsewu, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Pringsewu, Lampung. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Pringsewu, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Bhayangkara Jakarta Raya -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ubharajaya')" data-campus-id="ubharajaya" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi CSIRT UBHARA JAYA">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubharajaya.png?v=20261105_v3" alt="Logo Universitas Bhayangkara Jakarta Raya" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Bhayangkara Jakarta Raya">Universitas Bhayangkara Jakarta Raya</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.ubharajaya.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.ubharajaya.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Bekasi, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Bekasi, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Bekasi, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Bina Bangsa Getsempena -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ubbg')" data-campus-id="ubbg" data-type="pts" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi CSIRT UBBG">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubbg.png?v=20261105_v3" alt="Logo Universitas Bina Bangsa Getsempena" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Bina Bangsa Getsempena">Universitas Bina Bangsa Getsempena</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.bbg.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.bbg.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Banda Aceh, Aceh. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Banda Aceh, Aceh. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Banda Aceh, Aceh. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Bina Darma -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('binadarma')" data-campus-id="binadarma" data-type="pts" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UBD-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-binadarma.png?v=20261105_v3" alt="Logo Universitas Bina Darma" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Bina Darma">Universitas Bina Darma</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Palembang, Sumatera Selatan. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Palembang, Sumatera Selatan. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Palembang, Sumatera Selatan. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Bina Sarana Informatika -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('bsi')" data-campus-id="bsi" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi ACAD UBSI CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-bsi.png?v=20261105_v3" alt="Logo Universitas Bina Sarana Informatika" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Bina Sarana Informatika">Universitas Bina Sarana Informatika</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.bsi.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.bsi.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Jakarta Timur, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Jakarta Timur, DKI Jakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Jakarta Timur, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Brawijaya -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ub')" data-campus-id="ub" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UB-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ub.svg?v=20261105_v3" alt="Logo Universitas Brawijaya" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Brawijaya">Universitas Brawijaya</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.ub.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.ub.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Malang, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Malang, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Malang, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Buana Perjuangan Karawang -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ubpkarawang')" data-campus-id="ubpkarawang" data-type="pts" data-region="jawa" data-status="developing" role="button" tabindex="0" title="Klik untuk melihat profil resmi ACAD UBP Karawang CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubpkarawang.png?v=20261105_v3" alt="Logo Universitas Buana Perjuangan Karawang" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Buana Perjuangan Karawang">Universitas Buana Perjuangan Karawang</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Pengamanan Internal</span><span class="cp-svc-tag">Persiapan TTIS</span><span class="cp-svc-tag">Sosialisasi Siber</span><span class="cp-svc-tag">Asistensi BSSN</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">Proses Pembentukan TTIS</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-dev"><i class="fa-solid fa-hourglass-half"></i> Tahap Registrasi</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Karawang, Jawa Barat. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN." data-lang-en="Karawang, Jawa Barat. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.">Karawang, Jawa Barat. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Budi Luhur -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('budiluhur')" data-campus-id="budiluhur" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi ACAD UBL CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-budiluhur.png?v=20261105_v3" alt="Logo Universitas Budi Luhur" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Budi Luhur">Universitas Budi Luhur</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.budiluhur.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.budiluhur.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Jakarta Selatan, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Jakarta Selatan, DKI Jakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Jakarta Selatan, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Dian Nuswantoro -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('udinus')" data-campus-id="udinus" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UDINUS-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-udinus.jpg?v=20261105_v3" alt="Logo Universitas Dian Nuswantoro" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Dian Nuswantoro">Universitas Dian Nuswantoro</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Semarang, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Semarang, Jawa Tengah. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Semarang, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Diponegoro -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('undip')" data-campus-id="undip" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNDIP-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-undip.png?v=20261105_v3" alt="Logo Universitas Diponegoro" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Diponegoro">Universitas Diponegoro</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Semarang, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Semarang, Jawa Tengah. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Semarang, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Gadjah Mada -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ugm')" data-campus-id="ugm" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UGM-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ugm.svg?v=20261105_v3" alt="Logo Universitas Gadjah Mada" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Gadjah Mada">Universitas Gadjah Mada</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.ugm.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.ugm.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Sleman, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Hasanuddin -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('unhas')" data-campus-id="unhas" data-type="ptn" data-region="sulawesi" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNHAS-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unhas.png?v=20261105_v3" alt="Logo Universitas Hasanuddin" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Hasanuddin">Universitas Hasanuddin</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Makassar, Sulawesi Selatan. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Makassar, Sulawesi Selatan. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Makassar, Sulawesi Selatan. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Indonesia -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ui')" data-campus-id="ui" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UI-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ui.svg?v=20261105_v3" alt="Logo Universitas Indonesia" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Indonesia">Universitas Indonesia</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Depok, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Depok, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Depok, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Islam Indonesia -->
                 <div class="campus-card clickable-campus-card" onclick="openCampusModal('uii')" data-campus-id="uii" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UII-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uii.png?v=20260919_user" alt="Logo Universitas Islam Indonesia (UII)" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uii.svg?v=20261105_v3" alt="Logo Universitas Islam Indonesia" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
-                        <h4 class="campus-name">Universitas Islam Indonesia (UII)</h4>
+                        <h4 class="campus-name" title="Universitas Islam Indonesia">Universitas Islam Indonesia</h4>
                         
                         <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
                             <div class="campus-point-row cp-services-row">
                                 <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
                                 <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Security Operation Center (SOC) 24/7</span>
-                                    <span class="cp-svc-tag">Respons Insiden Siber</span>
-                                    <span class="cp-svc-tag">Analisis Kerentanan</span>
-                                    <span class="cp-svc-tag">Investigasi Insiden</span>
-                                    <span class="cp-svc-tag">Edukasi Siber</span>
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
                                 </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">Terdaftar Resmi di BSSN</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active" data-lang-id="Aktif" data-lang-en="Active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://soc.uii.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">soc.uii.id / bsi.uii.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                                <span class="cp-val"><a href="https://soc.uii.id/csirt/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">soc.uii.id/csirt <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc" data-lang-id="Sleman, D.I. Yogyakarta. Operasional SOC 24/7 di bawah BSI UII untuk deteksi anomali, respons insiden siber, dan analisis kerentanan." data-lang-en="Sleman, D.I. Yogyakarta. 24/7 SOC operations under UII's BSI for anomaly detection, cyber incident response, and vulnerability analysis.">Sleman, D.I. Yogyakarta. Operasional SOC 24/7 di bawah BSI UII untuk deteksi anomali, respons insiden siber, dan analisis kerentanan.</p>
+                        <p class="campus-desc" data-lang-id="Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Sleman, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
                     </div>
                 </div>
 
-                <!-- Universitas Kuningan (UNIKU) -->
+                <!-- Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uinsaizu')" data-campus-id="uinsaizu" data-type="ptkin" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UIN SAIZU CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsaizu.svg?v=20261105_v3" alt="Logo Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto">Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://tipd.uinsaizu.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">tipd.uinsaizu.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Purwokerto, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Purwokerto, Jawa Tengah. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Purwokerto, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uinsi')" data-campus-id="uinsi" data-type="ptkin" data-region="kalimantan" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UINSI-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsi.png?v=20261105_v3" alt="Logo Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda">Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://tipd.uinsi.ac.id/computer-security-incident-response-team-csirt/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">tipd.uinsi.ac.id/computer-security-incident-response-team-csirt <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Samarinda, Kalimantan Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Samarinda, Kalimantan Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Samarinda, Kalimantan Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Islam Negeri Jurai Siwo Lampung -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uinjuraisiwo')" data-campus-id="uinjuraisiwo" data-type="ptkin" data-region="sumatera" data-status="developing" role="button" tabindex="0" title="Klik untuk melihat profil resmi UIN Jurai Siwo CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinjuraisiwo.png?v=20261105_v3" alt="Logo Universitas Islam Negeri Jurai Siwo Lampung" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Islam Negeri Jurai Siwo Lampung">Universitas Islam Negeri Jurai Siwo Lampung</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Pengamanan Internal</span><span class="cp-svc-tag">Persiapan TTIS</span><span class="cp-svc-tag">Sosialisasi Siber</span><span class="cp-svc-tag">Asistensi BSSN</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">Proses Pembentukan TTIS</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-dev"><i class="fa-solid fa-hourglass-half"></i> Tahap Registrasi</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Lampung. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN." data-lang-en="Lampung. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.">Lampung. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uinponorogo')" data-campus-id="uinponorogo" data-type="ptkin" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UIN Ponorogo CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinponorogo.png?v=20261105_v3" alt="Logo Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo">Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Ponorogo, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Ponorogo, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Ponorogo, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Islam Negeri Palangka Raya -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uinpalangka')" data-campus-id="uinpalangka" data-type="ptkin" data-region="kalimantan" data-status="developing" role="button" tabindex="0" title="Klik untuk melihat profil resmi UIN Palangka Raya CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinpalangka.jpg?v=20261105_v3" alt="Logo Universitas Islam Negeri Palangka Raya" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Islam Negeri Palangka Raya">Universitas Islam Negeri Palangka Raya</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Pengamanan Internal</span><span class="cp-svc-tag">Persiapan TTIS</span><span class="cp-svc-tag">Sosialisasi Siber</span><span class="cp-svc-tag">Asistensi BSSN</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">Proses Pembentukan TTIS</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-dev"><i class="fa-solid fa-hourglass-half"></i> Tahap Registrasi</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Palangka Raya, Kalimantan Tengah. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN." data-lang-en="Palangka Raya, Kalimantan Tengah. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.">Palangka Raya, Kalimantan Tengah. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Islam Negeri Sultan Syarif Kasim Riau -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uinsuska')" data-campus-id="uinsuska" data-type="ptkin" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UIN Suska CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsuska.png?v=20261105_v3" alt="Logo Universitas Islam Negeri Sultan Syarif Kasim Riau" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Islam Negeri Sultan Syarif Kasim Riau">Universitas Islam Negeri Sultan Syarif Kasim Riau</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Pekanbaru, Riau. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Pekanbaru, Riau. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Pekanbaru, Riau. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Islam Negeri Sunan Gunung Djati Bandung -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uinsgd')" data-campus-id="uinsgd" data-type="ptkin" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UIN SGD CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsgd.jpg?v=20261105_v3" alt="Logo Universitas Islam Negeri Sunan Gunung Djati Bandung" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Islam Negeri Sunan Gunung Djati Bandung">Universitas Islam Negeri Sunan Gunung Djati Bandung</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Bandung, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Bandung, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Bandung, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Islam Negeri Maulana Malik Ibrahim Malang -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uinmaliki')" data-campus-id="uinmaliki" data-type="ptkin" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UIN Maliki TTIS/CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinmaliki.png?v=20261105_v3" alt="Logo Universitas Islam Negeri Maulana Malik Ibrahim Malang" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Islam Negeri Maulana Malik Ibrahim Malang">Universitas Islam Negeri Maulana Malik Ibrahim Malang</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://ttis.uin-malang.ac.id/en/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">ttis.uin-malang.ac.id/en <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Malang, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Malang, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Malang, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Jakarta Internasional -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uniji')" data-campus-id="uniji" data-type="pts" data-region="jawa" data-status="developing" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNIJI-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uniji.png?v=20261105_v3" alt="Logo Universitas Jakarta Internasional" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Jakarta Internasional">Universitas Jakarta Internasional</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Pengamanan Internal</span><span class="cp-svc-tag">Persiapan TTIS</span><span class="cp-svc-tag">Sosialisasi Siber</span><span class="cp-svc-tag">Asistensi BSSN</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">Proses Pembentukan TTIS</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-dev"><i class="fa-solid fa-hourglass-half"></i> Tahap Registrasi</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Jakarta Barat, DKI Jakarta. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN." data-lang-en="Jakarta Barat, DKI Jakarta. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.">Jakarta Barat, DKI Jakarta. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Katolik Atma Jaya -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('atmajaya')" data-campus-id="atmajaya" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi Atma Jaya CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-atmajaya.svg?v=20261105_v3" alt="Logo Universitas Katolik Atma Jaya" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Katolik Atma Jaya">Universitas Katolik Atma Jaya</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Jakarta Selatan, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Jakarta Selatan, DKI Jakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Jakarta Selatan, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Kristen Maranatha Bandung -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('maranatha')" data-campus-id="maranatha" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi ACAD UK Maranatha CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-maranatha.svg?v=20261105_v3" alt="Logo Universitas Kristen Maranatha Bandung" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Kristen Maranatha Bandung">Universitas Kristen Maranatha Bandung</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Bandung, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Bandung, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Bandung, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Kristen Petra -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ukpetra')" data-campus-id="ukpetra" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi Petra-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ukpetra.svg?v=20261105_v3" alt="Logo Universitas Kristen Petra" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Kristen Petra">Universitas Kristen Petra</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Surabaya, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Surabaya, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Surabaya, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Kristen Satya Wacana -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uksw')" data-campus-id="uksw" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UKSW-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uksw.svg?v=20261105_v3" alt="Logo Universitas Kristen Satya Wacana" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Kristen Satya Wacana">Universitas Kristen Satya Wacana</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Salatiga, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Salatiga, Jawa Tengah. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Salatiga, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Kuningan -->
                 <div class="campus-card clickable-campus-card" onclick="openCampusModal('uniku')" data-campus-id="uniku" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNIKU-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uniku.png?v=20260919" alt="Logo Universitas Kuningan (UNIKU)" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uniku.png?v=20261105_v3" alt="Logo Universitas Kuningan" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
-                        <h4 class="campus-name">Universitas Kuningan (UNIKU)</h4>
+                        <h4 class="campus-name" title="Universitas Kuningan">Universitas Kuningan</h4>
                         
                         <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
                             <div class="campus-point-row cp-services-row">
                                 <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
                                 <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Penanganan & Penanggulangan Insiden</span>
-                                    <span class="cp-svc-tag">Analisis Potensi Ancaman</span>
-                                    <span class="cp-svc-tag">Bantuan Teknis Mitigasi Sistem</span>
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
                                 </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">Terdaftar Resmi di BSSN</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active" data-lang-id="Aktif" data-lang-en="Active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://csirt.uniku.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.uniku.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                                <span class="cp-val"><a href="https://csirt.uniku.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.uniku.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc" data-lang-id="Kuningan, Jawa Barat. Unit tanggap insiden resmi terdaftar di BSSN untuk analisis potensi ancaman dan mitigasi teknis sistem kampus." data-lang-en="Kuningan, West Java. Official BSSN-registered incident response unit for threat analysis and campus system technical mitigation.">Kuningan, Jawa Barat. Unit tanggap insiden resmi terdaftar di BSSN untuk analisis potensi ancaman dan mitigasi teknis sistem kampus.</p>
+                        <p class="campus-desc" data-lang-id="Kuningan, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Kuningan, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Kuningan, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
                     </div>
                 </div>
 
-                <!-- Univ. Bhayangkara Jakarta Raya (UBHARA) -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ubharajaya')" data-campus-id="ubharajaya" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UBHARA-CSIRT">
+                <!-- Universitas Majalengka -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('unma')" data-campus-id="unma" data-type="pts" data-region="jawa" data-status="developing" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNMA-CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubharajaya.png?v=20260919" alt="Logo Univ. Bhayangkara Jakarta Raya (UBHARA)" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unma.png?v=20261105_v3" alt="Logo Universitas Majalengka" class="campus-univ-logo" loading="lazy" />
                             </div>
-                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                            <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
-                        <h4 class="campus-name">Univ. Bhayangkara Jakarta Raya (UBHARA)</h4>
+                        <h4 class="campus-name" title="Universitas Majalengka">Universitas Majalengka</h4>
                         
                         <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
                         <div class="campus-points-box">
                             <div class="campus-point-row cp-services-row">
                                 <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
                                 <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Penanganan Insiden Siber</span>
-                                    <span class="cp-svc-tag">Koordinasi Penanggulangan BSSN</span>
-                                    <span class="cp-svc-tag">Audit & Mitigasi Infrastruktur TI</span>
+                                    <span class="cp-svc-tag">Pengamanan Internal</span><span class="cp-svc-tag">Persiapan TTIS</span><span class="cp-svc-tag">Sosialisasi Siber</span><span class="cp-svc-tag">Asistensi BSSN</span>
                                 </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">393/CSIRT.01.05/BSSN/08/2024</span>
+                                <span class="cp-val">Proses Pembentukan TTIS</span>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active" data-lang-id="Aktif" data-lang-en="Active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                                <span class="cp-val cp-status-dev"><i class="fa-solid fa-hourglass-half"></i> Tahap Registrasi</span>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://csirt.ubharajaya.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.ubharajaya.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
                             </div>
                         </div>
 
-                        <p class="campus-desc" data-lang-id="Bekasi &amp; Jakarta Selatan. Terverifikasi resmi BSSN No: 393/CSIRT.01.05/BSSN/08/2024 dengan koordinasi penanggulangan dan audit TI." data-lang-en="Bekasi &amp; South Jakarta. Officially BSSN verified No: 393/CSIRT.01.05/BSSN/08/2024 with incident coordination and IT audit capabilities.">Bekasi &amp; Jakarta Selatan. Terverifikasi resmi BSSN No: 393/CSIRT.01.05/BSSN/08/2024 dengan koordinasi penanggulangan dan audit TI.</p>
+                        <p class="campus-desc" data-lang-id="Majalengka, Jawa Barat. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN." data-lang-en="Majalengka, Jawa Barat. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.">Majalengka, Jawa Barat. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Mataram -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('unram')" data-campus-id="unram" data-type="ptn" data-region="bali-nusra" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNRAM-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unram.png?v=20261105_v3" alt="Logo Universitas Mataram" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Mataram">Universitas Mataram</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.unram.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.unram.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Mataram, Nusa Tenggara Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Mataram, Nusa Tenggara Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Mataram, Nusa Tenggara Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Muhammadiyah Malang -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('umm')" data-campus-id="umm" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UMM-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umm.svg?v=20261105_v3" alt="Logo Universitas Muhammadiyah Malang" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Muhammadiyah Malang">Universitas Muhammadiyah Malang</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Malang, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Malang, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Malang, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Muhammadiyah Metro -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ummetro')" data-campus-id="ummetro" data-type="pts" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UM Metro CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ummetro.png?v=20261105_v3" alt="Logo Universitas Muhammadiyah Metro" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Muhammadiyah Metro">Universitas Muhammadiyah Metro</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Metro, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Metro, Lampung. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Metro, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Muhammadiyah Yogyakarta -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('umy')" data-campus-id="umy" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UMY-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umy.png?v=20261105_v3" alt="Logo Universitas Muhammadiyah Yogyakarta" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Muhammadiyah Yogyakarta">Universitas Muhammadiyah Yogyakarta</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.umy.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.umy.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Bantul, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Bantul, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Bantul, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Multi Data Palembang -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('mdp')" data-campus-id="mdp" data-type="pts" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi MDP-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-mdp.png?v=20261105_v3" alt="Logo Universitas Multi Data Palembang" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Multi Data Palembang">Universitas Multi Data Palembang</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Palembang, Sumatera Selatan. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Palembang, Sumatera Selatan. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Palembang, Sumatera Selatan. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Negeri Yogyakarta -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uny')" data-campus-id="uny" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UNY-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uny.svg?v=20261105_v3" alt="Logo Universitas Negeri Yogyakarta" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Negeri Yogyakarta">Universitas Negeri Yogyakarta</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.uny.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.uny.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Sleman, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Nusa Mandiri -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('unm')" data-campus-id="unm" data-type="pts" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi ACAD UNM CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unm.png?v=20261105_v3" alt="Logo Universitas Nusa Mandiri" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Nusa Mandiri">Universitas Nusa Mandiri</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.nusamandiri.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.nusamandiri.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Jakarta Timur, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Jakarta Timur, DKI Jakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Jakarta Timur, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Teknokrat Indonesia -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uti')" data-campus-id="uti" data-type="pts" data-region="sumatera" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UTI-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uti.png?v=20261105_v3" alt="Logo Universitas Teknokrat Indonesia" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Teknokrat Indonesia">Universitas Teknokrat Indonesia</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Bandar Lampung, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Bandar Lampung, Lampung. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Bandar Lampung, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
+                <!-- Universitas Terbuka -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('ut')" data-campus-id="ut" data-type="ptn" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UT-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ut.svg?v=20261105_v3" alt="Logo Universitas Terbuka" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="Universitas Terbuka">Universitas Terbuka</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Tangerang Selatan, Banten. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Tangerang Selatan, Banten. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Tangerang Selatan, Banten. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
                     </div>
                 </div>
 
@@ -2169,505 +3872,2494 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
 document.addEventListener("DOMContentLoaded", function () {
     // 1. Campus Data Registry for Modal
         window.campusDataRegistry = {
-        "umm": {
-                "univName": "Universitas Muhammadiyah Malang (UMM)",
-                "csirtName": "UMM-CSIRT",
-                "type": "PTS",
-                "regionBadge": "Jawa Timur",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Biro Informasi & Komunikasi (INFOKOM) UMM",
-                "strNumber": "STR01 ACAD / Terdaftar Resmi BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
-                "province": "Malang, Jawa Timur",
-                "email": "csirt@umm.ac.id",
-                "web": "https://csirt.umm.ac.id",
-                "fullDesc": "Unit tanggap insiden siber resmi Universitas Muhammadiyah Malang yang telah meraih Surat Tanda Registrasi (STR01 ACAD) dari BSSN, berdedikasi menjaga ketahanan sistem informasi dan privasi data sivitas akademika.",
-                "scope": "Seluruh civitas akademika UMM, portal SIAKAD, datacenter kampus Malang, dan repositori riset.",
-                "services": [
-                        "Incident Response",
-                        "Koordinasi Penanganan Insiden",
-                        "Pemantauan Jaringan",
-                        "Edukasi & Imbauan",
-                        "Pemulihan Sistem Elektronik"
-                ]
-        },
-        "nusamandiri": {
-                "univName": "Universitas Nusa Mandiri (UNM)",
-                "csirtName": "UNM-CSIRT",
-                "type": "PTS",
-                "regionBadge": "DKI Jakarta",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Pusat Teknologi Informasi UNM",
-                "strNumber": "STR ACAD / Terdaftar BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "RFC 2350 Terverifikasi",
-                "province": "Jakarta, DKI Jakarta",
-                "email": "csirt@nusamandiri.ac.id",
-                "web": "https://csirt.nusamandiri.ac.id",
-                "fullDesc": "UNM-CSIRT beroperasi dengan kesiagaan 24/7 dalam respons insiden siber, analisis kerentanan sistem, investigasi forensik digital, serta pelatihan keamanan siber berkelanjutan.",
-                "scope": "Infrastruktur akademik digital UNM, sistem e-learning, portal mahasiswa, dan server riset.",
-                "services": [
-                        "Incident Response 24/7",
-                        "Forensik Digital",
-                        "Monitoring & Analisis Ancaman",
-                        "Pelatihan Keamanan Siber"
-                ]
-        },
-        "ubpkarawang": {
-                "univName": "Univ. Buana Perjuangan Karawang (UBP)",
-                "csirtName": "UBP-CSIRT",
-                "type": "PTS",
-                "regionBadge": "Jawa Barat",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Direktorat Sistem Informasi & Komunikasi UBP",
-                "strNumber": "STR ACAD / Terdaftar BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "Protokol RFC 2350 Internal",
-                "province": "Karawang, Jawa Barat",
-                "email": "csirt@ubpkarawang.ac.id",
-                "web": "https://ubpkarawang.ac.id",
-                "fullDesc": "UBP-CSIRT mengelola keandalan sistem informasi akademik internal serta menangani mitigasi dan penanganan insiden siber lingkungan kampus Buana Perjuangan Karawang.",
-                "scope": "Sistem informasi akademik, portal pendaftaran mahasiswa, dan jaringan intranet kampus Karawang.",
-                "services": [
-                        "Pengelolaan SIAKAD Internal",
-                        "Penanganan Insiden Siber",
-                        "Pemeliharaan Keandalan IT"
-                ]
-        },
-        "ikmi": {
-                "univName": "STMIK IKMI Cirebon",
-                "csirtName": "IKMI-CSIRT",
-                "type": "PTS",
-                "regionBadge": "Jawa Barat",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Pusat Data & Siber STMIK IKMI",
-                "strNumber": "STR ACAD / Terdaftar BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
-                "province": "Cirebon, Jawa Barat",
-                "email": "csirt@ikmi.ac.id",
-                "web": "https://acad-csirt.ikmi.ac.id",
-                "fullDesc": "IKMI-CSIRT menerima, meninjau, dan menanggapi laporan insiden siber secara proaktif dengan fokus penanganan malware, ransomware, pencegahan phishing, dan social engineering.",
-                "scope": "Jaringan akademik STMIK IKMI Cirebon, server praktikum siber, dan sistem layanan kampus digital.",
-                "services": [
-                        "Triage Laporan Insiden",
-                        "Anti-Malware",
-                        "Ransomware Mitigation",
-                        "Anti-Phishing",
-                        "Social Engineering Defense"
-                ]
-        },
-        "poltekssn": {
-                "univName": "Politeknik Siber dan Sandi Negara (Poltek SSN)",
-                "csirtName": "PoltekSSN-CSIRT",
-                "type": "PTN",
-                "regionBadge": "Jawa Barat",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Unit Siber Kedinasan Poltek SSN - BSSN",
-                "strNumber": "STR ACAD / Terdaftar BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "RFC 2350 Standar Nasional BSSN",
-                "province": "Bogor, Jawa Barat",
-                "email": "csirt@poltekssn.ac.id",
-                "web": "https://csirt.poltekssn.ac.id",
-                "fullDesc": "Institusi pendidikan tinggi kedinasan di bawah Badan Siber dan Sandi Negara (BSSN) dengan kapabilitas mutakhir di bidang digital forensics, audit keamanan siber, mitigasi ancaman, dan riset pertahanan siber nasional.",
-                "scope": "Infrastruktur sandi negara, laboratorium cyber warfare, jaringan riset pertahanan, dan fasilitas pendidikan siber.",
-                "services": [
-                        "Digital Forensics",
-                        "Investigasi Insiden Siber",
-                        "Audit Keamanan Siber",
-                        "Mitigasi Ancaman",
-                        "Riset Pertahanan Siber"
-                ]
-        },
-        "maranatha": {
-                "univName": "Universitas Kristen Maranatha",
-                "csirtName": "Maranatha-CSIRT",
-                "type": "PTS",
-                "regionBadge": "Jawa Barat",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Direktorat Sistem Informasi & Teknologi Maranatha",
-                "strNumber": "STR ACAD / Terdaftar BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "RFC 2350 Terpublikasi",
-                "province": "Bandung, Jawa Barat",
-                "email": "csirt@maranatha.edu",
-                "web": "https://maranatha.edu",
-                "fullDesc": "Tuan rumah Munas II ACAD-CSIRT dengan fokus dukungan penanganan insiden siber internal, pengawasan infrastruktur IT, dan pemantauan operasional jaringan kampus.",
-                "scope": "Seluruh domain maranatha.edu, sistem informasi akademik Morning, datacenter kampus Bandung, dan jaringan kampus.",
-                "services": [
-                        "Penanganan Insiden Internal",
-                        "Infrastruktur IT",
-                        "Pemantauan Jaringan"
-                ]
-        },
-        "budiluhur": {
-                "univName": "Universitas Budi Luhur (UBL)",
-                "csirtName": "UBL-CSIRT",
-                "type": "PTS",
-                "regionBadge": "DKI Jakarta",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Direktorat Teknologi Informasi Universitas Budi Luhur",
-                "strNumber": "STR ACAD / Terdaftar BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "RFC 2350 Terdaftar",
-                "province": "Jakarta Selatan, DKI Jakarta",
-                "email": "csirt@budiluhur.ac.id",
-                "web": "https://budiluhur.ac.id",
-                "fullDesc": "UBL-CSIRT mengawal ketahanan digital civitas akademika melalui respon insiden siber, tata kelola jaringan yang tangguh, dan pemantauan keamanan data internal kampus.",
-                "scope": "Infrastruktur jaringan kampus Petukangan, portal SIAKAD Budi Luhur, dan sistem riset mahasiswa.",
-                "services": [
-                        "Respon Insiden Siber",
-                        "Pengelolaan Jaringan",
-                        "Pemantauan Keamanan Data"
-                ]
-        },
-        "bsi": {
-                "univName": "Universitas Bina Sarana Informatika (UBSI)",
-                "csirtName": "UBSI-CSIRT",
-                "type": "PTS",
-                "regionBadge": "DKI Jakarta",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Biro Teknologi Informasi UBSI",
-                "strNumber": "STR ACAD / Terdaftar BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "RFC 2350 Terdaftar & Terverifikasi",
-                "province": "Jakarta Timur, DKI Jakarta",
-                "email": "csirt@bsi.ac.id",
-                "web": "https://csirt.bsi.ac.id",
-                "fullDesc": "UBSI-CSIRT menghadirkan Advanced Cyber Defense bertenaga AI & ML, pengawasan 24/7 Security Operations Center (SOC), respons insiden & forensik, threat intelligence, dan audit kepatuhan regulasi.",
-                "scope": "Jejaring multi-kampus UBSI, datacenter terdistribusi, sistem akademik digital, dan repositori riset.",
-                "services": [
-                        "Defense (AI & ML)",
-                        "SOC 24/7 Monitoring",
-                        "Incident Response & Forensik",
-                        "Threat Intelligence",
-                        "Vulnerability Assessment",
-                        "Audit Compliance"
-                ]
-        },
-        "ubbg": {
-                "univName": "Universitas Bina Bangsa Getsempena (UBBG)",
-                "csirtName": "UBBG-CSIRT",
-                "type": "PTS",
-                "regionBadge": "Aceh",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Unit TI & Cyber Security UBBG",
-                "strNumber": "Terdaftar Resmi di BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "RFC 2350 Terdaftar BSSN",
-                "province": "Banda Aceh, Aceh",
-                "email": "csirt@bbg.ac.id",
-                "web": "https://csirt.bbg.ac.id",
-                "fullDesc": "Node pertahanan siber perguruan tinggi terdepan di provinsi Aceh yang terdaftar resmi di BSSN, berfokus pada penanganan dan pencegahan insiden siber, monitoring sistem kampus, dan diseminasi imbauan keamanan.",
-                "scope": "Seluruh domain bbg.ac.id, sistem informasi akademik, dan jaringan kampus Banda Aceh.",
-                "services": [
-                        "Penanganan Insiden Siber",
-                        "Pencegahan Ancaman",
-                        "Pemantauan Sistem Informasi",
-                        "Imbauan Keamanan Siber"
-                ]
-        },
-        "iainmadura": {
-                "univName": "IAIN Madura (UIN Madura)",
-                "csirtName": "IAINMadura-CSIRT",
-                "type": "PTN",
-                "regionBadge": "Jawa Timur",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "UPT TIPD IAIN Madura",
-                "strNumber": "Terdaftar Direktori CSIRT BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "RFC 2350 Terdaftar Direktori BSSN",
-                "province": "Pamekasan, Madura, Jawa Timur",
-                "email": "csirt@iainmadura.ac.id",
-                "web": "https://csirt.or.id/member/2b54234a-b669-4860-9aef-18e0ddd75d4a",
-                "fullDesc": "Terdaftar resmi pada direktori CSIRT BSSN dengan spesialisasi tanggap insiden siber internal, tata kelola infrastruktur TI kampus, dan mitigasi risiko ancaman data akademik.",
-                "scope": "Infrastruktur teknologi informasi kampus Pamekasan Madura, sistem SIAKAD, dan repositori karya ilmiah.",
-                "services": [
-                        "Tanggap Insiden Siber Internal",
-                        "Pengelolaan Infrastruktur TI",
-                        "Mitigasi Risiko Ancaman Data"
-                ]
-        },
-        "uii": {
-                "univName": "Universitas Islam Indonesia (UII)",
-                "csirtName": "UII-CSIRT",
-                "type": "PTS",
-                "regionBadge": "D.I. Yogyakarta",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Badan Sistem Informasi (BSI) UII",
-                "strNumber": "Terdaftar Resmi di BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "RFC 2350 Terverifikasi BSSN",
-                "province": "Sleman, D.I. Yogyakarta",
-                "email": "csirt@uii.ac.id",
-                "web": "https://soc.uii.id",
-                "fullDesc": "Dioperasikan oleh Badan Sistem Informasi (BSI) UII dengan kapabilitas Security Operation Center (SOC) 24/7, respon insiden siber, analisis kerentanan, investigasi insiden, serta edukasi siber terpadu.",
-                "scope": "Datacenter UII terpadu, portal gateway UII, sistem perkuliahan online, dan jaringan riset internasional.",
-                "services": [
-                        "Security Operation Center (SOC) 24/7",
-                        "Respons Insiden Siber",
-                        "Analisis Kerentanan",
-                        "Investigasi Insiden",
-                        "Edukasi Siber"
-                ]
-        },
-        "uniku": {
-                "univName": "Universitas Kuningan (UNIKU)",
-                "csirtName": "UNIKU-CSIRT",
-                "type": "PTS",
-                "regionBadge": "Jawa Barat",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Pusat Teknologi Informasi & Komunikasi UNIKU",
-                "strNumber": "Terdaftar Resmi di BSSN",
-                "date": "STR Terdaftar Resmi",
-                "rfcCompliance": "RFC 2350 Terdaftar BSSN",
-                "province": "Kuningan, Jawa Barat",
-                "email": "csirt@uniku.ac.id",
-                "web": "https://csirt.uniku.ac.id",
-                "fullDesc": "Terdaftar resmi di BSSN untuk penanganan dan penanggulangan insiden siber, analisis potensi ancaman, serta pemberian bantuan teknis mitigasi sistem informasi sivitas akademika Universitas Kuningan.",
-                "scope": "Jaringan intranet kampus UNIKU, portal akademik mahasiswa, dan layanan sistem informasi digital.",
-                "services": [
-                        "Penanganan & Penanggulangan Insiden",
-                        "Analisis Potensi Ancaman",
-                        "Bantuan Teknis Mitigasi Sistem"
-                ]
-        },
-        "ubharajaya": {
-                "univName": "Univ. Bhayangkara Jakarta Raya (UBHARA)",
-                "csirtName": "UBHARA-CSIRT",
-                "type": "PTS",
-                "regionBadge": "Jawa Barat & DKI Jakarta",
-                "statusText": "Aktif (STR BSSN)",
-                "statusClass": "status-active",
-                "leadDept": "Lembaga Pengembangan TI & Siber UBHARA Jaya",
-                "strNumber": "393/CSIRT.01.05/BSSN/08/2024",
-                "date": "Agustus 2024",
-                "rfcCompliance": "RFC 2350 Terdaftar & Terverifikasi Resmi BSSN",
-                "province": "Bekasi, Jawa Barat & Jakarta Selatan",
-                "email": "csirt@ubharajaya.ac.id",
-                "web": "https://csirt.ubharajaya.ac.id",
-                "fullDesc": "Terdaftar dan terverifikasi resmi BSSN No: 393/CSIRT.01.05/BSSN/08/2024. Melaksanakan penanganan insiden siber, koordinasi penanggulangan bersama BSSN, serta audit dan mitigasi infrastruktur teknologi informasi kampus.",
-                "scope": "Kampus I Bekasi, Kampus II Jakarta Selatan, portal akademik, dan infrastruktur sistem informasi Ubhara Jaya.",
-                "services": [
-                        "Penanganan Insiden Siber",
-                        "Koordinasi Penanggulangan BSSN",
-                        "Audit & Mitigasi Infrastruktur TI"
-                ]
-        }
-    };
+    "akperhuskaya": {
+        "univName": "Akademi Keperawatan Husada Karya Jaya",
+        "csirtName": "AKPER HKJ-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Proses TTIS (Belum STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Akademi Keperawatan Husada Karya Jaya",
+        "strNumber": "Proses Pembentukan TTIS",
+        "date": "Dalam Proses Pembentukan TTIS",
+        "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
+        "province": "Jakarta Utara, DKI Jakarta",
+        "email": "csirt@akperhuskaya.ac.id",
+        "web": "-",
+        "fullDesc": "Jakarta Utara, DKI Jakarta. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
+        "services": [
+            "Pengamanan Internal",
+            "Persiapan TTIS",
+            "Sosialisasi Siber",
+            "Asistensi BSSN"
+        ],
+        "logo": "logo-akperhuskaya.png"
+    },
+    "iainbone": {
+        "univName": "Institut Agama Islam Negeri Bone",
+        "csirtName": "IAIN Bone CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Sulawesi",
+        "statusText": "Proses TTIS (Belum STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Institut Agama Islam Negeri Bone",
+        "strNumber": "Proses Pembentukan TTIS",
+        "date": "Dalam Proses Pembentukan TTIS",
+        "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
+        "province": "Watampone, Bone, Sulawesi Selatan",
+        "email": "csirt@iainbone.ac.id",
+        "web": "-",
+        "fullDesc": "Watampone, Bone, Sulawesi Selatan. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
+        "services": [
+            "Pengamanan Internal",
+            "Persiapan TTIS",
+            "Sosialisasi Siber",
+            "Asistensi BSSN"
+        ],
+        "logo": "logo-iainbone.png"
+    },
+    "iaincurup": {
+        "univName": "Institut Agama Islam Negeri Curup",
+        "csirtName": "IAIN Curup CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Sumatera",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Institut Agama Islam Negeri Curup",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Curup, Rejang Lebong, Bengkulu",
+        "email": "csirt@iaincurup.ac.id",
+        "web": "https://tipd.iaincurup.ac.id/csirt/",
+        "fullDesc": "Curup, Rejang Lebong, Bengkulu. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-iaincurup.png"
+    },
+    "darmajaya": {
+        "univName": "Institut Informatika dan Bisnis Darmaja",
+        "csirtName": "Darmajaya-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Sumatera",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Institut Informatika dan Bisnis Darmaja",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Bandar Lampung, Lampung",
+        "email": "csirt@darmajaya.ac.id",
+        "web": "https://csirt.darmajaya.ac.id/",
+        "fullDesc": "Bandar Lampung, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-darmajaya.png"
+    },
+    "itb": {
+        "univName": "Institut Teknologi Bandung",
+        "csirtName": "ITB-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Institut Teknologi Bandung",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Bandung, Jawa Barat",
+        "email": "csirt@itb.ac.id",
+        "web": "https://csirt.itb.ac.id/",
+        "fullDesc": "Bandung, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-itb.png"
+    },
+    "its": {
+        "univName": "Institut Teknologi Sepuluh Nopember",
+        "csirtName": "ITS-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Institut Teknologi Sepuluh Nopember",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Surabaya, Jawa Timur",
+        "email": "csirt@its.ac.id",
+        "web": "-",
+        "fullDesc": "Surabaya, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-its.svg"
+    },
+    "pnj": {
+        "univName": "Politeknik Negeri Jakarta",
+        "csirtName": "PNJ-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Politeknik Negeri Jakarta",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Depok, Jawa Barat",
+        "email": "csirt@pnj.ac.id",
+        "web": "https://csirt.pnj.ac.id/",
+        "fullDesc": "Depok, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-pnj.png"
+    },
+    "polteksahid": {
+        "univName": "Politeknik Sahid",
+        "csirtName": "Poltek Sahid CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Proses TTIS (Belum STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Politeknik Sahid",
+        "strNumber": "Proses Pembentukan TTIS",
+        "date": "Dalam Proses Pembentukan TTIS",
+        "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
+        "province": "Tangerang Selatan, Banten",
+        "email": "csirt@polteksahid.ac.id",
+        "web": "-",
+        "fullDesc": "Tangerang Selatan, Banten. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
+        "services": [
+            "Pengamanan Internal",
+            "Persiapan TTIS",
+            "Sosialisasi Siber",
+            "Asistensi BSSN"
+        ],
+        "logo": "logo-polteksahid.png"
+    },
+    "poltekssn": {
+        "univName": "Politeknik Siber dan Sandi Negara",
+        "csirtName": "Poltek SSN CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Politeknik Siber dan Sandi Negara",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Bogor, Jawa Barat",
+        "email": "csirt@poltekssn.ac.id",
+        "web": "-",
+        "fullDesc": "Bogor, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-poltekssn.png"
+    },
+    "ikmi": {
+        "univName": "Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon",
+        "csirtName": "ACAD IKMI CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Cirebon, Jawa Barat",
+        "email": "csirt@ikmi.ac.id",
+        "web": "https://acad-csirt.ikmi.ac.id/",
+        "fullDesc": "Cirebon, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-ikmi.png"
+    },
+    "stpn": {
+        "univName": "Sekolah Tinggi Pertanahan Nasional",
+        "csirtName": "STPN-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Sekolah Tinggi Pertanahan Nasional",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Sleman, D.I. Yogyakarta",
+        "email": "csirt@stpn.ac.id",
+        "web": "https://stpn.ac.id/teknologi-informasi-dan-komunikasi/csirt",
+        "fullDesc": "Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-stpn.svg"
+    },
+    "sttbandung": {
+        "univName": "Sekolah Tinggi Teknologi Bandung STT Bandung",
+        "csirtName": "STTB-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Proses TTIS (Belum STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Sekolah Tinggi Teknologi Bandung STT Bandung",
+        "strNumber": "Proses Pembentukan TTIS",
+        "date": "Dalam Proses Pembentukan TTIS",
+        "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
+        "province": "Bandung, Jawa Barat",
+        "email": "csirt@sttbandung.ac.id",
+        "web": "-",
+        "fullDesc": "Bandung, Jawa Barat. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
+        "services": [
+            "Pengamanan Internal",
+            "Persiapan TTIS",
+            "Sosialisasi Siber",
+            "Asistensi BSSN"
+        ],
+        "logo": "logo-sttbandung.png"
+    },
+    "sttiniit": {
+        "univName": "Sekolah Tinggi Teknologi Informasi NIIT",
+        "csirtName": "STTI NIIT CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Proses TTIS (Belum STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Sekolah Tinggi Teknologi Informasi NIIT",
+        "strNumber": "Proses Pembentukan TTIS",
+        "date": "Dalam Proses Pembentukan TTIS",
+        "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
+        "province": "Jakarta Selatan, DKI Jakarta",
+        "email": "csirt@sttiniit.ac.id",
+        "web": "-",
+        "fullDesc": "Jakarta Selatan, DKI Jakarta. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
+        "services": [
+            "Pengamanan Internal",
+            "Persiapan TTIS",
+            "Sosialisasi Siber",
+            "Asistensi BSSN"
+        ],
+        "logo": "logo-sttiniit.jpg"
+    },
+    "uta45": {
+        "univName": "Universitas 17 Agustus 1945 Jakarta",
+        "csirtName": "UTA45-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas 17 Agustus 1945 Jakarta",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Jakarta Utara, DKI Jakarta",
+        "email": "csirt@uta45.ac.id",
+        "web": "https://www.uta45jakarta.ac.id/csirt-uta45-jakarta/",
+        "fullDesc": "Jakarta Utara, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uta45.jpg"
+    },
+    "uad": {
+        "univName": "Universitas Ahmad Dahlan",
+        "csirtName": "UAD-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Ahmad Dahlan",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Yogyakarta, D.I. Yogyakarta",
+        "email": "csirt@uad.ac.id",
+        "web": "https://csirt.uad.ac.id/",
+        "fullDesc": "Yogyakarta, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uad.png"
+    },
+    "unair": {
+        "univName": "Universitas Airlangga",
+        "csirtName": "UNAIR-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Airlangga",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Surabaya, Jawa Timur",
+        "email": "csirt@unair.ac.id",
+        "web": "https://csirt.unair.ac.id/",
+        "fullDesc": "Surabaya, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-unair.png"
+    },
+    "uap": {
+        "univName": "Universitas Aisyah Pringsewu",
+        "csirtName": "UAP-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Sumatera",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Aisyah Pringsewu",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Pringsewu, Lampung",
+        "email": "csirt@uap.ac.id",
+        "web": "-",
+        "fullDesc": "Pringsewu, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uap.png"
+    },
+    "ubharajaya": {
+        "univName": "Universitas Bhayangkara Jakarta Raya",
+        "csirtName": "CSIRT UBHARA JAYA",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Bhayangkara Jakarta Raya",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Bekasi, Jawa Barat",
+        "email": "csirt@ubharajaya.ac.id",
+        "web": "https://csirt.ubharajaya.ac.id/",
+        "fullDesc": "Bekasi, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-ubharajaya.png"
+    },
+    "ubbg": {
+        "univName": "Universitas Bina Bangsa Getsempena",
+        "csirtName": "CSIRT UBBG",
+        "type": "PTS",
+        "regionBadge": "Sumatera",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Bina Bangsa Getsempena",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Banda Aceh, Aceh",
+        "email": "csirt@ubbg.ac.id",
+        "web": "https://csirt.bbg.ac.id/",
+        "fullDesc": "Banda Aceh, Aceh. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-ubbg.png"
+    },
+    "binadarma": {
+        "univName": "Universitas Bina Darma",
+        "csirtName": "UBD-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Sumatera",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Bina Darma",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Palembang, Sumatera Selatan",
+        "email": "csirt@binadarma.ac.id",
+        "web": "-",
+        "fullDesc": "Palembang, Sumatera Selatan. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-binadarma.png"
+    },
+    "bsi": {
+        "univName": "Universitas Bina Sarana Informatika",
+        "csirtName": "ACAD UBSI CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Bina Sarana Informatika",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Jakarta Timur, DKI Jakarta",
+        "email": "csirt@bsi.ac.id",
+        "web": "https://csirt.bsi.ac.id/",
+        "fullDesc": "Jakarta Timur, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-bsi.png"
+    },
+    "ub": {
+        "univName": "Universitas Brawijaya",
+        "csirtName": "UB-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Brawijaya",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Malang, Jawa Timur",
+        "email": "csirt@ub.ac.id",
+        "web": "https://csirt.ub.ac.id/",
+        "fullDesc": "Malang, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-ub.svg"
+    },
+    "ubpkarawang": {
+        "univName": "Universitas Buana Perjuangan Karawang",
+        "csirtName": "ACAD UBP Karawang CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Proses TTIS (Belum STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Buana Perjuangan Karawang",
+        "strNumber": "Proses Pembentukan TTIS",
+        "date": "Dalam Proses Pembentukan TTIS",
+        "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
+        "province": "Karawang, Jawa Barat",
+        "email": "csirt@ubpkarawang.ac.id",
+        "web": "-",
+        "fullDesc": "Karawang, Jawa Barat. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
+        "services": [
+            "Pengamanan Internal",
+            "Persiapan TTIS",
+            "Sosialisasi Siber",
+            "Asistensi BSSN"
+        ],
+        "logo": "logo-ubpkarawang.png"
+    },
+    "budiluhur": {
+        "univName": "Universitas Budi Luhur",
+        "csirtName": "ACAD UBL CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Budi Luhur",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Jakarta Selatan, DKI Jakarta",
+        "email": "csirt@budiluhur.ac.id",
+        "web": "https://csirt.budiluhur.ac.id/",
+        "fullDesc": "Jakarta Selatan, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-budiluhur.png"
+    },
+    "udinus": {
+        "univName": "Universitas Dian Nuswantoro",
+        "csirtName": "UDINUS-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Dian Nuswantoro",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Semarang, Jawa Tengah",
+        "email": "csirt@udinus.ac.id",
+        "web": "-",
+        "fullDesc": "Semarang, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-udinus.jpg"
+    },
+    "undip": {
+        "univName": "Universitas Diponegoro",
+        "csirtName": "UNDIP-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Diponegoro",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Semarang, Jawa Tengah",
+        "email": "csirt@undip.ac.id",
+        "web": "-",
+        "fullDesc": "Semarang, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-undip.png"
+    },
+    "ugm": {
+        "univName": "Universitas Gadjah Mada",
+        "csirtName": "UGM-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Gadjah Mada",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Sleman, D.I. Yogyakarta",
+        "email": "csirt@ugm.ac.id",
+        "web": "https://csirt.ugm.ac.id/",
+        "fullDesc": "Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-ugm.svg"
+    },
+    "unhas": {
+        "univName": "Universitas Hasanuddin",
+        "csirtName": "UNHAS-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Sulawesi",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Hasanuddin",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Makassar, Sulawesi Selatan",
+        "email": "csirt@unhas.ac.id",
+        "web": "-",
+        "fullDesc": "Makassar, Sulawesi Selatan. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-unhas.png"
+    },
+    "ui": {
+        "univName": "Universitas Indonesia",
+        "csirtName": "UI-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Indonesia",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Depok, Jawa Barat",
+        "email": "csirt@ui.ac.id",
+        "web": "-",
+        "fullDesc": "Depok, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-ui.svg"
+    },
+    "uii": {
+        "univName": "Universitas Islam Indonesia",
+        "csirtName": "UII-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Indonesia",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Sleman, D.I. Yogyakarta",
+        "email": "csirt@uii.ac.id",
+        "web": "https://soc.uii.id/csirt/",
+        "fullDesc": "Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uii.svg"
+    },
+    "uinsaizu": {
+        "univName": "Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto",
+        "csirtName": "UIN SAIZU CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Purwokerto, Jawa Tengah",
+        "email": "csirt@uinsaizu.ac.id",
+        "web": "https://tipd.uinsaizu.ac.id/",
+        "fullDesc": "Purwokerto, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uinsaizu.svg"
+    },
+    "uinsi": {
+        "univName": "Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda",
+        "csirtName": "UINSI-CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Kalimantan",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Samarinda, Kalimantan Timur",
+        "email": "csirt@uinsi.ac.id",
+        "web": "https://tipd.uinsi.ac.id/computer-security-incident-response-team-csirt/",
+        "fullDesc": "Samarinda, Kalimantan Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uinsi.png"
+    },
+    "uinjuraisiwo": {
+        "univName": "Universitas Islam Negeri Jurai Siwo Lampung",
+        "csirtName": "UIN Jurai Siwo CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Sumatera",
+        "statusText": "Proses TTIS (Belum STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Jurai Siwo Lampung",
+        "strNumber": "Proses Pembentukan TTIS",
+        "date": "Dalam Proses Pembentukan TTIS",
+        "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
+        "province": "Lampung",
+        "email": "csirt@uinjuraisiwo.ac.id",
+        "web": "-",
+        "fullDesc": "Lampung. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
+        "services": [
+            "Pengamanan Internal",
+            "Persiapan TTIS",
+            "Sosialisasi Siber",
+            "Asistensi BSSN"
+        ],
+        "logo": "logo-uinjuraisiwo.png"
+    },
+    "uinponorogo": {
+        "univName": "Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo",
+        "csirtName": "UIN Ponorogo CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Ponorogo, Jawa Timur",
+        "email": "csirt@uinponorogo.ac.id",
+        "web": "-",
+        "fullDesc": "Ponorogo, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uinponorogo.png"
+    },
+    "uinpalangka": {
+        "univName": "Universitas Islam Negeri Palangka Raya",
+        "csirtName": "UIN Palangka Raya CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Kalimantan",
+        "statusText": "Proses TTIS (Belum STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Palangka Raya",
+        "strNumber": "Proses Pembentukan TTIS",
+        "date": "Dalam Proses Pembentukan TTIS",
+        "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
+        "province": "Palangka Raya, Kalimantan Tengah",
+        "email": "csirt@uinpalangka.ac.id",
+        "web": "-",
+        "fullDesc": "Palangka Raya, Kalimantan Tengah. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
+        "services": [
+            "Pengamanan Internal",
+            "Persiapan TTIS",
+            "Sosialisasi Siber",
+            "Asistensi BSSN"
+        ],
+        "logo": "logo-uinpalangka.jpg"
+    },
+    "uinsuska": {
+        "univName": "Universitas Islam Negeri Sultan Syarif Kasim Riau",
+        "csirtName": "UIN Suska CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Sumatera",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Sultan Syarif Kasim Riau",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Pekanbaru, Riau",
+        "email": "csirt@uinsuska.ac.id",
+        "web": "-",
+        "fullDesc": "Pekanbaru, Riau. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uinsuska.png"
+    },
+    "uinsgd": {
+        "univName": "Universitas Islam Negeri Sunan Gunung Djati Bandung",
+        "csirtName": "UIN SGD CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Sunan Gunung Djati Bandung",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Bandung, Jawa Barat",
+        "email": "csirt@uinsgd.ac.id",
+        "web": "-",
+        "fullDesc": "Bandung, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uinsgd.jpg"
+    },
+    "uinmaliki": {
+        "univName": "Universitas Islam Negeri Maulana Malik Ibrahim Malang",
+        "csirtName": "UIN Maliki TTIS/CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Maulana Malik Ibrahim Malang",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Malang, Jawa Timur",
+        "email": "csirt@uinmaliki.ac.id",
+        "web": "https://ttis.uin-malang.ac.id/en/",
+        "fullDesc": "Malang, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uinmaliki.png"
+    },
+    "uniji": {
+        "univName": "Universitas Jakarta Internasional",
+        "csirtName": "UNIJI-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Proses TTIS (Belum STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Jakarta Internasional",
+        "strNumber": "Proses Pembentukan TTIS",
+        "date": "Dalam Proses Pembentukan TTIS",
+        "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
+        "province": "Jakarta Barat, DKI Jakarta",
+        "email": "csirt@uniji.ac.id",
+        "web": "-",
+        "fullDesc": "Jakarta Barat, DKI Jakarta. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
+        "services": [
+            "Pengamanan Internal",
+            "Persiapan TTIS",
+            "Sosialisasi Siber",
+            "Asistensi BSSN"
+        ],
+        "logo": "logo-uniji.png"
+    },
+    "atmajaya": {
+        "univName": "Universitas Katolik Atma Jaya",
+        "csirtName": "Atma Jaya CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Katolik Atma Jaya",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Jakarta Selatan, DKI Jakarta",
+        "email": "csirt@atmajaya.ac.id",
+        "web": "-",
+        "fullDesc": "Jakarta Selatan, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-atmajaya.svg"
+    },
+    "maranatha": {
+        "univName": "Universitas Kristen Maranatha Bandung",
+        "csirtName": "ACAD UK Maranatha CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Kristen Maranatha Bandung",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Bandung, Jawa Barat",
+        "email": "csirt@maranatha.ac.id",
+        "web": "-",
+        "fullDesc": "Bandung, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-maranatha.svg"
+    },
+    "ukpetra": {
+        "univName": "Universitas Kristen Petra",
+        "csirtName": "Petra-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Kristen Petra",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Surabaya, Jawa Timur",
+        "email": "csirt@ukpetra.ac.id",
+        "web": "-",
+        "fullDesc": "Surabaya, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-ukpetra.svg"
+    },
+    "uksw": {
+        "univName": "Universitas Kristen Satya Wacana",
+        "csirtName": "UKSW-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Kristen Satya Wacana",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Salatiga, Jawa Tengah",
+        "email": "csirt@uksw.ac.id",
+        "web": "-",
+        "fullDesc": "Salatiga, Jawa Tengah. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uksw.svg"
+    },
+    "uniku": {
+        "univName": "Universitas Kuningan",
+        "csirtName": "UNIKU-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Kuningan",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Kuningan, Jawa Barat",
+        "email": "csirt@uniku.ac.id",
+        "web": "https://csirt.uniku.ac.id/",
+        "fullDesc": "Kuningan, Jawa Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uniku.png"
+    },
+    "unma": {
+        "univName": "Universitas Majalengka",
+        "csirtName": "UNMA-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Proses TTIS (Belum STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Majalengka",
+        "strNumber": "Proses Pembentukan TTIS",
+        "date": "Dalam Proses Pembentukan TTIS",
+        "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
+        "province": "Majalengka, Jawa Barat",
+        "email": "csirt@unma.ac.id",
+        "web": "-",
+        "fullDesc": "Majalengka, Jawa Barat. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
+        "services": [
+            "Pengamanan Internal",
+            "Persiapan TTIS",
+            "Sosialisasi Siber",
+            "Asistensi BSSN"
+        ],
+        "logo": "logo-unma.png"
+    },
+    "unram": {
+        "univName": "Universitas Mataram",
+        "csirtName": "UNRAM-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Bali & Nusa Tenggara",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Mataram",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Mataram, Nusa Tenggara Barat",
+        "email": "csirt@unram.ac.id",
+        "web": "https://csirt.unram.ac.id/",
+        "fullDesc": "Mataram, Nusa Tenggara Barat. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-unram.png"
+    },
+    "umm": {
+        "univName": "Universitas Muhammadiyah Malang",
+        "csirtName": "UMM-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Muhammadiyah Malang",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Malang, Jawa Timur",
+        "email": "csirt@umm.ac.id",
+        "web": "-",
+        "fullDesc": "Malang, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-umm.svg"
+    },
+    "ummetro": {
+        "univName": "Universitas Muhammadiyah Metro",
+        "csirtName": "UM Metro CSIRT",
+        "type": "PTS",
+        "regionBadge": "Sumatera",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Muhammadiyah Metro",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Metro, Lampung",
+        "email": "csirt@ummetro.ac.id",
+        "web": "-",
+        "fullDesc": "Metro, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-ummetro.png"
+    },
+    "umy": {
+        "univName": "Universitas Muhammadiyah Yogyakarta",
+        "csirtName": "UMY-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Muhammadiyah Yogyakarta",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Bantul, D.I. Yogyakarta",
+        "email": "csirt@umy.ac.id",
+        "web": "https://csirt.umy.ac.id/",
+        "fullDesc": "Bantul, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-umy.png"
+    },
+    "mdp": {
+        "univName": "Universitas Multi Data Palembang",
+        "csirtName": "MDP-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Sumatera",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Multi Data Palembang",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Palembang, Sumatera Selatan",
+        "email": "csirt@mdp.ac.id",
+        "web": "-",
+        "fullDesc": "Palembang, Sumatera Selatan. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-mdp.png"
+    },
+    "uny": {
+        "univName": "Universitas Negeri Yogyakarta",
+        "csirtName": "UNY-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Negeri Yogyakarta",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Sleman, D.I. Yogyakarta",
+        "email": "csirt@uny.ac.id",
+        "web": "https://csirt.uny.ac.id/",
+        "fullDesc": "Sleman, D.I. Yogyakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uny.svg"
+    },
+    "unm": {
+        "univName": "Universitas Nusa Mandiri",
+        "csirtName": "ACAD UNM CSIRT",
+        "type": "PTS",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Nusa Mandiri",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Jakarta Timur, DKI Jakarta",
+        "email": "csirt@unm.ac.id",
+        "web": "https://csirt.nusamandiri.ac.id/",
+        "fullDesc": "Jakarta Timur, DKI Jakarta. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-unm.png"
+    },
+    "uti": {
+        "univName": "Universitas Teknokrat Indonesia",
+        "csirtName": "UTI-CSIRT",
+        "type": "PTS",
+        "regionBadge": "Sumatera",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Teknokrat Indonesia",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Bandar Lampung, Lampung",
+        "email": "csirt@uti.ac.id",
+        "web": "-",
+        "fullDesc": "Bandar Lampung, Lampung. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-uti.png"
+    },
+    "ut": {
+        "univName": "Universitas Terbuka",
+        "csirtName": "UT-CSIRT",
+        "type": "PTN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Terbuka",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Tangerang Selatan, Banten",
+        "email": "csirt@ut.ac.id",
+        "web": "-",
+        "fullDesc": "Tangerang Selatan, Banten. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-ut.svg"
+    }
+};
 
-    // English Campus Data Registry for Multilingual Support
     window.campusDataRegistryEn = {
-        "umm": {
-            "leadDept": "Bureau of Information & Communication (INFOKOM) UMM",
-            "strNumber": "STR01 ACAD / Officially Registered at BSSN",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "RFC 2350 Registered & Published",
-            "province": "Malang, East Java",
-            "fullDesc": "Official cyber incident response team of Universitas Muhammadiyah Malang, holding an official BSSN Registration Certificate (STR01 ACAD), dedicated to safeguarding information system resilience and academic community privacy.",
-            "scope": "Entire UMM academic community, SIAKAD portal, Malang campus datacenter, and research repository.",
-            "services": [
-                "Incident Response",
-                "Incident Handling Coordination",
-                "Network Monitoring",
-                "Education & Security Bulletins",
-                "Electronic System Recovery"
-            ]
-        },
-        "nusamandiri": {
-            "leadDept": "UNM Information Technology Center",
-            "strNumber": "ACAD STR / Registered at BSSN",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "RFC 2350 Verified",
-            "province": "Jakarta, DKI Jakarta",
-            "fullDesc": "UNM-CSIRT operates with 24/7 readiness in cyber incident response, system vulnerability analysis, digital forensics investigation, and continuous cybersecurity training.",
-            "scope": "UNM digital academic infrastructure, e-learning systems, student portals, and research servers.",
-            "services": [
-                "Incident Response 24/7",
-                "Digital Forensics",
-                "Threat Monitoring & Analysis",
-                "Cybersecurity Training"
-            ]
-        },
-        "ubpkarawang": {
-            "leadDept": "Directorate of Information & Communication Systems UBP",
-            "strNumber": "ACAD STR / Registered at BSSN",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "Internal RFC 2350 Protocol",
-            "province": "Karawang, West Java",
-            "fullDesc": "UBP-CSIRT manages internal academic information system reliability and handles cyber incident mitigation and response across Universitas Buana Perjuangan Karawang.",
-            "scope": "Academic information systems, student admission portal, and Karawang campus intranet network.",
-            "services": [
-                "Internal SIAKAD Management",
-                "Cyber Incident Handling",
-                "IT Reliability Maintenance"
-            ]
-        },
-        "ikmi": {
-            "leadDept": "Data & Cyber Center STMIK IKMI",
-            "strNumber": "ACAD STR / Registered at BSSN",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "RFC 2350 Registered & Published",
-            "province": "Cirebon, West Java",
-            "fullDesc": "IKMI-CSIRT proactively receives, reviews, and responds to cyber incident reports with a specialized focus on malware handling, ransomware mitigation, anti-phishing, and social engineering defense.",
-            "scope": "STMIK IKMI Cirebon academic network, cyber practicum servers, and digital campus service systems.",
-            "services": [
-                "Incident Report Triage",
-                "Anti-Malware",
-                "Ransomware Mitigation",
-                "Anti-Phishing",
-                "Social Engineering Defense"
-            ]
-        },
-        "poltekssn": {
-            "leadDept": "Poltek SSN Official Cyber Unit - BSSN",
-            "strNumber": "ACAD STR / Registered at BSSN",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "RFC 2350 BSSN National Standard",
-            "province": "Bogor, West Java",
-            "fullDesc": "National official higher education institution under the National Cyber and Crypto Agency (BSSN) with state-of-the-art capabilities in digital forensics, cybersecurity audit, threat mitigation, and sovereign cyber defense research.",
-            "scope": "National cryptographic infrastructure, cyber warfare laboratory, defense research network, and cyber education facilities.",
-            "services": [
-                "Digital Forensics",
-                "Cyber Incident Investigation",
-                "Cyber Security Audit",
-                "Threat Mitigation",
-                "Cyber Defense Research"
-            ]
-        },
-        "maranatha": {
-            "leadDept": "Directorate of Information Systems & Technology Maranatha",
-            "strNumber": "ACAD STR / Registered at BSSN",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "RFC 2350 Published",
-            "province": "Bandung, West Java",
-            "fullDesc": "Host of ACAD-CSIRT Munas II, focusing on internal cyber incident response support, IT infrastructure oversight, and campus network operational monitoring.",
-            "scope": "All maranatha.edu domains, Morning academic system, Bandung campus datacenter, and university networks.",
-            "services": [
-                "Internal Incident Handling",
-                "IT Infrastructure",
-                "Network Monitoring"
-            ]
-        },
-        "budiluhur": {
-            "leadDept": "Directorate of Information Technology Universitas Budi Luhur",
-            "strNumber": "ACAD STR / Registered at BSSN",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "RFC 2350 Registered",
-            "province": "South Jakarta, DKI Jakarta",
-            "fullDesc": "UBL-CSIRT safeguards the digital resilience of the academic community through cyber incident response, resilient network governance, and internal data security monitoring.",
-            "scope": "Petukangan campus network infrastructure, Budi Luhur SIAKAD portal, and student research systems.",
-            "services": [
-                "Cyber Incident Response",
-                "Network Management",
-                "Data Security Monitoring"
-            ]
-        },
-        "bsi": {
-            "leadDept": "UBSI Information Technology Bureau",
-            "strNumber": "ACAD STR / Registered at BSSN",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "RFC 2350 Registered & Verified",
-            "province": "East Jakarta, DKI Jakarta",
-            "fullDesc": "UBSI-CSIRT delivers AI & ML-powered Advanced Cyber Defense, 24/7 Security Operations Center (SOC) monitoring, incident response & forensics, threat intelligence, and regulatory compliance audits.",
-            "scope": "UBSI multi-campus network, distributed datacenters, digital academic systems, and research repositories.",
-            "services": [
-                "Defense (AI & ML)",
-                "24/7 SOC Monitoring",
-                "Incident Response & Forensics",
-                "Threat Intelligence",
-                "Vulnerability Assessment",
-                "Audit Compliance"
-            ]
-        },
-        "ubbg": {
-            "leadDept": "UBBG IT & Cyber Security Unit",
-            "strNumber": "Officially Registered at BSSN",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "RFC 2350 Registered at BSSN",
-            "province": "Banda Aceh, Aceh",
-            "fullDesc": "Leading higher education cyber defense node in Aceh province officially registered with BSSN, focused on cyber incident response and prevention, campus system monitoring, and cyber advisory dissemination.",
-            "scope": "All bbg.ac.id domains, academic information systems, and Banda Aceh campus network.",
-            "services": [
-                "Cyber Incident Handling",
-                "Threat Prevention",
-                "Information System Monitoring",
-                "Cybersecurity Advisory"
-            ]
-        },
-        "iainmadura": {
-            "leadDept": "UPT TIPD IAIN Madura",
-            "strNumber": "Registered in BSSN CSIRT Directory",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "RFC 2350 Registered in BSSN Directory",
-            "province": "Pamekasan, Madura, East Java",
-            "fullDesc": "Officially registered in the BSSN CSIRT directory with specialization in internal cyber incident response, campus IT infrastructure governance, and academic data threat risk mitigation.",
-            "scope": "Pamekasan Madura campus IT infrastructure, SIAKAD system, and scientific repository.",
-            "services": [
-                "Internal Cyber Incident Response",
-                "IT Infrastructure Management",
-                "Data Threat Risk Mitigation"
-            ]
-        },
-        "uii": {
-            "leadDept": "Information Systems Agency (BSI) UII",
-            "strNumber": "Officially Registered at BSSN",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "RFC 2350 BSSN Verified",
-            "province": "Sleman, D.I. Yogyakarta",
-            "fullDesc": "Operated by the Information Systems Agency (BSI) UII with 24/7 Security Operation Center (SOC) capabilities, cyber incident response, vulnerability analysis, incident investigation, and integrated cyber education.",
-            "scope": "Integrated UII datacenter, UII gateway portal, online learning systems, and international research network.",
-            "services": [
-                "24/7 Security Operation Center (SOC)",
-                "Cyber Incident Response",
-                "Vulnerability Analysis",
-                "Incident Investigation",
-                "Cyber Education"
-            ]
-        },
-        "uniku": {
-            "leadDept": "UNIKU Center for Information & Communication Technology",
-            "strNumber": "Officially Registered at BSSN",
-            "date": "Officially Registered STR",
-            "rfcCompliance": "RFC 2350 Registered at BSSN",
-            "province": "Kuningan, West Java",
-            "fullDesc": "Officially registered at BSSN for cyber incident handling and mitigation, potential threat analysis, and technical mitigation assistance for the Universitas Kuningan academic community.",
-            "scope": "UNIKU campus intranet network, student academic portal, and digital information systems.",
-            "services": [
-                "Incident Handling & Mitigation",
-                "Potential Threat Analysis",
-                "System Mitigation Technical Assistance"
-            ]
-        },
-        "ubharajaya": {
-            "leadDept": "Institute for IT & Cyber Development UBHARA Jaya",
-            "strNumber": "393/CSIRT.01.05/BSSN/08/2024",
-            "date": "August 2024",
-            "rfcCompliance": "RFC 2350 Registered & Officially Verified by BSSN",
-            "province": "Bekasi, West Java & South Jakarta",
-            "fullDesc": "Officially registered and verified by BSSN No: 393/CSIRT.01.05/BSSN/08/2024. Conducting cyber incident handling, joint mitigation coordination with BSSN, and university IT infrastructure audits and mitigation.",
-            "scope": "Campus I Bekasi, Campus II South Jakarta, academic portal, and Ubhara Jaya information system infrastructure.",
-            "services": [
-                "Cyber Incident Handling",
-                "BSSN Mitigation Coordination",
-                "IT Infrastructure Audit & Mitigation"
-            ]
-        }
-    };
+    "akperhuskaya": {
+        "univName": "Akademi Keperawatan Husada Karya Jaya",
+        "csirtName": "AKPER HKJ-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "In Formation (No STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Akademi Keperawatan Husada Karya Jaya",
+        "strNumber": "TTIS Accelerated Formation Stage",
+        "date": "Under TTIS Formation",
+        "rfcCompliance": "TTIS Profile & Guidelines Drafting",
+        "province": "Jakarta Utara, DKI Jakarta",
+        "email": "csirt@akperhuskaya.ac.id",
+        "web": "-",
+        "fullDesc": "Jakarta Utara, DKI Jakarta. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
+        "services": [
+            "Internal Defense",
+            "TTIS Preparation",
+            "Cyber Awareness",
+            "BSSN Assistance"
+        ],
+        "logo": "logo-akperhuskaya.png"
+    },
+    "iainbone": {
+        "univName": "Institut Agama Islam Negeri Bone",
+        "csirtName": "IAIN Bone CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Sulawesi",
+        "statusText": "In Formation (No STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Institut Agama Islam Negeri Bone",
+        "strNumber": "TTIS Accelerated Formation Stage",
+        "date": "Under TTIS Formation",
+        "rfcCompliance": "TTIS Profile & Guidelines Drafting",
+        "province": "Watampone, Bone, Sulawesi Selatan",
+        "email": "csirt@iainbone.ac.id",
+        "web": "-",
+        "fullDesc": "Watampone, Bone, Sulawesi Selatan. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
+        "services": [
+            "Internal Defense",
+            "TTIS Preparation",
+            "Cyber Awareness",
+            "BSSN Assistance"
+        ],
+        "logo": "logo-iainbone.png"
+    },
+    "iaincurup": {
+        "univName": "Institut Agama Islam Negeri Curup",
+        "csirtName": "IAIN Curup CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Sumatera",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Institut Agama Islam Negeri Curup",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Curup, Rejang Lebong, Bengkulu",
+        "email": "csirt@iaincurup.ac.id",
+        "web": "https://tipd.iaincurup.ac.id/csirt/",
+        "fullDesc": "Curup, Rejang Lebong, Bengkulu. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-iaincurup.png"
+    },
+    "darmajaya": {
+        "univName": "Institut Informatika dan Bisnis Darmaja",
+        "csirtName": "Darmajaya-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Sumatera",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Institut Informatika dan Bisnis Darmaja",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Bandar Lampung, Lampung",
+        "email": "csirt@darmajaya.ac.id",
+        "web": "https://csirt.darmajaya.ac.id/",
+        "fullDesc": "Bandar Lampung, Lampung. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-darmajaya.png"
+    },
+    "itb": {
+        "univName": "Institut Teknologi Bandung",
+        "csirtName": "ITB-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Institut Teknologi Bandung",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Bandung, Jawa Barat",
+        "email": "csirt@itb.ac.id",
+        "web": "https://csirt.itb.ac.id/",
+        "fullDesc": "Bandung, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-itb.png"
+    },
+    "its": {
+        "univName": "Institut Teknologi Sepuluh Nopember",
+        "csirtName": "ITS-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Institut Teknologi Sepuluh Nopember",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Surabaya, Jawa Timur",
+        "email": "csirt@its.ac.id",
+        "web": "-",
+        "fullDesc": "Surabaya, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-its.svg"
+    },
+    "pnj": {
+        "univName": "Politeknik Negeri Jakarta",
+        "csirtName": "PNJ-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Politeknik Negeri Jakarta",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Depok, Jawa Barat",
+        "email": "csirt@pnj.ac.id",
+        "web": "https://csirt.pnj.ac.id/",
+        "fullDesc": "Depok, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-pnj.png"
+    },
+    "polteksahid": {
+        "univName": "Politeknik Sahid",
+        "csirtName": "Poltek Sahid CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "In Formation (No STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Politeknik Sahid",
+        "strNumber": "TTIS Accelerated Formation Stage",
+        "date": "Under TTIS Formation",
+        "rfcCompliance": "TTIS Profile & Guidelines Drafting",
+        "province": "Tangerang Selatan, Banten",
+        "email": "csirt@polteksahid.ac.id",
+        "web": "-",
+        "fullDesc": "Tangerang Selatan, Banten. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
+        "services": [
+            "Internal Defense",
+            "TTIS Preparation",
+            "Cyber Awareness",
+            "BSSN Assistance"
+        ],
+        "logo": "logo-polteksahid.png"
+    },
+    "poltekssn": {
+        "univName": "Politeknik Siber dan Sandi Negara",
+        "csirtName": "Poltek SSN CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Politeknik Siber dan Sandi Negara",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Bogor, Jawa Barat",
+        "email": "csirt@poltekssn.ac.id",
+        "web": "-",
+        "fullDesc": "Bogor, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-poltekssn.png"
+    },
+    "ikmi": {
+        "univName": "Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon",
+        "csirtName": "ACAD IKMI CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Cirebon, Jawa Barat",
+        "email": "csirt@ikmi.ac.id",
+        "web": "https://acad-csirt.ikmi.ac.id/",
+        "fullDesc": "Cirebon, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-ikmi.png"
+    },
+    "stpn": {
+        "univName": "Sekolah Tinggi Pertanahan Nasional",
+        "csirtName": "STPN-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Sekolah Tinggi Pertanahan Nasional",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Sleman, D.I. Yogyakarta",
+        "email": "csirt@stpn.ac.id",
+        "web": "https://stpn.ac.id/teknologi-informasi-dan-komunikasi/csirt",
+        "fullDesc": "Sleman, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-stpn.svg"
+    },
+    "sttbandung": {
+        "univName": "Sekolah Tinggi Teknologi Bandung STT Bandung",
+        "csirtName": "STTB-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "In Formation (No STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Sekolah Tinggi Teknologi Bandung STT Bandung",
+        "strNumber": "TTIS Accelerated Formation Stage",
+        "date": "Under TTIS Formation",
+        "rfcCompliance": "TTIS Profile & Guidelines Drafting",
+        "province": "Bandung, Jawa Barat",
+        "email": "csirt@sttbandung.ac.id",
+        "web": "-",
+        "fullDesc": "Bandung, Jawa Barat. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
+        "services": [
+            "Internal Defense",
+            "TTIS Preparation",
+            "Cyber Awareness",
+            "BSSN Assistance"
+        ],
+        "logo": "logo-sttbandung.png"
+    },
+    "sttiniit": {
+        "univName": "Sekolah Tinggi Teknologi Informasi NIIT",
+        "csirtName": "STTI NIIT CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "In Formation (No STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Sekolah Tinggi Teknologi Informasi NIIT",
+        "strNumber": "TTIS Accelerated Formation Stage",
+        "date": "Under TTIS Formation",
+        "rfcCompliance": "TTIS Profile & Guidelines Drafting",
+        "province": "Jakarta Selatan, DKI Jakarta",
+        "email": "csirt@sttiniit.ac.id",
+        "web": "-",
+        "fullDesc": "Jakarta Selatan, DKI Jakarta. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
+        "services": [
+            "Internal Defense",
+            "TTIS Preparation",
+            "Cyber Awareness",
+            "BSSN Assistance"
+        ],
+        "logo": "logo-sttiniit.jpg"
+    },
+    "uta45": {
+        "univName": "Universitas 17 Agustus 1945 Jakarta",
+        "csirtName": "UTA45-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas 17 Agustus 1945 Jakarta",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Jakarta Utara, DKI Jakarta",
+        "email": "csirt@uta45.ac.id",
+        "web": "https://www.uta45jakarta.ac.id/csirt-uta45-jakarta/",
+        "fullDesc": "Jakarta Utara, DKI Jakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uta45.jpg"
+    },
+    "uad": {
+        "univName": "Universitas Ahmad Dahlan",
+        "csirtName": "UAD-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Ahmad Dahlan",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Yogyakarta, D.I. Yogyakarta",
+        "email": "csirt@uad.ac.id",
+        "web": "https://csirt.uad.ac.id/",
+        "fullDesc": "Yogyakarta, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uad.png"
+    },
+    "unair": {
+        "univName": "Universitas Airlangga",
+        "csirtName": "UNAIR-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Airlangga",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Surabaya, Jawa Timur",
+        "email": "csirt@unair.ac.id",
+        "web": "https://csirt.unair.ac.id/",
+        "fullDesc": "Surabaya, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-unair.png"
+    },
+    "uap": {
+        "univName": "Universitas Aisyah Pringsewu",
+        "csirtName": "UAP-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Sumatera",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Aisyah Pringsewu",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Pringsewu, Lampung",
+        "email": "csirt@uap.ac.id",
+        "web": "-",
+        "fullDesc": "Pringsewu, Lampung. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uap.png"
+    },
+    "ubharajaya": {
+        "univName": "Universitas Bhayangkara Jakarta Raya",
+        "csirtName": "CSIRT UBHARA JAYA",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Bhayangkara Jakarta Raya",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Bekasi, Jawa Barat",
+        "email": "csirt@ubharajaya.ac.id",
+        "web": "https://csirt.ubharajaya.ac.id/",
+        "fullDesc": "Bekasi, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-ubharajaya.png"
+    },
+    "ubbg": {
+        "univName": "Universitas Bina Bangsa Getsempena",
+        "csirtName": "CSIRT UBBG",
+        "type": "Private (PTS)",
+        "regionBadge": "Sumatera",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Bina Bangsa Getsempena",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Banda Aceh, Aceh",
+        "email": "csirt@ubbg.ac.id",
+        "web": "https://csirt.bbg.ac.id/",
+        "fullDesc": "Banda Aceh, Aceh. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-ubbg.png"
+    },
+    "binadarma": {
+        "univName": "Universitas Bina Darma",
+        "csirtName": "UBD-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Sumatera",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Bina Darma",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Palembang, Sumatera Selatan",
+        "email": "csirt@binadarma.ac.id",
+        "web": "-",
+        "fullDesc": "Palembang, Sumatera Selatan. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-binadarma.png"
+    },
+    "bsi": {
+        "univName": "Universitas Bina Sarana Informatika",
+        "csirtName": "ACAD UBSI CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Bina Sarana Informatika",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Jakarta Timur, DKI Jakarta",
+        "email": "csirt@bsi.ac.id",
+        "web": "https://csirt.bsi.ac.id/",
+        "fullDesc": "Jakarta Timur, DKI Jakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-bsi.png"
+    },
+    "ub": {
+        "univName": "Universitas Brawijaya",
+        "csirtName": "UB-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Brawijaya",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Malang, Jawa Timur",
+        "email": "csirt@ub.ac.id",
+        "web": "https://csirt.ub.ac.id/",
+        "fullDesc": "Malang, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-ub.svg"
+    },
+    "ubpkarawang": {
+        "univName": "Universitas Buana Perjuangan Karawang",
+        "csirtName": "ACAD UBP Karawang CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "In Formation (No STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Buana Perjuangan Karawang",
+        "strNumber": "TTIS Accelerated Formation Stage",
+        "date": "Under TTIS Formation",
+        "rfcCompliance": "TTIS Profile & Guidelines Drafting",
+        "province": "Karawang, Jawa Barat",
+        "email": "csirt@ubpkarawang.ac.id",
+        "web": "-",
+        "fullDesc": "Karawang, Jawa Barat. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
+        "services": [
+            "Internal Defense",
+            "TTIS Preparation",
+            "Cyber Awareness",
+            "BSSN Assistance"
+        ],
+        "logo": "logo-ubpkarawang.png"
+    },
+    "budiluhur": {
+        "univName": "Universitas Budi Luhur",
+        "csirtName": "ACAD UBL CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Budi Luhur",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Jakarta Selatan, DKI Jakarta",
+        "email": "csirt@budiluhur.ac.id",
+        "web": "https://csirt.budiluhur.ac.id/",
+        "fullDesc": "Jakarta Selatan, DKI Jakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-budiluhur.png"
+    },
+    "udinus": {
+        "univName": "Universitas Dian Nuswantoro",
+        "csirtName": "UDINUS-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Dian Nuswantoro",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Semarang, Jawa Tengah",
+        "email": "csirt@udinus.ac.id",
+        "web": "-",
+        "fullDesc": "Semarang, Jawa Tengah. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-udinus.jpg"
+    },
+    "undip": {
+        "univName": "Universitas Diponegoro",
+        "csirtName": "UNDIP-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Diponegoro",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Semarang, Jawa Tengah",
+        "email": "csirt@undip.ac.id",
+        "web": "-",
+        "fullDesc": "Semarang, Jawa Tengah. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-undip.png"
+    },
+    "ugm": {
+        "univName": "Universitas Gadjah Mada",
+        "csirtName": "UGM-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Gadjah Mada",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Sleman, D.I. Yogyakarta",
+        "email": "csirt@ugm.ac.id",
+        "web": "https://csirt.ugm.ac.id/",
+        "fullDesc": "Sleman, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-ugm.svg"
+    },
+    "unhas": {
+        "univName": "Universitas Hasanuddin",
+        "csirtName": "UNHAS-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Sulawesi",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Hasanuddin",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Makassar, Sulawesi Selatan",
+        "email": "csirt@unhas.ac.id",
+        "web": "-",
+        "fullDesc": "Makassar, Sulawesi Selatan. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-unhas.png"
+    },
+    "ui": {
+        "univName": "Universitas Indonesia",
+        "csirtName": "UI-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Indonesia",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Depok, Jawa Barat",
+        "email": "csirt@ui.ac.id",
+        "web": "-",
+        "fullDesc": "Depok, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-ui.svg"
+    },
+    "uii": {
+        "univName": "Universitas Islam Indonesia",
+        "csirtName": "UII-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Indonesia",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Sleman, D.I. Yogyakarta",
+        "email": "csirt@uii.ac.id",
+        "web": "https://soc.uii.id/csirt/",
+        "fullDesc": "Sleman, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uii.svg"
+    },
+    "uinsaizu": {
+        "univName": "Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto",
+        "csirtName": "UIN SAIZU CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Purwokerto, Jawa Tengah",
+        "email": "csirt@uinsaizu.ac.id",
+        "web": "https://tipd.uinsaizu.ac.id/",
+        "fullDesc": "Purwokerto, Jawa Tengah. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uinsaizu.svg"
+    },
+    "uinsi": {
+        "univName": "Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda",
+        "csirtName": "UINSI-CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Kalimantan",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Samarinda, Kalimantan Timur",
+        "email": "csirt@uinsi.ac.id",
+        "web": "https://tipd.uinsi.ac.id/computer-security-incident-response-team-csirt/",
+        "fullDesc": "Samarinda, Kalimantan Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uinsi.png"
+    },
+    "uinjuraisiwo": {
+        "univName": "Universitas Islam Negeri Jurai Siwo Lampung",
+        "csirtName": "UIN Jurai Siwo CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Sumatera",
+        "statusText": "In Formation (No STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Jurai Siwo Lampung",
+        "strNumber": "TTIS Accelerated Formation Stage",
+        "date": "Under TTIS Formation",
+        "rfcCompliance": "TTIS Profile & Guidelines Drafting",
+        "province": "Lampung",
+        "email": "csirt@uinjuraisiwo.ac.id",
+        "web": "-",
+        "fullDesc": "Lampung. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
+        "services": [
+            "Internal Defense",
+            "TTIS Preparation",
+            "Cyber Awareness",
+            "BSSN Assistance"
+        ],
+        "logo": "logo-uinjuraisiwo.png"
+    },
+    "uinponorogo": {
+        "univName": "Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo",
+        "csirtName": "UIN Ponorogo CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Ponorogo, Jawa Timur",
+        "email": "csirt@uinponorogo.ac.id",
+        "web": "-",
+        "fullDesc": "Ponorogo, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uinponorogo.png"
+    },
+    "uinpalangka": {
+        "univName": "Universitas Islam Negeri Palangka Raya",
+        "csirtName": "UIN Palangka Raya CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Kalimantan",
+        "statusText": "In Formation (No STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Palangka Raya",
+        "strNumber": "TTIS Accelerated Formation Stage",
+        "date": "Under TTIS Formation",
+        "rfcCompliance": "TTIS Profile & Guidelines Drafting",
+        "province": "Palangka Raya, Kalimantan Tengah",
+        "email": "csirt@uinpalangka.ac.id",
+        "web": "-",
+        "fullDesc": "Palangka Raya, Kalimantan Tengah. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
+        "services": [
+            "Internal Defense",
+            "TTIS Preparation",
+            "Cyber Awareness",
+            "BSSN Assistance"
+        ],
+        "logo": "logo-uinpalangka.jpg"
+    },
+    "uinsuska": {
+        "univName": "Universitas Islam Negeri Sultan Syarif Kasim Riau",
+        "csirtName": "UIN Suska CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Sumatera",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Sultan Syarif Kasim Riau",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Pekanbaru, Riau",
+        "email": "csirt@uinsuska.ac.id",
+        "web": "-",
+        "fullDesc": "Pekanbaru, Riau. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uinsuska.png"
+    },
+    "uinsgd": {
+        "univName": "Universitas Islam Negeri Sunan Gunung Djati Bandung",
+        "csirtName": "UIN SGD CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Sunan Gunung Djati Bandung",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Bandung, Jawa Barat",
+        "email": "csirt@uinsgd.ac.id",
+        "web": "-",
+        "fullDesc": "Bandung, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uinsgd.jpg"
+    },
+    "uinmaliki": {
+        "univName": "Universitas Islam Negeri Maulana Malik Ibrahim Malang",
+        "csirtName": "UIN Maliki TTIS/CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Maulana Malik Ibrahim Malang",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Malang, Jawa Timur",
+        "email": "csirt@uinmaliki.ac.id",
+        "web": "https://ttis.uin-malang.ac.id/en/",
+        "fullDesc": "Malang, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uinmaliki.png"
+    },
+    "uniji": {
+        "univName": "Universitas Jakarta Internasional",
+        "csirtName": "UNIJI-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "In Formation (No STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Jakarta Internasional",
+        "strNumber": "TTIS Accelerated Formation Stage",
+        "date": "Under TTIS Formation",
+        "rfcCompliance": "TTIS Profile & Guidelines Drafting",
+        "province": "Jakarta Barat, DKI Jakarta",
+        "email": "csirt@uniji.ac.id",
+        "web": "-",
+        "fullDesc": "Jakarta Barat, DKI Jakarta. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
+        "services": [
+            "Internal Defense",
+            "TTIS Preparation",
+            "Cyber Awareness",
+            "BSSN Assistance"
+        ],
+        "logo": "logo-uniji.png"
+    },
+    "atmajaya": {
+        "univName": "Universitas Katolik Atma Jaya",
+        "csirtName": "Atma Jaya CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Katolik Atma Jaya",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Jakarta Selatan, DKI Jakarta",
+        "email": "csirt@atmajaya.ac.id",
+        "web": "-",
+        "fullDesc": "Jakarta Selatan, DKI Jakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-atmajaya.svg"
+    },
+    "maranatha": {
+        "univName": "Universitas Kristen Maranatha Bandung",
+        "csirtName": "ACAD UK Maranatha CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Kristen Maranatha Bandung",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Bandung, Jawa Barat",
+        "email": "csirt@maranatha.ac.id",
+        "web": "-",
+        "fullDesc": "Bandung, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-maranatha.svg"
+    },
+    "ukpetra": {
+        "univName": "Universitas Kristen Petra",
+        "csirtName": "Petra-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Kristen Petra",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Surabaya, Jawa Timur",
+        "email": "csirt@ukpetra.ac.id",
+        "web": "-",
+        "fullDesc": "Surabaya, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-ukpetra.svg"
+    },
+    "uksw": {
+        "univName": "Universitas Kristen Satya Wacana",
+        "csirtName": "UKSW-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Kristen Satya Wacana",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Salatiga, Jawa Tengah",
+        "email": "csirt@uksw.ac.id",
+        "web": "-",
+        "fullDesc": "Salatiga, Jawa Tengah. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uksw.svg"
+    },
+    "uniku": {
+        "univName": "Universitas Kuningan",
+        "csirtName": "UNIKU-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Kuningan",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Kuningan, Jawa Barat",
+        "email": "csirt@uniku.ac.id",
+        "web": "https://csirt.uniku.ac.id/",
+        "fullDesc": "Kuningan, Jawa Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uniku.png"
+    },
+    "unma": {
+        "univName": "Universitas Majalengka",
+        "csirtName": "UNMA-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "In Formation (No STR)",
+        "statusClass": "status-dev",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Majalengka",
+        "strNumber": "TTIS Accelerated Formation Stage",
+        "date": "Under TTIS Formation",
+        "rfcCompliance": "TTIS Profile & Guidelines Drafting",
+        "province": "Majalengka, Jawa Barat",
+        "email": "csirt@unma.ac.id",
+        "web": "-",
+        "fullDesc": "Majalengka, Jawa Barat. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
+        "services": [
+            "Internal Defense",
+            "TTIS Preparation",
+            "Cyber Awareness",
+            "BSSN Assistance"
+        ],
+        "logo": "logo-unma.png"
+    },
+    "unram": {
+        "univName": "Universitas Mataram",
+        "csirtName": "UNRAM-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Bali & Nusa Tenggara",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Mataram",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Mataram, Nusa Tenggara Barat",
+        "email": "csirt@unram.ac.id",
+        "web": "https://csirt.unram.ac.id/",
+        "fullDesc": "Mataram, Nusa Tenggara Barat. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-unram.png"
+    },
+    "umm": {
+        "univName": "Universitas Muhammadiyah Malang",
+        "csirtName": "UMM-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Muhammadiyah Malang",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Malang, Jawa Timur",
+        "email": "csirt@umm.ac.id",
+        "web": "-",
+        "fullDesc": "Malang, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-umm.svg"
+    },
+    "ummetro": {
+        "univName": "Universitas Muhammadiyah Metro",
+        "csirtName": "UM Metro CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Sumatera",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Muhammadiyah Metro",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Metro, Lampung",
+        "email": "csirt@ummetro.ac.id",
+        "web": "-",
+        "fullDesc": "Metro, Lampung. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-ummetro.png"
+    },
+    "umy": {
+        "univName": "Universitas Muhammadiyah Yogyakarta",
+        "csirtName": "UMY-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Muhammadiyah Yogyakarta",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Bantul, D.I. Yogyakarta",
+        "email": "csirt@umy.ac.id",
+        "web": "https://csirt.umy.ac.id/",
+        "fullDesc": "Bantul, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-umy.png"
+    },
+    "mdp": {
+        "univName": "Universitas Multi Data Palembang",
+        "csirtName": "MDP-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Sumatera",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Multi Data Palembang",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Palembang, Sumatera Selatan",
+        "email": "csirt@mdp.ac.id",
+        "web": "-",
+        "fullDesc": "Palembang, Sumatera Selatan. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-mdp.png"
+    },
+    "uny": {
+        "univName": "Universitas Negeri Yogyakarta",
+        "csirtName": "UNY-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Negeri Yogyakarta",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Sleman, D.I. Yogyakarta",
+        "email": "csirt@uny.ac.id",
+        "web": "https://csirt.uny.ac.id/",
+        "fullDesc": "Sleman, D.I. Yogyakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uny.svg"
+    },
+    "unm": {
+        "univName": "Universitas Nusa Mandiri",
+        "csirtName": "ACAD UNM CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Nusa Mandiri",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Jakarta Timur, DKI Jakarta",
+        "email": "csirt@unm.ac.id",
+        "web": "https://csirt.nusamandiri.ac.id/",
+        "fullDesc": "Jakarta Timur, DKI Jakarta. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-unm.png"
+    },
+    "uti": {
+        "univName": "Universitas Teknokrat Indonesia",
+        "csirtName": "UTI-CSIRT",
+        "type": "Private (PTS)",
+        "regionBadge": "Sumatera",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Teknokrat Indonesia",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Bandar Lampung, Lampung",
+        "email": "csirt@uti.ac.id",
+        "web": "-",
+        "fullDesc": "Bandar Lampung, Lampung. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-uti.png"
+    },
+    "ut": {
+        "univName": "Universitas Terbuka",
+        "csirtName": "UT-CSIRT",
+        "type": "Public (PTN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "Pusat TIK & Pengamanan Siber Universitas Terbuka",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Tangerang Selatan, Banten",
+        "email": "csirt@ut.ac.id",
+        "web": "-",
+        "fullDesc": "Tangerang Selatan, Banten. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-ut.svg"
+    }
+};
 
     // 2. Filter State
     var currentFilter = {

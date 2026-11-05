@@ -140,10 +140,16 @@ $asset_ver = '3.0.' . time();
                         }
                         $data_tags = implode( ' ', $tag_slugs );
 
-                        $is_upcoming = ( strpos( $post_lower, 'ke-3' ) !== false || strpos( $post_lower, 'mendatang' ) !== false );
+                        $is_upcoming = ( $post_id === 4137 || strpos( $post_lower, 'munas iii' ) !== false || strpos( $post_lower, 'ke-3' ) !== false );
 
                         // Smart Image Mapping for authentic consortium articles
-                        $thumb_url = $is_upcoming ? acadcsirt_asset_url( 'kegiatan-sambutan-pimpinan.png' ) : acadcsirt_get_post_thumbnail_url( $post_id, 'large' );
+                        if ( $post_id === 4137 || strpos( $post_lower, 'munas iii' ) !== false || strpos( $post_lower, 'ke-3' ) !== false ) {
+                            $thumb_url = acadcsirt_asset_url( 'news-munas-acad-csirt-2026.jpg' );
+                        } elseif ( $post_id === 4109 || strpos( $post_lower, 'aptikom' ) !== false ) {
+                            $thumb_url = acadcsirt_asset_url( 'news-munas-aptikom-2026.jpg' );
+                        } else {
+                            $thumb_url = acadcsirt_get_post_thumbnail_url( $post_id, 'large' );
+                        }
 
                         $post_slug = get_post_field( 'post_name', $post_id );
                         $story_id_map = array(
@@ -162,6 +168,7 @@ $asset_ver = '3.0.' . time();
                             4105 => 'post-17',
                             4109 => 'post-4109',
                             4133 => 'post-4133',
+                            4137 => 'post-4137',
                         );
                         $assigned_story_id = isset( $story_id_map[$post_id] ) ? $story_id_map[$post_id] : 'post-' . $post_id;
                     ?>
@@ -181,7 +188,7 @@ $asset_ver = '3.0.' . time();
                             <div class="acad-card-body">
                                 <div class="acad-card-meta">
                                     <?php if ( $is_upcoming ) : ?>
-                                        <span style="color: #E06341; font-weight: 700;"><i class="fa-regular fa-calendar-days"></i> 8&ndash;9 Oktober 2026</span>
+                                        <span style="color: #E06341; font-weight: 700;"><i class="fa-regular fa-calendar-days"></i> 30 November 2026</span>
                                     <?php else : ?>
                                         <span><i class="fa-regular fa-calendar"></i> <?php echo esc_html( $post_date ); ?></span>
                                     <?php endif; ?>
