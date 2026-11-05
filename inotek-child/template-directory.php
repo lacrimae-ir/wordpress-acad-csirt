@@ -1211,9 +1211,10 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
 }
 </style>
 
+<!-- Shared Pixel-Perfect Floating Island Navbar (Identical to Homepage & All Portal Pages) -->
+<?php get_template_part( 'inc/island-navbar' ); ?>
+
 <div class="directory-page-wrapper">
-    <!-- Shared Pixel-Perfect Floating Island Navbar (Identical to Homepage & All Portal Pages) -->
-    <?php get_template_part( 'inc/island-navbar' ); ?>
 
     <!-- ==========================================================================
          Hero Header Section of Directory

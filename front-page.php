@@ -2906,6 +2906,30 @@ window.clearDirectorySearch = function() {
     }
 }
 
+@media (max-width: 480px) {
+    .acad-island-navbar {
+        top: 12px !important;
+        width: calc(100% - 20px) !important;
+        max-width: 100% !important;
+    }
+}
+
+.acad-island-navbar.island-compact {
+    top: 16px !important;
+}
+
+@media (max-width: 768px) {
+    .acad-island-navbar.island-compact {
+        top: 14px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .acad-island-navbar.island-compact {
+        top: 12px !important;
+    }
+}
+
 .acad-island-navbar .island-inner {
     display: flex !important;
     align-items: center !important;
