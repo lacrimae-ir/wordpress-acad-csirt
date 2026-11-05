@@ -2858,7 +2858,7 @@ window.clearDirectorySearch = function() {
     left: 50% !important;
     transform: translateX(-50%) !important;
     z-index: 9999999 !important;
-    width: calc(100% - 40px) !important;
+    width: calc(100% - 48px) !important;
     max-width: 1200px !important;
     opacity: 1 !important;
     visibility: visible !important;
@@ -2866,11 +2866,40 @@ window.clearDirectorySearch = function() {
     display: block !important;
     margin: 0 auto !important;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-sizing: border-box !important;
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1400px) {
     .acad-island-navbar {
         max-width: 1200px !important;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .acad-island-navbar {
+        max-width: 1140px !important;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .acad-island-navbar {
+        max-width: 960px !important;
+        width: calc(100% - 48px) !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .acad-island-navbar {
+        max-width: 720px !important;
+        width: calc(100% - 32px) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .acad-island-navbar {
+        top: 14px !important;
+        width: calc(100% - 24px) !important;
+        max-width: 100% !important;
     }
 }
 
@@ -2911,10 +2940,30 @@ window.clearDirectorySearch = function() {
     height: 34px !important;
     width: auto !important;
     max-width: 160px !important;
-    border-radius: 4px !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
     display: block !important;
     object-fit: contain !important;
     transition: transform 0.2s ease !important;
+}
+
+.acad-island-navbar .island-brand-img.logo-theme-light,
+.reader-island-navbar .island-brand-img.logo-theme-light {
+    display: none !important;
+}
+.acad-island-navbar .island-brand-img.logo-theme-dark,
+.reader-island-navbar .island-brand-img.logo-theme-dark {
+    display: block !important;
+}
+html[data-theme="light"] .acad-island-navbar .island-brand-img.logo-theme-light,
+html[data-theme="light"] .reader-island-navbar .island-brand-img.logo-theme-light {
+    display: block !important;
+}
+html[data-theme="light"] .acad-island-navbar .island-brand-img.logo-theme-dark,
+html[data-theme="light"] .reader-island-navbar .island-brand-img.logo-theme-dark {
+    display: none !important;
 }
 
 .acad-island-navbar .island-brand:hover .island-brand-img {
@@ -3765,7 +3814,7 @@ html[data-theme="light"] .discover-hint {
     color: #64748B !important;
 }
 
-/* Executive Centered Layout - Balanced Margins on 1280px Viewport */
+/* Executive Centered Layout - Balanced Margins */
 .acad-home-wrapper .container,
 .acad-history-wrapper .container,
 .hero-container-wide {
@@ -3775,12 +3824,34 @@ html[data-theme="light"] .discover-hint {
     margin-right: auto !important;
     padding-left: 24px !important;
     padding-right: 24px !important;
+    box-sizing: border-box !important;
 }
-@media (min-width: 1440px) {
+
+@media (min-width: 1400px) {
     .acad-home-wrapper .container,
     .acad-history-wrapper .container,
     .hero-container-wide {
         max-width: 1200px !important;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .acad-home-wrapper .container,
+    .acad-history-wrapper .container,
+    .hero-container-wide {
+        max-width: 1140px !important;
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .acad-home-wrapper .container,
+    .acad-history-wrapper .container,
+    .hero-container-wide {
+        max-width: 960px !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
     }
 }
 
@@ -8512,7 +8583,8 @@ html[data-theme="light"] .acad-footer-brand-logo {
             <div class="island-inner">
                 <!-- Brand / Identity with Logo Image (Reference Image 1) -->
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="island-brand" title="Beranda Resmi ACAD-CSIRT Indonesia" onclick="if(window.closeFullscreenReader){ window.closeFullscreenReader(); }">
-                    <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img" />
+                    <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/acadcsirt/logo-acadcsirt-white.png?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img logo-theme-dark" />
+                    <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/acadcsirt-navbar-logo.jpg?v=20260916" alt="ACAD-CSIRT Logo" class="island-brand-img logo-theme-light" />
                 </a>
 
                 <!-- Right Group: 7 Pillars Nav Links + Action Buttons + Theme Toggle + Close Button -->

@@ -72,7 +72,7 @@ html {
   min-height: 100vh;
 }
 
-/* Executive Centered Layout - Balanced Margins on 1280px Viewport */
+/* Executive Centered Layout - Balanced Margins */
 .acad-home-wrapper .container,
 .acad-history-wrapper .container,
 .hero-container-wide {
@@ -82,13 +82,34 @@ html {
   margin-right: auto !important;
   padding-left: 24px !important;
   padding-right: 24px !important;
+  box-sizing: border-box !important;
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1400px) {
   .acad-home-wrapper .container,
   .acad-history-wrapper .container,
   .hero-container-wide {
     max-width: 1200px !important;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .acad-home-wrapper .container,
+  .acad-history-wrapper .container,
+  .hero-container-wide {
+    max-width: 1140px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .acad-home-wrapper .container,
+  .acad-history-wrapper .container,
+  .hero-container-wide {
+    max-width: 960px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
   }
 }
 
@@ -132,7 +153,7 @@ span#knowledge {
   left: 50% !important;
   transform: translateX(-50%) !important;
   z-index: 9999999 !important;
-  width: calc(100% - 40px) !important;
+  width: calc(100% - 48px) !important;
   max-width: 1200px !important;
   opacity: 1 !important;
   visibility: visible !important;
@@ -142,16 +163,44 @@ span#knowledge {
   box-sizing: border-box !important;
 }
 
+@media (min-width: 1400px) {
+  .acad-island-navbar {
+    max-width: 1200px !important;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .acad-island-navbar {
+    max-width: 1140px !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .acad-island-navbar {
+    max-width: 960px !important;
+    width: calc(100% - 48px) !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .acad-island-navbar {
+    max-width: 720px !important;
+    width: calc(100% - 32px) !important;
+  }
+}
+
 @media (max-width: 768px) {
   .acad-island-navbar {
-    top: 16px !important;
+    top: 14px !important;
+    width: calc(100% - 24px) !important;
+    max-width: 100% !important;
   }
 }
 
 @media (max-width: 480px) {
   .acad-island-navbar {
     width: calc(100% - 20px) !important;
-    top: 16px !important;
+    top: 12px !important;
   }
 }
 
@@ -8164,10 +8213,9 @@ body {
   pointer-events: none !important;
 }
 
-.acad-home-hero,
-.hero-container-wide,
-.hero-text-col {
+.acad-home-hero {
   max-width: 100% !important;
+  overflow-x: clip !important;
 }
 
 /* ── 2. Hero Title & Text: Fluid, Unbreakable & Unclipped ────────────────── */
@@ -9076,3 +9124,21 @@ html[data-theme="light"] .btn-why-csirt-ghost {
 }
 
 .acad-top-promo-banner { display: none !important; height: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+/* Dual Theme Navbar Brand Logo Support */
+.acad-island-navbar .island-brand-img.logo-theme-light,
+.reader-island-navbar .island-brand-img.logo-theme-light {
+  display: none !important;
+}
+.acad-island-navbar .island-brand-img.logo-theme-dark,
+.reader-island-navbar .island-brand-img.logo-theme-dark {
+  display: block !important;
+}
+html[data-theme="light"] .acad-island-navbar .island-brand-img.logo-theme-light,
+html[data-theme="light"] .reader-island-navbar .island-brand-img.logo-theme-light {
+  display: block !important;
+}
+html[data-theme="light"] .acad-island-navbar .island-brand-img.logo-theme-dark,
+html[data-theme="light"] .reader-island-navbar .island-brand-img.logo-theme-dark {
+  display: none !important;
+}
