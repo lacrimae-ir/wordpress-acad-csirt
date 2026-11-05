@@ -831,5 +831,21 @@ campuses_data = [
         "web": "-",
         "logo_file": "logo-ut.svg",
         "x": 305.0, "y": 326.0
+    },
+    {
+        "no": 55,
+        "id": "iainmadura",
+        "name": "IAIN Madura (Institut Agama Islam Negeri Madura)",
+        "csirtName": "IAINMadura-CSIRT",
+        "type": "ptkin",
+        "region": "jawa",
+        "province": "Pamekasan, Madura, Jawa Timur",
+        "status": "active",
+        "statusText": "Aktif (STR BSSN)",
+        "web": "https://csirt.iainmadura.ac.id",
+        "logo_file": "logo-iainmadura.png",
+        "leadDept": "UPT TIPD IAIN Madura",
+        "x": 380.0,
+        "y": 350.0
     }
 ]

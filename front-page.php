@@ -8003,7 +8003,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         <div class="v-stat-item" id="vStatItemUniv">
                             <div class="v-stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
                             <div class="v-stat-content">
-                                <span class="v-stat-num" id="vStatUnivNum">54</span>
+                                <span class="v-stat-num" id="vStatUnivNum">55</span>
                                 <span class="v-stat-label" id="vStatUnivLabel">Perguruan Tinggi Terdaftar</span>
                             </div>
                         </div>
@@ -8076,21 +8076,21 @@ html[data-theme="light"] .acad-footer-brand-logo {
 
                                         <!-- Right Column: Vertical Region Selector Cards (Matching Campus Directory: Semua, Jawa, Sumatera) -->
                     <div class="network-col-selectors">
-                        <button type="button" class="region-select-card active" data-region="all" onclick="activateRegion('all')" title="Tampilkan Semua Wilayah (54 Kampus Terverifikasi)">
+                        <button type="button" class="region-select-card active" data-region="all" onclick="activateRegion('all')" title="Tampilkan Semua Wilayah (55 Kampus Terverifikasi)">
                             <div class="region-card-icon"><i class="fa-solid fa-globe"></i></div>
                             <div class="region-card-info">
                                 <span class="region-card-name">Semua Wilayah</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">54 Kampus (43 STR)</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">55 Kampus (45 STR)</span>
                             </div>
                         </button>
 
-                        <button type="button" class="region-select-card" data-region="jawa" onclick="activateRegion('jawa')" title="Wilayah Jawa & DIY (39 Kampus Terdaftar, 31 STR BSSN)">
+                        <button type="button" class="region-select-card" data-region="jawa" onclick="activateRegion('jawa')" title="Wilayah Jawa & DIY (40 Kampus Terdaftar, 33 STR BSSN)">
                             <div class="region-card-icon">
                                 <svg viewBox="0 0 24 24" class="mini-island-svg"><path d="M2 13 L7 12 L13 13 L19 15 L22 16 L19 17 L14 16 L8 15 L2 14 Z" fill="currentColor"/></svg>
                             </div>
                             <div class="region-card-info">
                                 <span class="region-card-name">Jawa &amp; DIY</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">39 Kampus (31 STR)</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">40 Kampus (33 STR)</span>
                             </div>
                         </button>
 

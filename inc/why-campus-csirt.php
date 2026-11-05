@@ -594,7 +594,7 @@ html[data-theme="light"] .btn-why-csirt-ghost {
                 </button>
                 <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="btn-why-csirt-secondary">
                     <i class="fa-solid fa-building-columns"></i>
-                    <span data-lang-id="Lihat 54 Kampus Jejaring" data-lang-en="Explore 54 Member Campuses">Lihat 54 Kampus Jejaring</span>
+                    <span data-lang-id="Lihat 55 Kampus Jejaring" data-lang-en="Explore 55 Member Campuses">Lihat 55 Kampus Jejaring</span>
                 </a>
                 <a href="#documents" class="btn-why-csirt-ghost">
                     <i class="fa-solid fa-file-arrow-down"></i>

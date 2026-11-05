@@ -1238,7 +1238,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                 <div class="dir-stats-summary-bar">
                     <div class="dir-stat-badge" id="dirStatMembers">
                         <i class="fa-solid fa-graduation-cap"></i>
-                        <span>Total Anggota: <strong>54 Perguruan Tinggi</strong></span>
+                        <span>Total Anggota: <strong>55 Perguruan Tinggi</strong></span>
                     </div>
                     <div class="dir-stat-badge" id="dirStatBssn">
                         <i class="fa-solid fa-certificate"></i>
@@ -1250,7 +1250,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     </div>
                     <div class="dir-stat-badge" id="dirStatOps">
                         <i class="fa-solid fa-shield-halved"></i>
-                        <span>Status: <strong>44 STR &bull; 10 Proses TTIS</strong></span>
+                        <span>Status: <strong>45 STR &bull; 10 Proses TTIS</strong></span>
                     </div>
                 </div>
             </div>
@@ -1305,10 +1305,10 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                                 <span class="dir-region-label" id="dirRegionLabel"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</span>
                                 <div class="dir-region-pills-scroll" id="dirRegionPills">
                                     <button type="button" class="dir-pill-btn active" data-region="all" onclick="activateRegion('all')">
-                                        <i class="fa-solid fa-globe"></i> <span class="pill-text">Semua</span> <span class="pill-count">54</span>
+                                        <i class="fa-solid fa-globe"></i> <span class="pill-text">Semua</span> <span class="pill-count">55</span>
                                     </button>
                                     <button type="button" class="dir-pill-btn" data-region="jawa" onclick="activateRegion('jawa')">
-                                        <i class="fa-solid fa-mountain-city"></i> <span class="pill-text">Jawa &amp; DIY</span> <span class="pill-count">39</span>
+                                        <i class="fa-solid fa-mountain-city"></i> <span class="pill-text">Jawa &amp; DIY</span> <span class="pill-count">40</span>
                                     </button>
                                     <button type="button" class="dir-pill-btn" data-region="sumatera" onclick="activateRegion('sumatera')">
                                         <i class="fa-solid fa-tree"></i> <span class="pill-text">Sumatera</span> <span class="pill-count">10</span>
@@ -1329,8 +1329,8 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             <div class="dir-select-wrap dir-region-select-mobile">
                                 <label for="dirRegionSelect" class="dir-select-label" id="dirMobileRegionLabel"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</label>
                                 <select id="dirRegionSelect" class="dir-select-pill" onchange="activateRegion(this.value)">
-                                    <option value="all" id="optMobRegionAll" data-lang-id="Semua Wilayah (54)" data-lang-en="All Regions (54)">Semua Wilayah (54)</option>
-                                    <option value="jawa" id="optMobRegionJawa" data-lang-id="Jawa & DIY (39)" data-lang-en="Java & DIY (39)">Jawa &amp; DIY (39)</option>
+                                    <option value="all" id="optMobRegionAll" data-lang-id="Semua Wilayah (55)" data-lang-en="All Regions (55)">Semua Wilayah (55)</option>
+                                    <option value="jawa" id="optMobRegionJawa" data-lang-id="Jawa & DIY (40)" data-lang-en="Java & DIY (40)">Jawa &amp; DIY (40)</option>
                                     <option value="sumatera" id="optMobRegionSumatera" data-lang-id="Sumatera (10)" data-lang-en="Sumatra (10)">Sumatera (10)</option>
                                     <option value="kalimantan" id="optMobRegionKalimantan" data-lang-id="Kalimantan (2)" data-lang-en="Kalimantan (2)">Kalimantan (2)</option>
                                     <option value="sulawesi" id="optMobRegionSulawesi" data-lang-id="Sulawesi (2)" data-lang-en="Sulawesi (2)">Sulawesi (2)</option>
@@ -1341,7 +1341,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
 
                         <div class="dir-results-summary-row">
                             <div class="dir-result-counter">
-                                <i class="fa-solid fa-circle-check" style="color: #10B981;"></i> <strong id="dirFilteredCount">54</strong> <span id="dirResultUnit">Kampus</span>
+                                <i class="fa-solid fa-circle-check" style="color: #10B981;"></i> <strong id="dirFilteredCount">55</strong> <span id="dirResultUnit">Kampus</span>
                             </div>
                             <button type="button" id="dirResetFiltersBtn" class="dir-reset-btn" onclick="resetDirectoryFilters()" style="display: none;">
                                 <i class="fa-solid fa-rotate-left"></i> <span id="dirResetText">Reset</span>
@@ -3353,6 +3353,43 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     </div>
                 </div>
 
+                <!-- IAIN Madura (Institut Agama Islam Negeri Madura) -->
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('iainmadura')" data-campus-id="iainmadura" data-type="ptkin" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi IAINMadura-CSIRT">
+                    <div class="campus-card-inner">
+                        <div class="campus-top">
+                            <div class="campus-univ-logo-wrap">
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-iainmadura.png?v=20261105_v3" alt="Logo IAIN Madura (Institut Agama Islam Negeri Madura)" class="campus-univ-logo" loading="lazy" />
+                            </div>
+                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                        </div>
+                        <h4 class="campus-name" title="IAIN Madura (Institut Agama Islam Negeri Madura)">IAIN Madura (Institut Agama Islam Negeri Madura)</h4>
+                        
+                        <!-- 4 Structured Points: Capabilities | Status | Active | Link CSIRT -->
+                        <div class="campus-points-box">
+                            <div class="campus-point-row cp-services-row">
+                                <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
+                                <div class="cp-services-list">
+                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                </div>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
+                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
+                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                            </div>
+                            <div class="campus-point-row">
+                                <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
+                                <span class="cp-val"><a href="https://csirt.iainmadura.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.iainmadura.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                            </div>
+                        </div>
+
+                        <p class="campus-desc" data-lang-id="Pamekasan, Madura, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Pamekasan, Madura, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Pamekasan, Madura, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                    </div>
+                </div>
+
             </div>
 
             <!-- Empty State for Search & Filter (Cards) -->
@@ -4727,6 +4764,29 @@ document.addEventListener("DOMContentLoaded", function () {
             "Edukasi Siber"
         ],
         "logo": "logo-ut.svg"
+    },
+    "iainmadura": {
+        "univName": "IAIN Madura (Institut Agama Islam Negeri Madura)",
+        "csirtName": "IAINMadura-CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "UPT TIPD IAIN Madura",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Pamekasan, Madura, Jawa Timur",
+        "email": "csirt@iainmadura.ac.id",
+        "web": "https://csirt.iainmadura.ac.id",
+        "fullDesc": "Pamekasan, Madura, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-iainmadura.png"
     }
 };
 
@@ -5972,6 +6032,29 @@ document.addEventListener("DOMContentLoaded", function () {
             "Cybersecurity Education"
         ],
         "logo": "logo-ut.svg"
+    },
+    "iainmadura": {
+        "univName": "IAIN Madura (Institut Agama Islam Negeri Madura)",
+        "csirtName": "IAINMadura-CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "UPT TIPD IAIN Madura",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Pamekasan, Madura, Jawa Timur",
+        "email": "csirt@iainmadura.ac.id",
+        "web": "https://csirt.iainmadura.ac.id",
+        "fullDesc": "Pamekasan, Madura, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-iainmadura.png"
     }
 };
 
