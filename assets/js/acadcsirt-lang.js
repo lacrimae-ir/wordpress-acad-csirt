@@ -91,6 +91,8 @@
       { id: "Services", en: "Layanan" },
       { id: "Berita", en: "News" },
       { id: "Publikasi", en: "Publications" },
+      { id: "Pengetahuan", en: "Knowledge" },
+      { id: "Knowledge", en: "Pengetahuan" },
       { id: "Tentang Kami", en: "About Us" },
       { id: "Direktori Kampus", en: "Campus Directory" },
       { id: "Kurikulum CSIRT", en: "CSIRT Curriculum" },
@@ -2431,7 +2433,7 @@
         else if (text === 'Komunitas' || text === 'Komunitas Direktori') newText = (text === 'Komunitas Direktori' ? 'Directory Community' : 'Community');
         else if (text === 'Kapabilitas' || text === 'Layanan' || text === 'Layanan Siber') newText = 'Services';
         else if (text === 'Tanggap Insiden' || text === 'Lapor Insiden Siber') newText = (text === 'Lapor Insiden Siber' ? 'Cyber Incident Report' : 'Incident Response');
-        else if (text === 'Knowledge' || text === 'Riset') newText = 'Knowledge';
+        else if (text === 'Knowledge' || text === 'Pengetahuan' || text === 'Riset') newText = 'Knowledge';
         else if (text === 'Agenda & Munas') newText = 'Events';
         else if (text === 'Warta & Edukasi' || text === 'Warta Siber' || text === 'Warta' || text === 'Berita') newText = 'News';
       } else {
@@ -2443,7 +2445,7 @@
         else if (text === 'Capability' || text === 'Services' || text === 'Kapabilitas') newText = 'Layanan';
         else if (text === 'Incident Response') newText = 'Tanggap Insiden';
         else if (text === 'Cyber Incident Report') newText = 'Lapor Insiden Siber';
-        else if (text === 'Knowledge' || text === 'Research') newText = 'Knowledge';
+        else if (text === 'Knowledge' || text === 'Pengetahuan' || text === 'Research') newText = 'Pengetahuan';
         else if (text === 'Events') newText = 'Agenda & Munas';
         else if (text === 'News' || text === 'Warta') newText = 'Warta';
       }

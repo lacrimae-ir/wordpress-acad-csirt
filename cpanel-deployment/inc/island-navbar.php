@@ -617,7 +617,7 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
                 <a href="<?php echo esc_url( $home_hash_prefix . '#services' ); ?>" class="island-link <?php echo $is_services_page ? 'active' : ''; ?>" data-target="services"><span data-lang-id="Layanan" data-lang-en="Services">Services</span></a>
                 <a href="<?php echo esc_url( $home_hash_prefix . '#incident' ); ?>" class="island-link" data-target="incident"><span data-lang-id="Tanggap Insiden" data-lang-en="Incident Response">Incident Response</span></a>
                 
-                <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-link <?php echo $is_knowledge_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</span></a>
+                <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-link <?php echo $is_knowledge_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Pengetahuan" data-lang-en="Knowledge">Pengetahuan</span></a>
 
                 <a href="<?php echo esc_url( $home_hash_prefix . '#activities' ); ?>" class="island-link" data-target="activities"><span data-lang-id="Agenda &amp; Munas" data-lang-en="Events">Events</span></a>
                 <a href="<?php echo esc_url( $home_hash_prefix . '#news' ); ?>" class="island-link <?php echo ( $is_blog_page && ! $is_knowledge_page && ! is_front_page() ) ? 'active' : ''; ?>" data-target="news"><span data-lang-id="Warta" data-lang-en="News">News</span></a>
@@ -648,7 +648,7 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
         <a href="<?php echo esc_url( $home_hash_prefix . '#services' ); ?>" class="island-drawer-link" data-target="services"><span data-lang-id="Layanan" data-lang-en="Services">Services</span></a>
         <a href="<?php echo esc_url( $home_hash_prefix . '#incident' ); ?>" class="island-drawer-link" data-target="incident"><span data-lang-id="Tanggap Insiden" data-lang-en="Incident Response">Incident Response</span></a>
         
-        <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-drawer-link <?php echo $is_knowledge_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</span></a>
+        <a href="<?php echo esc_url( $home_hash_prefix . '#knowledge' ); ?>" class="island-drawer-link <?php echo $is_knowledge_page ? 'active' : ''; ?>" data-target="knowledge"><span data-lang-id="Pengetahuan" data-lang-en="Knowledge">Pengetahuan</span></a>
 
         <a href="<?php echo esc_url( $home_hash_prefix . '#activities' ); ?>" class="island-drawer-link" data-target="activities"><span data-lang-id="Agenda &amp; Munas" data-lang-en="Events">Events</span></a>
         <a href="<?php echo esc_url( $home_hash_prefix . '#news' ); ?>" class="island-drawer-link <?php echo ( $is_blog_page && ! $is_knowledge_page && ! is_front_page() ) ? 'active' : ''; ?>" data-target="news"><span data-lang-id="Warta" data-lang-en="News">News</span></a>

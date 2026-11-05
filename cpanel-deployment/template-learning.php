@@ -892,7 +892,7 @@ html[data-theme="light"] .cta-banner-desc {
             </a>
             <span class="separator"><i class="fa-solid fa-chevron-right"></i></span>
             <a href="<?php echo esc_url( home_url( '/#knowledge' ) ); ?>">
-                <span data-lang-id="Knowledge" data-lang-en="Knowledge">Knowledge</span>
+                <span data-lang-id="Pengetahuan" data-lang-en="Knowledge">Pengetahuan</span>
             </a>
             <span class="separator"><i class="fa-solid fa-chevron-right"></i></span>
             <span class="current" data-lang-id="Learn ACAD-CSIRT" data-lang-en="Learn ACAD-CSIRT">Learn ACAD-CSIRT</span>
