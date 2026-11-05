@@ -1628,7 +1628,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     </div>
                     <div class="dir-stat-badge" id="dirStatBssn">
                         <i class="fa-solid fa-certificate"></i>
-                        <span>Sertifikasi BSSN: <strong>43 CSIRT STR</strong></span>
+                        <span>Sertifikasi BSSN: <strong>44 CSIRT STR</strong></span>
                     </div>
                     <div class="dir-stat-badge" id="dirStatCoverage">
                         <i class="fa-solid fa-map-location-dot"></i>
@@ -1636,7 +1636,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     </div>
                     <div class="dir-stat-badge" id="dirStatOps">
                         <i class="fa-solid fa-shield-halved"></i>
-                        <span>Status: <strong>43 STR &bull; 11 Proses TTIS</strong></span>
+                        <span>Status: <strong>44 STR &bull; 10 Proses TTIS</strong></span>
                     </div>
                 </div>
             </div>
@@ -1666,18 +1666,18 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             <div class="dir-select-wrap">
                                 <label for="dirStatusSelect" class="dir-select-label" id="dirStatusLabel"><i class="fa-solid fa-certificate"></i> Status:</label>
                                 <select id="dirStatusSelect" class="dir-select-pill" onchange="filterDirectory()">
-                                    <option value="all" id="optStatusAll">Semua Status (54)</option>
-                                    <option value="active" id="optStatusActive">Aktif (STR BSSN) (43)</option>
-                                    <option value="developing" id="optStatusDev">Proses TTIS (Belum STR) (11)</option>
+                                    <option value="all" id="optStatusAll" data-lang-id="Semua Status" data-lang-en="All Statuses">Semua Status</option>
+                                    <option value="active" id="optStatusActive" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)">Aktif (STR BSSN)</option>
+                                    <option value="developing" id="optStatusDev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (Pending STR)">Proses TTIS (Belum STR)</option>
                                 </select>
                             </div>
                             <div class="dir-select-wrap">
                                 <label for="dirTypeSelect" class="dir-select-label" id="dirTypeLabel"><i class="fa-solid fa-building-columns"></i> Tipe:</label>
                                 <select id="dirTypeSelect" class="dir-select-pill" onchange="filterDirectory()">
-                                    <option value="all" id="optTypeAll">Semua Tipe (54)</option>
-                                    <option value="ptn" id="optTypePtn">PTN (Negeri) (14)</option>
-                                    <option value="pts" id="optTypePts">PTS (Swasta) (29)</option>
-                                    <option value="ptkin" id="optTypePtkin">PTKIN (Keagamaan) (11)</option>
+                                    <option value="all" id="optTypeAll" data-lang-id="Semua Tipe" data-lang-en="All Types">Semua Tipe</option>
+                                    <option value="ptn" id="optTypePtn" data-lang-id="PTN (Negeri)" data-lang-en="Public (PTN)">PTN (Negeri)</option>
+                                    <option value="pts" id="optTypePts" data-lang-id="PTS (Swasta)" data-lang-en="Private (PTS)">PTS (Swasta)</option>
+                                    <option value="ptkin" id="optTypePtkin" data-lang-id="PTKIN (Keagamaan)" data-lang-en="State Islamic (PTKIN)">PTKIN (Keagamaan)</option>
                                 </select>
                             </div>
                         </div>
@@ -1715,12 +1715,12 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             <div class="dir-select-wrap dir-region-select-mobile">
                                 <label for="dirRegionSelect" class="dir-select-label" id="dirMobileRegionLabel"><i class="fa-solid fa-map-location-dot"></i> Wilayah:</label>
                                 <select id="dirRegionSelect" class="dir-select-pill" onchange="activateRegion(this.value)">
-                                    <option value="all">Semua Wilayah (54)</option>
-                                    <option value="jawa">Jawa &amp; DIY (39)</option>
-                                    <option value="sumatera">Sumatera (10)</option>
-                                    <option value="kalimantan">Kalimantan (2)</option>
-                                    <option value="sulawesi">Sulawesi (2)</option>
-                                    <option value="bali-nusra">Bali &amp; Nusa Tenggara (1)</option>
+                                    <option value="all" id="optMobRegionAll" data-lang-id="Semua Wilayah (54)" data-lang-en="All Regions (54)">Semua Wilayah (54)</option>
+                                    <option value="jawa" id="optMobRegionJawa" data-lang-id="Jawa & DIY (39)" data-lang-en="Java & DIY (39)">Jawa &amp; DIY (39)</option>
+                                    <option value="sumatera" id="optMobRegionSumatera" data-lang-id="Sumatera (10)" data-lang-en="Sumatra (10)">Sumatera (10)</option>
+                                    <option value="kalimantan" id="optMobRegionKalimantan" data-lang-id="Kalimantan (2)" data-lang-en="Kalimantan (2)">Kalimantan (2)</option>
+                                    <option value="sulawesi" id="optMobRegionSulawesi" data-lang-id="Sulawesi (2)" data-lang-en="Sulawesi (2)">Sulawesi (2)</option>
+                                    <option value="bali-nusra" id="optMobRegionBali" data-lang-id="Bali & Nusa Tenggara (1)" data-lang-en="Bali & Nusa Tenggara (1)">Bali &amp; Nusa Tenggara (1)</option>
                                 </select>
                             </div>
                         </div>
@@ -3744,10 +3744,10 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
             <!-- Empty State for Search & Filter (Cards) -->
             <div class="dir-empty-state" id="dirEmptyState" style="display: none;">
                 <div class="dir-empty-icon"><i class="fa-solid fa-magnifying-glass-minus"></i></div>
-                <h4>Tidak Ada Institusi CSIRT yang Cocok</h4>
-                <p>Tidak ditemukan data kampus yang sesuai dengan kata kunci atau filter saat ini. Silakan coba kata kunci lain atau setel ulang filter.</p>
+                <h4 id="emptyStateTitle" data-lang-id="Tidak Ada Institusi CSIRT yang Cocok" data-lang-en="No Matching CSIRT Institutions Found">Tidak Ada Institusi CSIRT yang Cocok</h4>
+                <p id="emptyStateDesc" data-lang-id="Tidak ditemukan data kampus yang sesuai dengan kata kunci atau filter saat ini. Silakan coba kata kunci lain atau setel ulang filter." data-lang-en="No campus data matched your current keyword or active filter. Please try another keyword or reset filters.">Tidak ditemukan data kampus yang sesuai dengan kata kunci atau filter saat ini. Silakan coba kata kunci lain atau setel ulang filter.</p>
                 <button type="button" class="btn-org-secondary" id="btnEmptyReset" onclick="resetDirectoryFilters()">
-                    <i class="fa-solid fa-rotate-left"></i> Setel Ulang Filter
+                    <i class="fa-solid fa-rotate-left"></i> <span id="btnEmptyResetText" data-lang-id="Setel Ulang Filter" data-lang-en="Reset Filters">Setel Ulang Filter</span>
                 </button>
             </div>
         </div>

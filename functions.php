@@ -22,7 +22,8 @@ function bentol_enqueue_style() {
 
     $theme_assets_uri = get_stylesheet_directory_uri();
     // Static version to enable aggressive browser caching and avoid re-downloading CSS/JS on every request
-    $ver = '3.1.0';
+    $css_file = get_stylesheet_directory() . '/assets/css/acadcsirt-home.css';
+    $ver = file_exists( $css_file ) ? (string) filemtime( $css_file ) : '3.2.0';
 
     // ── GLOBAL: Adaptive UI Engine (device detect + dark/light mode) ─────────
     // Load di HEAD (in_footer=false) agar class & theme tersedia sebelum CSS render
