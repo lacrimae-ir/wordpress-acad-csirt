@@ -8221,10 +8221,11 @@ html[data-theme="light"] .acad-footer-brand-logo {
                     </div>
                     <div class="pillar-card-badge"><i class="fa-solid fa-network-wired"></i> PILAR 1</div>
                     <h3 class="pillar-card-title">ASOC</h3>
-                    <p class="pillar-card-desc" data-lang-id="Layanan Academic Security Operations Center terintegrasi untuk pemantauan lalu lintas siber 24/7, deteksi dini anomali jaringan, dan respons aktif pertahanan kampus." data-lang-en="Integrated Academic Security Operations Center providing 24/7 continuous network monitoring, early anomaly detection, and proactive campus cyber defense.">
-                        Layanan Academic Security Operations Center terintegrasi untuk pemantauan lalu lintas siber 24/7, deteksi dini anomali jaringan, dan respons aktif pertahanan kampus.
+                    <p class="pillar-card-desc" data-lang-id="Layanan Academic Security Operations Center terintegrasi untuk pemantauan lalu lintas siber 24/7, deteksi dini anomali jaringan, dan respons aktif pertahanan kampus yang telah melayani operasional SOC di 6 perguruan tinggi." data-lang-en="Integrated Academic Security Operations Center providing 24/7 continuous network monitoring, early anomaly detection, and proactive campus cyber defense, with experience serving SOC operations across 6 universities.">
+                        Layanan Academic Security Operations Center terintegrasi untuk pemantauan lalu lintas siber 24/7, deteksi dini anomali jaringan, dan respons aktif pertahanan kampus yang telah melayani operasional SOC di 6 perguruan tinggi.
                     </p>
                     <ul class="pillar-feature-list">
+                        <li><i class="fa-solid fa-check"></i> <span data-lang-id="Telah Melayani Operasional SOC di 6 Kampus" data-lang-en="Served SOC Operations for 6 Universities">Telah Melayani Operasional SOC di 6 Kampus</span></li>
                         <li><i class="fa-solid fa-check"></i> <span data-lang-id="24/7 Continuous Threat Monitoring" data-lang-en="24/7 Continuous Threat Monitoring">24/7 Continuous Threat Monitoring</span></li>
                         <li><i class="fa-solid fa-check"></i> <span data-lang-id="Jaringan Sensor Honeynet Kampus" data-lang-en="Campus Distributed Honeynet Sensors">Jaringan Sensor Honeynet Kampus</span></li>
                         <li><i class="fa-solid fa-check"></i> <span data-lang-id="Blueprint SOC Modular Pendidikan Tinggi" data-lang-en="Higher-Ed Modular SOC Blueprint">Blueprint SOC Modular Pendidikan Tinggi</span></li>

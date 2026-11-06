@@ -269,6 +269,8 @@
       { id: "Kalimantan (2)", en: "Kalimantan (2)" },
       { id: "Sulawesi (2)", en: "Sulawesi (2)" },
       { id: "Bali & Nusa Tenggara (1)", en: "Bali & Nusa Tenggara (1)" },
+      { id: "Telah Melayani Operasional SOC di 6 Kampus", en: "Served SOC Operations for 6 Universities" },
+      { id: "Telah Melayani Operasional SOC di 6 Perguruan Tinggi", en: "Served SOC Operations for 6 Universities" },
       { id: "Identitas & Legalitas CSIRT", en: "CSIRT Identity & Legal Accreditation" },
       { id: "Unit Pengelola:", en: "Managing Unit:" },
       { id: "Registrasi BSSN:", en: "BSSN Registration:" },
