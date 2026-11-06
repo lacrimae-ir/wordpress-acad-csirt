@@ -5381,7 +5381,7 @@ html[data-theme="light"] .knowledge-hub-footer {
   background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  z-index: 99999999;
+  z-index: 2147483640 !important;
   display: flex;
   align-items: center;
   justify-content: center;

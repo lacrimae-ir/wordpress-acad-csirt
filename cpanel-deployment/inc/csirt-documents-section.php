@@ -1616,10 +1616,10 @@ html[data-theme="light"] .csirt-step-attachment-list li {
 .buku-modal-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 999999;
-    background: rgba(6, 11, 19, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    z-index: 2147483640 !important;
+    background: rgba(6, 11, 19, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1635,6 +1635,8 @@ html[data-theme="light"] .csirt-step-attachment-list li {
 }
 
 .buku-modal-container {
+    position: relative !important;
+    z-index: 2147483645 !important;
     width: 100%;
     max-width: 960px;
     height: 92vh;
@@ -2048,6 +2050,31 @@ html[data-theme="light"] .btn-csirt-action-download.btn-csirt-disabled {
     transform: none !important;
 }
 
+
+/* Ensure floating navbar is completely hidden and non-interactive when modal reader is open */
+body.buku-modal-open .acad-island-navbar,
+body.buku-modal-open #acadFloatingNavbar,
+body.buku-modal-open .acad-top-promo-banner,
+body.buku-modal-open .reader-island-navbar,
+html.buku-modal-open .acad-island-navbar,
+html.buku-modal-open #acadFloatingNavbar,
+html.buku-modal-open .acad-top-promo-banner,
+html.buku-modal-open .reader-island-navbar,
+body.modal-open .acad-island-navbar,
+body.modal-open #acadFloatingNavbar,
+body.modal-open .acad-top-promo-banner,
+body.modal-open .reader-island-navbar,
+html.modal-open .acad-island-navbar,
+html.modal-open #acadFloatingNavbar,
+html.modal-open .acad-top-promo-banner,
+html.modal-open .reader-island-navbar {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
 </style>
 
 <script>
@@ -2084,6 +2111,8 @@ function __openBukuModal(pageIndex) {
     if (!modal) return;
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open", "buku-modal-open");
+    document.documentElement.classList.add("modal-open", "buku-modal-open");
     __setBukuPage(pageIndex || 1);
 }
 
@@ -2092,6 +2121,8 @@ function __closeBukuModal() {
     if (!modal) return;
     modal.classList.remove("open");
     document.body.style.overflow = "";
+    document.body.classList.remove("modal-open", "buku-modal-open");
+    document.documentElement.classList.remove("modal-open", "buku-modal-open");
 }
 
 function __setBukuPage(pg) {

@@ -387,10 +387,39 @@ body {
 html.reader-open,
 body.reader-open,
 html.modal-open,
-body.modal-open {
+body.modal-open,
+html.buku-modal-open,
+body.buku-modal-open {
     overflow: hidden !important;
     overflow-y: hidden !important;
     height: 100% !important;
+}
+
+html.modal-open .acad-island-navbar,
+body.modal-open .acad-island-navbar,
+html.modal-open #acadFloatingNavbar,
+body.modal-open #acadFloatingNavbar,
+html.modal-open .acad-top-promo-banner,
+body.modal-open .acad-top-promo-banner,
+html.modal-open .reader-island-navbar,
+body.modal-open .reader-island-navbar,
+html.buku-modal-open .acad-island-navbar,
+body.buku-modal-open .acad-island-navbar,
+html.buku-modal-open #acadFloatingNavbar,
+body.buku-modal-open #acadFloatingNavbar,
+html.buku-modal-open .acad-top-promo-banner,
+body.buku-modal-open .acad-top-promo-banner,
+html.buku-modal-open .reader-island-navbar,
+body.buku-modal-open .reader-island-navbar,
+html.reader-open .acad-island-navbar,
+body.reader-open .acad-island-navbar,
+html.reader-open #acadFloatingNavbar,
+body.reader-open #acadFloatingNavbar {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 .acad-home-wrapper,
 .directory-page-wrapper,
