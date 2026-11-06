@@ -546,8 +546,8 @@ campuses_data = [
         "type": "ptkin",
         "region": "jawa",
         "province": "Ponorogo, Jawa Timur",
-        "status": "active",
-        "statusText": "Aktif (STR BSSN)",
+        "status": "developing",
+        "statusText": "Proses TTIS (Belum STR)",
         "web": "-",
         "logo_file": "logo-uinponorogo.png",
         "x": 448.0, "y": 373.0

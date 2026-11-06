@@ -8071,7 +8071,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         <div class="v-stat-item" id="vStatItemChapters">
                             <div class="v-stat-icon"><i class="fa-solid fa-certificate"></i></div>
                             <div class="v-stat-content">
-                                <span class="v-stat-num" id="vStatChaptersNum">43</span>
+                                <span class="v-stat-num" id="vStatChaptersNum">44</span>
                                 <span class="v-stat-label" id="vStatChaptersLabel">CSIRT Berstatus STR BSSN</span>
                             </div>
                         </div>
@@ -8112,7 +8112,7 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         <div class="network-map-legend">
                             <div class="n-legend-item">
                                 <span class="n-dot dot-univ" style="background:#10B981;border-color:#059669;"></span>
-                                <span>CSIRT Aktif (43 Kampus STR BSSN)</span>
+                                <span>CSIRT Aktif (44 Kampus STR BSSN)</span>
                             </div>
                             <div class="n-legend-item">
                                 <span class="n-dot" style="background:#F59E0B;border: 1.5px solid #D97706;border-radius:50%;width:10px;height:10px;display:inline-block;"></span>
@@ -8141,17 +8141,17 @@ html[data-theme="light"] .acad-footer-brand-logo {
                             <div class="region-card-icon"><i class="fa-solid fa-globe"></i></div>
                             <div class="region-card-info">
                                 <span class="region-card-name">Semua Wilayah</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">55 Kampus (45 STR)</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">55 Kampus (44 STR)</span>
                             </div>
                         </button>
 
-                        <button type="button" class="region-select-card" data-region="jawa" onclick="activateRegion('jawa')" title="Wilayah Jawa & DIY (40 Kampus Terdaftar, 33 STR BSSN)">
+                        <button type="button" class="region-select-card" data-region="jawa" onclick="activateRegion('jawa')" title="Wilayah Jawa & DIY (40 Kampus Terdaftar, 32 STR BSSN)">
                             <div class="region-card-icon">
                                 <svg viewBox="0 0 24 24" class="mini-island-svg"><path d="M2 13 L7 12 L13 13 L19 15 L22 16 L19 17 L14 16 L8 15 L2 14 Z" fill="currentColor"/></svg>
                             </div>
                             <div class="region-card-info">
                                 <span class="region-card-name">Jawa &amp; DIY</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">40 Kampus (33 STR)</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">40 Kampus (32 STR)</span>
                             </div>
                         </button>
 

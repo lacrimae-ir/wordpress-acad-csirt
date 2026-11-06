@@ -1250,7 +1250,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     </div>
                     <div class="dir-stat-badge" id="dirStatOps">
                         <i class="fa-solid fa-shield-halved"></i>
-                        <span>Status: <strong>45 STR &bull; 10 Proses TTIS</strong></span>
+                        <span>Status: <strong>44 STR &bull; 11 Proses TTIS</strong></span>
                     </div>
                 </div>
             </div>
@@ -2577,13 +2577,13 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                 </div>
 
                 <!-- Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo -->
-                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uinponorogo')" data-campus-id="uinponorogo" data-type="ptkin" data-region="jawa" data-status="active" role="button" tabindex="0" title="Klik untuk melihat profil resmi UIN Ponorogo CSIRT">
+                <div class="campus-card clickable-campus-card" onclick="openCampusModal('uinponorogo')" data-campus-id="uinponorogo" data-type="ptkin" data-region="jawa" data-status="developing" role="button" tabindex="0" title="Klik untuk melihat profil resmi UIN Ponorogo CSIRT">
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
                                 <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinponorogo.png?v=20261106_v1" alt="Logo Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo" class="campus-univ-logo" loading="lazy" />
                             </div>
-                            <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
+                            <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
                         <h4 class="campus-name" title="Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo">Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo</h4>
                         
@@ -2592,16 +2592,16 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             <div class="campus-point-row cp-services-row">
                                 <span class="cp-label"><i class="fa-solid fa-layer-group"></i> Capabilities:</span>
                                 <div class="cp-services-list">
-                                    <span class="cp-svc-tag">Incident Response</span><span class="cp-svc-tag">Koordinasi Insiden</span><span class="cp-svc-tag">Pemantauan Siber</span><span class="cp-svc-tag">Edukasi Siber</span>
+                                    <span class="cp-svc-tag">Pengamanan Internal</span><span class="cp-svc-tag">Persiapan TTIS</span><span class="cp-svc-tag">Sosialisasi Siber</span><span class="cp-svc-tag">Asistensi BSSN</span>
                                 </div>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-certificate"></i> Status:</span>
-                                <span class="cp-val">STR Terdaftar Resmi BSSN</span>
+                                <span class="cp-val">Proses Pembentukan TTIS</span>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-signal"></i> Active:</span>
-                                <span class="cp-val cp-status-active"><i class="fa-solid fa-circle-check"></i> Aktif</span>
+                                <span class="cp-val cp-status-dev"><i class="fa-solid fa-hourglass-half"></i> Tahap Registrasi</span>
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
@@ -2609,7 +2609,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             </div>
                         </div>
 
-                        <p class="campus-desc" data-lang-id="Ponorogo, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional." data-lang-en="Ponorogo, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.">Ponorogo, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.</p>
+                        <p class="campus-desc" data-lang-id="Ponorogo, Jawa Timur. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN." data-lang-en="Ponorogo, Jawa Timur. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.">Ponorogo, Jawa Timur. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.</p>
                     </div>
                 </div>
 
@@ -4287,21 +4287,21 @@ document.addEventListener("DOMContentLoaded", function () {
         "csirtName": "UIN Ponorogo CSIRT",
         "type": "PTKIN",
         "regionBadge": "Jawa & DIY",
-        "statusText": "Aktif (STR BSSN)",
-        "statusClass": "status-active",
+        "statusText": "Proses TTIS (Belum STR)",
+        "statusClass": "status-dev",
         "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo",
-        "strNumber": "STR Terdaftar Resmi BSSN",
-        "date": "STR Terdaftar Resmi",
-        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "strNumber": "Proses Pembentukan TTIS",
+        "date": "Dalam Proses Pembentukan TTIS",
+        "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
         "province": "Ponorogo, Jawa Timur",
         "email": "csirt@uinponorogo.ac.id",
         "web": "-",
-        "fullDesc": "Ponorogo, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "fullDesc": "Ponorogo, Jawa Timur. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
         "services": [
-            "Incident Response",
-            "Koordinasi Insiden",
-            "Pemantauan Siber",
-            "Edukasi Siber"
+            "Pengamanan Internal",
+            "Persiapan TTIS",
+            "Sosialisasi Siber",
+            "Asistensi BSSN"
         ],
         "logo": "logo-uinponorogo.png"
     },
@@ -4855,7 +4855,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-iaincurup.png"
@@ -4878,7 +4878,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-darmajaya.png"
@@ -4901,7 +4901,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-itb.png"
@@ -4924,7 +4924,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-its.svg"
@@ -4947,7 +4947,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-pnj.png"
@@ -4993,7 +4993,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-poltekssn.png"
@@ -5016,7 +5016,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-ikmi.png"
@@ -5039,7 +5039,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-stpn.svg"
@@ -5108,7 +5108,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uta45.jpg"
@@ -5131,7 +5131,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uad.png"
@@ -5154,7 +5154,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-unair.png"
@@ -5177,7 +5177,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uap.png"
@@ -5200,7 +5200,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-ubharajaya.png"
@@ -5223,7 +5223,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-ubbg.png"
@@ -5246,7 +5246,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-binadarma.png"
@@ -5269,7 +5269,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-bsi.png"
@@ -5292,7 +5292,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-ub.svg"
@@ -5338,7 +5338,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-budiluhur.png"
@@ -5361,7 +5361,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-udinus.jpg"
@@ -5384,7 +5384,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-undip.png"
@@ -5407,7 +5407,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-ugm.svg"
@@ -5430,7 +5430,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-unhas.png"
@@ -5453,7 +5453,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-ui.svg"
@@ -5476,7 +5476,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uii.svg"
@@ -5499,7 +5499,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uinsaizu.svg"
@@ -5522,7 +5522,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uinsi.png"
@@ -5555,21 +5555,21 @@ document.addEventListener("DOMContentLoaded", function () {
         "csirtName": "UIN Ponorogo CSIRT",
         "type": "Islamic State (PTKIN)",
         "regionBadge": "Jawa & DIY",
-        "statusText": "Active (BSSN STR)",
-        "statusClass": "status-active",
+        "statusText": "In Formation (No STR)",
+        "statusClass": "status-dev",
         "leadDept": "Pusat TIK & Pengamanan Siber Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo",
-        "strNumber": "Official BSSN STR Registered",
-        "date": "STR Officially Registered",
-        "rfcCompliance": "RFC 2350 Registered & Published",
+        "strNumber": "TTIS Accelerated Formation Stage",
+        "date": "Under TTIS Formation",
+        "rfcCompliance": "TTIS Profile & Guidelines Drafting",
         "province": "Ponorogo, Jawa Timur",
         "email": "csirt@uinponorogo.ac.id",
         "web": "-",
-        "fullDesc": "Ponorogo, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "fullDesc": "Ponorogo, Jawa Timur. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
         "services": [
-            "Incident Response",
-            "Incident Coordination",
-            "Cyber Threat Monitoring",
-            "Cybersecurity Education"
+            "Internal Defense",
+            "TTIS Preparation",
+            "Cyber Awareness",
+            "BSSN Assistance"
         ],
         "logo": "logo-uinponorogo.png"
     },
@@ -5614,7 +5614,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uinsuska.png"
@@ -5637,7 +5637,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uinsgd.jpg"
@@ -5660,7 +5660,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uinmaliki.png"
@@ -5706,7 +5706,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-atmajaya.svg"
@@ -5729,7 +5729,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-maranatha.svg"
@@ -5752,7 +5752,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-ukpetra.svg"
@@ -5775,7 +5775,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uksw.svg"
@@ -5798,7 +5798,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uniku.png"
@@ -5844,7 +5844,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-unram.png"
@@ -5867,7 +5867,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-umm.svg"
@@ -5890,7 +5890,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-ummetro.png"
@@ -5913,7 +5913,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-umy.png"
@@ -5936,7 +5936,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-mdp.png"
@@ -5959,7 +5959,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uny.svg"
@@ -5982,7 +5982,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-unm.png"
@@ -6005,7 +6005,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-uti.png"
@@ -6028,7 +6028,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-ut.svg"
@@ -6051,7 +6051,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "services": [
             "Incident Response",
             "Incident Coordination",
-            "Cyber Threat Monitoring",
+            "Cyber Monitoring",
             "Cybersecurity Education"
         ],
         "logo": "logo-iainmadura.png"

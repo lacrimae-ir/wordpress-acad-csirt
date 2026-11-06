@@ -1451,31 +1451,31 @@ document.addEventListener("DOMContentLoaded", function () {
   const regionInfo = {
     all: {
       name: "Semua Wilayah",
-      count: "54 Kampus",
-      univNum: "54",
+      count: "55 Kampus",
+      univNum: "55",
       univLabel: "Perguruan Tinggi Terdaftar",
-      chaptersNum: "43",
+      chaptersNum: "44",
       chaptersLabel: "CSIRT Berstatus STR BSSN",
       regionsNum: "5",
       regionsLabel: "Wilayah Terkoneksi Nasional",
       missionNum: "4",
       missionLabel: "Layanan: IR • SOC • Riset • Edu",
-      lead: "54 Kampus Nasional (43 Terdaftar STR BSSN, 11 Dalam Pembentukan TTIS)",
-      status: "43 Kampus Terverifikasi STR BSSN"
+      lead: "55 Kampus Nasional (44 Terdaftar STR BSSN, 11 Dalam Pembentukan TTIS)",
+      status: "44 Kampus Terverifikasi STR BSSN"
     },
     jawa: {
-      name: "Jawa & DIY (39 Kampus)",
-      count: "39 Kampus",
-      univNum: "39",
+      name: "Jawa & DIY (40 Kampus)",
+      count: "40 Kampus",
+      univNum: "40",
       univLabel: "Perguruan Tinggi Terdaftar",
-      chaptersNum: "31",
+      chaptersNum: "32",
       chaptersLabel: "CSIRT Berstatus STR BSSN",
-      regionsNum: "31 STR",
+      regionsNum: "32 STR",
       regionsLabel: "Status STR Jawa & DIY",
       missionNum: "4",
       missionLabel: "Layanan: IR • SOC • Riset • Edu",
       lead: "UGM, ITB, UI, ITS, UNAIR, UB, UNDIP, UNY, UMM, UII, UMY, BSI, Maranatha, IKMI, dll.",
-      status: "31 Kampus STR BSSN Resmi"
+      status: "32 Kampus STR BSSN Resmi"
     },
     sumatera: {
       name: "Sumatera (10 Kampus)",

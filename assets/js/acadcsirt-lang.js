@@ -248,13 +248,13 @@
       { id: "Data profil resmi universitas anggota, asal provinsi, unit CSIRT, status registrasi Surat Tanda Registrasi (STR) BSSN, dan spektrum layanan keamanan informasi sivitas akademika se-Indonesia.", en: "Official directory of member universities, provinces, CSIRT units, BSSN Registration Certificate (STR) status, and information security services across Indonesian higher education." },
       { id: "Data profil resmi universitas anggota, asal provinsi, unit CSIRT, status registrasi BSSN, dan spektrum layanan keamanan informasi.", en: "Official profile data of member universities, provinces, CSIRT units, BSSN verification status, and cybersecurity service spectrum." },
       { id: "Total Anggota:", en: "Total Members:" },
-      { id: "54 Perguruan Tinggi", en: "54 Universities" },
+      { id: "55 Perguruan Tinggi", en: "55 Universities" },
       { id: "Sertifikasi BSSN:", en: "BSSN Certification:" },
       { id: "44 CSIRT STR", en: "44 STR CSIRTs" },
       { id: "Cakupan:", en: "Coverage:" },
       { id: "5 Wilayah Nasional", en: "5 National Regions" },
       { id: "Status:", en: "Status:" },
-      { id: "44 STR • 10 Proses TTIS", en: "44 STR • 10 In Formation" },
+      { id: "44 STR • 11 Proses TTIS", en: "44 STR • 11 In Formation" },
       { id: "Semua Status", en: "All Statuses" },
       { id: "Aktif (STR BSSN)", en: "Active (BSSN STR)" },
       { id: "Proses TTIS (Belum STR)", en: "TTIS In-Progress (Pending STR)" },
@@ -263,8 +263,8 @@
       { id: "PTS (Swasta)", en: "Private (PTS)" },
       { id: "PTKIN (Keagamaan)", en: "State Islamic (PTKIN)" },
       { id: "Wilayah:", en: "Region:" },
-      { id: "Semua Wilayah (54)", en: "All Regions (54)" },
-      { id: "Jawa & DIY (39)", en: "Java & DIY (39)" },
+      { id: "Semua Wilayah (55)", en: "All Regions (55)" },
+      { id: "Jawa & DIY (40)", en: "Java & DIY (40)" },
       { id: "Sumatera (10)", en: "Sumatra (10)" },
       { id: "Kalimantan (2)", en: "Kalimantan (2)" },
       { id: "Sulawesi (2)", en: "Sulawesi (2)" },
@@ -2670,10 +2670,10 @@
     // 3. Stats Summary Badges
     var $statBadges = $('.dir-stat-badge');
     if ($statBadges.length >= 4) {
-      $($statBadges[0]).find('span').html(isEn ? 'Total Members: <strong>54 Universities</strong>' : 'Total Anggota: <strong>54 Perguruan Tinggi</strong>');
+      $($statBadges[0]).find('span').html(isEn ? 'Total Members: <strong>55 Universities</strong>' : 'Total Anggota: <strong>55 Perguruan Tinggi</strong>');
       $($statBadges[1]).find('span').html(isEn ? 'BSSN Certification: <strong>44 STR CSIRTs</strong>' : 'Sertifikasi BSSN: <strong>44 CSIRT STR</strong>');
       $($statBadges[2]).find('span').html(isEn ? 'Coverage: <strong>5 National Regions</strong>' : 'Cakupan: <strong>5 Wilayah Nasional</strong>');
-      $($statBadges[3]).find('span').html(isEn ? 'Status: <strong>44 STR &bull; 10 In Formation</strong>' : 'Status: <strong>44 STR &bull; 10 Proses TTIS</strong>');
+      $($statBadges[3]).find('span').html(isEn ? 'Status: <strong>44 STR &bull; 11 In Formation</strong>' : 'Status: <strong>44 STR &bull; 11 Proses TTIS</strong>');
     }
 
     // 4. Search Input Placeholder & Clear Tooltip
@@ -2702,8 +2702,8 @@
     $('.dir-pill-btn[data-region="bali-nusra"] .pill-text').text(isEn ? 'Bali & Nusa Tenggara' : 'Bali & Nusa Tenggara');
 
     // Mobile Region Select Options
-    $('#optMobRegionAll').text(isEn ? 'All Regions (54)' : 'Semua Wilayah (54)');
-    $('#optMobRegionJawa').text(isEn ? 'Java & DIY (39)' : 'Jawa & DIY (39)');
+    $('#optMobRegionAll').text(isEn ? 'All Regions (55)' : 'Semua Wilayah (55)');
+    $('#optMobRegionJawa').text(isEn ? 'Java & DIY (40)' : 'Jawa & DIY (40)');
     $('#optMobRegionSumatera').text(isEn ? 'Sumatra (10)' : 'Sumatera (10)');
     $('#optMobRegionKalimantan').text(isEn ? 'Kalimantan (2)' : 'Kalimantan (2)');
     $('#optMobRegionSulawesi').text(isEn ? 'Sulawesi (2)' : 'Sulawesi (2)');
