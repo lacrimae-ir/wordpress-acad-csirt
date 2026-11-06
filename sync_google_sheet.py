@@ -307,18 +307,23 @@ def rebuild_template_directory(campuses_data, stats):
 
     # B. Replace Header Badges
     content = re.sub(
-        r'Total Anggota:\s*<strong>\d+\s*Perguruan Tinggi</strong>',
-        f'Total Anggota: <strong>{stats["total"]} Perguruan Tinggi</strong>',
+        r'(<div class="dir-stat-badge" id="dirStatMembers">\s*<i class="fa-solid fa-graduation-cap"></i>\s*)<span[^>]*>[\s\S]*?</span>',
+        rf'\g<1><span data-lang-id="Total Anggota: <strong>{stats["total"]} Perguruan Tinggi</strong>" data-lang-en="Total Members: <strong>{stats["total"]} Universities</strong>">Total Anggota: <strong>{stats["total"]} Perguruan Tinggi</strong></span>',
         content
     )
     content = re.sub(
-        r'Sertifikasi BSSN:\s*<strong>\d+\s*CSIRT STR</strong>',
-        f'Sertifikasi BSSN: <strong>{stats["str"]} CSIRT STR</strong>',
+        r'(<div class="dir-stat-badge" id="dirStatBssn">\s*<i class="fa-solid fa-certificate"></i>\s*)<span[^>]*>[\s\S]*?</span>',
+        rf'\g<1><span data-lang-id="Sertifikasi BSSN: <strong>{stats["str"]} CSIRT STR</strong>" data-lang-en="BSSN Certification: <strong>{stats["str"]} STR CSIRTs</strong>">Sertifikasi BSSN: <strong>{stats["str"]} CSIRT STR</strong></span>',
         content
     )
     content = re.sub(
-        r'Status:\s*<strong>\d+\s*STR\s*&bull;\s*\d+\s*Proses TTIS</strong>',
-        f'Status: <strong>{stats["str"]} STR &bull; {stats["dev"]} Proses TTIS</strong>',
+        r'(<div class="dir-stat-badge" id="dirStatCoverage">\s*<i class="fa-solid fa-map-location-dot"></i>\s*)<span[^>]*>[\s\S]*?</span>',
+        rf'\g<1><span data-lang-id="Cakupan: <strong>5 Wilayah Nasional</strong>" data-lang-en="Coverage: <strong>5 National Regions</strong>">Cakupan: <strong>5 Wilayah Nasional</strong></span>',
+        content
+    )
+    content = re.sub(
+        r'(<div class="dir-stat-badge" id="dirStatOps">\s*<i class="fa-solid fa-shield-halved"></i>\s*)<span[^>]*>[\s\S]*?</span>',
+        rf'\g<1><span data-lang-id="Status: <strong>{stats["str"]} STR &bull; {stats["dev"]} Proses TTIS</strong>" data-lang-en="Status: <strong>{stats["str"]} STR &bull; {stats["dev"]} In Formation</strong>">Status: <strong>{stats["str"]} STR &bull; {stats["dev"]} Proses TTIS</strong></span>',
         content
     )
 
@@ -603,3 +608,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

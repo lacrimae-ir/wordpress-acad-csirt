@@ -8,3 +8,4 @@ echo Fetching latest dataset from Google Sheet...
 python sync_google_sheet.py
 echo.
 pause
+

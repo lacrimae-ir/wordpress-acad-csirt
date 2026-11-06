@@ -1238,19 +1238,19 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                 <div class="dir-stats-summary-bar">
                     <div class="dir-stat-badge" id="dirStatMembers">
                         <i class="fa-solid fa-graduation-cap"></i>
-                        <span>Total Anggota: <strong>55 Perguruan Tinggi</strong></span>
+                        <span data-lang-id="Total Anggota: <strong>55 Perguruan Tinggi</strong>" data-lang-en="Total Members: <strong>55 Universities</strong>">Total Anggota: <strong>55 Perguruan Tinggi</strong></span>
                     </div>
                     <div class="dir-stat-badge" id="dirStatBssn">
                         <i class="fa-solid fa-certificate"></i>
-                        <span>Sertifikasi BSSN: <strong>44 CSIRT STR</strong></span>
+                        <span data-lang-id="Sertifikasi BSSN: <strong>44 CSIRT STR</strong>" data-lang-en="BSSN Certification: <strong>44 STR CSIRTs</strong>">Sertifikasi BSSN: <strong>44 CSIRT STR</strong></span>
                     </div>
                     <div class="dir-stat-badge" id="dirStatCoverage">
                         <i class="fa-solid fa-map-location-dot"></i>
-                        <span>Cakupan: <strong>5 Wilayah Nasional</strong></span>
+                        <span data-lang-id="Cakupan: <strong>5 Wilayah Nasional</strong>" data-lang-en="Coverage: <strong>5 National Regions</strong>">Cakupan: <strong>5 Wilayah Nasional</strong></span>
                     </div>
                     <div class="dir-stat-badge" id="dirStatOps">
                         <i class="fa-solid fa-shield-halved"></i>
-                        <span>Status: <strong>44 STR &bull; 11 Proses TTIS</strong></span>
+                        <span data-lang-id="Status: <strong>44 STR &bull; 11 Proses TTIS</strong>" data-lang-en="Status: <strong>44 STR &bull; 11 In Formation</strong>">Status: <strong>44 STR &bull; 11 Proses TTIS</strong></span>
                     </div>
                 </div>
             </div>

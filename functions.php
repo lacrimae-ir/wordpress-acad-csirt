@@ -21,9 +21,15 @@ function bentol_enqueue_style() {
     wp_enqueue_style( "parent-style" , get_parent_theme_file_uri( "/style.css" ) );
 
     $theme_assets_uri = get_stylesheet_directory_uri();
-    // Static version to enable aggressive browser caching and avoid re-downloading CSS/JS on every request
-    $css_file = get_stylesheet_directory() . '/assets/css/acadcsirt-home.css';
-    $ver = file_exists( $css_file ) ? (string) filemtime( $css_file ) : '3.2.0';
+    $theme_dir        = get_stylesheet_directory();
+
+    // Cache-busting version resolver: Automatically busts browser cache whenever any asset is modified
+    $get_asset_ver = function( $rel_path ) use ( $theme_dir ) {
+        $full_path = $theme_dir . '/' . ltrim( $rel_path, '/' );
+        return file_exists( $full_path ) ? (string) filemtime( $full_path ) : '20261106_v55';
+    };
+
+    $ver = '20261106_v55';
 
     // ── GLOBAL: Adaptive UI Engine (device detect + dark/light mode) ─────────
     // Load di HEAD (in_footer=false) agar class & theme tersedia sebelum CSS render
@@ -31,7 +37,7 @@ function bentol_enqueue_style() {
     wp_enqueue_script(
         'acadcsirt-adaptive-ui',
         $theme_assets_uri . '/assets/js/acadcsirt-device-detect.js',
-        array(), $ver, false
+        array(), $get_asset_ver( '/assets/js/acadcsirt-device-detect.js' ), false
     );
 
     // ── GLOBAL: Anti-Bot Behavioral Engine ───────────────────────────────────
@@ -39,19 +45,19 @@ function bentol_enqueue_style() {
     wp_enqueue_script(
         'acadcsirt-antibot',
         $theme_assets_uri . '/assets/js/acadcsirt-antibot.js',
-        array(), $ver, true
+        array(), $get_asset_ver( '/assets/js/acadcsirt-antibot.js' ), true
     );
 
     // ── GLOBAL: Fingerprinting & UI Auto-Correction ───────────────────────────
-    wp_enqueue_script( 'acadcsirt-ui-fingerprint-js', $theme_assets_uri . '/assets/js/acadcsirt-ui-fingerprint.js', array(), $ver, false );
+    wp_enqueue_script( 'acadcsirt-ui-fingerprint-js', $theme_assets_uri . '/assets/js/acadcsirt-ui-fingerprint.js', array(), $get_asset_ver( '/assets/js/acadcsirt-ui-fingerprint.js' ), false );
 
     // ── GLOBAL: Language Switcher ─────────────────────────────────────────────
-    wp_enqueue_script( 'acadcsirt-lang-js', $theme_assets_uri . '/assets/js/acadcsirt-lang.js', array( 'jquery' ), $ver, true );
+    wp_enqueue_script( 'acadcsirt-lang-js', $theme_assets_uri . '/assets/js/acadcsirt-lang.js', array( 'jquery' ), $get_asset_ver( '/assets/js/acadcsirt-lang.js' ), true );
 
     // ── Front Page (Homepage) ─────────────────────────────────────────────────
     if ( is_front_page() || is_page_template( 'front-page.php' ) ) {
-        wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsirt-home.css', array(), $ver );
-        wp_enqueue_script( 'acadcsirt-home-js', $theme_assets_uri . '/assets/js/acadcsirt-home.js', array( 'jquery', 'gsap', 'gsap-scroll-trigger' ), $ver, true );
+        wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsirt-home.css', array(), $get_asset_ver( '/assets/css/acadcsirt-home.css' ) );
+        wp_enqueue_script( 'acadcsirt-home-js', $theme_assets_uri . '/assets/js/acadcsirt-home.js', array( 'jquery', 'gsap', 'gsap-scroll-trigger' ), $get_asset_ver( '/assets/js/acadcsirt-home.js' ), true );
     }
 
     // ── History Page ──────────────────────────────────────────────────────────
