@@ -8060,18 +8060,19 @@ html[data-theme="light"] .acad-footer-brand-logo {
                     </p>
 
                     <!-- Vertical Metrics List: Authentic ACAD-CSIRT Indicators -->
+                    <?php $acad_stats = function_exists( 'acadcsirt_get_sync_stats' ) ? acadcsirt_get_sync_stats() : array( 'total' => 55, 'str' => 44, 'dev' => 11 ); ?>
                     <div class="network-vertical-stats" id="networkVerticalStats">
                         <div class="v-stat-item" id="vStatItemUniv">
                             <div class="v-stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
                             <div class="v-stat-content">
-                                <span class="v-stat-num" id="vStatUnivNum">55</span>
+                                <span class="v-stat-num" id="vStatUnivNum"><?php echo esc_html( $acad_stats['total'] ); ?></span>
                                 <span class="v-stat-label" id="vStatUnivLabel">Perguruan Tinggi Terdaftar</span>
                             </div>
                         </div>
                         <div class="v-stat-item" id="vStatItemChapters">
                             <div class="v-stat-icon"><i class="fa-solid fa-certificate"></i></div>
                             <div class="v-stat-content">
-                                <span class="v-stat-num" id="vStatChaptersNum">44</span>
+                                <span class="v-stat-num" id="vStatChaptersNum"><?php echo esc_html( $acad_stats['str'] ); ?></span>
                                 <span class="v-stat-label" id="vStatChaptersLabel">CSIRT Berstatus STR BSSN</span>
                             </div>
                         </div>
@@ -8105,11 +8106,11 @@ html[data-theme="light"] .acad-footer-brand-logo {
                         <div class="network-map-legend">
                             <div class="n-legend-item">
                                 <span class="n-dot dot-univ" style="background:#10B981;border-color:#059669;"></span>
-                                <span>CSIRT Aktif (44 Kampus STR BSSN)</span>
+                                <span>CSIRT Aktif (<?php echo esc_html( $acad_stats['str'] ); ?> Kampus STR BSSN)</span>
                             </div>
                             <div class="n-legend-item">
                                 <span class="n-dot" style="background:#F59E0B;border: 1.5px solid #D97706;border-radius:50%;width:10px;height:10px;display:inline-block;"></span>
-                                <span>Proses TTIS (11 Kampus)</span>
+                                <span>Proses TTIS (<?php echo esc_html( $acad_stats['dev'] ); ?> Kampus)</span>
                             </div>
                             <div class="n-legend-item">
                                 <span class="n-dot dot-hub"></span>

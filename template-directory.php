@@ -1235,14 +1235,15 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     Data profil resmi universitas anggota, asal provinsi, unit CSIRT, status registrasi Surat Tanda Registrasi (STR) BSSN, dan spektrum layanan keamanan informasi sivitas akademika se-Indonesia.
                 </p>
 
+                <?php $acad_stats = function_exists( 'acadcsirt_get_sync_stats' ) ? acadcsirt_get_sync_stats() : array( 'total' => 55, 'str' => 44, 'dev' => 11 ); ?>
                 <div class="dir-stats-summary-bar">
                     <div class="dir-stat-badge" id="dirStatMembers">
                         <i class="fa-solid fa-graduation-cap"></i>
-                        <span data-lang-id="Total Anggota: <strong>55 Perguruan Tinggi</strong>" data-lang-en="Total Members: <strong>55 Universities</strong>">Total Anggota: <strong>55 Perguruan Tinggi</strong></span>
+                        <span data-lang-id="Total Anggota: <strong><?php echo esc_html( $acad_stats['total'] ); ?> Perguruan Tinggi</strong>" data-lang-en="Total Members: <strong><?php echo esc_html( $acad_stats['total'] ); ?> Universities</strong>">Total Anggota: <strong><?php echo esc_html( $acad_stats['total'] ); ?> Perguruan Tinggi</strong></span>
                     </div>
                     <div class="dir-stat-badge" id="dirStatBssn">
                         <i class="fa-solid fa-certificate"></i>
-                        <span data-lang-id="Sertifikasi BSSN: <strong>44 CSIRT STR</strong>" data-lang-en="BSSN Certification: <strong>44 STR CSIRTs</strong>">Sertifikasi BSSN: <strong>44 CSIRT STR</strong></span>
+                        <span data-lang-id="Sertifikasi BSSN: <strong><?php echo esc_html( $acad_stats['str'] ); ?> CSIRT STR</strong>" data-lang-en="BSSN Certification: <strong><?php echo esc_html( $acad_stats['str'] ); ?> STR CSIRTs</strong>">Sertifikasi BSSN: <strong><?php echo esc_html( $acad_stats['str'] ); ?> CSIRT STR</strong></span>
                     </div>
                     <div class="dir-stat-badge" id="dirStatCoverage">
                         <i class="fa-solid fa-map-location-dot"></i>
@@ -1250,7 +1251,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     </div>
                     <div class="dir-stat-badge" id="dirStatOps">
                         <i class="fa-solid fa-shield-halved"></i>
-                        <span data-lang-id="Status: <strong>44 STR &bull; 11 Proses TTIS</strong>" data-lang-en="Status: <strong>44 STR &bull; 11 In Formation</strong>">Status: <strong>44 STR &bull; 11 Proses TTIS</strong></span>
+                        <span data-lang-id="Status: <strong><?php echo esc_html( $acad_stats['str'] ); ?> STR &bull; <?php echo esc_html( $acad_stats['dev'] ); ?> Proses TTIS</strong>" data-lang-en="Status: <strong><?php echo esc_html( $acad_stats['str'] ); ?> STR &bull; <?php echo esc_html( $acad_stats['dev'] ); ?> In Formation</strong>">Status: <strong><?php echo esc_html( $acad_stats['str'] ); ?> STR &bull; <?php echo esc_html( $acad_stats['dev'] ); ?> Proses TTIS</strong></span>
                     </div>
                 </div>
             </div>

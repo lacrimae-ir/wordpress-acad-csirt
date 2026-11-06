@@ -509,6 +509,12 @@ if ( file_exists( $form_handlers ) ) {
     require_once $form_handlers;
 }
 
+// ACAD-CSIRT: Live Google Sheet Synchronization Suite & Dataset Manager
+$sheet_sync_file = get_stylesheet_directory() . '/inc/acadcsirt-sheet-sync.php';
+if ( file_exists( $sheet_sync_file ) ) {
+    require_once $sheet_sync_file;
+}
+
 /**
  * ACAD-CSIRT: SMTP Configuration Engine via phpmailer_init
  * Mendukung Gmail SMTP maupun cPanel Webmail SMTP / Custom SMTP tanpa plugin.
