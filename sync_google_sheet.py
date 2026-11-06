@@ -472,8 +472,6 @@ def update_home_js(stats):
       chaptersLabel: "CSIRT Berstatus STR BSSN",
       regionsNum: "5",
       regionsLabel: "Wilayah Terkoneksi Nasional",
-      missionNum: "4",
-      missionLabel: "Layanan: IR • SOC • Riset • Edu",
       lead: "{stats["total"]} Kampus Nasional ({stats["str"]} Terdaftar STR BSSN, {stats["dev"]} Dalam Pembentukan TTIS)",
       status: "{stats["str"]} Kampus Terverifikasi STR BSSN"
     }},'''
@@ -491,8 +489,6 @@ def update_home_js(stats):
       chaptersLabel: "CSIRT Berstatus STR BSSN",
       regionsNum: "{stats["jawa_str"]} STR",
       regionsLabel: "Status STR Jawa & DIY",
-      missionNum: "4",
-      missionLabel: "Layanan: IR • SOC • Riset • Edu",
       lead: "UGM, ITB, UI, ITS, UNAIR, UB, UNDIP, UNY, UMM, UII, UMY, BSI, Maranatha, IKMI, dll.",
       status: "{stats["jawa_str"]} Kampus STR BSSN Resmi"
     }},'''

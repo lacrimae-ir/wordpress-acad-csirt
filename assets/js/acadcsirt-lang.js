@@ -707,11 +707,6 @@
       en: 'Provinces Connected'
     },
     {
-      selector: '#vStatMissionLabel',
-      id: 'Layanan: IR • SOC • Riset • Edu',
-      en: 'Services: IR • SOC • Research • Edu'
-    },
-    {
       selector: '#btnExploreDirectory span',
       id: 'JELAJAHI DIREKTORI KAMPUS',
       en: 'EXPLORE CAMPUS DIRECTORY'

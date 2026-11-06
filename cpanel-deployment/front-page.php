@@ -8082,13 +8082,6 @@ html[data-theme="light"] .acad-footer-brand-logo {
                                 <span class="v-stat-label" id="vStatRegionsLabel">Wilayah Terkoneksi Nasional</span>
                             </div>
                         </div>
-                        <div class="v-stat-item" id="vStatItemMission">
-                            <div class="v-stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                            <div class="v-stat-content">
-                                <span class="v-stat-num" id="vStatMissionNum">4</span>
-                                <span class="v-stat-label" id="vStatMissionLabel">Layanan: IR • SOC • Riset • Edu</span>
-                            </div>
-                        </div>
                     </div>
 
                     <div class="network-cta-wrap">

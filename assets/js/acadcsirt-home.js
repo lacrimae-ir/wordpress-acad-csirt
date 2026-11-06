@@ -1458,9 +1458,7 @@ document.addEventListener("DOMContentLoaded", function () {
       chaptersLabel: "CSIRT Berstatus STR BSSN",
       regionsNum: "5",
       regionsLabel: "Wilayah Terkoneksi Nasional",
-      missionNum: "4",
-      missionLabel: "Layanan: IR • SOC • Riset • Edu",
-      lead: "55 Kampus Nasional (44 Terdaftar STR BSSN, 11 Dalam Pembentukan TTIS)",
+lead: "55 Kampus Nasional (44 Terdaftar STR BSSN, 11 Dalam Pembentukan TTIS)",
       status: "44 Kampus Terverifikasi STR BSSN"
     },
     jawa: {
@@ -1472,9 +1470,7 @@ document.addEventListener("DOMContentLoaded", function () {
       chaptersLabel: "CSIRT Berstatus STR BSSN",
       regionsNum: "32 STR",
       regionsLabel: "Status STR Jawa & DIY",
-      missionNum: "4",
-      missionLabel: "Layanan: IR • SOC • Riset • Edu",
-      lead: "UGM, ITB, UI, ITS, UNAIR, UB, UNDIP, UNY, UMM, UII, UMY, BSI, Maranatha, IKMI, dll.",
+lead: "UGM, ITB, UI, ITS, UNAIR, UB, UNDIP, UNY, UMM, UII, UMY, BSI, Maranatha, IKMI, dll.",
       status: "32 Kampus STR BSSN Resmi"
     },
     sumatera: {
@@ -1486,9 +1482,7 @@ document.addEventListener("DOMContentLoaded", function () {
       chaptersLabel: "CSIRT Berstatus STR BSSN",
       regionsNum: "9 STR",
       regionsLabel: "Status STR Sumatera",
-      missionNum: "4",
-      missionLabel: "Layanan: IR • Monitoring • Edukasi",
-      lead: "UBBG Banda Aceh, IIB Darmajaya, IAIN Curup, Bina Darma, UAP, UM Metro, MDP, Teknokrat, UIN Suska",
+lead: "UBBG Banda Aceh, IIB Darmajaya, IAIN Curup, Bina Darma, UAP, UM Metro, MDP, Teknokrat, UIN Suska",
       status: "9 Kampus STR BSSN Resmi"
     },
     kalimantan: {
@@ -1500,9 +1494,7 @@ document.addEventListener("DOMContentLoaded", function () {
       chaptersLabel: "CSIRT Berstatus STR BSSN",
       regionsNum: "1 STR",
       regionsLabel: "Status STR Kalimantan",
-      missionNum: "4",
-      missionLabel: "Layanan: IR • SOC • Edukasi",
-      lead: "UINSI Samarinda (STR BSSN) & UIN Palangka Raya (Proses TTIS)",
+lead: "UINSI Samarinda (STR BSSN) & UIN Palangka Raya (Proses TTIS)",
       status: "1 Kampus STR BSSN Resmi"
     },
     sulawesi: {
@@ -1514,9 +1506,7 @@ document.addEventListener("DOMContentLoaded", function () {
       chaptersLabel: "CSIRT Berstatus STR BSSN",
       regionsNum: "1 STR",
       regionsLabel: "Status STR Sulawesi",
-      missionNum: "4",
-      missionLabel: "Layanan: IR • SOC • Edukasi",
-      lead: "Universitas Hasanuddin (STR BSSN) & IAIN Bone (Proses TTIS)",
+lead: "Universitas Hasanuddin (STR BSSN) & IAIN Bone (Proses TTIS)",
       status: "1 Kampus STR BSSN Resmi"
     },
     "bali-nusra": {
@@ -1528,9 +1518,7 @@ document.addEventListener("DOMContentLoaded", function () {
       chaptersLabel: "CSIRT Berstatus STR BSSN",
       regionsNum: "1 STR",
       regionsLabel: "Status STR Bali & Nusra",
-      missionNum: "4",
-      missionLabel: "Layanan: IR • SOC • Edukasi",
-      lead: "Universitas Mataram (UNRAM-CSIRT Terdaftar STR BSSN)",
+lead: "Universitas Mataram (UNRAM-CSIRT Terdaftar STR BSSN)",
       status: "1 Kampus STR BSSN Resmi"
     }
   };
@@ -1546,8 +1534,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const elChaptersLabel = document.getElementById("vStatChaptersLabel");
     const elRegions = document.getElementById("vStatRegionsNum");
     const elRegionsLabel = document.getElementById("vStatRegionsLabel");
-    const elMission = document.getElementById("vStatMissionNum");
-    const elMissionLabel = document.getElementById("vStatMissionLabel");
 
     if (elUniv) {
       if (elUniv.textContent !== info.univNum) {
@@ -1581,9 +1567,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
     if (elRegionsLabel && info.regionsLabel) elRegionsLabel.textContent = info.regionsLabel;
-
-    if (elMission && info.missionNum) elMission.textContent = info.missionNum;
-    if (elMissionLabel && info.missionLabel) elMissionLabel.textContent = info.missionLabel;
   }
 
   // Tooltip position calculator
