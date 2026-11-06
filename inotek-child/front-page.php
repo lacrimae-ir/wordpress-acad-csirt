@@ -76,7 +76,7 @@ window.campusDataRegistry = {
         "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
         "province": "Watampone, Bone, Sulawesi Selatan",
         "email": "csirt@iainbone.ac.id",
-        "web": "-",
+        "web": "https://utipd.iain-bone.ac.id/",
         "fullDesc": "Watampone, Bone, Sulawesi Selatan. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
         "services": [
             "Pengamanan Internal",
@@ -214,7 +214,7 @@ window.campusDataRegistry = {
         "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
         "province": "Tangerang Selatan, Banten",
         "email": "csirt@polteksahid.ac.id",
-        "web": "-",
+        "web": "https://ttis.polteksahid.ac.id/",
         "fullDesc": "Tangerang Selatan, Banten. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
         "services": [
             "Pengamanan Internal",
@@ -1281,6 +1281,29 @@ window.campusDataRegistry = {
             "Edukasi Siber"
         ],
         "logo": "logo-ut.svg"
+    },
+    "iainmadura": {
+        "univName": "IAIN Madura (Institut Agama Islam Negeri Madura)",
+        "csirtName": "IAINMadura-CSIRT",
+        "type": "PTKIN",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Aktif (STR BSSN)",
+        "statusClass": "status-active",
+        "leadDept": "UPT TIPD IAIN Madura",
+        "strNumber": "STR Terdaftar Resmi BSSN",
+        "date": "STR Terdaftar Resmi",
+        "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
+        "province": "Pamekasan, Madura, Jawa Timur",
+        "email": "csirt@iainmadura.ac.id",
+        "web": "-",
+        "fullDesc": "Pamekasan, Madura, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
+        "services": [
+            "Incident Response",
+            "Koordinasi Insiden",
+            "Pemantauan Siber",
+            "Edukasi Siber"
+        ],
+        "logo": "logo-iainmadura.png"
     }
 };
 
@@ -1321,7 +1344,7 @@ window.campusDataRegistryEn = {
         "rfcCompliance": "TTIS Profile & Guidelines Drafting",
         "province": "Watampone, Bone, Sulawesi Selatan",
         "email": "csirt@iainbone.ac.id",
-        "web": "-",
+        "web": "https://utipd.iain-bone.ac.id/",
         "fullDesc": "Watampone, Bone, Sulawesi Selatan. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
         "services": [
             "Internal Defense",
@@ -1459,7 +1482,7 @@ window.campusDataRegistryEn = {
         "rfcCompliance": "TTIS Profile & Guidelines Drafting",
         "province": "Tangerang Selatan, Banten",
         "email": "csirt@polteksahid.ac.id",
-        "web": "-",
+        "web": "https://ttis.polteksahid.ac.id/",
         "fullDesc": "Tangerang Selatan, Banten. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
         "services": [
             "Internal Defense",
@@ -2526,6 +2549,29 @@ window.campusDataRegistryEn = {
             "Cybersecurity Education"
         ],
         "logo": "logo-ut.svg"
+    },
+    "iainmadura": {
+        "univName": "IAIN Madura (Institut Agama Islam Negeri Madura)",
+        "csirtName": "IAINMadura-CSIRT",
+        "type": "Islamic State (PTKIN)",
+        "regionBadge": "Jawa & DIY",
+        "statusText": "Active (BSSN STR)",
+        "statusClass": "status-active",
+        "leadDept": "UPT TIPD IAIN Madura",
+        "strNumber": "Official BSSN STR Registered",
+        "date": "STR Officially Registered",
+        "rfcCompliance": "RFC 2350 Registered & Published",
+        "province": "Pamekasan, Madura, Jawa Timur",
+        "email": "csirt@iainmadura.ac.id",
+        "web": "-",
+        "fullDesc": "Pamekasan, Madura, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
+        "services": [
+            "Incident Response",
+            "Incident Coordination",
+            "Cyber Threat Monitoring",
+            "Cybersecurity Education"
+        ],
+        "logo": "logo-iainmadura.png"
     }
 };
 
@@ -2594,11 +2640,26 @@ window.openCampusModal = function(campusId) {
     elEmailLink.textContent = data.email;
   }
   if (elWebLink) {
-    elWebLink.href = data.web;
-    elWebLink.innerHTML = data.web.replace(/^https?:\/\//, "") + ' <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+    if (data.web && data.web !== "-") {
+      elWebLink.href = data.web;
+      elWebLink.innerHTML = data.web.replace(/^https?:\/\//, "").replace(/\/$/, "") + ' <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+      elWebLink.style.pointerEvents = "auto";
+      elWebLink.style.opacity = "1";
+    } else {
+      elWebLink.removeAttribute("href");
+      elWebLink.innerHTML = '<span style="color: #94A3B8; font-size: 0.85rem;">- (Belum Memiliki Portal CSIRT)</span>';
+      elWebLink.style.pointerEvents = "none";
+      elWebLink.style.opacity = "0.75";
+    }
   }
   if (elVisitBtn) {
-    elVisitBtn.href = data.web;
+    if (data.web && data.web !== "-") {
+      elVisitBtn.href = data.web;
+      elVisitBtn.style.display = "inline-flex";
+    } else {
+      elVisitBtn.removeAttribute("href");
+      elVisitBtn.style.display = "none";
+    }
   }
 
   var elFullDesc = document.getElementById("cmFullDesc");

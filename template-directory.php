@@ -1360,7 +1360,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-akperhuskaya.png?v=20261105_v3" alt="Logo Akademi Keperawatan Husada Karya Jaya" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-akperhuskaya.png?v=20261106_v1" alt="Logo Akademi Keperawatan Husada Karya Jaya" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
@@ -1397,7 +1397,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-iainbone.png?v=20261105_v3" alt="Logo Institut Agama Islam Negeri Bone" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-iainbone.png?v=20261106_v1" alt="Logo Institut Agama Islam Negeri Bone" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
@@ -1421,7 +1421,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                                <span class="cp-val"><a href="https://utipd.iain-bone.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">utipd.iain-bone.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
@@ -1434,7 +1434,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-iaincurup.png?v=20261105_v3" alt="Logo Institut Agama Islam Negeri Curup" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-iaincurup.png?v=20261106_v1" alt="Logo Institut Agama Islam Negeri Curup" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1471,7 +1471,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-darmajaya.png?v=20261105_v3" alt="Logo Institut Informatika dan Bisnis Darmaja" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-darmajaya.png?v=20261106_v1" alt="Logo Institut Informatika dan Bisnis Darmaja" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1508,7 +1508,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-itb.png?v=20261105_v3" alt="Logo Institut Teknologi Bandung" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-itb.png?v=20261106_v1" alt="Logo Institut Teknologi Bandung" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1545,7 +1545,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-its.svg?v=20261105_v3" alt="Logo Institut Teknologi Sepuluh Nopember" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-its.svg?v=20261106_v1" alt="Logo Institut Teknologi Sepuluh Nopember" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1582,7 +1582,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-pnj.png?v=20261105_v3" alt="Logo Politeknik Negeri Jakarta" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-pnj.png?v=20261106_v1" alt="Logo Politeknik Negeri Jakarta" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1619,7 +1619,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-polteksahid.png?v=20261105_v3" alt="Logo Politeknik Sahid" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-polteksahid.png?v=20261106_v1" alt="Logo Politeknik Sahid" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
@@ -1643,7 +1643,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
+                                <span class="cp-val"><a href="https://ttis.polteksahid.ac.id/" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">ttis.polteksahid.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
                             </div>
                         </div>
 
@@ -1656,7 +1656,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-poltekssn.png?v=20261105_v3" alt="Logo Politeknik Siber dan Sandi Negara" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-poltekssn.png?v=20261106_v1" alt="Logo Politeknik Siber dan Sandi Negara" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1693,7 +1693,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ikmi.png?v=20261105_v3" alt="Logo Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ikmi.png?v=20261106_v1" alt="Logo Sekolah Tinggi Manajemen Informatika dan Komputer IKMI Cirebon" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1730,7 +1730,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-stpn.svg?v=20261105_v3" alt="Logo Sekolah Tinggi Pertanahan Nasional" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-stpn.svg?v=20261106_v1" alt="Logo Sekolah Tinggi Pertanahan Nasional" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1767,7 +1767,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-sttbandung.png?v=20261105_v3" alt="Logo Sekolah Tinggi Teknologi Bandung STT Bandung" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-sttbandung.png?v=20261106_v1" alt="Logo Sekolah Tinggi Teknologi Bandung STT Bandung" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
@@ -1804,7 +1804,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-sttiniit.jpg?v=20261105_v3" alt="Logo Sekolah Tinggi Teknologi Informasi NIIT" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-sttiniit.jpg?v=20261106_v1" alt="Logo Sekolah Tinggi Teknologi Informasi NIIT" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
@@ -1841,7 +1841,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uta45.jpg?v=20261105_v3" alt="Logo Universitas 17 Agustus 1945 Jakarta" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uta45.jpg?v=20261106_v1" alt="Logo Universitas 17 Agustus 1945 Jakarta" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1878,7 +1878,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uad.png?v=20261105_v3" alt="Logo Universitas Ahmad Dahlan" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uad.png?v=20261106_v1" alt="Logo Universitas Ahmad Dahlan" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1915,7 +1915,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unair.png?v=20261105_v3" alt="Logo Universitas Airlangga" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unair.png?v=20261106_v1" alt="Logo Universitas Airlangga" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1952,7 +1952,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uap.png?v=20261105_v3" alt="Logo Universitas Aisyah Pringsewu" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uap.png?v=20261106_v1" alt="Logo Universitas Aisyah Pringsewu" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -1989,7 +1989,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubharajaya.png?v=20261105_v3" alt="Logo Universitas Bhayangkara Jakarta Raya" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubharajaya.png?v=20261106_v1" alt="Logo Universitas Bhayangkara Jakarta Raya" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2026,7 +2026,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubbg.png?v=20261105_v3" alt="Logo Universitas Bina Bangsa Getsempena" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubbg.png?v=20261106_v1" alt="Logo Universitas Bina Bangsa Getsempena" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2063,7 +2063,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-binadarma.png?v=20261105_v3" alt="Logo Universitas Bina Darma" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-binadarma.png?v=20261106_v1" alt="Logo Universitas Bina Darma" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2100,7 +2100,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-bsi.png?v=20261105_v3" alt="Logo Universitas Bina Sarana Informatika" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-bsi.png?v=20261106_v1" alt="Logo Universitas Bina Sarana Informatika" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2137,7 +2137,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ub.svg?v=20261105_v3" alt="Logo Universitas Brawijaya" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ub.svg?v=20261106_v1" alt="Logo Universitas Brawijaya" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2174,7 +2174,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubpkarawang.png?v=20261105_v3" alt="Logo Universitas Buana Perjuangan Karawang" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ubpkarawang.png?v=20261106_v1" alt="Logo Universitas Buana Perjuangan Karawang" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
@@ -2211,7 +2211,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-budiluhur.png?v=20261105_v3" alt="Logo Universitas Budi Luhur" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-budiluhur.png?v=20261106_v1" alt="Logo Universitas Budi Luhur" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2248,7 +2248,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-udinus.jpg?v=20261105_v3" alt="Logo Universitas Dian Nuswantoro" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-udinus.jpg?v=20261106_v1" alt="Logo Universitas Dian Nuswantoro" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2285,7 +2285,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-undip.png?v=20261105_v3" alt="Logo Universitas Diponegoro" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-undip.png?v=20261106_v1" alt="Logo Universitas Diponegoro" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2322,7 +2322,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ugm.svg?v=20261105_v3" alt="Logo Universitas Gadjah Mada" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ugm.svg?v=20261106_v1" alt="Logo Universitas Gadjah Mada" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2359,7 +2359,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unhas.png?v=20261105_v3" alt="Logo Universitas Hasanuddin" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unhas.png?v=20261106_v1" alt="Logo Universitas Hasanuddin" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2396,7 +2396,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ui.svg?v=20261105_v3" alt="Logo Universitas Indonesia" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ui.svg?v=20261106_v1" alt="Logo Universitas Indonesia" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2433,7 +2433,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uii.svg?v=20261105_v3" alt="Logo Universitas Islam Indonesia" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uii.svg?v=20261106_v1" alt="Logo Universitas Islam Indonesia" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2470,7 +2470,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsaizu.svg?v=20261105_v3" alt="Logo Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsaizu.svg?v=20261106_v1" alt="Logo Universitas Islam Negeri Prof. K.H. Saifuddin Zuhri Purwokerto" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2507,7 +2507,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsi.png?v=20261105_v3" alt="Logo Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsi.png?v=20261106_v1" alt="Logo Universitas Islam Negeri Sultan Aji Muhammad Idris Samarinda" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2544,7 +2544,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinjuraisiwo.png?v=20261105_v3" alt="Logo Universitas Islam Negeri Jurai Siwo Lampung" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinjuraisiwo.png?v=20261106_v1" alt="Logo Universitas Islam Negeri Jurai Siwo Lampung" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
@@ -2581,7 +2581,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinponorogo.png?v=20261105_v3" alt="Logo Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinponorogo.png?v=20261106_v1" alt="Logo Universitas Islam Negeri Kiai Ageng Muhammad Besari Ponorogo" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2618,7 +2618,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinpalangka.jpg?v=20261105_v3" alt="Logo Universitas Islam Negeri Palangka Raya" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinpalangka.jpg?v=20261106_v1" alt="Logo Universitas Islam Negeri Palangka Raya" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
@@ -2655,7 +2655,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsuska.png?v=20261105_v3" alt="Logo Universitas Islam Negeri Sultan Syarif Kasim Riau" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsuska.png?v=20261106_v1" alt="Logo Universitas Islam Negeri Sultan Syarif Kasim Riau" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2692,7 +2692,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsgd.jpg?v=20261105_v3" alt="Logo Universitas Islam Negeri Sunan Gunung Djati Bandung" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinsgd.jpg?v=20261106_v1" alt="Logo Universitas Islam Negeri Sunan Gunung Djati Bandung" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2729,7 +2729,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinmaliki.png?v=20261105_v3" alt="Logo Universitas Islam Negeri Maulana Malik Ibrahim Malang" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uinmaliki.png?v=20261106_v1" alt="Logo Universitas Islam Negeri Maulana Malik Ibrahim Malang" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2766,7 +2766,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uniji.png?v=20261105_v3" alt="Logo Universitas Jakarta Internasional" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uniji.png?v=20261106_v1" alt="Logo Universitas Jakarta Internasional" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
@@ -2803,7 +2803,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-atmajaya.svg?v=20261105_v3" alt="Logo Universitas Katolik Atma Jaya" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-atmajaya.svg?v=20261106_v1" alt="Logo Universitas Katolik Atma Jaya" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2840,7 +2840,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-maranatha.svg?v=20261105_v3" alt="Logo Universitas Kristen Maranatha Bandung" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-maranatha.svg?v=20261106_v1" alt="Logo Universitas Kristen Maranatha Bandung" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2877,7 +2877,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ukpetra.svg?v=20261105_v3" alt="Logo Universitas Kristen Petra" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ukpetra.svg?v=20261106_v1" alt="Logo Universitas Kristen Petra" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2914,7 +2914,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uksw.svg?v=20261105_v3" alt="Logo Universitas Kristen Satya Wacana" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uksw.svg?v=20261106_v1" alt="Logo Universitas Kristen Satya Wacana" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2951,7 +2951,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uniku.png?v=20261105_v3" alt="Logo Universitas Kuningan" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uniku.png?v=20261106_v1" alt="Logo Universitas Kuningan" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -2988,7 +2988,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unma.png?v=20261105_v3" alt="Logo Universitas Majalengka" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unma.png?v=20261106_v1" alt="Logo Universitas Majalengka" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-dev" data-lang-id="Proses TTIS (Belum STR)" data-lang-en="TTIS In-Progress (No STR)"><i class="fa-solid fa-hourglass-half"></i> Proses TTIS (Belum STR)</span>
                         </div>
@@ -3025,7 +3025,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unram.png?v=20261105_v3" alt="Logo Universitas Mataram" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unram.png?v=20261106_v1" alt="Logo Universitas Mataram" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -3062,7 +3062,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umm.svg?v=20261105_v3" alt="Logo Universitas Muhammadiyah Malang" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umm.svg?v=20261106_v1" alt="Logo Universitas Muhammadiyah Malang" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -3099,7 +3099,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ummetro.png?v=20261105_v3" alt="Logo Universitas Muhammadiyah Metro" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ummetro.png?v=20261106_v1" alt="Logo Universitas Muhammadiyah Metro" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -3136,7 +3136,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umy.png?v=20261105_v3" alt="Logo Universitas Muhammadiyah Yogyakarta" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-umy.png?v=20261106_v1" alt="Logo Universitas Muhammadiyah Yogyakarta" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -3173,7 +3173,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-mdp.png?v=20261105_v3" alt="Logo Universitas Multi Data Palembang" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-mdp.png?v=20261106_v1" alt="Logo Universitas Multi Data Palembang" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -3210,7 +3210,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uny.svg?v=20261105_v3" alt="Logo Universitas Negeri Yogyakarta" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uny.svg?v=20261106_v1" alt="Logo Universitas Negeri Yogyakarta" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -3247,7 +3247,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unm.png?v=20261105_v3" alt="Logo Universitas Nusa Mandiri" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-unm.png?v=20261106_v1" alt="Logo Universitas Nusa Mandiri" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -3284,7 +3284,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uti.png?v=20261105_v3" alt="Logo Universitas Teknokrat Indonesia" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-uti.png?v=20261106_v1" alt="Logo Universitas Teknokrat Indonesia" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -3321,7 +3321,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ut.svg?v=20261105_v3" alt="Logo Universitas Terbuka" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-ut.svg?v=20261106_v1" alt="Logo Universitas Terbuka" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -3358,7 +3358,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                     <div class="campus-card-inner">
                         <div class="campus-top">
                             <div class="campus-univ-logo-wrap">
-                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-iainmadura.png?v=20261105_v3" alt="Logo IAIN Madura (Institut Agama Islam Negeri Madura)" class="campus-univ-logo" loading="lazy" />
+                                <img src="<?php echo esc_url( get_stylesheet_directory_uri() ); ?>/assets/images/univ/logo-iainmadura.png?v=20261106_v1" alt="Logo IAIN Madura (Institut Agama Islam Negeri Madura)" class="campus-univ-logo" loading="lazy" />
                             </div>
                             <span class="campus-status-pill status-active" data-lang-id="Aktif (STR BSSN)" data-lang-en="Active (BSSN STR)"><i class="fa-solid fa-circle-check"></i> Aktif (STR BSSN)</span>
                         </div>
@@ -3382,7 +3382,7 @@ html[data-theme="light"] .dir-stat-badge strong { color: #0F172A; }
                             </div>
                             <div class="campus-point-row">
                                 <span class="cp-label"><i class="fa-solid fa-link"></i> Link CSIRT:</span>
-                                <span class="cp-val"><a href="https://csirt.iainmadura.ac.id" target="_blank" rel="noopener noreferrer" class="cp-csirt-link" onclick="event.stopPropagation();">csirt.iainmadura.ac.id <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                                <span class="cp-val"><span class="cp-csirt-pending" style="color: #94A3B8; font-size: 0.82rem;">- (Belum Memiliki Portal CSIRT)</span></span>
                             </div>
                         </div>
 
@@ -3559,7 +3559,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
         "province": "Watampone, Bone, Sulawesi Selatan",
         "email": "csirt@iainbone.ac.id",
-        "web": "-",
+        "web": "https://utipd.iain-bone.ac.id/",
         "fullDesc": "Watampone, Bone, Sulawesi Selatan. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
         "services": [
             "Pengamanan Internal",
@@ -3697,7 +3697,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "rfcCompliance": "Penyusunan Pedoman & Profil TTIS",
         "province": "Tangerang Selatan, Banten",
         "email": "csirt@polteksahid.ac.id",
-        "web": "-",
+        "web": "https://ttis.polteksahid.ac.id/",
         "fullDesc": "Tangerang Selatan, Banten. Dalam tahap akselerasi pembentukan Tim Tanggap Insiden Siber (TTIS) dan persiapan registrasi STR BSSN.",
         "services": [
             "Pengamanan Internal",
@@ -4778,7 +4778,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "rfcCompliance": "RFC 2350 Terdaftar & Terpublikasi",
         "province": "Pamekasan, Madura, Jawa Timur",
         "email": "csirt@iainmadura.ac.id",
-        "web": "https://csirt.iainmadura.ac.id",
+        "web": "-",
         "fullDesc": "Pamekasan, Madura, Jawa Timur. Unit tanggap insiden siber resmi terdaftar STR BSSN dalam jejaring pertahanan siber akademik nasional.",
         "services": [
             "Incident Response",
@@ -4827,7 +4827,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "rfcCompliance": "TTIS Profile & Guidelines Drafting",
         "province": "Watampone, Bone, Sulawesi Selatan",
         "email": "csirt@iainbone.ac.id",
-        "web": "-",
+        "web": "https://utipd.iain-bone.ac.id/",
         "fullDesc": "Watampone, Bone, Sulawesi Selatan. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
         "services": [
             "Internal Defense",
@@ -4965,7 +4965,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "rfcCompliance": "TTIS Profile & Guidelines Drafting",
         "province": "Tangerang Selatan, Banten",
         "email": "csirt@polteksahid.ac.id",
-        "web": "-",
+        "web": "https://ttis.polteksahid.ac.id/",
         "fullDesc": "Tangerang Selatan, Banten. In the process of establishing the Campus CSIRT/TTIS and preparing for official BSSN STR registration.",
         "services": [
             "Internal Defense",
@@ -6046,7 +6046,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "rfcCompliance": "RFC 2350 Registered & Published",
         "province": "Pamekasan, Madura, Jawa Timur",
         "email": "csirt@iainmadura.ac.id",
-        "web": "https://csirt.iainmadura.ac.id",
+        "web": "-",
         "fullDesc": "Pamekasan, Madura, Jawa Timur. Official cyber incident response team with BSSN STR registration within the national academic cyber network.",
         "services": [
             "Incident Response",
@@ -6324,11 +6324,26 @@ document.addEventListener("DOMContentLoaded", function () {
             elEmailLink.textContent = data.email;
         }
         if (elWebLink) {
-            elWebLink.href = data.web;
-            elWebLink.innerHTML = data.web.replace(/^https?:\/\//, "") + ' <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+            if (data.web && data.web !== "-") {
+                elWebLink.href = data.web;
+                elWebLink.innerHTML = data.web.replace(/^https?:\/\//, "").replace(/\/$/, "") + ' <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+                elWebLink.style.pointerEvents = "auto";
+                elWebLink.style.opacity = "1";
+            } else {
+                elWebLink.removeAttribute("href");
+                elWebLink.innerHTML = '<span style="color: #94A3B8; font-size: 0.85rem;">- (Belum Memiliki Portal CSIRT)</span>';
+                elWebLink.style.pointerEvents = "none";
+                elWebLink.style.opacity = "0.75";
+            }
         }
         if (elVisitBtn) {
-            elVisitBtn.href = data.web;
+            if (data.web && data.web !== "-") {
+                elVisitBtn.href = data.web;
+                elVisitBtn.style.display = "inline-flex";
+            } else {
+                elVisitBtn.removeAttribute("href");
+                elVisitBtn.style.display = "none";
+            }
         }
 
         // Full Description & Scope

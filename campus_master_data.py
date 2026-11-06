@@ -100,7 +100,7 @@ campuses_data = [
         "province": "Watampone, Bone, Sulawesi Selatan",
         "status": "developing",
         "statusText": "Proses TTIS (Belum STR)",
-        "web": "-",
+        "web": "https://utipd.iain-bone.ac.id/",
         "logo_file": "logo-iainbone.png",
         "x": 585.0, "y": 288.0
     },
@@ -184,7 +184,7 @@ campuses_data = [
         "province": "Tangerang Selatan, Banten",
         "status": "developing",
         "statusText": "Proses TTIS (Belum STR)",
-        "web": "-",
+        "web": "https://ttis.polteksahid.ac.id/",
         "logo_file": "logo-polteksahid.png",
         "x": 302.0, "y": 328.0
     },
@@ -842,7 +842,7 @@ campuses_data = [
         "province": "Pamekasan, Madura, Jawa Timur",
         "status": "active",
         "statusText": "Aktif (STR BSSN)",
-        "web": "https://csirt.iainmadura.ac.id",
+        "web": "-",
         "logo_file": "logo-iainmadura.png",
         "leadDept": "UPT TIPD IAIN Madura",
         "x": 380.0,
