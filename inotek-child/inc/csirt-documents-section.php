@@ -134,13 +134,15 @@ $csirt_documents = array(
                             <i class="fa-solid fa-book-open-reader"></i>
                             <span data-lang-id="Baca Buku Panduan (11 Hal)" data-lang-en="Read Handbook (11 Pgs)">Baca Buku Panduan (11 Hal)</span>
                         </button>
-                        <a href="<?php echo esc_url( $docs_base_url . '2025_Buku_Panduan_Pembentukan_TTIS.pdf' ); ?>" 
-                           download="2025_Buku_Panduan_Pembentukan_TTIS.pdf" 
-                           class="btn-csirt-action-download" 
-                           title="Unduh berkas PDF buku panduan resmi BSSN">
-                            <i class="fa-solid fa-download"></i>
-                            <span data-lang-id="Unduh PDF (633 KB)" data-lang-en="Download PDF (633 KB)">Unduh PDF (633 KB)</span>
-                        </a>
+                        <button type="button" 
+                           class="btn-csirt-action-download btn-csirt-disabled" 
+                           onclick="__triggerDownload(this);"
+                           data-doc-name="2025_Buku_Panduan_Pembentukan_TTIS.pdf"
+                           title="Pengunduhan berkas PDF sementara dinonaktifkan (tahap pembaruan)"
+                           aria-disabled="true">
+                            <i class="fa-solid fa-lock" style="font-size: 0.85rem; opacity: 0.85;"></i>
+                            <span data-lang-id="Unduh PDF (Segera)" data-lang-en="Download PDF (Soon)">Unduh PDF (Segera)</span>
+                        </button>
                     </div>
 
                     <!-- Visual Caption Card Bottom -->
@@ -189,10 +191,9 @@ $csirt_documents = array(
                 <?php foreach ( $csirt_documents as $doc ) : 
                     $file_url = $docs_base_url . $doc['filename'];
                 ?>
-                    <div class="csirt-doc-download-row"
-                         role="button"
+                    <div class="csirt-doc-download-row csirt-row-disabled"
                          tabindex="0"
-                         title="<?php echo esc_attr( 'Klik untuk mengunduh ' . $doc['title_id'] . ' (' . $doc['size'] . ')' ); ?>"
+                         title="<?php echo esc_attr( $doc['title_id'] . ' (Pengunduhan sementara dinonaktifkan)' ); ?>"
                          data-doc-name="<?php echo esc_attr( $doc['filename'] ); ?>"
                          data-doc-url="<?php echo esc_url( $file_url ); ?>"
                          onclick="__triggerDownload(this);">
@@ -231,16 +232,17 @@ $csirt_documents = array(
                                 </button>
                             <?php endif; ?>
                             
-                            <a href="<?php echo esc_url( $file_url ); ?>" 
-                               download="<?php echo esc_attr( $doc['filename'] ); ?>" 
-                               class="csirt-doc-action-btn"
-                               onclick="event.stopPropagation();"
-                               title="Unduh berkas langsung">
-                                <span class="csirt-btn-text" data-lang-id="Unduh" data-lang-en="Download">Unduh</span>
+                            <button type="button" 
+                               class="csirt-doc-action-btn csirt-btn-disabled"
+                               onclick="event.stopPropagation(); __triggerDownload(this);"
+                               data-doc-name="<?php echo esc_attr( $doc['filename'] ); ?>"
+                               title="Pengunduhan dokumen sementara dinonaktifkan (tahap pembaruan)"
+                               aria-disabled="true">
+                                <span class="csirt-btn-text" data-lang-id="Unduh (Segera)" data-lang-en="Download (Soon)">Unduh (Segera)</span>
                                 <div class="csirt-btn-icon-wrap">
-                                    <i class="fa-solid fa-download"></i>
+                                    <i class="fa-solid fa-lock" style="font-size: 0.75rem; opacity: 0.85;"></i>
                                 </div>
-                            </a>
+                            </button>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -461,13 +463,15 @@ $csirt_documents = array(
                 <span class="buku-page-counter">
                     <span data-lang-id="Halaman" data-lang-en="Page">Halaman</span> <strong id="bukuCurrentPageNum">1</strong> / <strong>11</strong>
                 </span>
-                <a href="<?php echo esc_url( $docs_base_url . '2025_Buku_Panduan_Pembentukan_TTIS.pdf' ); ?>" 
-                   download="2025_Buku_Panduan_Pembentukan_TTIS.pdf" 
-                   class="btn-buku-modal-dl"
-                   title="Unduh berkas PDF lengkap">
-                    <i class="fa-solid fa-download"></i>
-                    <span data-lang-id="Unduh PDF" data-lang-en="Download PDF">Unduh PDF</span>
-                </a>
+                <button type="button" 
+                   class="btn-buku-modal-dl btn-buku-modal-disabled"
+                   onclick="__triggerDownload(this);"
+                   data-doc-name="2025_Buku_Panduan_Pembentukan_TTIS.pdf"
+                   title="Pengunduhan berkas PDF sementara dinonaktifkan (tahap pembaruan)"
+                   aria-disabled="true">
+                    <i class="fa-solid fa-lock" style="font-size: 0.85rem; opacity: 0.85;"></i>
+                    <span data-lang-id="Unduh PDF (Segera)" data-lang-en="Download PDF (Soon)">Unduh PDF (Segera)</span>
+                </button>
                 <button type="button" class="btn-buku-modal-close" onclick="__closeBukuModal();" aria-label="Tutup Reader">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
@@ -525,10 +529,10 @@ $csirt_documents = array(
 
 <!-- Scoped Document Download Toast Feedback -->
 <div id="csirtDownloadToast" class="csirt-download-toast" role="status" aria-live="polite">
-    <div class="csirt-toast-icon"><i class="fa-solid fa-circle-check"></i></div>
+    <div class="csirt-toast-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
     <div class="csirt-toast-message">
-        <strong id="csirtToastFileName">File</strong>
-        <span data-lang-id="Sedang mengunduh berkas..." data-lang-en="Downloading file...">Sedang mengunduh berkas...</span>
+        <strong id="csirtToastFileName" data-lang-id="Pengunduhan Sementara Dinonaktifkan" data-lang-en="Download Temporarily Disabled">Pengunduhan Sementara Dinonaktifkan</strong>
+        <span id="csirtToastSubText" data-lang-id="Paket berkas panduan &amp; registrasi sedang dalam tahap pembaruan." data-lang-en="Document kits are currently being updated by the team.">Paket berkas panduan &amp; registrasi sedang dalam tahap pembaruan.</span>
     </div>
 </div>
 
@@ -1977,6 +1981,73 @@ html[data-theme="light"] .buku-thumbnail-strip {
     font-size: 0.78rem;
     color: #94a3b8;
 }
+
+/* =========================================================================
+   Temporarily Disabled Download States (Polite Muted Styling)
+   ========================================================================= */
+.csirt-doc-download-row.csirt-row-disabled {
+    cursor: default !important;
+}
+.csirt-doc-download-row.csirt-row-disabled:hover {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
+    transform: none !important;
+}
+html[data-theme="light"] .csirt-doc-download-row.csirt-row-disabled:hover {
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+    transform: none !important;
+}
+
+.csirt-doc-action-btn.csirt-btn-disabled {
+    background: rgba(148, 163, 184, 0.10) !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    color: #94A3B8 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+.csirt-doc-download-row:hover .csirt-doc-action-btn.csirt-btn-disabled {
+    background: rgba(148, 163, 184, 0.16) !important;
+    border-color: rgba(148, 163, 184, 0.32) !important;
+    color: #94A3B8 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+html[data-theme="light"] .csirt-doc-action-btn.csirt-btn-disabled {
+    background: rgba(100, 116, 139, 0.08) !important;
+    border-color: rgba(100, 116, 139, 0.20) !important;
+    color: #64748B !important;
+}
+html[data-theme="light"] .csirt-doc-download-row:hover .csirt-doc-action-btn.csirt-btn-disabled {
+    background: rgba(100, 116, 139, 0.12) !important;
+    border-color: rgba(100, 116, 139, 0.28) !important;
+    color: #475569 !important;
+}
+
+.btn-csirt-action-download.btn-csirt-disabled {
+    background: rgba(15, 23, 42, 0.65) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #94A3B8 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+html[data-theme="light"] .btn-csirt-action-download.btn-csirt-disabled {
+    background: rgba(241, 245, 249, 0.85) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    color: #64748B !important;
+}
+
+.btn-buku-modal-dl.btn-buku-modal-disabled {
+    background: rgba(148, 163, 184, 0.12) !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    color: #94A3B8 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
 </style>
 
 <script>
@@ -2058,28 +2129,25 @@ function __changeBukuPage(delta) {
 }
 
 function __triggerDownload(rowElem) {
-    var url = rowElem.getAttribute("data-doc-url");
-    var filename = rowElem.getAttribute("data-doc-name") || "Dokumen";
-    if (!url) return;
-
-    // Trigger download via temporary anchor
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-
-    // Show toast
     var toast = document.getElementById("csirtDownloadToast");
     var toastName = document.getElementById("csirtToastFileName");
+    var toastSub = document.getElementById("csirtToastSubText");
+    var isEn = (document.documentElement.getAttribute("data-lang") || localStorage.getItem("acad_lang") || "id") === "en";
+
     if (toast && toastName) {
-        toastName.textContent = filename;
+        toastName.textContent = isEn ? "Download Temporarily Disabled" : "Pengunduhan Sementara Dinonaktifkan";
+        if (toastSub) {
+            toastSub.textContent = isEn ? "Document kits are currently being updated by the team." : "Paket berkas panduan & registrasi sedang dalam tahap pembaruan.";
+        }
+        var toastIcon = toast.querySelector(".csirt-toast-icon i");
+        if (toastIcon) {
+            toastIcon.className = "fa-solid fa-clock-rotate-left";
+        }
         toast.classList.add("show");
         clearTimeout(__bukuToastTimeout);
         __bukuToastTimeout = setTimeout(function() {
             toast.classList.remove("show");
-        }, 3500);
+        }, 4000);
     }
 }
 
