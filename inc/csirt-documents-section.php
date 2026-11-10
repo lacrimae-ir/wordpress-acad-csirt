@@ -343,21 +343,7 @@ $csirt_documents = array(
                                 Sesuai SOP BSSN 2025 (Halaman 3 &amp; 6): Instansi Pendaftar melampirkan berkas pendaftaran TTIS melalui email resmi: <a href="mailto:registrasi.ttis@bssn.go.id" class="csirt-highlight-link"><strong><code>registrasi.ttis@bssn.go.id</code></strong></a> dengan tembusan (cc) ke <a href="mailto:d33.pm@bssn.go.id" class="csirt-highlight-link"><strong><code>d33.pm@bssn.go.id</code></strong></a>.
                             </p>
                             
-                            <!-- BSSN Official Correspondence Desk -->
-                            <div class="csirt-step-contact-card">
-                                <div class="csirt-contact-card-icon">
-                                    <i class="fa-solid fa-building-shield"></i>
-                                </div>
-                                <div class="csirt-contact-card-info">
-                                    <strong data-lang-id="Kanal Resmi Pengajuan Asistensi BSSN RI:" data-lang-en="Official BSSN RI Assistance Channels:">Kanal Resmi Pengajuan Asistensi BSSN RI:</strong>
-                                    <a href="mailto:registrasi.ttis@bssn.go.id" class="csirt-email-official-pill">
-                                        <i class="fa-solid fa-envelope"></i> registrasi.ttis@bssn.go.id
-                                    </a>
-                                    <span class="csirt-email-cc-pill">
-                                        <i class="fa-solid fa-paper-plane"></i> cc: d33.pm@bssn.go.id
-                                    </span>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
 
