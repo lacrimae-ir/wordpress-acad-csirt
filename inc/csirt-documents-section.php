@@ -1561,4 +1561,5 @@ html[data-theme="light"] .btn-csirt-action-download.btn-csirt-disabled {
     border-color: rgba(15, 23, 42, 0.12) !important;
     color: #64748B !important;
 }
+</style>
 

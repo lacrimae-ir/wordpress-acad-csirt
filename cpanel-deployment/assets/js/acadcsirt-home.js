@@ -217,14 +217,33 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       }
 
+      try {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {}
+
       const headerOffset = 85;
       const elementPosition = targetEl.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      const currentScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const offsetPosition = elementPosition + currentScrollY - headerOffset;
 
-      window.scrollTo({
-        top: Math.max(0, offsetPosition),
-        behavior: "smooth"
-      });
+      try {
+        window.scrollTo({
+          top: Math.max(0, offsetPosition),
+          behavior: "smooth"
+        });
+      } catch (err) {}
+      try {
+        document.documentElement.scrollTo({
+          top: Math.max(0, offsetPosition),
+          behavior: "smooth"
+        });
+      } catch (err) {}
+      try {
+        document.body.scrollTo({
+          top: Math.max(0, offsetPosition),
+          behavior: "smooth"
+        });
+      } catch (err) {}
 
       // Update hashtag in browser URL without causing a jarring page reload
       if (window.history && window.history.pushState) {
@@ -356,13 +375,34 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (targetEl) {
+      try {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {}
+
       const headerOffset = 85;
       const elementPosition = targetEl.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({
-        top: Math.max(0, offsetPosition),
-        behavior: "smooth"
-      });
+      const currentScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const offsetPosition = elementPosition + currentScrollY - headerOffset;
+
+      try {
+        window.scrollTo({
+          top: Math.max(0, offsetPosition),
+          behavior: "smooth"
+        });
+      } catch (err) {}
+      try {
+        document.documentElement.scrollTo({
+          top: Math.max(0, offsetPosition),
+          behavior: "smooth"
+        });
+      } catch (err) {}
+      try {
+        document.body.scrollTo({
+          top: Math.max(0, offsetPosition),
+          behavior: "smooth"
+        });
+      } catch (err) {}
+
       setActiveLink(hashTarget);
     }
   }

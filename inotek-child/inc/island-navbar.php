@@ -17,6 +17,13 @@ $is_blog_page      = is_home() || is_archive() || is_singular( 'post' ) || is_se
 
 <!-- Dynamic Island Navbar Scoped Styles -->
 <style id="acadIslandNavbarStyle">
+html {
+    scroll-padding-top: 85px !important;
+}
+#hero, #about, #community, #network, #services, #pillars, #capability, #incident, #workflow, #knowledge, #research, #activities, #news, #blog, #acadBlogDirectSection, #documents {
+    scroll-margin-top: 85px !important;
+}
+
 /* =============================================================================
    ACAD-CSIRT Top Announcement Promo Banner - Reference Matching
    ============================================================================= */
@@ -790,8 +797,12 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
             e.preventDefault();
             var drawer = document.getElementById('homeMobileDrawer') || document.querySelector('.island-mobile-drawer');
             if (drawer) drawer.classList.remove('open', 'active');
-            var topPos = targetEl.getBoundingClientRect().top + window.pageYOffset - 85;
-            window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+            try { targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(err) {}
+            var scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+            var topPos = Math.max(0, targetEl.getBoundingClientRect().top + scrollY - 85);
+            try { window.scrollTo({ top: topPos, behavior: 'smooth' }); } catch(err) {}
+            try { document.documentElement.scrollTo({ top: topPos, behavior: 'smooth' }); } catch(err) {}
+            try { document.body.scrollTo({ top: topPos, behavior: 'smooth' }); } catch(err) {}
             if (window.history && window.history.pushState) {
                 window.history.pushState(null, '', '#' + targetId);
             } else {
