@@ -258,24 +258,7 @@ $csirt_documents = array(
             <!-- Workflow Steps Body -->
             <div class="csirt-workflow-body" id="csirtWorkflowBody">
                 
-                <!-- BSSN 4-Step Infographic Showcase Banner -->
-                <div class="csirt-infographic-showcase-card">
-                    <div class="csirt-info-showcase-text">
-                        <span class="csirt-badge-official"><i class="fa-solid fa-award"></i> BSSN RI Standard</span>
-                        <h4 data-lang-id="Infografis Alur Registrasi TTIS (Edisi 2025)" data-lang-en="TTIS Registration Flow Infographic (2025 Edition)">Infografis Alur Registrasi TTIS (Edisi 2025)</h4>
-                        <p data-lang-id="Bagan alur resmi proses permohonan asistensi, pengajuan berkas, verifikasi bersama, hingga penetapan dan penyerahan Surat Tanda Registrasi (STR) BSSN." data-lang-en="Official flowchart covering assistance request, document submission, joint verification, and STR issuance.">
-                            Bagan alur resmi proses permohonan asistensi, pengajuan berkas, verifikasi bersama, hingga penetapan dan penyerahan Surat Tanda Registrasi (STR) BSSN.
-                        </p>
-                        <button type="button" class="btn-view-infographic" onclick="__openBukuModal(10);">
-                            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
-                            <span data-lang-id="Lihat Bagan Infografis Penuh (Hal. 8)" data-lang-en="View Full Infographic (Pg. 8)">Lihat Bagan Infografis Penuh (Hal. 8)</span>
-                        </button>
-                    </div>
-                    <div class="csirt-info-showcase-thumb" onclick="__openBukuModal(10);" role="button" tabindex="0" title="Klik untuk memperbesar infografis">
-                        <img src="<?php echo esc_url( $img_info_url ); ?>" alt="Infografis Alur Pendaftaran TTIS BSSN" loading="lazy" />
-                        <div class="info-thumb-zoom-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-                    </div>
-                </div>
+
 
                 <div class="csirt-steps-timeline">
                     
