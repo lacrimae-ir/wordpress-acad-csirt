@@ -11,7 +11,7 @@
 $docs_base_url = get_stylesheet_directory_uri() . '/assets/documents/';
 $img_cover_url = get_stylesheet_directory_uri() . '/assets/images/acadcsirt/cover-buku-panduan-ttis-2025.jpg';
 $img_info_url  = get_stylesheet_directory_uri() . '/assets/images/acadcsirt/infografis-alur-pendaftaran-ttis.jpg';
-$img_qr_url    = get_stylesheet_directory_uri() . '/assets/images/acadcsirt/dokumen-pendukung-ttis-qr.jpg';
+$img_qr_url    = get_stylesheet_directory_uri() . '/assets/images/acadcsirt/dokumen-pendukung-ttis-qr.png';
 $pages_base_url = get_stylesheet_directory_uri() . '/assets/images/acadcsirt/buku-ttis-2025/';
 
 // Document dataset matching wireframe badges
@@ -134,15 +134,14 @@ $csirt_documents = array(
                             <i class="fa-solid fa-book-open-reader"></i>
                             <span data-lang-id="Baca Buku Panduan (11 Hal)" data-lang-en="Read Handbook (11 Pgs)">Baca Buku Panduan (11 Hal)</span>
                         </button>
-                        <button type="button" 
-                           class="btn-csirt-action-download btn-csirt-disabled" 
-                           onclick="__triggerDownload(this);"
-                           data-doc-name="2025_Buku_Panduan_Pembentukan_TTIS.pdf"
-                           title="Pengunduhan berkas PDF sementara dinonaktifkan (tahap pembaruan)"
-                           aria-disabled="true">
-                            <i class="fa-solid fa-lock" style="font-size: 0.85rem; opacity: 0.85;"></i>
-                            <span data-lang-id="Unduh PDF (Segera)" data-lang-en="Download PDF (Soon)">Unduh PDF (Segera)</span>
-                        </button>
+                        <a href="https://linktr.ee/CSIRT_PM" 
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           class="btn-csirt-action-portal" 
+                           title="Kunjungi Website Resmi: linktr.ee/CSIRT_PM">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span data-lang-id="Website linktr.ee/CSIRT_PM" data-lang-en="Website linktr.ee/CSIRT_PM">Website linktr.ee/CSIRT_PM</span>
+                        </a>
                     </div>
 
                     <!-- Visual Caption Card Bottom -->
@@ -246,6 +245,35 @@ $csirt_documents = array(
                         </div>
                     </div>
                 <?php endforeach; ?>
+
+                <!-- Prominent Redirect to Official CSIRT-PM Portal (https://linktr.ee/CSIRT_PM) -->
+                <div class="csirt-portal-redirect-card">
+                    <a href="https://linktr.ee/CSIRT_PM" target="_blank" rel="noopener noreferrer" class="csirt-portal-redirect-btn" title="Kunjungi Portal Resmi Linktree CSIRT-PM BSSN RI">
+                        <div class="portal-btn-icon-col">
+                            <div class="portal-link-icon">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </div>
+                        </div>
+                        <div class="portal-btn-content-col">
+                            <div class="portal-btn-tag">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span data-lang-id="PORTAL RESMI DIREKTORAT BSSN RI" data-lang-en="OFFICIAL BSSN RI DIRECTORY PORTAL">PORTAL RESMI DIREKTORAT BSSN RI</span>
+                            </div>
+                            <h4 class="portal-btn-title" data-lang-id="Akses Seluruh Berkas &amp; Panduan di linktr.ee/CSIRT_PM" data-lang-en="Access All Files &amp; Guides at linktr.ee/CSIRT_PM">
+                                Akses Seluruh Berkas &amp; Panduan di linktr.ee/CSIRT_PM
+                            </h4>
+                            <p class="portal-btn-desc" data-lang-id="Kunjungi website resmi untuk mengunduh Peraturan BSSN 1/2024, formulir registrasi TTIS, instrumen TMPI, dan paket kelengkapan CSIRT." data-lang-en="Visit the official site to download BSSN Regulation 1/2024, TTIS registration forms, TMPI instruments, and CSIRT kits.">
+                                Kunjungi website resmi untuk mengunduh Peraturan BSSN 1/2024, formulir registrasi TTIS, instrumen TMPI, dan paket kelengkapan CSIRT.
+                            </p>
+                        </div>
+                        <div class="portal-btn-action-col">
+                            <span class="portal-action-pill">
+                                <span data-lang-id="Buka Website" data-lang-en="Open Website">Buka Website</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
             </div>
 
         </div>
@@ -529,11 +557,15 @@ $csirt_documents = array(
 
 <!-- Scoped Document Download Toast Feedback -->
 <div id="csirtDownloadToast" class="csirt-download-toast" role="status" aria-live="polite">
-    <div class="csirt-toast-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+    <div class="csirt-toast-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
     <div class="csirt-toast-message">
-        <strong id="csirtToastFileName" data-lang-id="Pengunduhan Sementara Dinonaktifkan" data-lang-en="Download Temporarily Disabled">Pengunduhan Sementara Dinonaktifkan</strong>
-        <span id="csirtToastSubText" data-lang-id="Paket berkas panduan &amp; registrasi sedang dalam tahap pembaruan." data-lang-en="Document kits are currently being updated by the team.">Paket berkas panduan &amp; registrasi sedang dalam tahap pembaruan.</span>
+        <strong id="csirtToastFileName" data-lang-id="Unduh di Portal Resmi BSSN" data-lang-en="Download on Official BSSN Portal">Unduh di Portal Resmi BSSN</strong>
+        <span id="csirtToastSubText" data-lang-id="Paket berkas panduan &amp; registrasi dapat diunduh langsung di https://linktr.ee/CSIRT_PM" data-lang-en="Official guides &amp; registration kits can be downloaded at https://linktr.ee/CSIRT_PM">Paket berkas panduan &amp; registrasi dapat diunduh langsung di https://linktr.ee/CSIRT_PM</span>
     </div>
+    <a href="https://linktr.ee/CSIRT_PM" target="_blank" rel="noopener noreferrer" class="csirt-toast-action-btn" title="Kunjungi linktr.ee/CSIRT_PM">
+        <span data-lang-id="Buka Website" data-lang-en="Open Website">Buka Website</span>
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
 </div>
 
 <style id="acad-csirt-documents-css">
@@ -2075,6 +2107,225 @@ html.modal-open .reader-island-navbar {
     transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
+
+/* ==========================================================================
+   Prominent Redirect to Official CSIRT-PM Portal (linktr.ee/CSIRT_PM)
+   ========================================================================== */
+.csirt-portal-redirect-card {
+    margin-top: 10px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(224, 99, 65, 0.14) 0%, rgba(15, 23, 42, 0.92) 100%);
+    border: 1.5px solid rgba(224, 99, 65, 0.45);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 25px rgba(224, 99, 65, 0.1);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+html[data-theme="light"] .csirt-portal-redirect-card {
+    background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%);
+    border-color: rgba(224, 99, 65, 0.35);
+    box-shadow: 0 8px 24px rgba(224, 99, 65, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.csirt-portal-redirect-card:hover {
+    transform: translateY(-3px);
+    border-color: #E06341;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 35px rgba(224, 99, 65, 0.25);
+}
+
+html[data-theme="light"] .csirt-portal-redirect-card:hover {
+    box-shadow: 0 14px 32px rgba(224, 99, 65, 0.18);
+}
+
+.csirt-portal-redirect-btn {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 26px;
+    text-decoration: none !important;
+    color: inherit;
+    width: 100%;
+}
+
+.portal-btn-icon-col {
+    flex-shrink: 0;
+}
+
+.portal-link-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #E06341 0%, #F59E0B 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    box-shadow: 0 6px 18px rgba(224, 99, 65, 0.35);
+    transition: transform 0.3s ease;
+}
+
+.csirt-portal-redirect-card:hover .portal-link-icon {
+    transform: scale(1.08) rotate(5deg);
+}
+
+.portal-btn-content-col {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.portal-btn-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #E06341;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.portal-btn-title {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 5px;
+    line-height: 1.3;
+}
+
+html[data-theme="light"] .portal-btn-title {
+    color: #0F172A;
+}
+
+.portal-btn-desc {
+    font-size: 0.86rem;
+    color: #94A3B8;
+    line-height: 1.5;
+    margin: 0;
+}
+
+html[data-theme="light"] .portal-btn-desc {
+    color: #64748B;
+}
+
+.portal-btn-action-col {
+    flex-shrink: 0;
+}
+
+.portal-action-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #E06341 0%, #F59E0B 100%);
+    color: #FFFFFF;
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 14px rgba(224, 99, 65, 0.35);
+    transition: all 0.25s ease;
+}
+
+.csirt-portal-redirect-card:hover .portal-action-pill {
+    transform: translateX(4px);
+    box-shadow: 0 6px 20px rgba(224, 99, 65, 0.5);
+}
+
+.portal-action-pill i {
+    font-size: 0.85rem;
+    transition: transform 0.25s ease;
+}
+
+.csirt-portal-redirect-card:hover .portal-action-pill i {
+    transform: translateX(3px);
+}
+
+/* Picture Card Action Portal Button */
+.btn-csirt-action-portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(224, 99, 65, 0.95);
+    color: #FFFFFF !important;
+    font-family: var(--font-heading, sans-serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(224, 99, 65, 0.4);
+}
+.btn-csirt-action-portal:hover {
+    background: #E06341;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(224, 99, 65, 0.6);
+}
+
+/* Toast Action Button */
+.csirt-toast-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: #E06341;
+    color: #FFFFFF !important;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    margin-left: 12px;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+}
+.csirt-toast-action-btn:hover {
+    background: #F59E0B;
+}
+
+/* QR Code Preview Styling inside Picture Card */
+.csirt-docs-picture-card.viewing-qr .csirt-docs-image-wrapper {
+    cursor: pointer;
+    background: #090e17;
+}
+.csirt-docs-picture-card.viewing-qr .csirt-docs-cover-img {
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    max-height: 380px;
+    max-width: 380px;
+    margin: auto;
+}
+html[data-theme="light"] .csirt-docs-picture-card.viewing-qr .csirt-docs-cover-img {
+    background: #FFFFFF;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid #E2E8F0;
+}
+
+@media (max-width: 768px) {
+    .csirt-portal-redirect-btn {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 18px;
+    }
+    .portal-btn-action-col {
+        width: 100%;
+    }
+    .portal-action-pill {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
 </style>
 
 <script>
@@ -2092,10 +2343,32 @@ var __bukuImageSources = {
 
 function __switchPicturePreview(key, btnElem) {
     var img = document.getElementById("csirtMainCoverImg");
+    var card = document.getElementById("csirtPictureCard");
+    var captionKicker = card ? card.querySelector(".csirt-caption-kicker") : null;
+    var captionTitle = card ? card.querySelector(".csirt-caption-title") : null;
+    var captionSub = card ? card.querySelector(".csirt-caption-sub") : null;
+    var isEn = (document.documentElement.getAttribute("data-lang") || localStorage.getItem("acad_lang") || "id") === "en";
+
     if (img && __bukuImageSources[key]) {
         img.style.opacity = "0.2";
         setTimeout(function() {
             img.src = __bukuImageSources[key];
+            if (key === 'qr') {
+                if (card) card.classList.add("viewing-qr");
+                if (captionKicker) captionKicker.textContent = isEn ? "OFFICIAL QR CODE KIT" : "QR CODE RESMI BSSN RI";
+                if (captionTitle) captionTitle.textContent = isEn ? "Document Download Hub (s.id/infoCSIRT)" : "Akses Berkas Resmi (s.id/infoCSIRT)";
+                if (captionSub) captionSub.textContent = isEn ? "Direct redirect: https://linktr.ee/CSIRT_PM" : "Tautan Langsung: https://linktr.ee/CSIRT_PM";
+            } else if (key === 'infografis') {
+                if (card) card.classList.remove("viewing-qr");
+                if (captionKicker) captionKicker.textContent = isEn ? "REGISTRATION INFOGRAPHIC" : "INFOGRAFIS ALUR PENDAFTARAN";
+                if (captionTitle) captionTitle.textContent = isEn ? "TTIS BSSN Registration Flow (Page 8)" : "Alur Registrasi TTIS BSSN (Hal. 8)";
+                if (captionSub) captionSub.textContent = isEn ? "Official workflow stages for university CSIRT" : "Tahapan pendaftaran resmi CSIRT perguruan tinggi";
+            } else {
+                if (card) card.classList.remove("viewing-qr");
+                if (captionKicker) captionKicker.textContent = isEn ? "OFFICIAL BSSN 2025 DOCUMENT" : "DOKUMEN RESMI BSSN 2025";
+                if (captionTitle) captionTitle.textContent = isEn ? "Campus TTIS Formation Guidebook" : "Panduan Pembentukan TTIS Perguruan Tinggi";
+                if (captionSub) captionSub.textContent = isEn ? "Directorate of Cyber and Crypto Security for Human Development" : "Direktorat Keamanan Siber dan Sandi Pembangunan Manusia";
+            }
             img.style.opacity = "1";
         }, 150);
     }
@@ -2166,19 +2439,19 @@ function __triggerDownload(rowElem) {
     var isEn = (document.documentElement.getAttribute("data-lang") || localStorage.getItem("acad_lang") || "id") === "en";
 
     if (toast && toastName) {
-        toastName.textContent = isEn ? "Download Temporarily Disabled" : "Pengunduhan Sementara Dinonaktifkan";
+        toastName.textContent = isEn ? "Download on Official BSSN Portal" : "Unduh di Portal Resmi BSSN";
         if (toastSub) {
-            toastSub.textContent = isEn ? "Document kits are currently being updated by the team." : "Paket berkas panduan & registrasi sedang dalam tahap pembaruan.";
+            toastSub.textContent = isEn ? "All official guidebooks & registration kits can be downloaded at https://linktr.ee/CSIRT_PM" : "Paket berkas panduan & registrasi dapat diunduh langsung di https://linktr.ee/CSIRT_PM";
         }
         var toastIcon = toast.querySelector(".csirt-toast-icon i");
         if (toastIcon) {
-            toastIcon.className = "fa-solid fa-clock-rotate-left";
+            toastIcon.className = "fa-solid fa-cloud-arrow-down";
         }
         toast.classList.add("show");
         clearTimeout(__bukuToastTimeout);
         __bukuToastTimeout = setTimeout(function() {
             toast.classList.remove("show");
-        }, 4000);
+        }, 6000);
     }
 }
 
@@ -2249,6 +2522,17 @@ document.addEventListener("DOMContentLoaded", function() {
         modalBackdrop.addEventListener("click", function(e) {
             if (e.target === modalBackdrop) {
                 __closeBukuModal();
+            }
+        });
+    }
+
+    // Direct redirect on picture card click when viewing QR
+    var imgWrapper = document.querySelector(".csirt-docs-image-wrapper");
+    if (imgWrapper) {
+        imgWrapper.addEventListener("click", function() {
+            var card = document.getElementById("csirtPictureCard");
+            if (card && card.classList.contains("viewing-qr")) {
+                window.open("https://linktr.ee/CSIRT_PM", "_blank");
             }
         });
     }
