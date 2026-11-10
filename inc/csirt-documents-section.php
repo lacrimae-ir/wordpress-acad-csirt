@@ -20,10 +20,11 @@ $csirt_documents = array(
         'format'    => 'PDF',
         'type_cls'  => 'badge-pdf',
         'filename'  => '2025_Buku_Panduan_Pembentukan_TTIS.pdf',
+        'doc_url'   => 'https://ugc.production.linktr.ee/09f12bbc-60d9-4890-bac3-09dc442dcfc0_Panduan-Pembentukan-TTIS.pdf',
         'size'      => '633 KB',
         'issuer_id' => 'BSSN RI • Dit. Kamsiber & Sandi PM (2025)',
         'issuer_en' => 'BSSN RI • Cyber & Crypto Dir. (2025)',
-        'has_reader'=> true,
+        'has_reader'=> false,
         'title_id'  => 'Buku Panduan Pembentukan TTIS 2025',
         'title_en'  => '2025 TTIS Formation Guidebook',
         'desc_id'   => 'Pedoman resmi BSSN (Peraturan BSSN No. 1 Tahun 2024): 6 dokumen persyaratan, prosedur asistensi, infografis alur registrasi, dan standar maturitas insiden (TMPI).',
@@ -169,14 +170,14 @@ $csirt_documents = array(
             <!-- RIGHT COLUMN: DOWNLOADABLE ROWS (PDF, ZIP, RAR, ZIP, DOCX) -->
             <div class="csirt-docs-download-col" role="region" aria-label="Daftar Dokumen Unduhan CSIRT">
                 <?php foreach ( $csirt_documents as $doc ) : 
-                    $file_url = $docs_base_url . $doc['filename'];
+                    $target_url = ! empty( $doc['doc_url'] ) ? $doc['doc_url'] : 'https://linktr.ee/CSIRT_PM';
                 ?>
                     <div class="csirt-doc-download-row csirt-row-active"
                          tabindex="0"
-                         title="<?php echo esc_attr( $doc['title_id'] . ' - Buka tautan resmi linktr.ee/CSIRT_PM' ); ?>"
+                         title="<?php echo esc_attr( $doc['title_id'] . ' - Buka tautan dokumen' ); ?>"
                          data-doc-name="<?php echo esc_attr( $doc['filename'] ); ?>"
-                         data-doc-url="https://linktr.ee/CSIRT_PM"
-                         onclick="window.open('https://linktr.ee/CSIRT_PM', '_blank');"
+                         data-doc-url="<?php echo esc_url( $target_url ); ?>"
+                         onclick="window.open('<?php echo esc_url( $target_url ); ?>', '_blank');"
                          style="cursor: pointer;">
                         
                         <!-- Format Badge (Matches Wireframe Labels: PDF, ZIP, RAR, etc.) -->
@@ -201,7 +202,7 @@ $csirt_documents = array(
                             </p>
                         </div>
 
-                        <!-- Action Buttons Group (Preview / Read + Download) -->
+                        <!-- Action Buttons Group (View Link) -->
                         <div class="csirt-doc-btn-group">
                             <?php if ( ! empty( $doc['has_reader'] ) ) : ?>
                                 <button type="button" 
@@ -213,12 +214,12 @@ $csirt_documents = array(
                                 </button>
                             <?php endif; ?>
                             
-                            <a href="https://linktr.ee/CSIRT_PM" 
+                            <a href="<?php echo esc_url( $target_url ); ?>" 
                                target="_blank" 
                                rel="noopener noreferrer" 
                                class="csirt-doc-action-btn csirt-btn-view"
                                onclick="event.stopPropagation();"
-                               title="Lihat berkas resmi di linktr.ee/CSIRT_PM">
+                               title="Lihat berkas resmi: <?php echo esc_attr( $doc['title_id'] ); ?>">
                                 <span class="csirt-btn-text" data-lang-id="Lihat" data-lang-en="View">Lihat</span>
                                 <div class="csirt-btn-icon-wrap">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
