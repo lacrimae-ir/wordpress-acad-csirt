@@ -8159,13 +8159,15 @@ html[data-theme="light"] .matrix-label {
 
 
 /* Number Counter Animated Pop Effect */
-.matrix-num {
+.matrix-num,
+.stat-number.counter-target {
   display: inline-block !important;
   font-variant-numeric: tabular-nums !important;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
-.matrix-num.counter-done {
+.matrix-num.counter-done,
+.stat-number.counter-done {
   animation: counterPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
@@ -8175,7 +8177,8 @@ html[data-theme="light"] .matrix-label {
   100% { transform: scale(1); }
 }
 
-html[data-theme="light"] .matrix-num.counter-done {
+html[data-theme="light"] .matrix-num.counter-done,
+html[data-theme="light"] .stat-number.counter-done {
   animation: counterPopLight 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
@@ -8328,9 +8331,9 @@ html[data-theme="light"] .matrix-num.counter-done {
                 <div class="col-lg-5">
                     <div class="about-stats-showcase">
                         <div class="about-stat-box stat-primary">
-                            <div class="stat-number">40+</div>
-                            <div class="stat-label">Kampus Terhubung & Terbina</div>
-                            <div class="stat-sub">Jejaring PTN & PTS aktif di seluruh provinsi Indonesia</div>
+                            <div class="stat-number counter-target" data-counter="40" data-suffix="+">40+</div>
+                            <div class="stat-label" data-lang-id="Kampus Terhubung &amp; Terbina" data-lang-en="Connected &amp; Guided Campuses">Kampus Terhubung &amp; Terbina</div>
+                            <div class="stat-sub" data-lang-id="Jejaring PTN &amp; PTS aktif di seluruh provinsi Indonesia" data-lang-en="Active network of state &amp; private universities across Indonesian provinces">Jejaring PTN &amp; PTS aktif di seluruh provinsi Indonesia</div>
                         </div>
 
                         <div class="about-meta-list">
@@ -10395,44 +10398,73 @@ document.addEventListener('click', function(e) {
 </script>
 
 <script>
-// Live Smooth Counting Animation for Hero Trust Matrix Numbers (0 -> Target)
+// Live Smooth Counting Animation for Hero Trust Matrix & About Stat Numbers (0 -> Target)
 (function() {
-    function runHeroCounters() {
-        var counters = document.querySelectorAll('.hero-trust-matrix .matrix-num[data-counter]');
-        if (!counters || counters.length === 0) return;
+    function animateCounter(el) {
+        if (el.dataset.counterStarted === 'true') return;
+        el.dataset.counterStarted = 'true';
 
-        counters.forEach(function(el) {
-            var target = parseInt(el.getAttribute('data-counter'), 10);
-            if (isNaN(target)) return;
+        var target = parseInt(el.getAttribute('data-counter'), 10);
+        if (isNaN(target)) return;
+        var suffix = el.getAttribute('data-suffix') || '';
+        var duration = 1600; // 1.6 seconds smooth counting
+        var startTime = null;
 
-            var duration = 1400; // 1.4 seconds
-            var startTime = null;
+        function step(timestamp) {
+            if (!startTime) startTime = timestamp;
+            var progress = Math.min((timestamp - startTime) / duration, 1);
+            // easeOutQuart: 1 - Math.pow(1 - progress, 4)
+            var ease = 1 - Math.pow(1 - progress, 4);
+            var current = Math.floor(ease * target);
 
-            function step(timestamp) {
-                if (!startTime) startTime = timestamp;
-                var progress = Math.min((timestamp - startTime) / duration, 1);
-                // easeOutQuart: 1 - Math.pow(1 - progress, 4)
-                var ease = 1 - Math.pow(1 - progress, 4);
-                var current = Math.floor(ease * target);
-                el.textContent = current;
-
-                if (progress < 1) {
-                    window.requestAnimationFrame(step);
-                } else {
-                    el.textContent = target;
-                    el.classList.add('counter-done');
-                }
+            if (progress < 1) {
+                el.textContent = current + (current > 0 ? suffix : '');
+                window.requestAnimationFrame(step);
+            } else {
+                el.textContent = target + suffix;
+                el.classList.add('counter-done');
             }
+        }
 
-            el.textContent = '0';
-            window.requestAnimationFrame(step);
+        el.textContent = '0';
+        window.requestAnimationFrame(step);
+    }
+
+    function initCounters() {
+        // 1. Hero Matrix Counters (animate on initial page load)
+        var heroCounters = document.querySelectorAll('.hero-trust-matrix .matrix-num[data-counter]');
+        heroCounters.forEach(function(el) {
+            animateCounter(el);
         });
+
+        // 2. About Stat Counter (animate when scrolled into viewport)
+        var aboutCounters = document.querySelectorAll('.about-stat-box .stat-number[data-counter]');
+        if (aboutCounters.length > 0) {
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function(entries, obs) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            animateCounter(entry.target);
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.25 });
+
+                aboutCounters.forEach(function(el) {
+                    observer.observe(el);
+                });
+            } else {
+                aboutCounters.forEach(function(el) {
+                    animateCounter(el);
+                });
+            }
+        }
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', runHeroCounters);
+        document.addEventListener('DOMContentLoaded', initCounters);
     } else {
-        runHeroCounters();
+        initCounters();
     }
 })();
 </script>
