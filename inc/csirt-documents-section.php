@@ -287,11 +287,11 @@ $csirt_documents = array(
                             <div class="csirt-step-line"></div>
                         </div>
                         <div class="csirt-step-content">
-                            <h4 class="csirt-step-heading" data-lang-id="Menyiapkan Website Mandiri CSIRT Kampus" data-lang-en="Deploy Official Campus CSIRT Website">
-                                Menyiapkan Website Mandiri CSIRT Kampus
+                            <h4 class="csirt-step-heading" data-lang-id="Menerbitkan SK TIM Siber Kampus" data-lang-en="Issue Campus Cyber Team Decree (SK)">
+                                Menerbitkan SK TIM Siber Kampus
                             </h4>
-                            <p class="csirt-step-desc" data-lang-id="Menyiapkan portal website resmi untuk unit CSIRT kampus (misal: csirt.univ.ac.id) sebagai sarana publikasi informasi profil layanan CSIRT, peringatan kerentanan (security advisories), kontak darurat, dan kanal pelaporan insiden terenkripsi." data-lang-en="Establish an official web portal for the campus CSIRT (e.g. csirt.univ.ac.id) to publish CSIRT service profiles, security advisories, emergency contacts, and encrypted incident reporting channels.">
-                                Menyiapkan portal website resmi untuk unit CSIRT kampus (misal: <code>csirt.univ.ac.id</code>) sebagai sarana publikasi informasi profil layanan CSIRT, peringatan kerentanan (security advisories), kontak darurat, dan kanal pelaporan insiden terenkripsi.
+                            <p class="csirt-step-desc" data-lang-id="Menyiapkan Surat Keputusan (SK) Tim Siber resmi yang ditandatangani oleh Rektor atau Pimpinan Perguruan Tinggi. Jumlah personil minimal sesuai regulasi Peraturan BSSN adalah 3 (tiga) orang (Ketua Tim, Analis Teknis, dan Narahubung Operasional)." data-lang-en="Prepare an official Cyber Team Decree (SK) signed by the University Rector or Leadership. In accordance with BSSN Regulations, the team must have a minimum of 3 (three) personnel (Team Lead, Technical Analyst, Operational Liaison).">
+                                Menyiapkan Surat Keputusan (SK) Tim Siber resmi yang ditandatangani oleh Rektor atau Pimpinan Perguruan Tinggi. Jumlah personil minimal sesuai regulasi Peraturan BSSN adalah <strong>3 (tiga) orang</strong> (Ketua Tim, Analis Teknis, dan Narahubung Operasional).
                             </p>
                         </div>
                     </div>
@@ -303,11 +303,11 @@ $csirt_documents = array(
                             <div class="csirt-step-line"></div>
                         </div>
                         <div class="csirt-step-content">
-                            <h4 class="csirt-step-heading" data-lang-id="Menerbitkan SK TIM Siber Kampus" data-lang-en="Issue Campus Cyber Team Decree (SK)">
-                                Menerbitkan SK TIM Siber Kampus
+                            <h4 class="csirt-step-heading" data-lang-id="Menyiapkan Website Mandiri CSIRT Kampus" data-lang-en="Deploy Official Campus CSIRT Website">
+                                Menyiapkan Website Mandiri CSIRT Kampus
                             </h4>
-                            <p class="csirt-step-desc" data-lang-id="Menyiapkan Surat Keputusan (SK) Tim Siber resmi yang ditandatangani oleh Rektor atau Pimpinan Perguruan Tinggi. Jumlah personil minimal sesuai regulasi Peraturan BSSN adalah 3 (tiga) orang (Ketua Tim, Analis Teknis, dan Narahubung Operasional)." data-lang-en="Prepare an official Cyber Team Decree (SK) signed by the University Rector or Leadership. In accordance with BSSN Regulations, the team must have a minimum of 3 (three) personnel (Team Lead, Technical Analyst, Operational Liaison).">
-                                Menyiapkan Surat Keputusan (SK) Tim Siber resmi yang ditandatangani oleh Rektor atau Pimpinan Perguruan Tinggi. Jumlah personil minimal sesuai regulasi Peraturan BSSN adalah <strong>3 (tiga) orang</strong> (Ketua Tim, Analis Teknis, dan Narahubung Operasional).
+                            <p class="csirt-step-desc" data-lang-id="Menyiapkan portal website resmi untuk unit CSIRT kampus (misal: csirt.univ.ac.id) sebagai sarana publikasi informasi profil layanan CSIRT, peringatan kerentanan (security advisories), kontak darurat, dan kanal pelaporan insiden terenkripsi." data-lang-en="Establish an official web portal for the campus CSIRT (e.g. csirt.univ.ac.id) to publish CSIRT service profiles, security advisories, emergency contacts, and encrypted incident reporting channels.">
+                                Menyiapkan portal website resmi untuk unit CSIRT kampus (misal: <code>csirt.univ.ac.id</code>) sebagai sarana publikasi informasi profil layanan CSIRT, peringatan kerentanan (security advisories), kontak darurat, dan kanal pelaporan insiden terenkripsi.
                             </p>
                         </div>
                     </div>
@@ -361,9 +361,9 @@ $csirt_documents = array(
                     </div>
 
                     <!-- Step 7 -->
-                    <div class="csirt-step-item success-step">
+                    <div class="csirt-step-item">
                         <div class="csirt-step-marker">
-                            <span class="csirt-step-num"><i class="fa-solid fa-award"></i></span>
+                            <span class="csirt-step-num">07</span>
                         </div>
                         <div class="csirt-step-content">
                             <h4 class="csirt-step-heading" data-lang-id="Penetapan dan Penyerahan STR / Sertifikat CSIRT" data-lang-en="STR Determination &amp; Official CSIRT Certificate Delivery">
