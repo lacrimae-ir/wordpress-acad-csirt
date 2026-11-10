@@ -8301,170 +8301,7 @@ html[data-theme="light"] .matrix-num.counter-done {
 
 
     <!-- ==========================================================================
-         Section 2: Peta Jejaring CSIRT Perguruan Tinggi Indonesia (#community & #network)
-         (Diposisikan langsung di bawah Hero section sesuai preferensi visual)
-         ========================================================================== -->
-    <section class="acad-network-section" id="community">
-        <span id="network" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
-        <div class="container">
-            <div class="section-header-block">
-                <h2>Peta Jejaring CSIRT Perguruan Tinggi Indonesia</h2>
-                <p>Ekosistem gotong royong siber yang menghubungkan universitas dan institut di seluruh Indonesia yang telah teregistrasi resmi di BSSN maupun sedang dalam proses pembentukan TTIS.</p>
-            </div>
-
-            <!-- =================================================================
-                 Indonesia Academic CSIRT Network Showcase (3-Column Layout matching Reference)
-                 ================================================================= -->
-            <div class="acad-network-showcase-container" id="acadIndonesiaMap">
-                <!-- Left Column: Kicker, Title, Subtitle, Vertical Stats, CTA -->
-                <div class="network-col-info">
-                    <div class="network-kicker-line">
-                        <span class="kicker-dash"></span>
-                        <span class="kicker-text">PETA JEJARING CSIRT</span>
-                    </div>
-                    <h3 class="network-main-title">Indonesia Academic CSIRT Network</h3>
-                    <p class="network-main-desc">
-                        Jejaring kolaborasi Tim Tanggap Insiden Siber (CSIRT) perguruan tinggi di seluruh Indonesia dalam penanganan insiden, penguatan SOC, riset pertahanan, dan registrasi resmi STR BSSN.
-                    </p>
-
-                    <!-- Vertical Metrics List: Authentic ACAD-CSIRT Indicators -->
-                    <?php $acad_stats = function_exists( 'acadcsirt_get_sync_stats' ) ? acadcsirt_get_sync_stats() : array( 'total' => 55, 'str' => 44, 'dev' => 11 ); ?>
-                    <div class="network-vertical-stats" id="networkVerticalStats">
-                        <div class="v-stat-item" id="vStatItemUniv">
-                            <div class="v-stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                            <div class="v-stat-content">
-                                <span class="v-stat-num" id="vStatUnivNum"><?php echo esc_html( $acad_stats['total'] ); ?></span>
-                                <span class="v-stat-label" id="vStatUnivLabel">Perguruan Tinggi Terdaftar</span>
-                            </div>
-                        </div>
-                        <div class="v-stat-item" id="vStatItemChapters">
-                            <div class="v-stat-icon"><i class="fa-solid fa-certificate"></i></div>
-                            <div class="v-stat-content">
-                                <span class="v-stat-num" id="vStatChaptersNum"><?php echo esc_html( $acad_stats['str'] ); ?></span>
-                                <span class="v-stat-label" id="vStatChaptersLabel">CSIRT Berstatus STR BSSN</span>
-                            </div>
-                        </div>
-                        <div class="v-stat-item" id="vStatItemRegions">
-                            <div class="v-stat-icon"><i class="fa-solid fa-map-location-dot"></i></div>
-                            <div class="v-stat-content">
-                                <span class="v-stat-num" id="vStatRegionsNum">5</span>
-                                <span class="v-stat-label" id="vStatRegionsLabel">Wilayah Terkoneksi Nasional</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="network-cta-wrap">
-                        <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" data-base-url="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="network-view-map-btn" id="btnExploreDirectory">
-                            <span>JELAJAHI DIREKTORI KAMPUS</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Center Column: Realistic Indonesia Map with Network Arcs -->
-                <div class="network-col-map">
-                        <?php 
-                        $map_svg_file = get_stylesheet_directory() . '/assets/images/realistic_indonesia_map.svg';
-                        if ( file_exists( $map_svg_file ) ) {
-                            include $map_svg_file;
-                        }
-                        ?>
-
-                        <!-- Bottom Legend matching Active / Developing CSIRT status -->
-                        <div class="network-map-legend">
-                            <div class="n-legend-item">
-                                <span class="n-dot dot-univ" style="background:#10B981;border-color:#059669;"></span>
-                                <span>CSIRT Aktif (<?php echo esc_html( $acad_stats['str'] ); ?> Kampus STR BSSN)</span>
-                            </div>
-                            <div class="n-legend-item">
-                                <span class="n-dot" style="background:#F59E0B;border: 1.5px solid #D97706;border-radius:50%;width:10px;height:10px;display:inline-block;"></span>
-                                <span>Proses TTIS (<?php echo esc_html( $acad_stats['dev'] ); ?> Kampus)</span>
-                            </div>
-                            <div class="n-legend-item">
-                                <span class="n-dot dot-hub"></span>
-                                <span>Simpul Koordinasi Wilayah</span>
-                            </div>
-                            <div class="n-legend-item">
-                                <span class="n-dot dot-partner" style="background:#38BDF8;"></span>
-                                <span>Jejaring Resmi BSSN</span>
-                            </div>
-                        </div>
-
-                        <!-- Floating Tooltip on Map -->
-                        <div class="network-map-tooltip" id="networkMapTooltip" style="display: none;">
-                            <div class="n-tt-title" id="nTooltipTitle">Wilayah Jawa &amp; DIY</div>
-                            <div class="n-tt-desc" id="nTooltipDesc">24+ Kampus Terhubung • UGM, UK Maranatha, UMY, UI, ITS</div>
-                        </div>
-                    </div>
-
-                                        <!-- Right Column: Vertical Region Selector Cards (Matching Campus Directory: Semua, Jawa, Sumatera) -->
-                    <div class="network-col-selectors">
-                        <button type="button" class="region-select-card active" data-region="all" onclick="activateRegion('all')" title="Tampilkan Semua Wilayah (55 Kampus Terverifikasi)">
-                            <div class="region-card-icon"><i class="fa-solid fa-globe"></i></div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Semua Wilayah</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">55 Kampus (44 STR)</span>
-                            </div>
-                        </button>
-
-                        <button type="button" class="region-select-card" data-region="jawa" onclick="activateRegion('jawa')" title="Wilayah Jawa & DIY (40 Kampus Terdaftar, 32 STR BSSN)">
-                            <div class="region-card-icon">
-                                <svg viewBox="0 0 24 24" class="mini-island-svg"><path d="M2 13 L7 12 L13 13 L19 15 L22 16 L19 17 L14 16 L8 15 L2 14 Z" fill="currentColor"/></svg>
-                            </div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Jawa &amp; DIY</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">40 Kampus (32 STR)</span>
-                            </div>
-                        </button>
-
-                        <button type="button" class="region-select-card" data-region="sumatera" onclick="activateRegion('sumatera')" title="Wilayah Sumatera (10 Kampus Terdaftar, 9 STR BSSN)">
-                            <div class="region-card-icon">
-                                <svg viewBox="0 0 24 24" class="mini-island-svg"><path d="M5 2 L9 5 L11 10 L15 16 L18 21 L16 22 L13 18 L9 13 L6 8 L4 4 Z" fill="currentColor"/></svg>
-                            </div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Sumatera</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">10 Kampus (9 STR)</span>
-                            </div>
-                        </button>
-
-                        <button type="button" class="region-select-card" data-region="kalimantan" onclick="activateRegion('kalimantan')" title="Wilayah Kalimantan (2 Kampus Terdaftar, 1 STR BSSN)">
-                            <div class="region-card-icon"><i class="fa-solid fa-mountain" style="font-size:0.95rem;color:#0D9488;"></i></div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Kalimantan</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">2 Kampus (1 STR)</span>
-                            </div>
-                        </button>
-
-                        <button type="button" class="region-select-card" data-region="sulawesi" onclick="activateRegion('sulawesi')" title="Wilayah Sulawesi (2 Kampus Terdaftar, 1 STR BSSN)">
-                            <div class="region-card-icon"><i class="fa-solid fa-water" style="font-size:0.95rem;color:#0D9488;"></i></div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Sulawesi</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">2 Kampus (1 STR)</span>
-                            </div>
-                        </button>
-
-                        <button type="button" class="region-select-card" data-region="bali-nusra" onclick="activateRegion('bali-nusra')" title="Wilayah Bali & Nusa Tenggara (1 Kampus STR BSSN)">
-                            <div class="region-card-icon"><i class="fa-solid fa-umbrella-beach" style="font-size:0.95rem;color:#0D9488;"></i></div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Bali &amp; Nusra</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">1 Kampus (1 STR)</span>
-                            </div>
-                        </button></div>
-                </div>
-
-            <!-- =================================================================
-                 Why Establish a Campus CSIRT? / Mengapa Membangun CSIRT Kampus?
-                 ================================================================= -->
-            <?php get_template_part( 'inc/why-campus-csirt' ); ?>
-            </div>
-    </section>
-
-
-
-
-
-    <!-- ==========================================================================
-         Section 3: Ringkasan Profil Organisasi (About Us)
+         Section 2: Ringkasan Profil Organisasi (About Us)
          ========================================================================== -->
         <section class="acad-about-section" id="about">
         <div class="container">
@@ -8871,6 +8708,166 @@ html[data-theme="light"] .matrix-num.counter-done {
                 </div>
             </div>
         </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         Section 3: Peta Jejaring CSIRT Perguruan Tinggi Indonesia (#community & #network)
+         (Diposisikan langsung di bawah Hero section sesuai preferensi visual)
+         ========================================================================== -->
+    <section class="acad-network-section" id="community">
+        <span id="network" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
+        <div class="container">
+            <div class="section-header-block">
+                <h2>Peta Jejaring CSIRT Perguruan Tinggi Indonesia</h2>
+                <p>Ekosistem gotong royong siber yang menghubungkan universitas dan institut di seluruh Indonesia yang telah teregistrasi resmi di BSSN maupun sedang dalam proses pembentukan TTIS.</p>
+            </div>
+
+            <!-- =================================================================
+                 Indonesia Academic CSIRT Network Showcase (3-Column Layout matching Reference)
+                 ================================================================= -->
+            <div class="acad-network-showcase-container" id="acadIndonesiaMap">
+                <!-- Left Column: Kicker, Title, Subtitle, Vertical Stats, CTA -->
+                <div class="network-col-info">
+                    <div class="network-kicker-line">
+                        <span class="kicker-dash"></span>
+                        <span class="kicker-text">PETA JEJARING CSIRT</span>
+                    </div>
+                    <h3 class="network-main-title">Indonesia Academic CSIRT Network</h3>
+                    <p class="network-main-desc">
+                        Jejaring kolaborasi Tim Tanggap Insiden Siber (CSIRT) perguruan tinggi di seluruh Indonesia dalam penanganan insiden, penguatan SOC, riset pertahanan, dan registrasi resmi STR BSSN.
+                    </p>
+
+                    <!-- Vertical Metrics List: Authentic ACAD-CSIRT Indicators -->
+                    <?php $acad_stats = function_exists( 'acadcsirt_get_sync_stats' ) ? acadcsirt_get_sync_stats() : array( 'total' => 55, 'str' => 44, 'dev' => 11 ); ?>
+                    <div class="network-vertical-stats" id="networkVerticalStats">
+                        <div class="v-stat-item" id="vStatItemUniv">
+                            <div class="v-stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="v-stat-content">
+                                <span class="v-stat-num" id="vStatUnivNum"><?php echo esc_html( $acad_stats['total'] ); ?></span>
+                                <span class="v-stat-label" id="vStatUnivLabel">Perguruan Tinggi Terdaftar</span>
+                            </div>
+                        </div>
+                        <div class="v-stat-item" id="vStatItemChapters">
+                            <div class="v-stat-icon"><i class="fa-solid fa-certificate"></i></div>
+                            <div class="v-stat-content">
+                                <span class="v-stat-num" id="vStatChaptersNum"><?php echo esc_html( $acad_stats['str'] ); ?></span>
+                                <span class="v-stat-label" id="vStatChaptersLabel">CSIRT Berstatus STR BSSN</span>
+                            </div>
+                        </div>
+                        <div class="v-stat-item" id="vStatItemRegions">
+                            <div class="v-stat-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                            <div class="v-stat-content">
+                                <span class="v-stat-num" id="vStatRegionsNum">5</span>
+                                <span class="v-stat-label" id="vStatRegionsLabel">Wilayah Terkoneksi Nasional</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="network-cta-wrap">
+                        <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" data-base-url="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="network-view-map-btn" id="btnExploreDirectory">
+                            <span>JELAJAHI DIREKTORI KAMPUS</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Center Column: Realistic Indonesia Map with Network Arcs -->
+                <div class="network-col-map">
+                        <?php 
+                        $map_svg_file = get_stylesheet_directory() . '/assets/images/realistic_indonesia_map.svg';
+                        if ( file_exists( $map_svg_file ) ) {
+                            include $map_svg_file;
+                        }
+                        ?>
+
+                        <!-- Bottom Legend matching Active / Developing CSIRT status -->
+                        <div class="network-map-legend">
+                            <div class="n-legend-item">
+                                <span class="n-dot dot-univ" style="background:#10B981;border-color:#059669;"></span>
+                                <span>CSIRT Aktif (<?php echo esc_html( $acad_stats['str'] ); ?> Kampus STR BSSN)</span>
+                            </div>
+                            <div class="n-legend-item">
+                                <span class="n-dot" style="background:#F59E0B;border: 1.5px solid #D97706;border-radius:50%;width:10px;height:10px;display:inline-block;"></span>
+                                <span>Proses TTIS (<?php echo esc_html( $acad_stats['dev'] ); ?> Kampus)</span>
+                            </div>
+                            <div class="n-legend-item">
+                                <span class="n-dot dot-hub"></span>
+                                <span>Simpul Koordinasi Wilayah</span>
+                            </div>
+                            <div class="n-legend-item">
+                                <span class="n-dot dot-partner" style="background:#38BDF8;"></span>
+                                <span>Jejaring Resmi BSSN</span>
+                            </div>
+                        </div>
+
+                        <!-- Floating Tooltip on Map -->
+                        <div class="network-map-tooltip" id="networkMapTooltip" style="display: none;">
+                            <div class="n-tt-title" id="nTooltipTitle">Wilayah Jawa &amp; DIY</div>
+                            <div class="n-tt-desc" id="nTooltipDesc">24+ Kampus Terhubung • UGM, UK Maranatha, UMY, UI, ITS</div>
+                        </div>
+                    </div>
+
+                                        <!-- Right Column: Vertical Region Selector Cards (Matching Campus Directory: Semua, Jawa, Sumatera) -->
+                    <div class="network-col-selectors">
+                        <button type="button" class="region-select-card active" data-region="all" onclick="activateRegion('all')" title="Tampilkan Semua Wilayah (55 Kampus Terverifikasi)">
+                            <div class="region-card-icon"><i class="fa-solid fa-globe"></i></div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Semua Wilayah</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">55 Kampus (44 STR)</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="region-select-card" data-region="jawa" onclick="activateRegion('jawa')" title="Wilayah Jawa & DIY (40 Kampus Terdaftar, 32 STR BSSN)">
+                            <div class="region-card-icon">
+                                <svg viewBox="0 0 24 24" class="mini-island-svg"><path d="M2 13 L7 12 L13 13 L19 15 L22 16 L19 17 L14 16 L8 15 L2 14 Z" fill="currentColor"/></svg>
+                            </div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Jawa &amp; DIY</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">40 Kampus (32 STR)</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="region-select-card" data-region="sumatera" onclick="activateRegion('sumatera')" title="Wilayah Sumatera (10 Kampus Terdaftar, 9 STR BSSN)">
+                            <div class="region-card-icon">
+                                <svg viewBox="0 0 24 24" class="mini-island-svg"><path d="M5 2 L9 5 L11 10 L15 16 L18 21 L16 22 L13 18 L9 13 L6 8 L4 4 Z" fill="currentColor"/></svg>
+                            </div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Sumatera</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">10 Kampus (9 STR)</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="region-select-card" data-region="kalimantan" onclick="activateRegion('kalimantan')" title="Wilayah Kalimantan (2 Kampus Terdaftar, 1 STR BSSN)">
+                            <div class="region-card-icon"><i class="fa-solid fa-mountain" style="font-size:0.95rem;color:#0D9488;"></i></div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Kalimantan</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">2 Kampus (1 STR)</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="region-select-card" data-region="sulawesi" onclick="activateRegion('sulawesi')" title="Wilayah Sulawesi (2 Kampus Terdaftar, 1 STR BSSN)">
+                            <div class="region-card-icon"><i class="fa-solid fa-water" style="font-size:0.95rem;color:#0D9488;"></i></div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Sulawesi</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">2 Kampus (1 STR)</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="region-select-card" data-region="bali-nusra" onclick="activateRegion('bali-nusra')" title="Wilayah Bali & Nusa Tenggara (1 Kampus STR BSSN)">
+                            <div class="region-card-icon"><i class="fa-solid fa-umbrella-beach" style="font-size:0.95rem;color:#0D9488;"></i></div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Bali &amp; Nusra</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">1 Kampus (1 STR)</span>
+                            </div>
+                        </button></div>
+                </div>
+
+            <!-- =================================================================
+                 Why Establish a Campus CSIRT? / Mengapa Membangun CSIRT Kampus?
+                 ================================================================= -->
+            <?php get_template_part( 'inc/why-campus-csirt' ); ?>
+            </div>
     </section>
 
 
