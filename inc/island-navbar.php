@@ -762,5 +762,42 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
     } else {
         checkSharedIslandScroll();
     }
+
+    // Global fallback for Island Navbar click scrolling & URL hashtag synchronization
+    document.addEventListener('click', function(e) {
+        if (e.defaultPrevented) return;
+        var link = e.target.closest('a.island-link, a.island-drawer-link');
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        var hashIdx = href.indexOf('#');
+        if (hashIdx === -1) return;
+        var rawId = link.getAttribute('data-target') || href.substring(hashIdx + 1).split('?')[0];
+        var targetId = (rawId || '').trim();
+        if (!targetId) return;
+
+        var targetEl = document.getElementById(targetId);
+        if (!targetEl && (targetId === 'blog' || targetId === 'news' || targetId === 'acadBlogDirectSection')) {
+            targetEl = document.getElementById('news') || document.getElementById('acadBlogDirectSection') || document.querySelector('.expand-header-row');
+        } else if (!targetEl && (targetId === 'knowledge' || targetId === 'research')) {
+            targetEl = document.getElementById('knowledge') || document.getElementById('research');
+        } else if (!targetEl && (targetId === 'community' || targetId === 'network')) {
+            targetEl = document.getElementById('community');
+        } else if (!targetEl && (targetId === 'services' || targetId === 'capability' || targetId === 'pillars')) {
+            targetEl = document.getElementById('services');
+        }
+
+        if (targetEl) {
+            e.preventDefault();
+            var drawer = document.getElementById('homeMobileDrawer') || document.querySelector('.island-mobile-drawer');
+            if (drawer) drawer.classList.remove('open', 'active');
+            var topPos = targetEl.getBoundingClientRect().top + window.pageYOffset - 85;
+            window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+            if (window.history && window.history.pushState) {
+                window.history.pushState(null, '', '#' + targetId);
+            } else {
+                window.location.hash = targetId;
+            }
+        }
+    });
 })();
 </script>

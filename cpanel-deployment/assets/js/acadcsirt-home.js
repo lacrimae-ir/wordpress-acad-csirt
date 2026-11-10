@@ -167,68 +167,102 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function handleLinkClick(e, link) {
-    if (typeof closeFullscreenReader === "function" && fullscreenReader && fullscreenReader.classList.contains("open")) {
-      closeFullscreenReader(false);
+    const fsReader = document.getElementById("acadFullscreenReader");
+    if (fsReader && fsReader.classList.contains("open")) {
+      if (typeof window.closeFullscreenReader === "function") {
+        window.closeFullscreenReader(false);
+      } else {
+        fsReader.classList.remove("open");
+        fsReader.setAttribute("aria-hidden", "true");
+        document.documentElement.classList.remove("reader-open");
+        document.body.classList.remove("reader-open");
+      }
     }
     const readerDrawer = document.getElementById("readerMobileDrawer");
     if (readerDrawer) {
-      readerDrawer.classList.remove("open");
+      readerDrawer.classList.remove("open", "active");
     }
+
     const href = link.getAttribute("href") || "";
     const hashIdx = href.indexOf("#");
-    const isCurrentPageAnchor = hashIdx !== -1 && (
-      href.startsWith("#") ||
-      href.split("#")[0] === "" ||
-      href.split("#")[0] === window.location.pathname ||
-      href.split("#")[0] === window.location.href.split("#")[0] ||
-      href.split("#")[0] === (window.location.origin + window.location.pathname)
-    );
-    if (isCurrentPageAnchor) {
-      const targetId = link.getAttribute("data-target") || href.substring(hashIdx + 1);
-      let targetEl = document.getElementById(targetId);
-      if (targetId === "blog" || targetId === "news" || targetId === "acadBlogDirectSection") {
-        targetEl = document.querySelector('.expand-header-row') || document.getElementById('news') || document.getElementById('acadBlogDirectSection');
-      } else if (targetId === "knowledge" || targetId === "research") {
-        targetEl = document.getElementById("knowledge") || document.getElementById("research");
+    const rawTargetId = link.getAttribute("data-target") || (hashIdx !== -1 ? href.substring(hashIdx + 1).split("?")[0] : "");
+    const targetId = rawTargetId ? rawTargetId.trim() : "";
+
+    if (!targetId) return;
+
+    let targetEl = document.getElementById(targetId);
+    if (!targetEl && (targetId === "blog" || targetId === "news" || targetId === "acadBlogDirectSection")) {
+      targetEl = document.getElementById("news") || document.getElementById("acadBlogDirectSection") || document.querySelector('.expand-header-row');
+    } else if (!targetEl && (targetId === "knowledge" || targetId === "research")) {
+      targetEl = document.getElementById("knowledge") || document.getElementById("research");
+    } else if (!targetEl && (targetId === "community" || targetId === "network")) {
+      targetEl = document.getElementById("community");
+    } else if (!targetEl && (targetId === "services" || targetId === "capability" || targetId === "pillars")) {
+      targetEl = document.getElementById("services");
+    }
+
+    if (targetEl) {
+      if (e && typeof e.preventDefault === "function") {
+        e.preventDefault();
       }
 
-      if (targetEl) {
-        e.preventDefault();
-        setActiveLink(targetId);
-
-        if (mobileDrawer) {
-          mobileDrawer.classList.remove("open");
-          if (mobileToggle) {
-            const icon = mobileToggle.querySelector("i");
-            if (icon) {
-              icon.classList.remove("fa-xmark");
-              icon.classList.add("fa-bars");
-            }
+      if (mobileDrawer) {
+        mobileDrawer.classList.remove("open", "active");
+        if (mobileToggle) {
+          const icon = mobileToggle.querySelector("i");
+          if (icon) {
+            icon.classList.remove("fa-xmark", "fa-times");
+            icon.classList.add("fa-bars");
           }
         }
-
-        const headerOffset = 85;
-        const elementPosition = targetEl.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: "smooth"
-        });
       }
+
+      const headerOffset = 85;
+      const elementPosition = targetEl.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: Math.max(0, offsetPosition),
+        behavior: "smooth"
+      });
+
+      // Update hashtag in browser URL without causing a jarring page reload
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, "", "#" + targetId);
+      } else {
+        window.location.hash = targetId;
+      }
+
+      setActiveLink(targetId);
+    } else if (href.startsWith("#")) {
+      // If target element is not on current page and href is relative anchor, redirect to homepage with hash
+      if (e && typeof e.preventDefault === "function") {
+        e.preventDefault();
+      }
+      const siteUrl = window.ACADCSIRT_SITE_URL || "/";
+      window.location.href = siteUrl.replace(/\/?$/, "/") + "#" + targetId;
     }
   }
 
   islandLinks.forEach(function (link) {
+    link.__acadHandled = true;
     link.addEventListener("click", function (e) {
       handleLinkClick(e, link);
     });
   });
 
   drawerLinks.forEach(function (link) {
+    link.__acadHandled = true;
     link.addEventListener("click", function (e) {
       handleLinkClick(e, link);
     });
+  });
+
+  // Delegated click listener for any dynamic or reader navbar links
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest("a.island-link, a.island-drawer-link");
+    if (!link || link.__acadHandled) return;
+    handleLinkClick(e, link);
   });
 
   function setActiveLink(activeId) {
@@ -304,28 +338,47 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Handle URL hash on initial load (e.g. #news, #knowledge, #incident)
-  if (window.location.hash) {
-    const hashTarget = window.location.hash.replace("#", "");
-    setTimeout(function () {
-      let targetEl = document.getElementById(hashTarget);
-      if (hashTarget === "blog" || hashTarget === "news" || hashTarget === "acadBlogDirectSection") {
-        targetEl = document.querySelector('.expand-header-row') || document.getElementById('news') || document.getElementById('acadBlogDirectSection');
-      } else if (hashTarget === "knowledge" || hashTarget === "research") {
-        targetEl = document.getElementById("knowledge") || document.getElementById("research");
-      }
-      if (targetEl) {
-        const headerOffset = 85;
-        const elementPosition = targetEl.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: "smooth"
-        });
-        setActiveLink(hashTarget);
-      }
-    }, 350);
+  // Handle URL hash on initial load & hashchange (e.g. #about, #community, #services, #incident, #knowledge, #activities, #news)
+  function scrollToHash(hash) {
+    if (!hash) return;
+    const hashTarget = hash.replace("#", "").split("?")[0].trim();
+    if (!hashTarget) return;
+
+    let targetEl = document.getElementById(hashTarget);
+    if (!targetEl && (hashTarget === "blog" || hashTarget === "news" || hashTarget === "acadBlogDirectSection")) {
+      targetEl = document.getElementById("news") || document.getElementById("acadBlogDirectSection") || document.querySelector('.expand-header-row');
+    } else if (!targetEl && (hashTarget === "knowledge" || hashTarget === "research")) {
+      targetEl = document.getElementById("knowledge") || document.getElementById("research");
+    } else if (!targetEl && (hashTarget === "community" || hashTarget === "network")) {
+      targetEl = document.getElementById("community");
+    } else if (!targetEl && (hashTarget === "services" || hashTarget === "capability" || hashTarget === "pillars")) {
+      targetEl = document.getElementById("services");
+    }
+
+    if (targetEl) {
+      const headerOffset = 85;
+      const elementPosition = targetEl.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({
+        top: Math.max(0, offsetPosition),
+        behavior: "smooth"
+      });
+      setActiveLink(hashTarget);
+    }
   }
+
+  if (window.location.hash) {
+    setTimeout(function () {
+      scrollToHash(window.location.hash);
+    }, 150);
+    window.addEventListener("load", function () {
+      scrollToHash(window.location.hash);
+    });
+  }
+
+  window.addEventListener("hashchange", function () {
+    scrollToHash(window.location.hash);
+  });
 
   // ==========================================================================
   // 2. Hero Command Center Motion & Metric Counters
