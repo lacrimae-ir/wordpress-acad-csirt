@@ -110,12 +110,12 @@ $csirt_documents = array(
         <!-- Wireframe Main Container: 2-Column Split (PICTURE vs DOWNLOAD LIST) -->
         <div class="csirt-docs-wireframe-grid">
             
-            <!-- LEFT COLUMN: PICTURE (Official Handbook Cover + Interactive Actions) -->
+            <!-- LEFT COLUMN: PICTURE (Official QR Code to linktr.ee/CSIRT_PM) -->
             <div class="csirt-docs-picture-col">
-                <div class="csirt-docs-picture-card" id="csirtPictureCard">
+                <div class="csirt-docs-picture-card viewing-qr" id="csirtPictureCard" onclick="window.open('https://linktr.ee/CSIRT_PM', '_blank');" style="cursor: pointer;" title="Pindai QR code atau klik untuk membuka https://linktr.ee/CSIRT_PM">
                     <div class="csirt-docs-image-wrapper">
-                        <img src="<?php echo esc_url( $img_cover_url ); ?>" 
-                             alt="Buku Panduan Pembentukan Tim Tanggap Insiden Siber (TTIS) 2025 - BSSN RI" 
+                        <img src="<?php echo esc_url( $img_qr_url ); ?>" 
+                             alt="QR Code Resmi Portal CSIRT - BSSN RI (linktr.ee/CSIRT_PM)" 
                              class="csirt-docs-cover-img" 
                              id="csirtMainCoverImg"
                              loading="lazy" />
@@ -124,53 +124,34 @@ $csirt_documents = array(
                     
                     <!-- Floating Compliance Badge Top-Left -->
                     <div class="csirt-picture-badge">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span>BSSN RI • EDISI 2025</span>
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>PORTAL RESMI BSSN RI</span>
                     </div>
 
                     <!-- Direct Action Overlay Buttons -->
                     <div class="csirt-picture-actions-overlay">
-                        <button type="button" class="btn-csirt-action-primary" onclick="__openBukuModal(1);" title="Buka dan baca 11 halaman buku panduan resmi">
-                            <i class="fa-solid fa-book-open-reader"></i>
-                            <span data-lang-id="Baca Buku Panduan (11 Hal)" data-lang-en="Read Handbook (11 Pgs)">Baca Buku Panduan (11 Hal)</span>
-                        </button>
                         <a href="https://linktr.ee/CSIRT_PM" 
                            target="_blank" 
                            rel="noopener noreferrer" 
-                           class="btn-csirt-action-portal" 
+                           class="btn-csirt-action-primary" 
+                           onclick="event.stopPropagation();"
                            title="Kunjungi Website Resmi: linktr.ee/CSIRT_PM">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            <span data-lang-id="Website linktr.ee/CSIRT_PM" data-lang-en="Website linktr.ee/CSIRT_PM">Website linktr.ee/CSIRT_PM</span>
+                            <span data-lang-id="Buka linktr.ee/CSIRT_PM" data-lang-en="Open linktr.ee/CSIRT_PM">Buka linktr.ee/CSIRT_PM</span>
                         </a>
                     </div>
 
                     <!-- Visual Caption Card Bottom -->
                     <div class="csirt-picture-caption">
                         <div class="csirt-caption-icon">
-                            <i class="fa-solid fa-book"></i>
+                            <i class="fa-solid fa-qrcode"></i>
                         </div>
                         <div class="csirt-caption-text">
-                            <span class="csirt-caption-kicker" data-lang-id="DOKUMEN RESMI BSSN 2025" data-lang-en="OFFICIAL BSSN 2025 DOCUMENT">DOKUMEN RESMI BSSN 2025</span>
-                            <h4 class="csirt-caption-title" data-lang-id="Panduan Pembentukan TTIS Perguruan Tinggi" data-lang-en="Campus TTIS Formation Guidebook">Panduan Pembentukan TTIS Perguruan Tinggi</h4>
-                            <p class="csirt-caption-sub" data-lang-id="Direktorat Keamanan Siber dan Sandi Pembangunan Manusia" data-lang-en="Directorate of Cyber and Crypto Security for Human Development">Direktorat Keamanan Siber dan Sandi Pembangunan Manusia</p>
+                            <span class="csirt-caption-kicker" data-lang-id="PORTAL RESMI DIREKTORAT BSSN RI" data-lang-en="OFFICIAL BSSN RI DIRECTORY PORTAL">PORTAL RESMI DIREKTORAT BSSN RI</span>
+                            <h4 class="csirt-caption-title" data-lang-id="Dokumen &amp; Panduan Resmi CSIRT (s.id/infoCSIRT)" data-lang-en="Official CSIRT Documents &amp; Guides (s.id/infoCSIRT)">Dokumen &amp; Panduan Resmi CSIRT (s.id/infoCSIRT)</h4>
+                            <p class="csirt-caption-sub" data-lang-id="Pindai QR code atau klik kartu untuk mengakses direktori berkas resmi di linktr.ee/CSIRT_PM" data-lang-en="Scan QR code or click card to access official documents at linktr.ee/CSIRT_PM">Pindai QR code atau klik kartu untuk mengakses direktori berkas resmi di linktr.ee/CSIRT_PM</p>
                         </div>
                     </div>
-                </div>
-
-                <!-- Page Switcher Tabs (Cover, Infografis Hal 8, Dokumen Pendukung Hal 9) -->
-                <div class="csirt-picture-quick-tabs">
-                    <button type="button" class="quick-tab-btn active" onclick="__switchPicturePreview('cover', this);" title="Lihat Sampul Buku">
-                        <i class="fa-solid fa-image"></i>
-                        <span data-lang-id="Cover Buku" data-lang-en="Book Cover">Cover Buku</span>
-                    </button>
-                    <button type="button" class="quick-tab-btn" onclick="__switchPicturePreview('infografis', this);" title="Lihat Infografis Alur Registrasi BSSN">
-                        <i class="fa-solid fa-diagram-project"></i>
-                        <span data-lang-id="Infografis Alur (Hal. 8)" data-lang-en="Flow Infographic (Pg. 8)">Infografis Alur (Hal. 8)</span>
-                    </button>
-                    <button type="button" class="quick-tab-btn" onclick="__switchPicturePreview('qr', this);" title="Lihat Dokumen Pendukung & QR Code">
-                        <i class="fa-solid fa-qrcode"></i>
-                        <span data-lang-id="QR Dokumen (Hal. 9)" data-lang-en="QR Kit (Pg. 9)">QR Dokumen (Hal. 9)</span>
-                    </button>
                 </div>
 
                 <!-- Quick Help / Assistance Note -->
@@ -190,12 +171,13 @@ $csirt_documents = array(
                 <?php foreach ( $csirt_documents as $doc ) : 
                     $file_url = $docs_base_url . $doc['filename'];
                 ?>
-                    <div class="csirt-doc-download-row csirt-row-disabled"
+                    <div class="csirt-doc-download-row csirt-row-active"
                          tabindex="0"
-                         title="<?php echo esc_attr( $doc['title_id'] . ' (Pengunduhan sementara dinonaktifkan)' ); ?>"
+                         title="<?php echo esc_attr( $doc['title_id'] . ' - Buka tautan resmi linktr.ee/CSIRT_PM' ); ?>"
                          data-doc-name="<?php echo esc_attr( $doc['filename'] ); ?>"
-                         data-doc-url="<?php echo esc_url( $file_url ); ?>"
-                         onclick="__triggerDownload(this);">
+                         data-doc-url="https://linktr.ee/CSIRT_PM"
+                         onclick="window.open('https://linktr.ee/CSIRT_PM', '_blank');"
+                         style="cursor: pointer;">
                         
                         <!-- Format Badge (Matches Wireframe Labels: PDF, ZIP, RAR, etc.) -->
                         <div class="csirt-doc-badge-pill <?php echo esc_attr( $doc['type_cls'] ); ?>">
@@ -231,49 +213,22 @@ $csirt_documents = array(
                                 </button>
                             <?php endif; ?>
                             
-                            <button type="button" 
-                               class="csirt-doc-action-btn csirt-btn-disabled"
-                               onclick="event.stopPropagation(); __triggerDownload(this);"
-                               data-doc-name="<?php echo esc_attr( $doc['filename'] ); ?>"
-                               title="Pengunduhan dokumen sementara dinonaktifkan (tahap pembaruan)"
-                               aria-disabled="true">
-                                <span class="csirt-btn-text" data-lang-id="Unduh (Segera)" data-lang-en="Download (Soon)">Unduh (Segera)</span>
+                            <a href="https://linktr.ee/CSIRT_PM" 
+                               target="_blank" 
+                               rel="noopener noreferrer" 
+                               class="csirt-doc-action-btn csirt-btn-view"
+                               onclick="event.stopPropagation();"
+                               title="Lihat berkas resmi di linktr.ee/CSIRT_PM">
+                                <span class="csirt-btn-text" data-lang-id="Lihat" data-lang-en="View">Lihat</span>
                                 <div class="csirt-btn-icon-wrap">
-                                    <i class="fa-solid fa-lock" style="font-size: 0.75rem; opacity: 0.85;"></i>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </div>
-                            </button>
+                            </a>
                         </div>
                     </div>
                 <?php endforeach; ?>
 
-                <!-- Prominent Redirect to Official CSIRT-PM Portal (https://linktr.ee/CSIRT_PM) -->
-                <div class="csirt-portal-redirect-card">
-                    <a href="https://linktr.ee/CSIRT_PM" target="_blank" rel="noopener noreferrer" class="csirt-portal-redirect-btn" title="Kunjungi Portal Resmi Linktree CSIRT-PM BSSN RI">
-                        <div class="portal-btn-icon-col">
-                            <div class="portal-link-icon">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </div>
-                        </div>
-                        <div class="portal-btn-content-col">
-                            <div class="portal-btn-tag">
-                                <i class="fa-solid fa-shield-halved"></i>
-                                <span data-lang-id="PORTAL RESMI DIREKTORAT BSSN RI" data-lang-en="OFFICIAL BSSN RI DIRECTORY PORTAL">PORTAL RESMI DIREKTORAT BSSN RI</span>
-                            </div>
-                            <h4 class="portal-btn-title" data-lang-id="Akses Seluruh Berkas &amp; Panduan di linktr.ee/CSIRT_PM" data-lang-en="Access All Files &amp; Guides at linktr.ee/CSIRT_PM">
-                                Akses Seluruh Berkas &amp; Panduan di linktr.ee/CSIRT_PM
-                            </h4>
-                            <p class="portal-btn-desc" data-lang-id="Kunjungi website resmi untuk mengunduh Peraturan BSSN 1/2024, formulir registrasi TTIS, instrumen TMPI, dan paket kelengkapan CSIRT." data-lang-en="Visit the official site to download BSSN Regulation 1/2024, TTIS registration forms, TMPI instruments, and CSIRT kits.">
-                                Kunjungi website resmi untuk mengunduh Peraturan BSSN 1/2024, formulir registrasi TTIS, instrumen TMPI, dan paket kelengkapan CSIRT.
-                            </p>
-                        </div>
-                        <div class="portal-btn-action-col">
-                            <span class="portal-action-pill">
-                                <span data-lang-id="Buka Website" data-lang-en="Open Website">Buka Website</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </span>
-                        </div>
-                    </a>
-                </div>
+
             </div>
 
         </div>
@@ -2324,6 +2279,52 @@ html[data-theme="light"] .csirt-docs-picture-card.viewing-qr .csirt-docs-cover-i
         width: 100%;
         justify-content: center;
     }
+}
+
+
+/* Interactive View Button for Official Document Rows */
+.csirt-doc-action-btn.csirt-btn-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+    border: 1px solid rgba(249, 115, 22, 0.5) !important;
+    border-radius: 10px;
+    color: #ffffff !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.32);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.csirt-doc-action-btn.csirt-btn-view:hover {
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+    border-color: #f97316 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.45);
+}
+.csirt-doc-action-btn.csirt-btn-view .csirt-btn-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    transition: transform 0.2s ease;
+}
+.csirt-doc-action-btn.csirt-btn-view:hover .csirt-btn-icon-wrap {
+    transform: translate(2px, -2px);
+}
+html[data-theme="light"] .csirt-doc-action-btn.csirt-btn-view {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+    color: #ffffff !important;
+    border-color: #ea580c !important;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+}
+html[data-theme="light"] .csirt-doc-action-btn.csirt-btn-view:hover {
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+    box-shadow: 0 6px 18px rgba(234, 88, 12, 0.4);
 }
 
 </style>
