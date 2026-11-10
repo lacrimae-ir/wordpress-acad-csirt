@@ -159,8 +159,8 @@ $csirt_documents = array(
                     <i class="fa-solid fa-circle-info"></i>
                     <div>
                         <strong data-lang-id="Pendampingan Resmi Asistensi BSSN" data-lang-en="Official BSSN Assistance Guidance">Pendampingan Resmi Asistensi BSSN</strong>
-                        <p data-lang-id="Perguruan tinggi dapat mengajukan permohonan asistensi pembentukan TTIS ke registrasi.ttis@bssn.go.id (cc: d33.pm@bssn.go.id) untuk pendampingan berkas profil TTIS, kepatuhan UU PDP/ITE, dan asesmen TMPI." data-lang-en="Universities can request TTIS establishment assistance to registrasi.ttis@bssn.go.id (cc: d33.pm@bssn.go.id) for TTIS profiling, PDP/ITE legal compliance mentoring, and TMPI assessment.">
-                            Perguruan tinggi dapat mengajukan permohonan asistensi pembentukan TTIS ke <code>registrasi.ttis@bssn.go.id</code> (cc: <code>d33.pm@bssn.go.id</code>) untuk pendampingan berkas profil TTIS, kepatuhan UU PDP/ITE, dan asesmen TMPI.
+                        <p data-lang-id="Perguruan tinggi dapat mengajukan pendampingan pembentukan TTIS untuk konsultasi berkas profil TTIS, kepatuhan UU PDP/ITE, dan asesmen TMPI melalui portal resmi BSSN di linktr.ee/CSIRT_PM." data-lang-en="Universities can request TTIS establishment assistance for TTIS profiling, PDP/ITE legal compliance mentoring, and TMPI assessment via official BSSN portal at linktr.ee/CSIRT_PM.">
+                            Perguruan tinggi dapat mengajukan pendampingan pembentukan TTIS untuk konsultasi berkas profil TTIS, kepatuhan UU PDP/ITE, dan asesmen TMPI melalui portal resmi BSSN di <a href="https://linktr.ee/CSIRT_PM" target="_blank" rel="noopener" class="csirt-highlight-link"><strong>linktr.ee/CSIRT_PM</strong></a>.
                         </p>
                     </div>
                 </div>
@@ -313,7 +313,7 @@ $csirt_documents = array(
                     </div>
 
                     <!-- Step 4 -->
-                    <div class="csirt-step-item highlight-step">
+                    <div class="csirt-step-item">
                         <div class="csirt-step-marker">
                             <span class="csirt-step-num">04</span>
                             <div class="csirt-step-line"></div>
@@ -322,11 +322,9 @@ $csirt_documents = array(
                             <h4 class="csirt-step-heading" data-lang-id="Permohonan Asistensi &amp; Pengajuan Pendaftaran ke BSSN" data-lang-en="Assistance Request &amp; Registration Submission to BSSN">
                                 Permohonan Asistensi &amp; Pengajuan Pendaftaran ke BSSN
                             </h4>
-                            <p class="csirt-step-desc" data-lang-id="Sesuai SOP BSSN 2025 (Halaman 3 &amp; 6): Instansi Pendaftar melampirkan berkas pendaftaran TTIS melalui email resmi registrasi.ttis@bssn.go.id dengan tembusan (cc) ke d33.pm@bssn.go.id." data-lang-en="According to BSSN 2025 SOP (Pages 3 &amp; 6): Applicants submit TTIS registration files via official email registrasi.ttis@bssn.go.id with copy (cc) to d33.pm@bssn.go.id.">
-                                Sesuai SOP BSSN 2025 (Halaman 3 &amp; 6): Instansi Pendaftar melampirkan berkas pendaftaran TTIS melalui email resmi: <a href="mailto:registrasi.ttis@bssn.go.id" class="csirt-highlight-link"><strong><code>registrasi.ttis@bssn.go.id</code></strong></a> dengan tembusan (cc) ke <a href="mailto:d33.pm@bssn.go.id" class="csirt-highlight-link"><strong><code>d33.pm@bssn.go.id</code></strong></a>.
+                            <p class="csirt-step-desc" data-lang-id="Instansi Pendaftar mengajukan permohonan asistensi dan menyampaikan berkas pendaftaran TTIS secara resmi kepada Direktorat Keamanan Siber BSSN RI." data-lang-en="The applicant institution officially submits the assistance request and TTIS registration dossier to the BSSN RI Directorate.">
+                                Instansi Pendaftar mengajukan permohonan asistensi dan menyampaikan berkas pendaftaran TTIS secara resmi kepada Direktorat Keamanan Siber BSSN RI.
                             </p>
-                            
-
                         </div>
                     </div>
 
@@ -340,8 +338,8 @@ $csirt_documents = array(
                             <h4 class="csirt-step-heading" data-lang-id="Pelaksanaan Asistensi, Uji Kunci Publik &amp; TMPI" data-lang-en="Assistance Execution, Public Key Test &amp; TMPI">
                                 Pelaksanaan Asistensi, Uji Kunci Publik &amp; TMPI
                             </h4>
-                            <p class="csirt-step-desc" data-lang-id="Sesuai prosedur asistensi BSSN (Halaman 6-7), tim asistensi BSSN akan mendampingi pembahasan landasan hukum, mekanisme penyelenggaraan, pengisian instrumen Tingkat Maturitas Penanganan Insiden Siber (TMPI), serta simulasi pembangkitan kunci publik dan Communication Check OpenPGP." data-lang-en="In accordance with BSSN assistance procedures (Pages 6-7), BSSN guides legal basis, operations, TMPI Incident Management Maturity Tool, and OpenPGP public key simulation and communication check.">
-                                Sesuai prosedur asistensi BSSN (Halaman 6-7), tim asistensi BSSN akan mendampingi pembahasan landasan hukum, mekanisme penyelenggaraan, pengisian instrumen <strong>Tingkat Maturitas Penanganan Insiden Siber (TMPI)</strong>, serta simulasi pembangkitan kunci publik dan <strong>Communication Check OpenPGP</strong>.
+                            <p class="csirt-step-desc" data-lang-id="Tim asistensi BSSN mendampingi pembahasan landasan hukum, mekanisme penyelenggaraan, pengisian instrumen Tingkat Maturitas Penanganan Insiden Siber (TMPI), serta simulasi pembangkitan kunci publik dan Communication Check OpenPGP." data-lang-en="BSSN guides legal basis, operations, TMPI Incident Management Maturity Tool, and OpenPGP public key simulation and communication check.">
+                                Tim asistensi BSSN mendampingi pembahasan landasan hukum, mekanisme penyelenggaraan, pengisian instrumen <strong>Tingkat Maturitas Penanganan Insiden Siber (TMPI)</strong>, serta simulasi pembangkitan kunci publik dan <strong>Communication Check OpenPGP</strong>.
                             </p>
                         </div>
                     </div>
