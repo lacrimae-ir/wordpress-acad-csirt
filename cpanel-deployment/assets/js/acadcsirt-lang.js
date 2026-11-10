@@ -137,7 +137,7 @@
       { id: "Portal Riset Siber", en: "Cyber Research Portal" },
       { id: "Riset Deception & Honeypot", en: "Deception & Honeypot Research" },
       { id: "Blueprint SOC & SIEM", en: "SOC & SIEM Blueprint" },
-      { id: "Metodologi DFIR & RFC 2350", en: "DFIR & RFC 2350 Methodology" },
+      { id: "Metodologi DFIR & Kepatuhan Hukum", en: "DFIR Methodology & Legal Compliance" },
       { id: "Intelijen Ancaman MISP", en: "MISP Threat Intelligence" },
 
       // Leadership & Governance Page
@@ -207,13 +207,13 @@
       { id: "Gotong Royong Nasional", en: "National Mutual Collaboration" },
       { id: "Mitigasi kolektif serangan siber dan perlindungan repositori karya ilmiah kampus.", en: "Collective mitigation of cyber threats and protection of university scholarly repositories." },
       { id: "Standarisasi Resmi BSSN", en: "Official BSSN Standardization" },
-      { id: "Pendampingan pemenuhan standar TTIS, RFC 2350, dan kepatuhan UU PDP No. 27/2022.", en: "Guidance on TTIS standards, RFC 2350 profiles, and compliance with PDP Law No. 27/2022." },
+      { id: "Pendampingan standar TTIS, kepatuhan UU PDP No. 27/2022, serta kerangka regulasi UU ITE.", en: "Guidance on TTIS standards, PDP Law No. 27/2022 compliance, and ITE Law frameworks." },
       { id: "Kampus Terhubung & Terbina", en: "Connected & Guided Campuses" },
       { id: "Jejaring PTN & PTS aktif di seluruh provinsi Indonesia", en: "Active network of state & private universities across Indonesian provinces" },
       { id: "Dibangun Melalui Inisiatif Komunitas Panjang", en: "Established Through a Longstanding Community Effort" },
       { id: "Berawal dari inisiatif komunitas pada 2009 dan didirikan secara formal di Swiss German University (SGU) pada tahun 2011.", en: "Originating from community initiatives in 2009 and formally established at Swiss German University (SGU) in 2011." },
       { id: "Selaras dengan Regulasi Keamanan Siber Nasional", en: "Aligned with National Cybersecurity Regulations" },
-      { id: "Selaras dengan Peraturan BSSN No. 10/2020, RFC 2350, serta Undang-Undang Perlindungan Data Pribadi (UU PDP) No. 27/2022.", en: "Aligned with BSSN Regulation No. 10/2020, RFC 2350, and the Personal Data Protection (PDP) Law No. 27/2022." },
+      { id: "Selaras dengan Peraturan BSSN No. 10/2020, mandat UU PDP No. 27/2022, serta kerangka regulasi UU ITE (2008–2024).", en: "Aligned with BSSN Regulation No. 10/2020, PDP Law No. 27/2022 mandate, and ITE Law frameworks (2008–2024)." },
       { id: "Kepemimpinan Keamanan Siber Berpengalaman", en: "Experienced Cybersecurity Leadership" },
       { id: "Dipimpin oleh Prof. Richardus Eko Indrajit, bersama para pakar dan praktisi keamanan siber dari berbagai penjuru Indonesia.", en: "Led by Prof. Richardus Eko Indrajit, together with cybersecurity experts and practitioners from across Indonesia." },
       { id: "Geser horizontal untuk menjelajah linimasa (2009–2026)", en: "Scroll horizontally to explore timeline (2009–2026)" },
@@ -275,7 +275,7 @@
       { id: "Unit Pengelola:", en: "Managing Unit:" },
       { id: "Registrasi BSSN:", en: "BSSN Registration:" },
       { id: "Tanggal Registrasi:", en: "Registration Date:" },
-      { id: "Profil RFC 2350:", en: "RFC 2350 Profile:" },
+      { id: "Profil Layanan CSIRT:", en: "CSIRT Service Profile:" },
       { id: "Wilayah Operasi:", en: "Operational Region:" },
       { id: "Kontak & Pelaporan Insiden", en: "Contact & Incident Reporting" },
       { id: "Email Incident Response:", en: "Incident Response Email:" },
@@ -319,7 +319,7 @@
       { id: "Koordinasi Pelaporan Sektoral BSSN", en: "BSSN Sectoral Reporting Coordination" },
       { id: "4-Tier Structured Learning Paths", en: "4-Tier Structured Learning Paths" },
       { id: "Simulasi Tabletop Drill Sektoral", en: "Sectoral Tabletop Drill Simulations" },
-      { id: "Pendampingan STR BSSN & RFC 2350", en: "BSSN STR & RFC 2350 Guidance" },
+      { id: "Pendampingan STR BSSN & Kepatuhan UU PDP/ITE", en: "BSSN STR & PDP/ITE Law Compliance" },
       { id: "Kompetisi Cyber Jawara & Cyber Exercises", en: "Cyber Jawara & Cyber Exercises Competitions" },
       { id: "Jaringan Sensor Honeynet Kampus", en: "Campus Distributed Honeynet Sensor Network" },
       { id: "Desain Arsitektur SOC Pendidikan Tinggi", en: "Higher Education SOC Architecture Design" },
@@ -485,7 +485,7 @@
       { id: 'Ketua Umum ACAD-CSIRT Indonesia • Guru Besar Ilmu Komputer', en: 'Chairman of ACAD-CSIRT Indonesia • Professor of Computer Science' },
       { id: 'Dokumen Acuan & Standar Resmi', en: 'Official Guidance Documents & Standards' },
       { id: 'Pedoman teknis pembentukan CSIRT, format pelaporan insiden, dan regulasi pemerintah yang dapat diunduh gratis oleh pengelola IT kampus.', en: 'Technical guidelines for CSIRT establishment, incident reporting formats, and government regulations available for campus IT administrators.' },
-      { id: 'Template Dokumen RFC 2350 Kampus', en: 'Campus RFC 2350 Document Template' },
+      { id: 'Template Profil & Tata Kelola CSIRT Kampus', en: 'Campus CSIRT Profile & Governance Template' },
       { id: 'Standar Deskripsi CSIRT Institusi', en: 'Institutional CSIRT Description Standard' },
       { id: 'Peraturan BSSN No. 10/2020 (TTIS)', en: 'BSSN Regulation No. 10/2020 (TTIS)' },
       { id: 'Regulasi Registrasi & Standar CSIRT', en: 'Registration Regulation & CSIRT Standard' },
@@ -693,8 +693,8 @@
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(2) .m-desc',
-      id: 'Selaras dengan Peraturan BSSN No. 10/2020, RFC 2350, serta Undang-Undang Perlindungan Data Pribadi (UU PDP) No. 27/2022.',
-      en: 'Aligned with BSSN Regulation No. 10/2020, RFC 2350, and the Personal Data Protection (PDP) Law No. 27/2022.'
+      id: 'Selaras dengan Peraturan BSSN No. 10/2020, mandat UU PDP No. 27/2022, serta kerangka regulasi UU ITE (UU No. 11/2008, UU No. 19/2016, dan UU No. 1/2024).',
+      en: 'Aligned with BSSN Regulation No. 10/2020, PDP Law No. 27/2022 mandate, and ITE Law frameworks (Law No. 11/2008, 1st Amendment Law No. 19/2016, and 2nd Amendment Law No. 1/2024).'
     },
     {
       selector: '.about-meta-list .meta-item:nth-child(3) .m-title',
@@ -1087,8 +1087,8 @@
     },
     {
       selector: '.guidance-list .guidance-item:nth-child(1) .g-title',
-      id: 'Template Dokumen RFC 2350 Kampus',
-      en: 'Campus RFC 2350 Document Template'
+      id: 'Template Profil & Tata Kelola CSIRT Kampus',
+      en: 'Campus CSIRT Profile & Governance Template'
     },
     {
       selector: '.guidance-list .guidance-item:nth-child(1) .g-sub',
@@ -1837,7 +1837,7 @@
         "category": "Acara Mendatang",
         "date": "Senin, 30 November 2026",
         "author": "Sekretariat Panitia Munas III ACAD CSIRT 2026",
-        "content": "<p class=\"lead-text\">Musyawarah Nasional (MUNAS) III ACAD CSIRT 2026 diselenggarakan secara resmi pada <strong>Senin, 30 November 2026</strong> bertempat di <strong>Markas Besar Tentara Nasional Indonesia (Mabes TNI) Cilangkap, Jakarta</strong>. Mengusung tema strategis <em>\"Sinergi Pentahelix untuk Ketahanan Siber Berbasis Artificial Intelligence\"</em>, perhelatan akbar ini menjadi tonggak sejarah konsolidasi kedaulatan dan kesiapsiagaan siber nasional di sektor pertahanan dan pendidikan tinggi Indonesia.</p><div style=\"text-align: center; margin: 28px 0;\"><img src=\"/wp-content/uploads/acadcsirt/news-munas-acad-csirt-2026.jpg\" alt=\"Poster Resmi MUNAS III ACAD CSIRT 2026 Jakarta\" style=\"max-width: 580px; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);\" loading=\"lazy\"></div><h3>Kolaborasi Sinergi Pentahelix</h3><p>MUNAS III ACAD CSIRT 2026 menyatukan lima pilar ekosistem pertahanan dan keamanan siber Indonesia: <strong>Pemerintah (BSSN)</strong>, <strong>Pertahanan &amp; Keamanan (SATSIBER TNI)</strong>, <strong>Akademia (ACAD-CSIRT, APTIKOM, APTISI)</strong>, <strong>Industri Keamanan Siber</strong>, dan <strong>Komunitas serta Media</strong>.</p><h3>Pimpinan &amp; Tokoh Kunci Pembicara</h3><ul><li><strong>Brigadir Jenderal (Brigjen) TNI Juinta Omboh Sembiring, S.H., S.E., M.M.</strong> &mdash; Komandan SATSIBER TNI</li><li><strong>Letnan Jenderal TNI Nugroho Sulistyo Budi</strong> &mdash; Kepala BSSN</li><li><strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., M.B.A., M.Phil., M.A.</strong> &mdash; Chairman ACAD CSIRT</li><li><strong>Prof. Husni Teja Sukmana, S.T., M.Sc., Ph.D.</strong> &mdash; Ketua Umum APTIKOM</li><li><strong>Prof. Dr. Ir. H. M. Budi Djatmiko, M.Si., M.E.I.</strong> &mdash; Ketua Umum APTISI</li></ul><h3>Agenda Strategis &amp; Pokok Bahasan</h3><ul><li><strong>Integrasi AI dalam Deteksi &amp; Respon Insiden Siber:</strong> Pemanfaatan AI dan automated behavioral analytics untuk deteksi ancaman real-time.</li><li><strong>Penguatan Security Operations Center (ASOC):</strong> Standardisasi telemetri sensor siber kampus terhubung pusat komando nasional.</li><li><strong>Penyelarasan Regulasi BSSN No. 10/2020 &amp; RFC 2350:</strong> Akselerasi sertifikasi Surat Tanda Registrasi (STR) untuk CSIRT perguruan tinggi se-Indonesia.</li><li><strong>Pengembangan Talenta &amp; Live Cyber Drill:</strong> Simulasi penanganan krisis siber gabungan antara taruna militer dan analis siber kampus.</li></ul><div style=\"margin: 28px 0; padding: 22px; background: rgba(224, 99, 65, 0.1); border-left: 4px solid #E06341; border-radius: 8px;\"><h4 style=\"margin: 0 0 8px; color: #E06341; font-family: var(--font-heading, inherit); font-size: 1.1rem;\">Informasi Pendaftaran &amp; Delegasi</h4><p style=\"margin: 0; font-size: 0.94rem; line-height: 1.6;\">Pendaftaran delegasi perguruan tinggi dan undangan resmi dapat menghubungi Sekretariat Panitia Pelaksana MUNAS III ACAD CSIRT 2026 di <strong>info@acad-csirt.org</strong>.</p></div>"
+        "content": "<p class=\"lead-text\">Musyawarah Nasional (MUNAS) III ACAD CSIRT 2026 diselenggarakan secara resmi pada <strong>Senin, 30 November 2026</strong> bertempat di <strong>Markas Besar Tentara Nasional Indonesia (Mabes TNI) Cilangkap, Jakarta</strong>. Mengusung tema strategis <em>\"Sinergi Pentahelix untuk Ketahanan Siber Berbasis Artificial Intelligence\"</em>, perhelatan akbar ini menjadi tonggak sejarah konsolidasi kedaulatan dan kesiapsiagaan siber nasional di sektor pertahanan dan pendidikan tinggi Indonesia.</p><div style=\"text-align: center; margin: 28px 0;\"><img src=\"/wp-content/uploads/acadcsirt/news-munas-acad-csirt-2026.jpg\" alt=\"Poster Resmi MUNAS III ACAD CSIRT 2026 Jakarta\" style=\"max-width: 580px; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);\" loading=\"lazy\"></div><h3>Kolaborasi Sinergi Pentahelix</h3><p>MUNAS III ACAD CSIRT 2026 menyatukan lima pilar ekosistem pertahanan dan keamanan siber Indonesia: <strong>Pemerintah (BSSN)</strong>, <strong>Pertahanan &amp; Keamanan (SATSIBER TNI)</strong>, <strong>Akademia (ACAD-CSIRT, APTIKOM, APTISI)</strong>, <strong>Industri Keamanan Siber</strong>, dan <strong>Komunitas serta Media</strong>.</p><h3>Pimpinan &amp; Tokoh Kunci Pembicara</h3><ul><li><strong>Brigadir Jenderal (Brigjen) TNI Juinta Omboh Sembiring, S.H., S.E., M.M.</strong> &mdash; Komandan SATSIBER TNI</li><li><strong>Letnan Jenderal TNI Nugroho Sulistyo Budi</strong> &mdash; Kepala BSSN</li><li><strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., M.B.A., M.Phil., M.A.</strong> &mdash; Chairman ACAD CSIRT</li><li><strong>Prof. Husni Teja Sukmana, S.T., M.Sc., Ph.D.</strong> &mdash; Ketua Umum APTIKOM</li><li><strong>Prof. Dr. Ir. H. M. Budi Djatmiko, M.Si., M.E.I.</strong> &mdash; Ketua Umum APTISI</li></ul><h3>Agenda Strategis &amp; Pokok Bahasan</h3><ul><li><strong>Integrasi AI dalam Deteksi &amp; Respon Insiden Siber:</strong> Pemanfaatan AI dan automated behavioral analytics untuk deteksi ancaman real-time.</li><li><strong>Penguatan Security Operations Center (ASOC):</strong> Standardisasi telemetri sensor siber kampus terhubung pusat komando nasional.</li><li><strong>Penyelarasan Regulasi BSSN No. 10/2020, UU PDP &amp; UU ITE (2008–2024):</strong> Akselerasi sertifikasi Surat Tanda Registrasi (STR) untuk CSIRT perguruan tinggi se-Indonesia.</li><li><strong>Pengembangan Talenta &amp; Live Cyber Drill:</strong> Simulasi penanganan krisis siber gabungan antara taruna militer dan analis siber kampus.</li></ul><div style=\"margin: 28px 0; padding: 22px; background: rgba(224, 99, 65, 0.1); border-left: 4px solid #E06341; border-radius: 8px;\"><h4 style=\"margin: 0 0 8px; color: #E06341; font-family: var(--font-heading, inherit); font-size: 1.1rem;\">Informasi Pendaftaran &amp; Delegasi</h4><p style=\"margin: 0; font-size: 0.94rem; line-height: 1.6;\">Pendaftaran delegasi perguruan tinggi dan undangan resmi dapat menghubungi Sekretariat Panitia Pelaksana MUNAS III ACAD CSIRT 2026 di <strong>info@acad-csirt.org</strong>.</p></div>"
       },
       "en": {
         "title": "MUNAS III ACAD CSIRT 2026 Jakarta: Pentahelix Synergy for AI-Driven Cyber Resilience",
@@ -1845,7 +1845,7 @@
         "category": "Upcoming Event",
         "date": "Monday, November 30, 2026",
         "author": "MUNAS III ACAD CSIRT 2026 Organizing Secretariat",
-        "content": "<p class=\"lead-text\">The 3rd National Congress (MUNAS III) of ACAD CSIRT 2026 will officially convene on <strong>Monday, November 30, 2026</strong> at the <strong>Indonesian National Armed Forces Headquarters (Mabes TNI) in Cilangkap, Jakarta</strong>. Under the strategic banner <em>\"Pentahelix Synergy for AI-Driven Cyber Resilience\"</em>, this landmark summit unites the defense and higher education sectors to forge sovereign, intelligence-driven cyber defense capabilities across Indonesia.</p><div style=\"text-align: center; margin: 28px 0;\"><img src=\"/wp-content/uploads/acadcsirt/news-munas-acad-csirt-2026.jpg\" alt=\"Official Poster of MUNAS III ACAD CSIRT 2026 Jakarta\" style=\"max-width: 580px; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);\" loading=\"lazy\"></div><h3>Pentahelix Collaboration Model</h3><p>MUNAS III ACAD CSIRT 2026 brings together five foundational pillars of Indonesia's national cybersecurity ecosystem: <strong>Government (BSSN)</strong>, <strong>Defense &amp; Security (SATSIBER TNI)</strong>, <strong>Academia (ACAD-CSIRT, APTIKOM, APTISI)</strong>, <strong>Industry</strong>, and <strong>Community &amp; Media</strong>.</p><h3>Keynote Dignitaries &amp; Leadership</h3><ul><li><strong>Brigadier General (Brigjen) TNI Juinta Omboh Sembiring, S.H., S.E., M.M.</strong> &mdash; Commander of SATSIBER TNI</li><li><strong>Lieutenant General TNI Nugroho Sulistyo Budi</strong> &mdash; Head of BSSN</li><li><strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., M.B.A., M.Phil., M.A.</strong> &mdash; Chairman of ACAD CSIRT</li><li><strong>Prof. Husni Teja Sukmana, S.T., M.Sc., Ph.D.</strong> &mdash; President of APTIKOM</li><li><strong>Prof. Dr. Ir. H. M. Budi Djatmiko, M.Si., M.E.I.</strong> &mdash; President of APTISI</li></ul><h3>Summit Highlights &amp; Strategic Objectives</h3><ul><li><strong>AI Integration in Cyber Threat Detection:</strong> Applying machine learning and behavioral telemetry to counter advanced threats.</li><li><strong>Campus Security Operations Center (ASOC) Expansion:</strong> Standardizing university telemetry feeds to integrate with national monitoring.</li><li><strong>BSSN Regulation No. 10/2020 &amp; RFC 2350 Compliance:</strong> Accelerating formal STR certification for campus CSIRTs nationwide.</li><li><strong>Joint Cyber Defense Drills &amp; Talent Pipeline:</strong> Live response exercises bridging military analysts and academic researchers.</li></ul><div style=\"margin: 28px 0; padding: 22px; background: rgba(224, 99, 65, 0.1); border-left: 4px solid #E06341; border-radius: 8px;\"><h4 style=\"margin: 0 0 8px; color: #E06341; font-family: var(--font-heading, inherit); font-size: 1.1rem;\">Delegation &amp; Registration Details</h4><p style=\"margin: 0; font-size: 0.94rem; line-height: 1.6;\">University delegations and official attendees can secure attendance through the MUNAS III ACAD CSIRT 2026 Secretariat at <strong>info@acad-csirt.org</strong>.</p></div>"
+        "content": "<p class=\"lead-text\">The 3rd National Congress (MUNAS III) of ACAD CSIRT 2026 will officially convene on <strong>Monday, November 30, 2026</strong> at the <strong>Indonesian National Armed Forces Headquarters (Mabes TNI) in Cilangkap, Jakarta</strong>. Under the strategic banner <em>\"Pentahelix Synergy for AI-Driven Cyber Resilience\"</em>, this landmark summit unites the defense and higher education sectors to forge sovereign, intelligence-driven cyber defense capabilities across Indonesia.</p><div style=\"text-align: center; margin: 28px 0;\"><img src=\"/wp-content/uploads/acadcsirt/news-munas-acad-csirt-2026.jpg\" alt=\"Official Poster of MUNAS III ACAD CSIRT 2026 Jakarta\" style=\"max-width: 580px; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);\" loading=\"lazy\"></div><h3>Pentahelix Collaboration Model</h3><p>MUNAS III ACAD CSIRT 2026 brings together five foundational pillars of Indonesia's national cybersecurity ecosystem: <strong>Government (BSSN)</strong>, <strong>Defense &amp; Security (SATSIBER TNI)</strong>, <strong>Academia (ACAD-CSIRT, APTIKOM, APTISI)</strong>, <strong>Industry</strong>, and <strong>Community &amp; Media</strong>.</p><h3>Keynote Dignitaries &amp; Leadership</h3><ul><li><strong>Brigadier General (Brigjen) TNI Juinta Omboh Sembiring, S.H., S.E., M.M.</strong> &mdash; Commander of SATSIBER TNI</li><li><strong>Lieutenant General TNI Nugroho Sulistyo Budi</strong> &mdash; Head of BSSN</li><li><strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., M.B.A., M.Phil., M.A.</strong> &mdash; Chairman of ACAD CSIRT</li><li><strong>Prof. Husni Teja Sukmana, S.T., M.Sc., Ph.D.</strong> &mdash; President of APTIKOM</li><li><strong>Prof. Dr. Ir. H. M. Budi Djatmiko, M.Si., M.E.I.</strong> &mdash; President of APTISI</li></ul><h3>Summit Highlights &amp; Strategic Objectives</h3><ul><li><strong>AI Integration in Cyber Threat Detection:</strong> Applying machine learning and behavioral telemetry to counter advanced threats.</li><li><strong>Campus Security Operations Center (ASOC) Expansion:</strong> Standardizing university telemetry feeds to integrate with national monitoring.</li><li><strong>UU PDP, UU ITE (2008–2024) &amp; BSSN Regulatory Compliance:</strong> Accelerating formal STR certification for campus CSIRTs nationwide.</li><li><strong>Joint Cyber Defense Drills &amp; Talent Pipeline:</strong> Live response exercises bridging military analysts and academic researchers.</li></ul><div style=\"margin: 28px 0; padding: 22px; background: rgba(224, 99, 65, 0.1); border-left: 4px solid #E06341; border-radius: 8px;\"><h4 style=\"margin: 0 0 8px; color: #E06341; font-family: var(--font-heading, inherit); font-size: 1.1rem;\">Delegation &amp; Registration Details</h4><p style=\"margin: 0; font-size: 0.94rem; line-height: 1.6;\">University delegations and official attendees can secure attendance through the MUNAS III ACAD CSIRT 2026 Secretariat at <strong>info@acad-csirt.org</strong>.</p></div>"
       }
     },
     "post-4109": {
@@ -1890,7 +1890,7 @@
       <h3>Tujuan Pokok & Misi Strategis Summit:</h3>
       <ul>
         <li><strong>Sinergi Pentahelix Ketahanan Siber:</strong> Membangun kolaborasi nyata antara industri teknologi terkemuka, kementerian/lembaga negara (BSSN, Kemendiktisaintek, Komdigi), dan perguruan tinggi se-Indonesia dalam menghadapi ancaman siber yang terus berevolusi.</li>
-        <li><strong>Akselerasi CSIRT Perguruan Tinggi:</strong> Mendukung penguatan dan pendirian Tim Tanggap Insiden Siber (TTIS/CSIRT) di kampus-kampus sesuai regulasi BSSN No. 10/2020 dan profil standar RFC 2350.</li>
+        <li><strong>Akselerasi CSIRT Perguruan Tinggi:</strong> Mendukung penguatan dan pendirian Tim Tanggap Insiden Siber (TTIS/CSIRT) di kampus-kampus sesuai regulasi BSSN No. 10/2020, kepatuhan UU PDP No. 27/2022, serta kerangka regulasi UU ITE (2008–2024).</li>
         <li><strong>Peningkatan Kapabilitas Teknis & Talenta:</strong> Menyelenggarakan pelatihan langsung (hands-on) incident response terstandarisasi, simulasi respons krisis siber, dan babak grand final kompetisi peretasan etis nasional.</li>
         <li><strong>Penandatanganan Nota Kesepahaman (MoU):</strong> Mengukuhkan kemitraan strategis formal antar-institusi dan mitra industri guna pertukaran intelijen ancaman (threat intelligence) dan riset keamanan digital bersama.</li>
       </ul>
@@ -1917,7 +1917,7 @@
 <h3>Core Objectives & Strategic Mandates:</h3>
 <ul>
     <li><strong>Pentahelix Cyber Synergy:</strong> Uniting industry technology leaders, government bodies (BSSN, Kemendiktisaintek, Komdigi), and academia to tackle escalating cyber threat vectors.</li>
-    <li><strong>Higher Education CSIRT Empowerment:</strong> Accelerating the formal establishment of institutional CSIRTs compliant with BSSN standards and RFC 2350 across universities nationwide.</li>
+    <li><strong>Higher Education CSIRT Empowerment:</strong> Accelerating the formal establishment of institutional CSIRTs compliant with BSSN standards, PDP Law No. 27/2022, and ITE Law (2008–2024) across universities nationwide.</li>
     <li><strong>Hands-on Technical Capacity Building:</strong> Delivering intensive incident response training, national grand-final cyber competitions, and institutional SOC implementation masterclasses.</li>
     <li><strong>Actionable Collaborative MoUs:</strong> Executing strategic memorandums of understanding across universities, corporate sponsors, and government agencies for shared threat intelligence and joint forensic research.</li>
 </ul>
@@ -1982,7 +1982,7 @@
         category: "Pembinaan BSSN",
         date: "Koordinasi Badan Siber dan Sandi Negara",
         author: "Direktorat Keamanan Siber Pembangunan Manusia BSSN",
-        content: "\n      <p class=\"lead-text\">Konsolidasi terpadu bersama Badan Siber dan Sandi Negara (BSSN) untuk mempercepat akselerasi registrasi Tim Tanggap Insiden Siber (TTIS/CSIRT) di sektor pendidikan tinggi Indonesia.</p>\n\n      <h3>Poin Pokok Pembinaan:</h3>\n      <ul>\n        <li><strong>Sosialisasi Peraturan BSSN No. 10/2020:</strong> Panduan teknis tata laksana pembentukan CSIRT sektoral dan institusi secara sah.</li>\n        <li><strong>Penyusunan Dokumen Profil RFC 2350:</strong> Pendampingan teknis dalam merumuskan mandat, konstituensi, jam operasional, kebijakan respon insiden, dan PGP key organisasi.</li>\n        <li><strong>Sertifikasi Surat Tanda Registrasi (STR):</strong> Peninjauan langsung kesiapan teknis kampus penerima STR seperti UGM, UK Maranatha, UMY, dan universitas anggota konsorsium lainnya.</li>\n      </ul>\n\n      <p>Dukungan penuh dari pimpinan BSSN memastikan bahwa ACAD-CSIRT diakui sebagai wadah koordinasi resmi dalam ekosistem pertahanan siber nasional Republik Indonesia.</p>\n    "
+        content: "\n      <p class=\"lead-text\">Konsolidasi terpadu bersama Badan Siber dan Sandi Negara (BSSN) untuk mempercepat akselerasi registrasi Tim Tanggap Insiden Siber (TTIS/CSIRT) di sektor pendidikan tinggi Indonesia.</p>\n\n      <h3>Poin Pokok Pembinaan:</h3>\n      <ul>\n        <li><strong>Sosialisasi Peraturan BSSN No. 10/2020:</strong> Panduan teknis tata laksana pembentukan CSIRT sektoral dan institusi secara sah.</li>\n        <li><strong>Penyusunan Tata Kelola & Profil CSIRT:</strong> Pendampingan teknis dalam merumuskan mandat institusi, konstituensi, keselarasan UU PDP & UU ITE, kebijakan respon insiden, dan tata kelola keamanan informasi.</li>\n        <li><strong>Sertifikasi Surat Tanda Registrasi (STR):</strong> Peninjauan langsung kesiapan teknis kampus penerima STR seperti UGM, UK Maranatha, UMY, dan universitas anggota konsorsium lainnya.</li>\n      </ul>\n\n      <p>Dukungan penuh dari pimpinan BSSN memastikan bahwa ACAD-CSIRT diakui sebagai wadah koordinasi resmi dalam ekosistem pertahanan siber nasional Republik Indonesia.</p>\n    "
       },
       en: {
         title: "Higher Education Cyber Readiness Consolidation",
@@ -1990,7 +1990,7 @@
         category: "BSSN Mentorship",
         date: "National Cyber and Crypto Agency Coordination",
         author: "Human Development Cyber Security Directorate, BSSN",
-        content: "\n<p class=\"lead-text\">Integrated national consolidation alongside the National Cyber and Crypto Agency (BSSN) to accelerate formal CSIRT registration across Indonesian higher education.</p>\n<h3>Key Coaching Focus Areas:</h3>\n<ul>\n    <li><strong>BSSN Regulation No. 10/2020:</strong> Technical guidance on formal legal procedures for establishing institutional CSIRTs.</li>\n    <li><strong>RFC 2350 Profile Documentation:</strong> Technical mentoring to define team mandates, constituency scopes, operational schedules, incident policies, and official PGP keys.</li>\n    <li><strong>Registration Certificate (STR) Conformance:</strong> Direct audits of technical readiness for member universities receiving official STR credentials.</li>\n</ul>\n<p>Full support from BSSN leadership ensures ACAD-CSIRT's official standing as the national coordinator for the higher-ed cyber ecosystem.</p>\n"
+        content: "\n<p class=\"lead-text\">Integrated national consolidation alongside the National Cyber and Crypto Agency (BSSN) to accelerate formal CSIRT registration across Indonesian higher education.</p>\n<h3>Key Coaching Focus Areas:</h3>\n<ul>\n    <li><strong>BSSN Regulation No. 10/2020:</strong> Technical guidance on formal legal procedures for establishing institutional CSIRTs.</li>\n    <li><strong>CSIRT Governance & Profile Structuring:</strong> Technical mentoring to define team mandates, constituency scopes, alignment with PDP & ITE laws, incident policies, and official PGP keys.</li>\n    <li><strong>Registration Certificate (STR) Conformance:</strong> Direct audits of technical readiness for member universities receiving official STR credentials.</li>\n</ul>\n<p>Full support from BSSN leadership ensures ACAD-CSIRT's official standing as the national coordinator for the higher-ed cyber ecosystem.</p>\n"
       }
     },
     "riset-cti": {
@@ -2791,7 +2791,7 @@
     $('.cm-spec-row:nth-child(1) .cm-spec-label').html('<i class="fa-solid fa-sitemap"></i> ' + (isEn ? 'Managing Unit:' : 'Unit Pengelola:'));
     $('.cm-spec-row:nth-child(2) .cm-spec-label').html('<i class="fa-solid fa-certificate"></i> ' + (isEn ? 'BSSN Registration:' : 'Registrasi BSSN:'));
     $('.cm-spec-row:nth-child(3) .cm-spec-label').html('<i class="fa-solid fa-calendar-check"></i> ' + (isEn ? 'Registration Date:' : 'Tanggal Registrasi:'));
-    $('.cm-spec-row:nth-child(4) .cm-spec-label').html('<i class="fa-solid fa-file-shield"></i> ' + (isEn ? 'RFC 2350 Profile:' : 'Profil RFC 2350:'));
+    $('.cm-spec-row:nth-child(4) .cm-spec-label').html('<i class="fa-solid fa-file-shield"></i> ' + (isEn ? 'CSIRT Service Profile:' : 'Profil Layanan CSIRT:'));
     $('.cm-spec-row:nth-child(5) .cm-spec-label').html('<i class="fa-solid fa-map"></i> ' + (isEn ? 'Operational Region:' : 'Wilayah Operasi:'));
 
     $('.campus-modal-specs-col h5.cm-section-title.mt-4').html('<i class="fa-solid fa-headset"></i> ' + (isEn ? 'Contact & Incident Reporting' : 'Kontak & Pelaporan Insiden'));
@@ -2916,8 +2916,8 @@
       badge: { id: 'National Scaling', en: 'National Scaling' },
       title: { id: 'Akselerasi Registrasi STR BSSN Skala Nasional', en: 'National BSSN Registration Acceleration' },
       desc: {
-        id: 'ACAD-CSIRT dan BSSN secara eksplisit dan terstruktur menggerakkan pembentukan, standarisasi dokumen RFC 2350, dan registrasi resmi STR CSIRT perguruan tinggi dalam skala nasional.',
-        en: 'ACAD-CSIRT and BSSN structured the formation, RFC 2350 profiling, and official BSSN certificate registration of university CSIRTs nationwide.'
+        id: 'ACAD-CSIRT dan BSSN secara eksplisit dan terstruktur menggerakkan pembentukan, kepatuhan UU PDP & UU ITE, standarisasi operasional TTIS, dan registrasi resmi STR CSIRT perguruan tinggi skala nasional.',
+        en: 'ACAD-CSIRT and BSSN structured the formation, TTIS operational standardization, PDP & ITE Law compliance, and official BSSN certificate registration across universities.'
       },
       actorLabel: { id: 'Key Actors:', en: 'Key Actors:' },
       actor: { id: 'BSSN (Direktorat Keamanan Siber), ACAD-CSIRT, PTN & PTS', en: 'BSSN (Cybersecurity Directorate), ACAD-CSIRT, Universities' }

@@ -869,10 +869,10 @@ html[data-theme="light"] .doc-modal-box {
                         </p>
 
                         <div class="guidance-list">
-                            <!-- Document 1: RFC 2350 -->
-                            <div class="guidance-item" onclick="openDocModal('rfc2350')">
+                            <!-- Document 1: Tata Kelola CSIRT -->
+                            <div class="guidance-item" onclick="openDocModal('csirt_profile')">
                                 <div class="g-info">
-                                    <span class="g-title" data-lang-key="guidance_item_1_title">Template Dokumen RFC 2350 Kampus</span>
+                                    <span class="g-title" data-lang-key="guidance_item_1_title">Template Profil & Tata Kelola CSIRT</span>
                                     <span class="g-sub" data-lang-key="guidance_item_1_sub">Standar Deskripsi CSIRT Institusi</span>
                                 </div>
                                 <span class="g-action-badge"><i class="fa-solid fa-eye"></i> <span data-lang-key="btn_view">Buka</span></span>
@@ -967,21 +967,21 @@ html[data-theme="light"] .doc-modal-box {
     </div>
 </main>
 
-<!-- Document Details Modal 1: RFC 2350 -->
-<div class="doc-modal-backdrop" id="modalRfc2350">
+<!-- Document Details Modal 1: Tata Kelola CSIRT -->
+<div class="doc-modal-backdrop" id="modalCsirtProfile">
     <div class="doc-modal-box">
-        <button type="button" class="doc-modal-close" onclick="closeDocModal('rfc2350')"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="doc-modal-close" onclick="closeDocModal('csirt_profile')"><i class="fa-solid fa-xmark"></i></button>
         <div class="d-flex align-items-center gap-3 mb-3">
             <div style="width: 44px; height: 44px; border-radius: 10px; background: rgba(184,80,53,0.15); color: #E06341; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
                 <i class="fa-solid fa-file-contract"></i>
             </div>
             <div>
-                <h4 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700;">Template Dokumen RFC 2350</h4>
+                <h4 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700;">Template Dokumen Profil & Tata Kelola CSIRT</h4>
                 <span style="font-size: 0.8rem; color: #94A3B8;">Standar Deskripsi Profil & Konstituensi CSIRT Perguruan Tinggi</span>
             </div>
         </div>
         <p style="font-size: 0.9rem; line-height: 1.6; color: #CBD5E1;">
-            Dokumen RFC 2350 merupakan acuan standar internasional IETF yang wajib dimiliki oleh setiap Tim Tanggap Insiden Siber (CSIRT) kampus untuk menjelaskan identitas organisasi, ruang lingkup kewenangan (konstituensi), kebijakan penanganan insiden, serta kunci publik kriptografi (PGP Key) untuk komunikasi aman.
+            Dokumen Profil & Tata Kelola CSIRT merupakan acuan standar internasional IETF yang wajib dimiliki oleh setiap Tim Tanggap Insiden Siber (CSIRT) kampus untuk menjelaskan identitas organisasi, ruang lingkup kewenangan (konstituensi), kebijakan penanganan insiden, serta kunci publik kriptografi (PGP Key) untuk komunikasi aman.
         </p>
         <ul style="font-size: 0.86rem; color: #94A3B8; padding-left: 20px; margin-bottom: 24px; line-height: 1.6;">
             <li><strong>Bagian 1:</strong> Informasi Dokumen & Verifikasi Kriptografi PGP</li>
@@ -990,8 +990,8 @@ html[data-theme="light"] .doc-modal-box {
             <li><strong>Bagian 4:</strong> Kebijakan Kerahasiaan Data (TLP - Traffic Light Protocol)</li>
         </ul>
         <div class="d-flex justify-content-end gap-2">
-            <button type="button" class="btn-leadership-back" onclick="closeDocModal('rfc2350')">Tutup</button>
-            <a href="https://datatracker.ietf.org/doc/rfc2350/" target="_blank" rel="noopener noreferrer" class="btn-leadership-primary">
+            <button type="button" class="btn-leadership-back" onclick="closeDocModal('csirt_profile')">Tutup</button>
+            <a href="https://datatracker.ietf.org/doc/csirt_profile/" target="_blank" rel="noopener noreferrer" class="btn-leadership-primary">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Spesifikasi IETF
             </a>
         </div>
@@ -1015,7 +1015,7 @@ html[data-theme="light"] .doc-modal-box {
             Peraturan Badan Siber dan Sandi Negara (BSSN) Nomor 10 Tahun 2020 mengatur tata cara pembentukan, pendaftaran, dan pembinaan Tim Tanggap Insiden Siber di sektor pemerintah, infrastruktur informasi vital, dan sektor pendidikan tinggi.
         </p>
         <ul style="font-size: 0.86rem; color: #94A3B8; padding-left: 20px; margin-bottom: 24px; line-height: 1.6;">
-            <li><strong>Syarat Registrasi:</strong> Memiliki SK Rektor/Pimpinan, SDM Analis bersertifikasi, dan dokumen RFC 2350.</li>
+            <li><strong>Syarat Registrasi:</strong> Memiliki SK Rektor/Pimpinan, SDM Analis bersertifikasi, dan dokumen Tata Kelola CSIRT.</li>
             <li><strong>Surat Tanda Registrasi (STR):</strong> Pengakuan resmi kesiapsiagaan operasional dari Direktur BSSN.</li>
             <li><strong>Koordinasi Sektoral:</strong> Kolaborasi berkala dengan National CSIRT (Gov-CSIRT/BSSN) dan ACAD-CSIRT.</li>
         </ul>
@@ -1030,8 +1030,8 @@ html[data-theme="light"] .doc-modal-box {
 
 <script>
 function openDocModal(type) {
-    if (type === 'rfc2350') {
-        var m = document.getElementById('modalRfc2350');
+    if (type === 'csirt_profile') {
+        var m = document.getElementById('modalCsirtProfile');
         if (m) m.style.display = 'flex';
     } else if (type === 'bssn10') {
         var m = document.getElementById('modalBssn10');
@@ -1040,8 +1040,8 @@ function openDocModal(type) {
 }
 
 function closeDocModal(type) {
-    if (type === 'rfc2350') {
-        var m = document.getElementById('modalRfc2350');
+    if (type === 'csirt_profile') {
+        var m = document.getElementById('modalCsirtProfile');
         if (m) m.style.display = 'none';
     } else if (type === 'bssn10') {
         var m = document.getElementById('modalBssn10');

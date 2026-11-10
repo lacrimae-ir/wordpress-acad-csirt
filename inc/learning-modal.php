@@ -77,8 +77,8 @@
                     </div>
                     <div class="pillar-box-content">
                         <h4 data-lang-id="Simulasi Cyber Drill Kampus" data-lang-en="Campus Cyber Drill Simulations">Simulasi Cyber Drill Kampus</h4>
-                        <p data-lang-id="Gladi tanggap darurat insiden siber kolaboratif antar kampus berstandar panduan operasional RFC 2350 dan regulasi BSSN." data-lang-en="Collaborative multi-campus crisis response drills aligned with operational RFC 2350 guidelines and BSSN regulatory frameworks.">
-                            Gladi tanggap darurat insiden siber kolaboratif antar kampus berstandar panduan operasional RFC 2350 dan regulasi BSSN.
+                        <p data-lang-id="Gladi tanggap darurat insiden siber kolaboratif antar kampus berstandar regulasi BSSN serta kepatuhan UU PDP No. 27/2022 & UU ITE." data-lang-en="Collaborative multi-campus crisis response drills aligned with BSSN regulatory frameworks, PDP Law No. 27/2022, and ITE Law (2008-2024).">
+                            Gladi tanggap darurat insiden siber kolaboratif antar kampus berstandar regulasi BSSN serta kepatuhan UU PDP No. 27/2022 & UU ITE.
                         </p>
                     </div>
                 </div>

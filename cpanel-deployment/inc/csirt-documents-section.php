@@ -39,8 +39,8 @@ $csirt_documents = array(
         'has_reader'=> false,
         'title_id'  => 'Dokumen Registrasi CSIRT (Paket Lengkap)',
         'title_en'  => 'CSIRT Registration Document Package (Full Bundle)',
-        'desc_id'   => 'Kumpulan template resmi: Formulir Registrasi TTIS-v2, Template Profil RFC 2350-v2, Surat Pernyataan Narahubung, Form Sumber Daya, Tools Asesmen Kematangan (Excel), dan Contoh SK.',
-        'desc_en'   => 'Complete template bundle: TTIS Registration Form v2, RFC 2350 Profile v2, Liaison Statement Letter, Resource Form, Incident Maturity Assessment Tool (Excel), and Sample Decree.',
+        'desc_id'   => 'Kumpulan template resmi: Formulir Registrasi TTIS-v2, Template Profil Layanan CSIRT, Surat Pernyataan Narahubung, Form Sumber Daya, Tools Asesmen Kematangan (Excel), dan Contoh SK.',
+        'desc_en'   => 'Complete template bundle: TTIS Registration Form v2, CSIRT Service Profile Template, Liaison Statement Letter, Resource Form, Incident Maturity Assessment Tool (Excel), and Sample Decree.',
     ),
     array(
         'format'    => 'RAR',
@@ -52,8 +52,8 @@ $csirt_documents = array(
         'has_reader'=> false,
         'title_id'  => 'Registrasi CSIRT (Format Ringkas)',
         'title_en'  => 'CSIRT Registration (Compact Archive)',
-        'desc_id'   => 'Paket ringkas berisi 3 dokumen inti: Formulir Registrasi TTIS, Template RFC 2350, dan Surat Pernyataan Narahubung untuk kemudahan pengisian cepat.',
-        'desc_en'   => 'Compact archive containing 3 core documents: TTIS Registration Form, RFC 2350 Template, and Liaison Statement Letter for streamlined drafting.',
+        'desc_id'   => 'Paket ringkas berisi 3 dokumen inti: Formulir Registrasi TTIS, Template Profil Layanan CSIRT, dan Surat Pernyataan Narahubung untuk kemudahan pengisian cepat.',
+        'desc_en'   => 'Compact archive containing 3 core documents: TTIS Registration Form, CSIRT Profile Template, and Liaison Statement Letter for streamlined drafting.',
     ),
     array(
         'format'    => 'ZIP',
@@ -65,8 +65,8 @@ $csirt_documents = array(
         'has_reader'=> false,
         'title_id'  => 'Panduan Pengisian Registrasi, OpenPGP & SOP',
         'title_en'  => 'Registration Guide, OpenPGP & SOP Package',
-        'desc_id'   => 'Dokumentasi komprehensif: SOP Registrasi TTIS BSSN, Panduan Pengisian Formulir Registrasi, Panduan RFC 2350, Panduan Simulasi Komunikasi Insiden, dan Petunjuk OpenPGP.',
-        'desc_en'   => 'Comprehensive documentation: BSSN TTIS Registration SOP, Form Guidance, RFC 2350 Structuring Guide, Incident Communication Simulation, and OpenPGP Setup Guide.',
+        'desc_id'   => 'Dokumentasi komprehensif: SOP Registrasi TTIS BSSN, Panduan Pengisian Formulir Registrasi, Panduan Kepatuhan UU PDP & UU ITE, Panduan Simulasi Komunikasi Insiden, dan Petunjuk OpenPGP.',
+        'desc_en'   => 'Comprehensive documentation: BSSN TTIS Registration SOP, Form Guidance, PDP & ITE Law Compliance Guide, Incident Communication Simulation, and OpenPGP Setup Guide.',
     ),
     array(
         'format'    => 'DOCX',
@@ -101,9 +101,9 @@ $csirt_documents = array(
                 Dokumen &amp; Panduan Resmi Pembentukan CSIRT Kampus
             </h2>
             <p class="csirt-docs-desc" 
-               data-lang-id="Unduh paket lengkap formulir registrasi BSSN (Peraturan BSSN No. 1 Tahun 2024), template profil RFC 2350, contoh SK Tim Siber, instrumen asesmen tingkat kematangan (TMPI), dan panduan kriptografi OpenPGP untuk percepatan registrasi CSIRT perguruan tinggi Anda." 
-               data-lang-en="Download the official BSSN registration packet (BSSN Regulation No. 1/2024), RFC 2350 profile template, decree drafts, maturity assessment instruments (TMPI), and OpenPGP cryptography setup guides to fast-track your university CSIRT registration.">
-                Unduh paket lengkap formulir registrasi BSSN (Peraturan BSSN No. 1 Tahun 2024), template profil RFC 2350, contoh SK Tim Siber, instrumen asesmen tingkat kematangan (TMPI), dan panduan kriptografi OpenPGP untuk percepatan registrasi CSIRT perguruan tinggi Anda.
+               data-lang-id="Unduh paket lengkap formulir registrasi BSSN (Peraturan BSSN No. 1 Tahun 2024), pedoman profil layanan CSIRT & kepatuhan UU PDP/ITE, contoh SK Tim Siber, instrumen asesmen tingkat kematangan (TMPI), dan panduan kriptografi OpenPGP untuk percepatan registrasi CSIRT perguruan tinggi Anda." 
+               data-lang-en="Download the official BSSN registration packet (BSSN Regulation No. 1/2024), CSIRT service profile & PDP/ITE compliance guide, decree drafts, maturity assessment instruments (TMPI), and OpenPGP cryptography setup guides to fast-track your university CSIRT registration.">
+                Unduh paket lengkap formulir registrasi BSSN (Peraturan BSSN No. 1 Tahun 2024), pedoman profil layanan CSIRT & kepatuhan UU PDP/ITE, contoh SK Tim Siber, instrumen asesmen tingkat kematangan (TMPI), dan panduan kriptografi OpenPGP untuk percepatan registrasi CSIRT perguruan tinggi Anda.
             </p>
         </div>
 
@@ -179,8 +179,8 @@ $csirt_documents = array(
                     <i class="fa-solid fa-circle-info"></i>
                     <div>
                         <strong data-lang-id="Pendampingan Resmi Asistensi BSSN" data-lang-en="Official BSSN Assistance Guidance">Pendampingan Resmi Asistensi BSSN</strong>
-                        <p data-lang-id="Perguruan tinggi dapat mengajukan permohonan asistensi pembentukan TTIS ke registrasi.ttis@bssn.go.id (cc: d33.pm@bssn.go.id) untuk pendampingan berkas RFC 2350 dan asesmen TMPI." data-lang-en="Universities can request TTIS establishment assistance to registrasi.ttis@bssn.go.id (cc: d33.pm@bssn.go.id) for RFC 2350 mentoring and TMPI assessment.">
-                            Perguruan tinggi dapat mengajukan permohonan asistensi pembentukan TTIS ke <code>registrasi.ttis@bssn.go.id</code> (cc: <code>d33.pm@bssn.go.id</code>) untuk pendampingan berkas RFC 2350 dan asesmen TMPI.
+                        <p data-lang-id="Perguruan tinggi dapat mengajukan permohonan asistensi pembentukan TTIS ke registrasi.ttis@bssn.go.id (cc: d33.pm@bssn.go.id) untuk pendampingan berkas profil TTIS, kepatuhan UU PDP/ITE, dan asesmen TMPI." data-lang-en="Universities can request TTIS establishment assistance to registrasi.ttis@bssn.go.id (cc: d33.pm@bssn.go.id) for TTIS profiling, PDP/ITE legal compliance mentoring, and TMPI assessment.">
+                            Perguruan tinggi dapat mengajukan permohonan asistensi pembentukan TTIS ke <code>registrasi.ttis@bssn.go.id</code> (cc: <code>d33.pm@bssn.go.id</code>) untuk pendampingan berkas profil TTIS, kepatuhan UU PDP/ITE, dan asesmen TMPI.
                         </p>
                     </div>
                 </div>
@@ -316,7 +316,7 @@ $csirt_documents = array(
                                 <ul>
                                     <li><i class="fa-solid fa-file-signature"></i> <span data-lang-id="1. Surat Keputusan (SK) Pembentukan TTIS" data-lang-en="1. TTIS Establishment Decree (SK)">1. Surat Keputusan (SK) Pembentukan TTIS</span></li>
                                     <li><i class="fa-solid fa-file-lines"></i> <span data-lang-id="2. Formulir Registrasi TTIS" data-lang-en="2. TTIS Registration Form">2. Formulir Registrasi TTIS</span></li>
-                                    <li><i class="fa-solid fa-file-shield"></i> <span data-lang-id="3. Dokumen Profil RFC 2350" data-lang-en="3. RFC 2350 Profile Document">3. Dokumen Profil RFC 2350</span></li>
+                                    <li><i class="fa-solid fa-file-shield"></i> <span data-lang-id="3. Dokumen Profil & Layanan CSIRT" data-lang-en="3. CSIRT Service Profile Document">3. Dokumen Profil & Layanan CSIRT</span></li>
                                     <li><i class="fa-solid fa-file-pdf"></i> <span data-lang-id="4. Surat Permohonan Registrasi TTIS" data-lang-en="4. TTIS Registration Application Letter">4. Surat Permohonan Registrasi TTIS</span></li>
                                     <li><i class="fa-solid fa-file-contract"></i> <span data-lang-id="5. Surat Pernyataan Narahubung TTIS" data-lang-en="5. Liaison Statement Letter">5. Surat Pernyataan Narahubung TTIS</span></li>
                                     <li><i class="fa-solid fa-file-invoice"></i> <span data-lang-id="6. Formulir Sumber Daya Penyelenggara TTIS" data-lang-en="6. TTIS Resource Form">6. Formulir Sumber Daya Penyelenggara TTIS</span></li>
@@ -335,8 +335,8 @@ $csirt_documents = array(
                             <h4 class="csirt-step-heading" data-lang-id="Menyiapkan Website Mandiri CSIRT Kampus" data-lang-en="Deploy Official Campus CSIRT Website">
                                 Menyiapkan Website Mandiri CSIRT Kampus
                             </h4>
-                            <p class="csirt-step-desc" data-lang-id="Menyiapkan portal website resmi untuk unit CSIRT kampus (misal: csirt.univ.ac.id) sebagai sarana publikasi informasi profil RFC 2350, peringatan kerentanan (security advisories), kontak darurat, dan kanal pelaporan insiden terenkripsi." data-lang-en="Establish an official web portal for the campus CSIRT (e.g. csirt.univ.ac.id) to publish RFC 2350 profiles, security advisories, emergency contacts, and encrypted incident reporting channels.">
-                                Menyiapkan portal website resmi untuk unit CSIRT kampus (misal: <code>csirt.univ.ac.id</code>) sebagai sarana publikasi informasi profil RFC 2350, peringatan kerentanan (security advisories), kontak darurat, dan kanal pelaporan insiden terenkripsi.
+                            <p class="csirt-step-desc" data-lang-id="Menyiapkan portal website resmi untuk unit CSIRT kampus (misal: csirt.univ.ac.id) sebagai sarana publikasi informasi profil layanan CSIRT, peringatan kerentanan (security advisories), kontak darurat, dan kanal pelaporan insiden terenkripsi." data-lang-en="Establish an official web portal for the campus CSIRT (e.g. csirt.univ.ac.id) to publish CSIRT service profiles, security advisories, emergency contacts, and encrypted incident reporting channels.">
+                                Menyiapkan portal website resmi untuk unit CSIRT kampus (misal: <code>csirt.univ.ac.id</code>) sebagai sarana publikasi informasi profil layanan CSIRT, peringatan kerentanan (security advisories), kontak darurat, dan kanal pelaporan insiden terenkripsi.
                             </p>
                         </div>
                     </div>

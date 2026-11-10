@@ -966,7 +966,7 @@ html[data-theme="light"] .banner-text p {
                                 </div>
                                 <div class="meta-spec-item">
                                     <span class="meta-label">STANDARISASI:</span>
-                                    <span class="meta-val">RFC 2350 • BSSN SOC Guideline</span>
+                                    <span class="meta-val">BSSN • UU PDP & UU ITE (2008-2024)</span>
                                 </div>
                                 <div class="meta-spec-item">
                                     <span class="meta-label">MODEL KERJA:</span>

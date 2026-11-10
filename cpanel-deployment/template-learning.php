@@ -940,8 +940,8 @@ html[data-theme="light"] .cta-banner-desc {
             </div>
             <div class="metric-card">
                 <div class="metric-icon"><i class="fa-solid fa-building-columns"></i></div>
-                <div class="metric-title" data-lang-id="Standar BSSN" data-lang-en="BSSN &amp; RFC 2350">Standar BSSN</div>
-                <p class="metric-desc" data-lang-id="Mengacu panduan TTIS BSSN &amp; kerangka kerja operasional RFC 2350." data-lang-en="Aligned with national BSSN CSIRT frameworks and RFC 2350 standards.">Mengacu panduan TTIS BSSN &amp; kerangka kerja operasional RFC 2350.</p>
+                <div class="metric-title" data-lang-id="Standar BSSN" data-lang-en="BSSN &amp; Legal Framework (PDP &amp; ITE)">Standar BSSN</div>
+                <p class="metric-desc" data-lang-id="Mengacu panduan TTIS BSSN, mandat UU PDP No. 27/2022 &amp; kerangka UU ITE (2008-2024)." data-lang-en="Aligned with national BSSN CSIRT frameworks and BSSN &amp; UU PDP/ITE standards.">Mengacu panduan TTIS BSSN, mandat UU PDP No. 27/2022 &amp; kerangka UU ITE (2008-2024).</p>
             </div>
             <div class="metric-card">
                 <div class="metric-icon"><i class="fa-solid fa-award"></i></div>
@@ -1055,8 +1055,8 @@ html[data-theme="light"] .cta-banner-desc {
                         <h3 class="pillar-card-title" data-lang-id="Simulasi Cyber Drill &amp; Kesiapsiagaan Kampus" data-lang-en="Campus Cyber Drill Simulations">
                             Simulasi Cyber Drill &amp; Kesiapsiagaan Kampus
                         </h3>
-                        <p class="pillar-card-desc" data-lang-id="Gladi tanggap darurat insiden siber kolaboratif antar-institusi pendidikan tinggi. Menguji prosedur triase, eskalasi darurat, komunikasi krisis, dan isolasi jaringan terdampak mengacu pada standar RFC 2350." data-lang-en="Collaborative multi-campus crisis response drills. Test triage workflows, emergency escalations, crisis communications, and network isolation following RFC 2350 guidelines.">
-                            Gladi tanggap darurat insiden siber kolaboratif antar-institusi pendidikan tinggi. Menguji prosedur triase, eskalasi darurat, komunikasi krisis, dan isolasi jaringan terdampak mengacu pada standar RFC 2350.
+                        <p class="pillar-card-desc" data-lang-id="Gladi tanggap darurat insiden siber kolaboratif antar-institusi pendidikan tinggi. Menguji prosedur triase, eskalasi darurat, komunikasi krisis, dan isolasi jaringan terdampak mengacu pada standar BSSN &amp; UU PDP/ITE." data-lang-en="Collaborative multi-campus crisis response drills. Test triage workflows, emergency escalations, crisis communications, and network isolation following BSSN &amp; UU PDP/ITE guidelines.">
+                            Gladi tanggap darurat insiden siber kolaboratif antar-institusi pendidikan tinggi. Menguji prosedur triase, eskalasi darurat, komunikasi krisis, dan isolasi jaringan terdampak mengacu pada standar BSSN &amp; UU PDP/ITE.
                         </p>
                     </div>
                     <ul class="pillar-card-bullets">

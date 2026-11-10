@@ -94,8 +94,8 @@ $research_publications = array(
         'image'         => 'news-audiensi-bssn.jpg',
         'excerpt'       => 'Mengurangi waktu dan upaya investigasi serta respons insiden siber kampus melalui triage penanganan cepat berbantuan AI, pengumpulan barang bukti digital, dan rekonstruksi linimasa serangan komprehensif.',
         'excerpt_en'    => 'Reduce time and effort required to investigate and respond to campus cyber incidents through AI-assisted rapid triage, digital evidence collection, and comprehensive attack timeline reconstruction.',
-        'abstract'      => 'Serangan siber modern menuntut respons tanggap insiden yang cepat dan preservasi rantai bukti digital (chain of custody) yang sahih secara hukum. Riset ini menetapkan metodologi triage insiden berbantuan AI, analisis malware mendalam, serta preservasi bukti memori volatil (RAM) sesuai pedoman RFC 2350 dan TTIS BSSN.',
-        'abstract_en'   => 'Modern cyber attacks demand rapid incident response and legally admissible chain of custody preservation. This research establishes an AI-assisted incident triage methodology, in-depth malware analysis, and volatile memory (RAM) forensic preservation adhering to RFC 2350 and BSSN TTIS standards.',
+        'abstract'      => 'Serangan siber modern menuntut respons tanggap insiden yang cepat dan preservasi rantai bukti digital (chain of custody) yang sahih secara hukum. Riset ini menetapkan metodologi triage insiden berbantuan AI, analisis malware mendalam, serta preservasi bukti memori volatil (RAM) sesuai mandat UU ITE, UU PDP No. 27/2022, serta pedoman TTIS BSSN.',
+        'abstract_en'   => 'Modern cyber attacks demand rapid incident response and legally admissible chain of custody preservation. This research establishes an AI-assisted incident triage methodology, in-depth malware analysis, and volatile memory (RAM) forensic preservation adhering to ITE Law, PDP Law No. 27/2022, and BSSN TTIS standards.',
         'sections'      => array(
             array(
                 'heading'    => '1. Tantangan Triage Insiden pada Jaringan Perguruan Tinggi',
@@ -122,7 +122,7 @@ $research_publications = array(
                 'content_en' => 'This DFIR framework has been ratified as an official consortium operating guideline aligned with national standards defined by the National Cyber and Crypto Agency (BSSN).'
             ),
         ),
-        'citation'      => 'ACAD-CSIRT Forensics Taskforce (2026). "AI-Assisted Incident Triage and Memory Forensics Preservation Framework for University IT Infrastructures". RFC 2350 Compliant Operational Manual.'
+        'citation'      => 'ACAD-CSIRT Forensics Taskforce (2026). "AI-Assisted Incident Triage and Memory Forensics Preservation Framework for University IT Infrastructures". Higher Education Cyber Defense & Legal Compliance Operational Manual.'
     ),
     'riset-vulnerability' => array(
         'id'            => 'riset-vulnerability',

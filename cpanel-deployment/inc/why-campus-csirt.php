@@ -2,7 +2,7 @@
 /**
  * ACAD-CSIRT Component: Why Establish a Campus CSIRT? / Mengapa Membangun CSIRT Kampus?
  * High-impact executive & operational rationale for higher-education CSIRTs.
- * Fully responsive, bilingual (ID/EN), dark/light adaptive, aligned with BSSN No. 10/2020 & RFC 2350.
+ * Fully responsive, bilingual (ID/EN), dark/light adaptive, aligned with BSSN No. 10/2020, UU PDP No. 27/2022 & UU ITE (2008, 2016, 2024).
  *
  * @package Inotek
  */
@@ -497,9 +497,9 @@ html[data-theme="light"] .btn-why-csirt-ghost {
                     <span data-lang-id="Kolaborasi Nasional &amp; Laboratorium Hidup" data-lang-en="National Collaboration &amp; Live Lab">Kolaborasi Nasional &amp; Laboratorium Hidup</span>
                 </div>
                 <p class="why-narrative-text" 
-                   data-lang-id="Lebih dari sekadar perlindungan internal, membangun CSIRT kampus membuka jalur kolaborasi strategis dalam ekosistem ketahanan siber nasional. Bersama jaringan ACAD-CSIRT Indonesia yang selaras dengan regulasi BSSN (Peraturan BSSN No. 10/2020), kampus Anda mendapatkan akses langsung ke pertukaran intelijen ancaman (threat intelligence), panduan standardisasi RFC 2350, serta integrasi dengan Security Operations Center (SOC). Selain memperkuat benteng pertahanan digital institusi, CSIRT kampus juga berfungsi sebagai laboratorium hidup yang menjembatani dunia akademik dengan industri, memberikan talenta muda dan mahasiswa pengalaman praktis dalam menangani ancaman siber nyata." 
-                   data-lang-en="Moreover, registering your university CSIRT opens the door to a powerful ecosystem of national and global collaboration. Through the ACAD-CSIRT Indonesia network, your campus integrates directly with the National Cyber and Crypto Agency (BSSN) guidelines (Peraturan BSSN No. 10/2020) and gains access to real-time threat intelligence feeds, continuous SOC monitoring, and structured incident response frameworks. Beyond immediate technical protection, a campus CSIRT serves as a live learning laboratory—transforming cybersecurity from an administrative burden into an invaluable training ground where students and researchers build hands-on defensive skills to meet the soaring demands of the global cyber market.">
-                    Lebih dari sekadar perlindungan internal, membangun CSIRT kampus membuka jalur kolaborasi strategis dalam ekosistem ketahanan siber nasional. Bersama jaringan ACAD-CSIRT Indonesia yang selaras dengan regulasi BSSN (Peraturan BSSN No. 10/2020), kampus Anda mendapatkan akses langsung ke pertukaran intelijen ancaman (threat intelligence), panduan standardisasi RFC 2350, serta integrasi dengan Security Operations Center (SOC). Selain memperkuat benteng pertahanan digital institusi, CSIRT kampus juga berfungsi sebagai laboratorium hidup yang menjembatani dunia akademik dengan industri, memberikan talenta muda dan mahasiswa pengalaman praktis dalam menangani ancaman siber nyata.
+                   data-lang-id="Lebih dari sekadar perlindungan internal, membangun CSIRT kampus membuka jalur kolaborasi strategis dalam ekosistem ketahanan siber nasional berlandaskan hukum yang kokoh. Bersama jaringan ACAD-CSIRT Indonesia, kampus Anda terintegrasi langsung dengan regulasi BSSN (Peraturan BSSN No. 10/2020), mandat perlindungan data pribadi UU PDP No. 27 Tahun 2022, serta kerangka regulasi transaksi dan keamanan siber UU ITE (UU No. 11 Tahun 2008, Perubahan Pertama UU No. 19 Tahun 2016, dan Perubahan Kedua UU No. 1 Tahun 2024). Melalui integrasi ini, kampus memperoleh akses pertukaran intelijen ancaman (threat intelligence) dan Security Operations Center (SOC), sekaligus memfungsikan CSIRT sebagai laboratorium hidup yang membina talenta mahasiswa dalam menangani ancaman siber nyata." 
+                   data-lang-en="Moreover, registering your university CSIRT opens the door to a powerful ecosystem of national and global collaboration grounded in a robust legal framework. Through the ACAD-CSIRT Indonesia network, your campus integrates directly with BSSN guidelines (Peraturan BSSN No. 10/2020), strict Personal Data Protection compliance under UU PDP No. 27/2022, and comprehensive cyber regulations under the ITE Law (Law No. 11/2008, 1st Amendment Law No. 19/2016, and 2nd Amendment Law No. 1/2024). In addition to gaining access to real-time threat intelligence feeds and continuous SOC monitoring, a campus CSIRT serves as a live learning laboratory where students and researchers build hands-on defensive skills to meet the soaring demands of the global cyber market.">
+                    Lebih dari sekadar perlindungan internal, membangun CSIRT kampus membuka jalur kolaborasi strategis dalam ekosistem ketahanan siber nasional berlandaskan hukum yang kokoh. Bersama jaringan ACAD-CSIRT Indonesia, kampus Anda terintegrasi langsung dengan regulasi BSSN (Peraturan BSSN No. 10/2020), mandat perlindungan data pribadi UU PDP No. 27 Tahun 2022, serta kerangka regulasi transaksi dan keamanan siber UU ITE (UU No. 11 Tahun 2008, Perubahan Pertama UU No. 19 Tahun 2016, dan Perubahan Kedua UU No. 1 Tahun 2024). Melalui integrasi ini, kampus memperoleh akses pertukaran intelijen ancaman (threat intelligence) dan Security Operations Center (SOC), sekaligus memfungsikan CSIRT sebagai laboratorium hidup yang membina talenta mahasiswa dalam menangani ancaman siber nyata.
                 </p>
                 <div class="narrative-card-glow"></div>
             </div>
@@ -524,7 +524,7 @@ html[data-theme="light"] .btn-why-csirt-ghost {
                 </p>
             </div>
 
-            <!-- Pillar 2: BSSN & RFC 2350 -->
+            <!-- Pillar 2: BSSN, UU PDP & UU ITE -->
             <div class="why-pillar-card" style="--pillar-accent: #E06341;">
                 <div class="pillar-card-top">
                     <div class="pillar-icon-box">
@@ -533,11 +533,11 @@ html[data-theme="light"] .btn-why-csirt-ghost {
                     <span class="pillar-number-tag">02</span>
                 </div>
                 <span class="pillar-kicker" data-lang-id="REGULASI &amp; STR" data-lang-en="REGULATION &amp; STR">REGULASI &amp; STR</span>
-                <h3 class="pillar-title" data-lang-id="Standar BSSN No. 10/2020 &amp; RFC 2350" data-lang-en="BSSN No. 10/2020 &amp; RFC 2350">
-                    Standar BSSN No. 10/2020 &amp; RFC 2350
+                <h3 class="pillar-title" data-lang-id="Kepatuhan UU PDP, UU ITE &amp; STR BSSN" data-lang-en="BSSN, PDP Law &amp; ITE Law Compliance">
+                    Kepatuhan UU PDP, UU ITE &amp; STR BSSN
                 </h3>
-                <p class="pillar-desc" data-lang-id="Integrasi resmi dengan regulasi BSSN, sertifikasi Surat Tanda Registrasi (STR), dan standardisasi profil operasional RFC 2350." data-lang-en="Formal integration with BSSN national guidelines, official STR certification, and standardized RFC 2350 service profiling.">
-                    Integrasi resmi dengan regulasi BSSN, sertifikasi Surat Tanda Registrasi (STR), dan standardisasi profil operasional RFC 2350.
+                <p class="pillar-desc" data-lang-id="Kepatuhan hukum kuat berlandaskan mandat UU PDP No. 27 Tahun 2022, kerangka regulasi transaksi &amp; keamanan siber UU ITE (UU No. 11/2008, Perubahan Pertama UU No. 19/2016, dan Perubahan Kedua UU No. 1/2024), serta integrasi resmi Peraturan BSSN No. 10/2020 untuk sertifikasi Surat Tanda Registrasi (STR)." data-lang-en="Robust legal compliance grounded in the Personal Data Protection Law (UU PDP No. 27/2022), the complete ITE Law framework (Law No. 11/2008, 1st Amendment Law No. 19/2016, and 2nd Amendment Law No. 1/2024), and official BSSN Regulation No. 10/2020 for STR certification.">
+                    Kepatuhan hukum kuat berlandaskan mandat UU PDP No. 27 Tahun 2022, kerangka regulasi transaksi &amp; keamanan siber UU ITE (UU No. 11/2008, Perubahan Pertama UU No. 19/2016, dan Perubahan Kedua UU No. 1/2024), serta integrasi resmi Peraturan BSSN No. 10/2020 untuk sertifikasi Surat Tanda Registrasi (STR).
                 </p>
             </div>
 
@@ -582,8 +582,8 @@ html[data-theme="light"] .btn-why-csirt-ghost {
                 <h4 class="why-cta-heading" data-lang-id="Siapkan Pembentukan CSIRT Perguruan Tinggi Anda" data-lang-en="Ready to Establish Your Campus CSIRT?">
                     Siapkan Pembentukan CSIRT Perguruan Tinggi Anda
                 </h4>
-                <p class="why-cta-sub" data-lang-id="ACAD-CSIRT mendampingi kampus Anda dari penyusunan dokumen RFC 2350, sertifikasi STR BSSN, hingga integrasi monitoring SOC aktif." data-lang-en="ACAD-CSIRT guides your institution through RFC 2350 profiling, BSSN STR certification, and continuous SOC integration.">
-                    ACAD-CSIRT mendampingi kampus Anda dari penyusunan dokumen RFC 2350, sertifikasi STR BSSN, hingga integrasi monitoring SOC aktif.
+                <p class="why-cta-sub" data-lang-id="ACAD-CSIRT mendampingi kampus Anda memenuhi kepatuhan UU PDP &amp; UU ITE, percepatan sertifikasi STR BSSN, hingga integrasi monitoring SOC aktif." data-lang-en="ACAD-CSIRT guides your institution through PDP &amp; ITE regulatory compliance, official BSSN STR certification, and continuous SOC integration.">
+                    ACAD-CSIRT mendampingi kampus Anda memenuhi kepatuhan UU PDP &amp; UU ITE, percepatan sertifikasi STR BSSN, hingga integrasi monitoring SOC aktif.
                 </p>
             </div>
             <div class="why-cta-action-btns">
