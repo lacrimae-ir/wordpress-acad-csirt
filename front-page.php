@@ -7930,6 +7930,212 @@ html[data-theme="light"] .munas-meta-item span {
   }
 }
 
+
+
+
+/* =============================================================================
+   HERO LEFT COLUMN: ADIGSI TYPOGRAPHY & TRUST MATRIX IN ACAD-CSIRT STYLE
+   ============================================================================= */
+.hero-adigsi-kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 20px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.hero-adigsi-kicker .kicker-accent-bar {
+  width: 22px !important;
+  height: 3px !important;
+  background: #E06341 !important;
+  border-radius: 2px !important;
+  display: inline-block !important;
+}
+
+html[data-theme="light"] .hero-adigsi-kicker .kicker-accent-bar {
+  background: #B85035 !important;
+}
+
+.hero-adigsi-kicker .kicker-text {
+  font-family: var(--font-heading, 'Outfit', sans-serif) !important;
+  font-size: 0.88rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #FFA385 !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+}
+
+html[data-theme="light"] .hero-adigsi-kicker .kicker-text {
+  color: #B85035 !important;
+}
+
+/* Big, Bold, Authoritative Headline like Image 2 */
+.hero-org-title {
+  font-family: var(--font-heading, 'Outfit', sans-serif) !important;
+  font-size: clamp(2.5rem, 4.1vw, 3.65rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.035em !important;
+  color: #FFFFFF !important;
+  margin-bottom: 24px !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+html[data-theme="light"] .hero-org-title {
+  color: #0F172A !important;
+}
+
+.hero-org-title .hero-title-main {
+  display: block !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+html[data-theme="light"] .hero-org-title .hero-title-main {
+  color: #0F172A !important;
+}
+
+.hero-org-title .highlight-text {
+  color: #FF7B54 !important;
+  background: linear-gradient(135deg, #FFFFFF 15%, #FFA385 50%, var(--csirt-terracotta-bright, #E06341) 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  display: inline-block !important;
+  filter: drop-shadow(0 4px 20px rgba(224, 99, 65, 0.4)) !important;
+  font-weight: 800 !important;
+}
+
+html[data-theme="light"] .hero-org-title .highlight-text {
+  color: #B85035 !important;
+  background: linear-gradient(135deg, #B85035 0%, #E06341 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: none !important;
+}
+
+/* Rich, Substantial Lead Paragraph like Image 2 */
+.hero-org-lead {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: clamp(1.05rem, 1.35vw, 1.14rem) !important;
+  line-height: 1.74 !important;
+  color: #CBD5E1 !important;
+  margin-bottom: 30px !important;
+  font-weight: 400 !important;
+  max-width: 550px !important;
+}
+
+html[data-theme="light"] .hero-org-lead {
+  color: #475569 !important;
+}
+
+/* Hero Actions Group */
+.hero-actions-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  margin-bottom: 0 !important;
+}
+
+/* Hero Trust Matrix Strip */
+.hero-trust-matrix {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 12px !important;
+  margin-top: 36px !important;
+  max-width: 550px !important;
+  width: 100% !important;
+}
+
+.trust-matrix-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  padding: 12px 14px !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.trust-matrix-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(224, 99, 65, 0.4) !important;
+  background: rgba(224, 99, 65, 0.07) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+html[data-theme="light"] .trust-matrix-card {
+  background: #F8FAFC !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+}
+
+html[data-theme="light"] .trust-matrix-card:hover {
+  background: #FFFFFF !important;
+  border-color: rgba(184, 80, 53, 0.35) !important;
+  box-shadow: 0 6px 18px rgba(184, 80, 53, 0.12) !important;
+}
+
+.trust-matrix-icon {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  background: rgba(224, 99, 65, 0.14) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #FFA385 !important;
+  font-size: 1rem !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-theme="light"] .trust-matrix-icon {
+  background: rgba(184, 80, 53, 0.09) !important;
+  color: #B85035 !important;
+}
+
+.trust-matrix-info {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.matrix-num {
+  font-family: var(--font-heading, 'Outfit', sans-serif) !important;
+  font-size: 1.18rem !important;
+  font-weight: 800 !important;
+  color: #FFFFFF !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+}
+
+html[data-theme="light"] .matrix-num {
+  color: #0F172A !important;
+}
+
+.matrix-label {
+  font-size: 0.72rem !important;
+  color: #94A3B8 !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  margin-top: 2px !important;
+}
+
+html[data-theme="light"] .matrix-label {
+  color: #64748B !important;
+}
+
+@media (max-width: 576px) {
+  .hero-trust-matrix {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+}
+
 </style>
 
 <!-- Top Shared Island Floating Header Navigation -->
@@ -7947,10 +8153,10 @@ html[data-theme="light"] .munas-meta-item span {
         <section class="acad-home-hero" id="hero">
         <div class="container hero-container-wide">
             <div class="row align-items-center g-4 g-xl-5">
-                <!-- Left Column: Official Institutional Identity & Mission (Adigsi.id layout) -->
+                <!-- Left Column: Official Institutional Identity & Mission (Adigsi.id layout tailored in ACAD-CSIRT style) -->
                 <div class="col-lg-6 col-xl-6 hero-text-col">
-                    <div class="hero-kicker-badge">
-                        <span class="kicker-dot"></span>
+                    <div class="hero-adigsi-kicker">
+                        <span class="kicker-accent-bar"></span>
                         <span class="kicker-text" data-lang-id="SELAMAT DATANG DI ACAD-CSIRT" data-lang-en="WELCOME TO ACAD-CSIRT">WELCOME TO ACAD-CSIRT</span>
                     </div>
 
@@ -7959,8 +8165,8 @@ html[data-theme="light"] .munas-meta-item span {
                         <span class="highlight-text" data-lang-id="Kampus Indonesia" data-lang-en="for Indonesian Campuses">for Indonesian Campuses</span>
                     </h1>
 
-                    <p class="hero-org-lead" data-lang-id="Menghubungkan CSIRT perguruan tinggi, periset, pemerintah, dan industri untuk membangun komunitas pertahanan siber akademik yang tangguh, adaptif, dan berdaya saing global." data-lang-en="Connecting university CSIRTs, researchers, government and industry to build a resilient academic cyber defense community.">
-                        Connecting university CSIRTs, researchers, government and industry to build a resilient academic cyber defense community.
+                    <p class="hero-org-lead" data-lang-id="Menjadi pilar utama dalam membangun dan memperkuat ekosistem pertahanan siber pendidikan tinggi yang tangguh, kolaboratif, dan adaptif di era kecerdasan artifisial." data-lang-en="Becoming a key pillar in building and strengthening a resilient, collaborative, and adaptive higher-education cyber defense ecosystem in the era of artificial intelligence.">
+                        Becoming a key pillar in building and strengthening a resilient, collaborative, and adaptive higher-education cyber defense ecosystem in the era of artificial intelligence.
                     </p>
 
                     <!-- Action Buttons Group (Matching Adigsi.id layout) -->
@@ -7973,6 +8179,31 @@ html[data-theme="light"] .munas-meta-item span {
                             <span data-lang-id="LAPOR INSIDEN" data-lang-en="REPORT INCIDENT">REPORT INCIDENT</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
+                    </div>
+
+                    <!-- ACAD-CSIRT National Ecosystem & Trust Matrix (Fills vertical space harmoniously with the poster) -->
+                    <div class="hero-trust-matrix">
+                        <div class="trust-matrix-card">
+                            <div class="trust-matrix-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="trust-matrix-info">
+                                <span class="matrix-num">55</span>
+                                <span class="matrix-label" data-lang-id="Kampus Anggota" data-lang-en="Member Campuses">Kampus Anggota</span>
+                            </div>
+                        </div>
+                        <div class="trust-matrix-card">
+                            <div class="trust-matrix-icon"><i class="fa-solid fa-certificate"></i></div>
+                            <div class="trust-matrix-info">
+                                <span class="matrix-num">44</span>
+                                <span class="matrix-label" data-lang-id="STR Resmi BSSN" data-lang-en="BSSN STR CSIRTs">STR Resmi BSSN</span>
+                            </div>
+                        </div>
+                        <div class="trust-matrix-card">
+                            <div class="trust-matrix-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                            <div class="trust-matrix-info">
+                                <span class="matrix-num">24/7</span>
+                                <span class="matrix-label" data-lang-id="Monitoring ASOC" data-lang-en="ASOC Monitoring">Monitoring ASOC</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

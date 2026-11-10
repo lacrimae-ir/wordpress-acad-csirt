@@ -585,7 +585,7 @@
   var targetRules = [
     // 1. Hero Section
     {
-      selector: '.hero-kicker-badge .kicker-text',
+      selector: '.hero-adigsi-kicker .kicker-text, .hero-kicker-badge .kicker-text',
       id: 'SELAMAT DATANG DI ACAD-CSIRT',
       en: 'WELCOME TO ACAD-CSIRT'
     },
@@ -596,8 +596,8 @@
     },
     {
       selector: '.hero-org-lead',
-      id: 'Menghubungkan CSIRT perguruan tinggi, periset, pemerintah, dan industri untuk membangun komunitas pertahanan siber akademik yang tangguh, adaptif, dan berdaya saing global.',
-      en: 'Connecting university CSIRTs, researchers, government and industry to build a resilient academic cyber defense community.'
+      id: 'Menjadi pilar utama dalam membangun dan memperkuat ekosistem pertahanan siber pendidikan tinggi yang tangguh, kolaboratif, dan adaptif di era kecerdasan artifisial.',
+      en: 'Becoming a key pillar in building and strengthening a resilient, collaborative, and adaptive higher-education cyber defense ecosystem in the era of artificial intelligence.'
     },
     {
       selector: '.hero-btn-join span',
@@ -608,6 +608,21 @@
       selector: '.hero-btn-explore span',
       id: 'LAPOR INSIDEN',
       en: 'REPORT INCIDENT'
+    },
+    {
+      selector: '.trust-matrix-card:nth-child(1) .matrix-label',
+      id: 'Kampus Anggota',
+      en: 'Member Campuses'
+    },
+    {
+      selector: '.trust-matrix-card:nth-child(2) .matrix-label',
+      id: 'STR Resmi BSSN',
+      en: 'BSSN STR CSIRTs'
+    },
+    {
+      selector: '.trust-matrix-card:nth-child(3) .matrix-label',
+      id: 'Monitoring ASOC',
+      en: 'ASOC Monitoring'
     },
     {
       selector: '.poster-badge-pill .badge-text',
