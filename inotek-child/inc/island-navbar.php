@@ -673,8 +673,8 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
         <!-- Right Group: Nav Links + Knowledge Dropdown + Language & Theme Toggles -->
         <div class="island-right-group">
             <nav class="island-nav-menu" role="navigation">
-                <a href="<?php echo esc_url( $home_hash_prefix . '#about' ); ?>" class="island-link" data-target="about"><span data-lang-id="Tentang Kami" data-lang-en="About">Tentang Kami</span></a>
                 <a href="<?php echo esc_url( $is_directory_page ? home_url( '/direktori-kampus/' ) : ( $home_hash_prefix . '#community' ) ); ?>" class="island-link <?php echo $is_directory_page ? 'active' : ''; ?>" data-target="community"><span data-lang-id="Komunitas" data-lang-en="Community">Komunitas</span></a>
+                <a href="<?php echo esc_url( $home_hash_prefix . '#about' ); ?>" class="island-link" data-target="about"><span data-lang-id="Tentang Kami" data-lang-en="About">Tentang Kami</span></a>
                 <a href="<?php echo esc_url( $home_hash_prefix . '#services' ); ?>" class="island-link <?php echo $is_services_page ? 'active' : ''; ?>" data-target="services"><span data-lang-id="Layanan" data-lang-en="Services">Layanan</span></a>
                 <a href="<?php echo esc_url( $home_hash_prefix . '#incident' ); ?>" class="island-link" data-target="incident"><span data-lang-id="Tanggap Insiden" data-lang-en="Incident Response">Tanggap Insiden</span></a>
                 
@@ -704,8 +704,8 @@ $home_hash_prefix = is_front_page() ? '' : home_url( '/' );
 
     <!-- Mobile Drawer Navigation -->
     <div class="island-mobile-drawer" id="homeMobileDrawer">
-        <a href="<?php echo esc_url( $home_hash_prefix . '#about' ); ?>" class="island-drawer-link" data-target="about"><span data-lang-id="Tentang Kami" data-lang-en="About">Tentang Kami</span></a>
         <a href="<?php echo esc_url( $is_directory_page ? home_url( '/direktori-kampus/' ) : ( $home_hash_prefix . '#community' ) ); ?>" class="island-drawer-link <?php echo $is_directory_page ? 'active' : ''; ?>" data-target="community"><span data-lang-id="Komunitas" data-lang-en="Community">Komunitas</span></a>
+        <a href="<?php echo esc_url( $home_hash_prefix . '#about' ); ?>" class="island-drawer-link" data-target="about"><span data-lang-id="Tentang Kami" data-lang-en="About">Tentang Kami</span></a>
         <a href="<?php echo esc_url( $home_hash_prefix . '#services' ); ?>" class="island-drawer-link" data-target="services"><span data-lang-id="Layanan" data-lang-en="Services">Layanan</span></a>
         <a href="<?php echo esc_url( $home_hash_prefix . '#incident' ); ?>" class="island-drawer-link" data-target="incident"><span data-lang-id="Tanggap Insiden" data-lang-en="Incident Response">Tanggap Insiden</span></a>
         

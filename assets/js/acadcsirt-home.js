@@ -354,7 +354,7 @@ document.addEventListener("DOMContentLoaded", function () {
   startCounters();
 
   if (hasGsap) {
-    gsap.from(".hero-org-title, .hero-org-lead, .hero-actions-group, .hero-cyber-map-wrapper", {
+    gsap.from(".hero-kicker-badge, .hero-org-title, .hero-org-lead, .hero-actions-group, .hero-poster-card", {
       y: 15,
       duration: 0.6,
       stagger: 0.08,

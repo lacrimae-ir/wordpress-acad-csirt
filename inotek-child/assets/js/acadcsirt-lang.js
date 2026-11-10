@@ -585,13 +585,18 @@
   var targetRules = [
     // 1. Hero Section
     {
+      selector: '.hero-kicker-badge .kicker-text',
+      id: 'SELAMAT DATANG DI ACAD-CSIRT',
+      en: 'WELCOME TO ACAD-CSIRT'
+    },
+    {
       selector: '.hero-org-title',
       id: '<span class="hero-title-main">Memperkuat Keamanan Siber</span> <span class="highlight-text">Kampus Indonesia</span>',
       en: '<span class="hero-title-main">Strengthening Cybersecurity</span> <span class="highlight-text">for Indonesian Campuses</span>'
     },
     {
       selector: '.hero-org-lead',
-      id: 'Menghubungkan CSIRT universitas, peneliti, pemerintah, dan industri untuk membangun komunitas pertahanan siber akademik yang tangguh.',
+      id: 'Menghubungkan CSIRT perguruan tinggi, periset, pemerintah, dan industri untuk membangun komunitas pertahanan siber akademik yang tangguh, adaptif, dan berdaya saing global.',
       en: 'Connecting university CSIRTs, researchers, government and industry to build a resilient academic cyber defense community.'
     },
     {
@@ -603,6 +608,26 @@
       selector: '.hero-btn-explore span',
       id: 'LAPOR INSIDEN',
       en: 'REPORT INCIDENT'
+    },
+    {
+      selector: '.poster-badge-pill .badge-text',
+      id: 'AGENDA NASIONAL • MUNAS III 2026',
+      en: 'NATIONAL SUMMIT • MUNAS III 2026'
+    },
+    {
+      selector: '.poster-zoom-btn span',
+      id: 'Perbesar Poster',
+      en: 'Zoom Poster'
+    },
+    {
+      selector: '.poster-venue-info span',
+      id: 'Mabes TNI Cilangkap, Jakarta',
+      en: 'TNI HQ Cilangkap, Jakarta'
+    },
+    {
+      selector: '.poster-detail-link span',
+      id: 'Lihat Agenda',
+      en: 'View Agenda'
     },
 
     // 2. Section 2: About Us

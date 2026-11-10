@@ -7561,6 +7561,375 @@ html[data-theme="light"] .acad-footer-brand-logo {
     }
 }
 
+
+
+
+/* =============================================================================
+   HERO POSTER CARD & KICKER (Adigsi.id Layout Inspiration - Munas III 2026)
+   ============================================================================= */
+.hero-kicker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(184, 80, 53, 0.12);
+  border: 1px solid rgba(224, 99, 65, 0.4);
+  color: #FFA385;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  margin-bottom: 22px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 0 20px rgba(184, 80, 53, 0.2);
+}
+
+.hero-kicker-badge .kicker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E06341;
+  box-shadow: 0 0 10px #E06341;
+  animation: kickerPulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes kickerPulseGlow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.6; }
+}
+
+html[data-theme="light"] .hero-kicker-badge {
+  background: rgba(184, 80, 53, 0.08) !important;
+  border-color: rgba(184, 80, 53, 0.35) !important;
+  color: #B85035 !important;
+  box-shadow: 0 2px 10px rgba(184, 80, 53, 0.12) !important;
+}
+
+html[data-theme="light"] .hero-kicker-badge .kicker-dot {
+  background: #B85035 !important;
+  box-shadow: 0 0 8px rgba(184, 80, 53, 0.5) !important;
+}
+
+/* Poster Column & Card Container */
+.hero-poster-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-poster-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.94) 0%, rgba(11, 16, 27, 0.98) 100%);
+  border: 1px solid rgba(224, 99, 65, 0.28);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.65), 0 0 45px rgba(224, 99, 65, 0.15);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.hero-poster-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(224, 99, 65, 0.5);
+  box-shadow: 0 30px 70px -10px rgba(0, 0, 0, 0.75), 0 0 55px rgba(224, 99, 65, 0.28);
+}
+
+html[data-theme="light"] .hero-poster-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 20px 50px -10px rgba(15, 23, 42, 0.12), 0 4px 18px rgba(0, 0, 0, 0.05) !important;
+}
+
+html[data-theme="light"] .hero-poster-card:hover {
+  border-color: rgba(184, 80, 53, 0.35) !important;
+  box-shadow: 0 25px 60px -8px rgba(184, 80, 53, 0.15), 0 6px 22px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Topbar above the poster */
+.hero-poster-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 6px 12px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 12px;
+}
+
+html[data-theme="light"] .hero-poster-topbar {
+  border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.poster-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FFA385;
+}
+
+.poster-badge-pill .badge-radar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF5722;
+  box-shadow: 0 0 8px #FF5722;
+  animation: kickerPulseGlow 1.8s infinite ease-in-out;
+}
+
+html[data-theme="light"] .poster-badge-pill {
+  color: #B85035 !important;
+}
+
+.poster-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #94A3B8;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+html[data-theme="light"] .poster-date-pill {
+  color: #475569 !important;
+  background: #F1F5F9 !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Poster Frame */
+.hero-poster-image-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #060911;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.hero-poster-img {
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: 14px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.hero-poster-image-frame:hover .hero-poster-img {
+  transform: scale(1.02);
+}
+
+/* Poster Hover Overlay */
+.hero-poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 16, 28, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.hero-poster-image-frame:hover .hero-poster-overlay {
+  opacity: 1;
+}
+
+.poster-zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(184, 80, 53, 0.95);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+  padding: 9px 18px;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(184, 80, 53, 0.5);
+  transform: translateY(6px);
+  transition: transform 0.3s ease;
+}
+
+.hero-poster-image-frame:hover .poster-zoom-btn {
+  transform: translateY(0);
+}
+
+/* Poster Bottom Meta */
+.hero-poster-bottom-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 6px 4px 6px;
+  margin-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] .hero-poster-bottom-meta {
+  border-top-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.poster-venue-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.poster-venue-info i {
+  color: #E06341;
+}
+
+html[data-theme="light"] .poster-venue-info {
+  color: #475569 !important;
+}
+
+.poster-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FFA385;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.poster-detail-link:hover {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+html[data-theme="light"] .poster-detail-link {
+  color: #B85035 !important;
+}
+
+html[data-theme="light"] .poster-detail-link:hover {
+  color: #8C3322 !important;
+}
+
+/* Munas Poster Modal Fullview */
+.munas-poster-modal-dialog {
+  max-width: 680px !important;
+  width: 92% !important;
+  border-radius: 20px !important;
+}
+
+.munas-poster-fullview-wrap {
+  width: 100%;
+  max-height: 65vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: #000000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.munas-poster-fullview-img {
+  max-width: 100%;
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.munas-poster-modal-details {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] .munas-poster-modal-details {
+  background: #F8FAFC !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.munas-meta-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.munas-meta-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.munas-meta-item i {
+  color: #E06341;
+  font-size: 1rem;
+  margin-top: 2px;
+}
+
+.munas-meta-item strong {
+  display: block;
+  color: #E2E8F0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+html[data-theme="light"] .munas-meta-item strong {
+  color: #1E293B !important;
+}
+
+.munas-meta-item span {
+  color: #94A3B8;
+}
+
+html[data-theme="light"] .munas-meta-item span {
+  color: #64748B !important;
+}
+
+@media (max-width: 991px) {
+  .hero-poster-col {
+    margin-top: 35px;
+  }
+  .hero-poster-card {
+    max-width: 440px;
+  }
+  .hero-poster-img {
+    max-height: 480px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-poster-card {
+    max-width: 100%;
+    padding: 10px;
+  }
+  .hero-poster-img {
+    max-height: 420px;
+  }
+}
+
 </style>
 
 <!-- Top Shared Island Floating Header Navigation -->
@@ -7575,45 +7944,74 @@ html[data-theme="light"] .acad-footer-brand-logo {
     <!-- ==========================================================================
          Section 1: Hero - Indonesia Cyber Constellation Command Center
          ========================================================================== -->
-    <section class="acad-home-hero" id="hero">
+        <section class="acad-home-hero" id="hero">
         <div class="container hero-container-wide">
             <div class="row align-items-center g-4 g-xl-5">
-                <!-- Left Column: Official Institutional Identity & Mission (Image 2 style) -->
-                <div class="col-lg-5 col-xl-5 hero-text-col">
+                <!-- Left Column: Official Institutional Identity & Mission (Adigsi.id layout) -->
+                <div class="col-lg-6 col-xl-6 hero-text-col">
+                    <div class="hero-kicker-badge">
+                        <span class="kicker-dot"></span>
+                        <span class="kicker-text" data-lang-id="SELAMAT DATANG DI ACAD-CSIRT" data-lang-en="WELCOME TO ACAD-CSIRT">WELCOME TO ACAD-CSIRT</span>
+                    </div>
+
                     <h1 class="hero-org-title">
-                        <span class="hero-title-main">Strengthening Cybersecurity</span> <span class="highlight-text">for Indonesian Campuses</span>
+                        <span class="hero-title-main" data-lang-id="Memperkuat Keamanan Siber" data-lang-en="Strengthening Cybersecurity">Strengthening Cybersecurity</span>
+                        <span class="highlight-text" data-lang-id="Kampus Indonesia" data-lang-en="for Indonesian Campuses">for Indonesian Campuses</span>
                     </h1>
 
-                    <p class="hero-org-lead">
+                    <p class="hero-org-lead" data-lang-id="Menghubungkan CSIRT perguruan tinggi, periset, pemerintah, dan industri untuk membangun komunitas pertahanan siber akademik yang tangguh, adaptif, dan berdaya saing global." data-lang-en="Connecting university CSIRTs, researchers, government and industry to build a resilient academic cyber defense community.">
                         Connecting university CSIRTs, researchers, government and industry to build a resilient academic cyber defense community.
                     </p>
 
-                    <!-- Action Buttons Group (Matching Image 2) -->
+                    <!-- Action Buttons Group (Matching Adigsi.id layout) -->
                     <div class="hero-actions-group">
                         <button type="button" class="btn-org-primary hero-btn-join" onclick="__openJoinModal()" aria-label="Join The ACAD CSIRT Community">
-                            <span>JOIN THE COMMUNITY</span>
+                            <span data-lang-id="BERGABUNG DENGAN KOMUNITAS" data-lang-en="JOIN THE COMMUNITY">JOIN THE COMMUNITY</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>
                         <a href="<?php echo esc_url( home_url( '/lapor-insiden/' ) ); ?>" class="btn-org-secondary hero-btn-explore" aria-label="Lapor Insiden">
-                            <span>LAPOR INSIDEN</span>
+                            <span data-lang-id="LAPOR INSIDEN" data-lang-en="REPORT INCIDENT">REPORT INCIDENT</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
-
                 </div>
 
-                <!-- Right Column: Interactive Indonesia Constellation Map matching Image 2 -->
-                <div class="col-lg-7 col-xl-7 hero-map-col">
-                    <div class="hero-cyber-map-wrapper" id="heroMapWrapper">
-                        <div class="hero-map-viewport">
-                            <?php 
-                            $hero_svg_path = get_stylesheet_directory() . '/assets/images/hero_indonesia_constellation_map.svg';
-                            if ( file_exists( $hero_svg_path ) ) {
-                                include( $hero_svg_path );
-                            } else {
-                                echo '<img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/images/hero_indonesia_constellation_map.svg' ) . '" alt="Peta Konstelasi Siber ACAD CSIRT Indonesia" class="hero-cyber-indonesia-svg" />';
-                            }
-                            ?>
+                <!-- Right Column: Official Munas III Poster Card (Adigsi.id poster position) -->
+                <div class="col-lg-6 col-xl-6 hero-poster-col">
+                    <div class="hero-poster-card" id="heroPosterCard">
+                        <div class="hero-poster-topbar">
+                            <div class="poster-badge-pill">
+                                <span class="badge-radar-dot"></span>
+                                <span class="badge-text" data-lang-id="AGENDA NASIONAL • MUNAS III 2026" data-lang-en="NATIONAL SUMMIT • MUNAS III 2026">AGENDA NASIONAL • MUNAS III 2026</span>
+                            </div>
+                            <div class="poster-date-pill">
+                                <i class="fa-regular fa-calendar-days"></i>
+                                <span>30 Nov 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="hero-poster-image-frame" onclick="__openMunasPosterModal()" title="Klik untuk memperbesar poster Munas III">
+                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/poster-munas-acadcsirt-2026.jpg' ); ?>" 
+                                 alt="Poster Resmi Munas III ACAD CSIRT 2026 - Mabes TNI Cilangkap Jakarta" 
+                                 class="hero-poster-img" 
+                                 loading="eager" />
+                            <div class="hero-poster-overlay">
+                                <span class="poster-zoom-btn">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    <span data-lang-id="Perbesar Poster" data-lang-en="Zoom Poster">Perbesar Poster</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="hero-poster-bottom-meta">
+                            <div class="poster-venue-info">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span data-lang-id="Mabes TNI Cilangkap, Jakarta" data-lang-en="TNI HQ Cilangkap, Jakarta">Mabes TNI Cilangkap, Jakarta</span>
+                            </div>
+                            <a href="#activities" class="poster-detail-link">
+                                <span data-lang-id="Lihat Agenda" data-lang-en="View Agenda">Lihat Agenda</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -7622,9 +8020,171 @@ html[data-theme="light"] .acad-footer-brand-logo {
     </section>
 
 
+    <!-- ==========================================================================
+         Section 2: Peta Jejaring CSIRT Perguruan Tinggi Indonesia (#community & #network)
+         (Diposisikan langsung di bawah Hero section sesuai preferensi visual)
+         ========================================================================== -->
+    <section class="acad-network-section" id="community">
+        <span id="network" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
+        <div class="container">
+            <div class="section-header-block">
+                <h2>Peta Jejaring CSIRT Perguruan Tinggi Indonesia</h2>
+                <p>Ekosistem gotong royong siber yang menghubungkan universitas dan institut di seluruh Indonesia yang telah teregistrasi resmi di BSSN maupun sedang dalam proses pembentukan TTIS.</p>
+            </div>
+
+            <!-- =================================================================
+                 Indonesia Academic CSIRT Network Showcase (3-Column Layout matching Reference)
+                 ================================================================= -->
+            <div class="acad-network-showcase-container" id="acadIndonesiaMap">
+                <!-- Left Column: Kicker, Title, Subtitle, Vertical Stats, CTA -->
+                <div class="network-col-info">
+                    <div class="network-kicker-line">
+                        <span class="kicker-dash"></span>
+                        <span class="kicker-text">PETA JEJARING CSIRT</span>
+                    </div>
+                    <h3 class="network-main-title">Indonesia Academic CSIRT Network</h3>
+                    <p class="network-main-desc">
+                        Jejaring kolaborasi Tim Tanggap Insiden Siber (CSIRT) perguruan tinggi di seluruh Indonesia dalam penanganan insiden, penguatan SOC, riset pertahanan, dan registrasi resmi STR BSSN.
+                    </p>
+
+                    <!-- Vertical Metrics List: Authentic ACAD-CSIRT Indicators -->
+                    <?php $acad_stats = function_exists( 'acadcsirt_get_sync_stats' ) ? acadcsirt_get_sync_stats() : array( 'total' => 55, 'str' => 44, 'dev' => 11 ); ?>
+                    <div class="network-vertical-stats" id="networkVerticalStats">
+                        <div class="v-stat-item" id="vStatItemUniv">
+                            <div class="v-stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="v-stat-content">
+                                <span class="v-stat-num" id="vStatUnivNum"><?php echo esc_html( $acad_stats['total'] ); ?></span>
+                                <span class="v-stat-label" id="vStatUnivLabel">Perguruan Tinggi Terdaftar</span>
+                            </div>
+                        </div>
+                        <div class="v-stat-item" id="vStatItemChapters">
+                            <div class="v-stat-icon"><i class="fa-solid fa-certificate"></i></div>
+                            <div class="v-stat-content">
+                                <span class="v-stat-num" id="vStatChaptersNum"><?php echo esc_html( $acad_stats['str'] ); ?></span>
+                                <span class="v-stat-label" id="vStatChaptersLabel">CSIRT Berstatus STR BSSN</span>
+                            </div>
+                        </div>
+                        <div class="v-stat-item" id="vStatItemRegions">
+                            <div class="v-stat-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                            <div class="v-stat-content">
+                                <span class="v-stat-num" id="vStatRegionsNum">5</span>
+                                <span class="v-stat-label" id="vStatRegionsLabel">Wilayah Terkoneksi Nasional</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="network-cta-wrap">
+                        <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" data-base-url="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="network-view-map-btn" id="btnExploreDirectory">
+                            <span>JELAJAHI DIREKTORI KAMPUS</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Center Column: Realistic Indonesia Map with Network Arcs -->
+                <div class="network-col-map">
+                        <?php 
+                        $map_svg_file = get_stylesheet_directory() . '/assets/images/realistic_indonesia_map.svg';
+                        if ( file_exists( $map_svg_file ) ) {
+                            include $map_svg_file;
+                        }
+                        ?>
+
+                        <!-- Bottom Legend matching Active / Developing CSIRT status -->
+                        <div class="network-map-legend">
+                            <div class="n-legend-item">
+                                <span class="n-dot dot-univ" style="background:#10B981;border-color:#059669;"></span>
+                                <span>CSIRT Aktif (<?php echo esc_html( $acad_stats['str'] ); ?> Kampus STR BSSN)</span>
+                            </div>
+                            <div class="n-legend-item">
+                                <span class="n-dot" style="background:#F59E0B;border: 1.5px solid #D97706;border-radius:50%;width:10px;height:10px;display:inline-block;"></span>
+                                <span>Proses TTIS (<?php echo esc_html( $acad_stats['dev'] ); ?> Kampus)</span>
+                            </div>
+                            <div class="n-legend-item">
+                                <span class="n-dot dot-hub"></span>
+                                <span>Simpul Koordinasi Wilayah</span>
+                            </div>
+                            <div class="n-legend-item">
+                                <span class="n-dot dot-partner" style="background:#38BDF8;"></span>
+                                <span>Jejaring Resmi BSSN</span>
+                            </div>
+                        </div>
+
+                        <!-- Floating Tooltip on Map -->
+                        <div class="network-map-tooltip" id="networkMapTooltip" style="display: none;">
+                            <div class="n-tt-title" id="nTooltipTitle">Wilayah Jawa &amp; DIY</div>
+                            <div class="n-tt-desc" id="nTooltipDesc">24+ Kampus Terhubung • UGM, UK Maranatha, UMY, UI, ITS</div>
+                        </div>
+                    </div>
+
+                                        <!-- Right Column: Vertical Region Selector Cards (Matching Campus Directory: Semua, Jawa, Sumatera) -->
+                    <div class="network-col-selectors">
+                        <button type="button" class="region-select-card active" data-region="all" onclick="activateRegion('all')" title="Tampilkan Semua Wilayah (55 Kampus Terverifikasi)">
+                            <div class="region-card-icon"><i class="fa-solid fa-globe"></i></div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Semua Wilayah</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">55 Kampus (44 STR)</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="region-select-card" data-region="jawa" onclick="activateRegion('jawa')" title="Wilayah Jawa & DIY (40 Kampus Terdaftar, 32 STR BSSN)">
+                            <div class="region-card-icon">
+                                <svg viewBox="0 0 24 24" class="mini-island-svg"><path d="M2 13 L7 12 L13 13 L19 15 L22 16 L19 17 L14 16 L8 15 L2 14 Z" fill="currentColor"/></svg>
+                            </div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Jawa &amp; DIY</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">40 Kampus (32 STR)</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="region-select-card" data-region="sumatera" onclick="activateRegion('sumatera')" title="Wilayah Sumatera (10 Kampus Terdaftar, 9 STR BSSN)">
+                            <div class="region-card-icon">
+                                <svg viewBox="0 0 24 24" class="mini-island-svg"><path d="M5 2 L9 5 L11 10 L15 16 L18 21 L16 22 L13 18 L9 13 L6 8 L4 4 Z" fill="currentColor"/></svg>
+                            </div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Sumatera</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">10 Kampus (9 STR)</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="region-select-card" data-region="kalimantan" onclick="activateRegion('kalimantan')" title="Wilayah Kalimantan (2 Kampus Terdaftar, 1 STR BSSN)">
+                            <div class="region-card-icon"><i class="fa-solid fa-mountain" style="font-size:0.95rem;color:#0D9488;"></i></div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Kalimantan</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">2 Kampus (1 STR)</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="region-select-card" data-region="sulawesi" onclick="activateRegion('sulawesi')" title="Wilayah Sulawesi (2 Kampus Terdaftar, 1 STR BSSN)">
+                            <div class="region-card-icon"><i class="fa-solid fa-water" style="font-size:0.95rem;color:#0D9488;"></i></div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Sulawesi</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">2 Kampus (1 STR)</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="region-select-card" data-region="bali-nusra" onclick="activateRegion('bali-nusra')" title="Wilayah Bali & Nusa Tenggara (1 Kampus STR BSSN)">
+                            <div class="region-card-icon"><i class="fa-solid fa-umbrella-beach" style="font-size:0.95rem;color:#0D9488;"></i></div>
+                            <div class="region-card-info">
+                                <span class="region-card-name">Bali &amp; Nusra</span>
+                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">1 Kampus (1 STR)</span>
+                            </div>
+                        </button></div>
+                </div>
+
+            <!-- =================================================================
+                 Why Establish a Campus CSIRT? / Mengapa Membangun CSIRT Kampus?
+                 ================================================================= -->
+            <?php get_template_part( 'inc/why-campus-csirt' ); ?>
+            </div>
+    </section>
+
+
+
+
 
     <!-- ==========================================================================
-         Section 2: Ringkasan Profil Organisasi (About Us)
+         Section 3: Ringkasan Profil Organisasi (About Us)
          ========================================================================== -->
         <section class="acad-about-section" id="about">
         <div class="container">
@@ -8033,163 +8593,6 @@ html[data-theme="light"] .acad-footer-brand-logo {
         </div>
     </section>
 
-    <!-- ==========================================================================
-         Section 2: Direktori & Ekosistem Komunitas CSIRT Kampus (#community & #network)
-         ========================================================================== -->
-    <section class="acad-network-section" id="community">
-        <span id="network" style="position: absolute; top: -85px; width: 0; height: 0; pointer-events: none; overflow: hidden; display: block;"></span>
-        <div class="container">
-            <div class="section-header-block">
-                <h2>Peta Jejaring CSIRT Perguruan Tinggi Indonesia</h2>
-                <p>Ekosistem gotong royong siber yang menghubungkan universitas dan institut di seluruh Indonesia yang telah teregistrasi resmi di BSSN maupun sedang dalam proses pembentukan TTIS.</p>
-            </div>
-
-            <!-- =================================================================
-                 Indonesia Academic CSIRT Network Showcase (3-Column Layout matching Reference)
-                 ================================================================= -->
-            <div class="acad-network-showcase-container" id="acadIndonesiaMap">
-                <!-- Left Column: Kicker, Title, Subtitle, Vertical Stats, CTA -->
-                <div class="network-col-info">
-                    <div class="network-kicker-line">
-                        <span class="kicker-dash"></span>
-                        <span class="kicker-text">PETA JEJARING CSIRT</span>
-                    </div>
-                    <h3 class="network-main-title">Indonesia Academic CSIRT Network</h3>
-                    <p class="network-main-desc">
-                        Jejaring kolaborasi Tim Tanggap Insiden Siber (CSIRT) perguruan tinggi di seluruh Indonesia dalam penanganan insiden, penguatan SOC, riset pertahanan, dan registrasi resmi STR BSSN.
-                    </p>
-
-                    <!-- Vertical Metrics List: Authentic ACAD-CSIRT Indicators -->
-                    <?php $acad_stats = function_exists( 'acadcsirt_get_sync_stats' ) ? acadcsirt_get_sync_stats() : array( 'total' => 55, 'str' => 44, 'dev' => 11 ); ?>
-                    <div class="network-vertical-stats" id="networkVerticalStats">
-                        <div class="v-stat-item" id="vStatItemUniv">
-                            <div class="v-stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                            <div class="v-stat-content">
-                                <span class="v-stat-num" id="vStatUnivNum"><?php echo esc_html( $acad_stats['total'] ); ?></span>
-                                <span class="v-stat-label" id="vStatUnivLabel">Perguruan Tinggi Terdaftar</span>
-                            </div>
-                        </div>
-                        <div class="v-stat-item" id="vStatItemChapters">
-                            <div class="v-stat-icon"><i class="fa-solid fa-certificate"></i></div>
-                            <div class="v-stat-content">
-                                <span class="v-stat-num" id="vStatChaptersNum"><?php echo esc_html( $acad_stats['str'] ); ?></span>
-                                <span class="v-stat-label" id="vStatChaptersLabel">CSIRT Berstatus STR BSSN</span>
-                            </div>
-                        </div>
-                        <div class="v-stat-item" id="vStatItemRegions">
-                            <div class="v-stat-icon"><i class="fa-solid fa-map-location-dot"></i></div>
-                            <div class="v-stat-content">
-                                <span class="v-stat-num" id="vStatRegionsNum">5</span>
-                                <span class="v-stat-label" id="vStatRegionsLabel">Wilayah Terkoneksi Nasional</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="network-cta-wrap">
-                        <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" data-base-url="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="network-view-map-btn" id="btnExploreDirectory">
-                            <span>JELAJAHI DIREKTORI KAMPUS</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Center Column: Realistic Indonesia Map with Network Arcs -->
-                <div class="network-col-map">
-                        <?php 
-                        $map_svg_file = get_stylesheet_directory() . '/assets/images/realistic_indonesia_map.svg';
-                        if ( file_exists( $map_svg_file ) ) {
-                            include $map_svg_file;
-                        }
-                        ?>
-
-                        <!-- Bottom Legend matching Active / Developing CSIRT status -->
-                        <div class="network-map-legend">
-                            <div class="n-legend-item">
-                                <span class="n-dot dot-univ" style="background:#10B981;border-color:#059669;"></span>
-                                <span>CSIRT Aktif (<?php echo esc_html( $acad_stats['str'] ); ?> Kampus STR BSSN)</span>
-                            </div>
-                            <div class="n-legend-item">
-                                <span class="n-dot" style="background:#F59E0B;border: 1.5px solid #D97706;border-radius:50%;width:10px;height:10px;display:inline-block;"></span>
-                                <span>Proses TTIS (<?php echo esc_html( $acad_stats['dev'] ); ?> Kampus)</span>
-                            </div>
-                            <div class="n-legend-item">
-                                <span class="n-dot dot-hub"></span>
-                                <span>Simpul Koordinasi Wilayah</span>
-                            </div>
-                            <div class="n-legend-item">
-                                <span class="n-dot dot-partner" style="background:#38BDF8;"></span>
-                                <span>Jejaring Resmi BSSN</span>
-                            </div>
-                        </div>
-
-                        <!-- Floating Tooltip on Map -->
-                        <div class="network-map-tooltip" id="networkMapTooltip" style="display: none;">
-                            <div class="n-tt-title" id="nTooltipTitle">Wilayah Jawa &amp; DIY</div>
-                            <div class="n-tt-desc" id="nTooltipDesc">24+ Kampus Terhubung • UGM, UK Maranatha, UMY, UI, ITS</div>
-                        </div>
-                    </div>
-
-                                        <!-- Right Column: Vertical Region Selector Cards (Matching Campus Directory: Semua, Jawa, Sumatera) -->
-                    <div class="network-col-selectors">
-                        <button type="button" class="region-select-card active" data-region="all" onclick="activateRegion('all')" title="Tampilkan Semua Wilayah (55 Kampus Terverifikasi)">
-                            <div class="region-card-icon"><i class="fa-solid fa-globe"></i></div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Semua Wilayah</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">55 Kampus (44 STR)</span>
-                            </div>
-                        </button>
-
-                        <button type="button" class="region-select-card" data-region="jawa" onclick="activateRegion('jawa')" title="Wilayah Jawa & DIY (40 Kampus Terdaftar, 32 STR BSSN)">
-                            <div class="region-card-icon">
-                                <svg viewBox="0 0 24 24" class="mini-island-svg"><path d="M2 13 L7 12 L13 13 L19 15 L22 16 L19 17 L14 16 L8 15 L2 14 Z" fill="currentColor"/></svg>
-                            </div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Jawa &amp; DIY</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">40 Kampus (32 STR)</span>
-                            </div>
-                        </button>
-
-                        <button type="button" class="region-select-card" data-region="sumatera" onclick="activateRegion('sumatera')" title="Wilayah Sumatera (10 Kampus Terdaftar, 9 STR BSSN)">
-                            <div class="region-card-icon">
-                                <svg viewBox="0 0 24 24" class="mini-island-svg"><path d="M5 2 L9 5 L11 10 L15 16 L18 21 L16 22 L13 18 L9 13 L6 8 L4 4 Z" fill="currentColor"/></svg>
-                            </div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Sumatera</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">10 Kampus (9 STR)</span>
-                            </div>
-                        </button>
-
-                        <button type="button" class="region-select-card" data-region="kalimantan" onclick="activateRegion('kalimantan')" title="Wilayah Kalimantan (2 Kampus Terdaftar, 1 STR BSSN)">
-                            <div class="region-card-icon"><i class="fa-solid fa-mountain" style="font-size:0.95rem;color:#0D9488;"></i></div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Kalimantan</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">2 Kampus (1 STR)</span>
-                            </div>
-                        </button>
-
-                        <button type="button" class="region-select-card" data-region="sulawesi" onclick="activateRegion('sulawesi')" title="Wilayah Sulawesi (2 Kampus Terdaftar, 1 STR BSSN)">
-                            <div class="region-card-icon"><i class="fa-solid fa-water" style="font-size:0.95rem;color:#0D9488;"></i></div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Sulawesi</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">2 Kampus (1 STR)</span>
-                            </div>
-                        </button>
-
-                        <button type="button" class="region-select-card" data-region="bali-nusra" onclick="activateRegion('bali-nusra')" title="Wilayah Bali & Nusa Tenggara (1 Kampus STR BSSN)">
-                            <div class="region-card-icon"><i class="fa-solid fa-umbrella-beach" style="font-size:0.95rem;color:#0D9488;"></i></div>
-                            <div class="region-card-info">
-                                <span class="region-card-name">Bali &amp; Nusra</span>
-                                <span class="region-card-meta" style="font-size: 0.72rem; color: #94A3B8; font-weight: 500;">1 Kampus (1 STR)</span>
-                            </div>
-                        </button></div>
-                </div>
-
-            <!-- =================================================================
-                 Why Establish a Campus CSIRT? / Mengapa Membangun CSIRT Kampus?
-                 ================================================================= -->
-            <?php get_template_part( 'inc/why-campus-csirt' ); ?>
-            </div>
-    </section>
 
     <!-- ==========================================================================
          Section 2B: Dokumen & Panduan Resmi Pembentukan CSIRT Kampus (Unduh Kit)
@@ -9620,6 +10023,62 @@ html[data-theme="light"] .acad-footer-brand-logo {
         </div>
     </div>
 
+
+    <!-- ==========================================================================
+         INTERACTIVE MODAL 4: POSTER RESMI MUNAS III ACAD CSIRT 2026 (#acadMunasPosterModal)
+         ========================================================================== -->
+    <div class="acad-modal-backdrop" id="acadMunasPosterModal" role="dialog" aria-modal="true" aria-labelledby="munasModalTitle" style="display: none;">
+        <div class="acad-modal-dialog munas-poster-modal-dialog">
+            <div class="acad-modal-header">
+                <div class="modal-header-info">
+                    <span class="modal-badge-tag"><i class="fa-solid fa-calendar-star"></i> <span data-lang-id="AGENDA NASIONAL" data-lang-en="NATIONAL AGENDA">AGENDA NASIONAL</span></span>
+                    <h3 id="munasModalTitle" class="modal-header-title" data-lang-id="Munas III ACAD CSIRT 2026 Jakarta" data-lang-en="ACAD CSIRT 3rd National Summit 2026 Jakarta">Munas III ACAD CSIRT 2026 Jakarta</h3>
+                </div>
+                <button type="button" class="acad-modal-close" onclick="__closeMunasPosterModal()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="acad-modal-body munas-poster-modal-body">
+                <div class="munas-poster-fullview-wrap">
+                    <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/poster-munas-acadcsirt-2026.jpg' ); ?>" 
+                         alt="Poster Resmi Munas III ACAD CSIRT 2026 Jakarta" 
+                         class="munas-poster-fullview-img" />
+                </div>
+                <div class="munas-poster-modal-details">
+                    <div class="munas-meta-row">
+                        <div class="munas-meta-item">
+                            <i class="fa-solid fa-calendar-day"></i>
+                            <div>
+                                <strong data-lang-id="WAKTU PELAKSANAAN" data-lang-en="EVENT DATE">Waktu Pelaksanaan</strong>
+                                <span>Senin, 30 November 2026</span>
+                            </div>
+                        </div>
+                        <div class="munas-meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <strong data-lang-id="LOKASI KEGIATAN" data-lang-en="EVENT VENUE">Lokasi Kegiatan</strong>
+                                <span>Mabes TNI Cilangkap, Jakarta</span>
+                            </div>
+                        </div>
+                        <div class="munas-meta-item">
+                            <i class="fa-solid fa-network-wired"></i>
+                            <div>
+                                <strong data-lang-id="TEMA UTAMA" data-lang-en="MAIN THEME">Tema Utama</strong>
+                                <span data-lang-id="Sinergi Pentahelix untuk Ketahanan Siber Berbasis AI" data-lang-en="Pentahelix Synergy for AI-Driven Cyber Resilience">Sinergi Pentahelix untuk Ketahanan Siber Berbasis AI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="acad-modal-footer">
+                <a href="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/poster-munas-acadcsirt-2026.jpg' ); ?>" download="Poster-Munas-III-ACAD-CSIRT-2026.jpg" class="btn-org-secondary" style="font-size:0.85rem; padding: 10px 20px;">
+                    <i class="fa-solid fa-download"></i> <span data-lang-id="Unduh Poster HD" data-lang-en="Download HD Poster">Unduh Poster HD</span>
+                </a>
+                <a href="#activities" onclick="__closeMunasPosterModal()" class="btn-org-primary" style="font-size:0.85rem; padding: 10px 22px;">
+                    <span data-lang-id="Lihat Detail Berita &amp; Agenda" data-lang-en="View News &amp; Agenda Details">Lihat Detail Berita &amp; Agenda</span> <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- ==========================================================================
          Section 8: High-Tech Cybersecurity Institutional Footer (2-Column ADIGSI Style)
          ========================================================================== -->
@@ -9632,3 +10091,28 @@ add_filter( 'enable_hfe_render_footer', '__return_false', 999 );
 add_filter( 'hfe_footer_enabled', '__return_false', 999 );
 get_footer(); 
 ?>
+
+<script>
+window.__openMunasPosterModal = function() {
+    var modal = document.getElementById('acadMunasPosterModal');
+    if (modal) {
+        modal.style.display = 'flex';
+        modal.classList.add('open', 'active');
+        document.body.style.overflow = 'hidden';
+    }
+};
+window.__closeMunasPosterModal = function() {
+    var modal = document.getElementById('acadMunasPosterModal');
+    if (modal) {
+        modal.style.display = 'none';
+        modal.classList.remove('open', 'active');
+        document.body.style.overflow = '';
+    }
+};
+document.addEventListener('click', function(e) {
+    var modal = document.getElementById('acadMunasPosterModal');
+    if (modal && e.target === modal) {
+        __closeMunasPosterModal();
+    }
+});
+</script>

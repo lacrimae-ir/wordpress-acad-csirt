@@ -45,6 +45,8 @@ files_to_sync = [
     (os.path.join('assets', 'js', 'acadcsirt-antibot.js'), os.path.join('assets', 'js', 'acadcsirt-antibot.js')),
     (os.path.join('assets', 'images', 'realistic_indonesia_map.svg'), os.path.join('assets', 'images', 'realistic_indonesia_map.svg')),
     (os.path.join('assets', 'images', 'hero_indonesia_constellation_map.svg'), os.path.join('assets', 'images', 'hero_indonesia_constellation_map.svg')),
+    (os.path.join('assets', 'images', 'poster-munas-acadcsirt-2026.jpg'), os.path.join('assets', 'images', 'poster-munas-acadcsirt-2026.jpg')),
+    (os.path.join('assets', 'images', 'acadcsirt', 'poster-munas-iii-acad-csirt-2026.jpg'), os.path.join('assets', 'images', 'acadcsirt', 'poster-munas-iii-acad-csirt-2026.jpg')),
     (os.path.join('assets', 'images', 'og-default.jpg'), os.path.join('assets', 'images', 'og-default.jpg')),
     (os.path.join('assets', 'images', 'og-acadcsirt-logo.jpg'), os.path.join('assets', 'images', 'og-acadcsirt-logo.jpg')),
     ('screenshot.png', 'screenshot.png')
