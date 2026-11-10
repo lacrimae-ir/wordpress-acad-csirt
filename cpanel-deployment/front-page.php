@@ -13,6 +13,12 @@ $theme_assets_uri = get_stylesheet_directory_uri();
 $asset_ver = '3.0.' . time();
 wp_enqueue_style( 'acadcsirt-home-css', $theme_assets_uri . '/assets/css/acadcsirt-home.css', array(), $asset_ver );
 wp_enqueue_script( 'acadcsirt-home-js', $theme_assets_uri . '/assets/js/acadcsirt-home.js', array( 'jquery', 'gsap', 'gsap-scroll-trigger' ), $asset_ver, true );
+
+// Dynamic ACAD-CSIRT Dataset Statistics (Total, STR BSSN, and Provinces Covered)
+$acad_stats = function_exists( 'acadcsirt_get_sync_stats' ) 
+    ? acadcsirt_get_sync_stats() 
+    : array( 'total' => 55, 'str' => 44, 'dev' => 11, 'provinces' => 15 );
+$provinces_count = isset( $acad_stats['provinces'] ) ? $acad_stats['provinces'] : 15;
 ?>
 
 <!-- Early Theme Detection & Telemetry Sync -->
@@ -8150,6 +8156,35 @@ html[data-theme="light"] .matrix-label {
   }
 }
 
+
+
+/* Number Counter Animated Pop Effect */
+.matrix-num {
+  display: inline-block !important;
+  font-variant-numeric: tabular-nums !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.matrix-num.counter-done {
+  animation: counterPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+@keyframes counterPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.18); color: #FF7B54; }
+  100% { transform: scale(1); }
+}
+
+html[data-theme="light"] .matrix-num.counter-done {
+  animation: counterPopLight 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+@keyframes counterPopLight {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.18); color: #B85035; }
+  100% { transform: scale(1); }
+}
+
 </style>
 
 <!-- Top Shared Island Floating Header Navigation -->
@@ -8196,26 +8231,26 @@ html[data-theme="light"] .matrix-label {
                     </div>
 
                     <!-- ACAD-CSIRT National Ecosystem & Trust Matrix (Fills vertical space harmoniously with the poster) -->
-                    <div class="hero-trust-matrix">
-                        <div class="trust-matrix-card">
+                    <div class="hero-trust-matrix" id="heroTrustMatrix">
+                        <div class="trust-matrix-card" title="Total Perguruan Tinggi Terdaftar di Konsorsium ACAD-CSIRT">
                             <div class="trust-matrix-icon"><i class="fa-solid fa-graduation-cap"></i></div>
                             <div class="trust-matrix-info">
-                                <span class="matrix-num">55</span>
+                                <span class="matrix-num counter-target" data-counter="<?php echo esc_attr( $acad_stats['total'] ); ?>" data-target="<?php echo esc_attr( $acad_stats['total'] ); ?>"><?php echo esc_html( $acad_stats['total'] ); ?></span>
                                 <span class="matrix-label" data-lang-id="Kampus Anggota" data-lang-en="Member Campuses">Kampus Anggota</span>
                             </div>
                         </div>
-                        <div class="trust-matrix-card">
+                        <div class="trust-matrix-card" title="CSIRT Kampus yang Telah Terakreditasi dan Terdaftar Resmi STR BSSN">
                             <div class="trust-matrix-icon"><i class="fa-solid fa-certificate"></i></div>
                             <div class="trust-matrix-info">
-                                <span class="matrix-num">44</span>
+                                <span class="matrix-num counter-target" data-counter="<?php echo esc_attr( $acad_stats['str'] ); ?>" data-target="<?php echo esc_attr( $acad_stats['str'] ); ?>"><?php echo esc_html( $acad_stats['str'] ); ?></span>
                                 <span class="matrix-label" data-lang-id="STR Resmi BSSN" data-lang-en="BSSN STR CSIRTs">STR Resmi BSSN</span>
                             </div>
                         </div>
-                        <div class="trust-matrix-card">
-                            <div class="trust-matrix-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                        <div class="trust-matrix-card" title="Provinsi di Seluruh Indonesia yang Telah Diliputi CSIRT Kampus (STR & Proses TTIS)">
+                            <div class="trust-matrix-icon"><i class="fa-solid fa-map-location-dot"></i></div>
                             <div class="trust-matrix-info">
-                                <span class="matrix-num">24/7</span>
-                                <span class="matrix-label" data-lang-id="Monitoring ASOC" data-lang-en="ASOC Monitoring">Monitoring ASOC</span>
+                                <span class="matrix-num counter-target" data-counter="<?php echo esc_attr( $provinces_count ); ?>" data-target="<?php echo esc_attr( $provinces_count ); ?>"><?php echo esc_html( $provinces_count ); ?></span>
+                                <span class="matrix-label" data-lang-id="Sebaran Provinsi" data-lang-en="Provinces Covered">Sebaran Provinsi</span>
                             </div>
                         </div>
                     </div>
@@ -10360,4 +10395,47 @@ document.addEventListener('click', function(e) {
         __closeMunasPosterModal();
     }
 });
+</script>
+
+<script>
+// Live Smooth Counting Animation for Hero Trust Matrix Numbers (0 -> Target)
+(function() {
+    function runHeroCounters() {
+        var counters = document.querySelectorAll('.hero-trust-matrix .matrix-num[data-counter]');
+        if (!counters || counters.length === 0) return;
+
+        counters.forEach(function(el) {
+            var target = parseInt(el.getAttribute('data-counter'), 10);
+            if (isNaN(target)) return;
+
+            var duration = 1400; // 1.4 seconds
+            var startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                var progress = Math.min((timestamp - startTime) / duration, 1);
+                // easeOutQuart: 1 - Math.pow(1 - progress, 4)
+                var ease = 1 - Math.pow(1 - progress, 4);
+                var current = Math.floor(ease * target);
+                el.textContent = current;
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    el.textContent = target;
+                    el.classList.add('counter-done');
+                }
+            }
+
+            el.textContent = '0';
+            window.requestAnimationFrame(step);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runHeroCounters);
+    } else {
+        runHeroCounters();
+    }
+})();
 </script>

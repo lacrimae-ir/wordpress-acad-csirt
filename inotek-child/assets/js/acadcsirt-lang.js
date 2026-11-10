@@ -621,8 +621,8 @@
     },
     {
       selector: '.trust-matrix-card:nth-child(3) .matrix-label',
-      id: 'Monitoring ASOC',
-      en: 'ASOC Monitoring'
+      id: 'Sebaran Provinsi',
+      en: 'Provinces Covered'
     },
     {
       selector: '.poster-badge-pill .badge-text',

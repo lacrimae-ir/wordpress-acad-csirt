@@ -979,6 +979,8 @@ function acadcsirt_get_sync_stats() {
     $dev_count = 0;
     
     $regions = array();
+    $provinces_set = array();
+
     foreach ( $campuses as $c ) {
         $reg = ! empty( $c['region'] ) ? $c['region'] : 'jawa';
         if ( ! isset( $regions[$reg] ) ) {
@@ -992,6 +994,19 @@ function acadcsirt_get_sync_stats() {
             $dev_count++;
             $regions[$reg]['dev']++;
         }
+
+        if ( ! empty( $c['province'] ) ) {
+            $parts = explode( ',', $c['province'] );
+            $prov = trim( end( $parts ) );
+            if ( ! empty( $prov ) ) {
+                $provinces_set[$prov] = true;
+            }
+        }
+    }
+
+    $provinces_count = count( $provinces_set );
+    if ( $provinces_count === 0 ) {
+        $provinces_count = 15;
     }
     
     $last_synced = get_option( 'acadcsirt_last_sheet_sync', '' );
@@ -1005,6 +1020,7 @@ function acadcsirt_get_sync_stats() {
         'total'           => $total,
         'str'             => $str_count,
         'dev'             => $dev_count,
+        'provinces'       => $provinces_count,
         'jawa_total'      => $regions['jawa']['total'] ?? 40,
         'jawa_str'        => $regions['jawa']['str'] ?? 32,
         'jawa_dev'        => $regions['jawa']['dev'] ?? 8,

@@ -337,11 +337,15 @@ document.addEventListener("DOMContentLoaded", function () {
       if (hasGsap) {
         gsap.fromTo(counter, { innerText: 0 }, {
           innerText: target,
-          duration: 1.5,
+          duration: 1.6,
           ease: "power2.out",
           snap: { innerText: 1 },
           onUpdate: function () {
             counter.innerText = Math.floor(counter.innerText);
+          },
+          onComplete: function () {
+            counter.innerText = target;
+            counter.classList.add("counter-done");
           }
         });
       } else {

@@ -10114,3 +10114,30 @@ html[data-theme="light"] .matrix-label {
     gap: 8px !important;
   }
 }
+
+/* Number Counter Animated Pop Effect */
+.matrix-num {
+  display: inline-block !important;
+  font-variant-numeric: tabular-nums !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.matrix-num.counter-done {
+  animation: counterPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+@keyframes counterPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.18); color: #FF7B54; }
+  100% { transform: scale(1); }
+}
+
+html[data-theme="light"] .matrix-num.counter-done {
+  animation: counterPopLight 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+@keyframes counterPopLight {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.18); color: #B85035; }
+  100% { transform: scale(1); }
+}
