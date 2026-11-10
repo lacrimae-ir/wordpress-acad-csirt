@@ -289,22 +289,11 @@ $csirt_documents = array(
                             <h4 class="csirt-step-heading" data-lang-id="Menyiapkan Dokumen Persyaratan Pembentukan (Peraturan BSSN No. 1/2024)" data-lang-en="Prepare Required Formation Documents (BSSN Reg No. 1/2024)">
                                 Menyiapkan Dokumen Persyaratan Pembentukan (Peraturan BSSN No. 1/2024)
                             </h4>
-                            <p class="csirt-step-desc" data-lang-id="Unduh dan lengkapi paket berkas persyaratan resmi melalui tautan unduhan di atas (atau tautan resmi BSSN: s.id/infoCSIRT). Sesuai halaman 5 Buku Panduan, terdapat 6 berkas persyaratan pendaftaran:" data-lang-en="Download and complete the official application kit above (or BSSN link: s.id/infoCSIRT). According to page 5 of the Guidebook, there are 6 required documents:">
-                                Unduh dan lengkapi paket berkas persyaratan resmi melalui tautan unduhan di atas (atau tautan resmi BSSN: <a href="https://s.id/infoCSIRT" target="_blank" rel="noopener" class="csirt-highlight-link"><strong>s.id/infoCSIRT</strong></a>). Sesuai halaman 5 Buku Panduan, terdapat <strong>6 berkas persyaratan pendaftaran</strong>:
+                            <p class="csirt-step-desc" data-lang-id="Unduh dan lengkapi paket berkas persyaratan resmi melalui tautan tombol Lihat di atas atau portal resmi BSSN di s.id/infoCSIRT (linktr.ee/CSIRT_PM)." data-lang-en="Download and complete the official application kit via the View buttons above or the official BSSN portal at s.id/infoCSIRT (linktr.ee/CSIRT_PM).">
+                                Unduh dan lengkapi paket berkas persyaratan resmi melalui tautan tombol Lihat di atas atau portal resmi BSSN di <a href="https://linktr.ee/CSIRT_PM" target="_blank" rel="noopener" class="csirt-highlight-link"><strong>linktr.ee/CSIRT_PM</strong></a> (s.id/infoCSIRT).
                             </p>
                             
-                            <!-- 6 Official Document Checkboxes from Page 5 of PDF -->
-                            <div class="csirt-step-attachment-list">
-                                <span class="csirt-att-label" data-lang-id="6 Dokumen Persyaratan Pendaftaran TTIS ke National-CSIRT (Hal. 5):" data-lang-en="6 Required Documents for TTIS Registration to National-CSIRT (Pg. 5):">6 Dokumen Persyaratan Pendaftaran TTIS ke National-CSIRT (Hal. 5):</span>
-                                <ul>
-                                    <li><i class="fa-solid fa-file-signature"></i> <span data-lang-id="1. Surat Keputusan (SK) Pembentukan TTIS" data-lang-en="1. TTIS Establishment Decree (SK)">1. Surat Keputusan (SK) Pembentukan TTIS</span></li>
-                                    <li><i class="fa-solid fa-file-lines"></i> <span data-lang-id="2. Formulir Registrasi TTIS" data-lang-en="2. TTIS Registration Form">2. Formulir Registrasi TTIS</span></li>
-                                    <li><i class="fa-solid fa-file-shield"></i> <span data-lang-id="3. Dokumen Profil & Layanan CSIRT" data-lang-en="3. CSIRT Service Profile Document">3. Dokumen Profil & Layanan CSIRT</span></li>
-                                    <li><i class="fa-solid fa-file-pdf"></i> <span data-lang-id="4. Surat Permohonan Registrasi TTIS" data-lang-en="4. TTIS Registration Application Letter">4. Surat Permohonan Registrasi TTIS</span></li>
-                                    <li><i class="fa-solid fa-file-contract"></i> <span data-lang-id="5. Surat Pernyataan Narahubung TTIS" data-lang-en="5. Liaison Statement Letter">5. Surat Pernyataan Narahubung TTIS</span></li>
-                                    <li><i class="fa-solid fa-file-invoice"></i> <span data-lang-id="6. Formulir Sumber Daya Penyelenggara TTIS" data-lang-en="6. TTIS Resource Form">6. Formulir Sumber Daya Penyelenggara TTIS</span></li>
-                                </ul>
-                            </div>
+
                         </div>
                     </div>
 
