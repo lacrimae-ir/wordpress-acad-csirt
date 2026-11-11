@@ -9038,13 +9038,6 @@ html[data-theme="light"] .stat-number.counter-done {
             <div class="section-header-block knowledge-header-center">
                 <h2 data-lang-id="Pengetahuan" data-lang-en="Knowledge">Pengetahuan</h2>
                 <p data-lang-id="Pusat pengembangan kapasitas dan kapabilitas siber perguruan tinggi Indonesia melalui platform edukasi interaktif dan komunitas riset ilmiah kolaboratif." data-lang-en="Advancing higher education cybersecurity capabilities through an interactive learning platform and a collaborative research community.">Advancing higher education cybersecurity capabilities through an interactive learning platform and a collaborative research community.</p>
-                <div class="knowledge-docs-banner-pill" style="margin-top: 18px;">
-                    <a href="#documents" class="btn-knowledge-docs-shortcut" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 22px; background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.35); border-radius: 999px; color: #f97316; font-size: 0.88rem; font-weight: 700; text-decoration: none; transition: all 0.25s ease;">
-                        <i class="fa-solid fa-file-arrow-down"></i>
-                        <span data-lang-id="Unduh Dokumen &amp; Kit Pembentukan CSIRT" data-lang-en="Download Campus CSIRT Kit &amp; Docs">Unduh Dokumen &amp; Kit Pembentukan CSIRT</span>
-                        <i class="fa-solid fa-arrow-down" style="font-size: 0.75rem;"></i>
-                    </a>
-                </div>
             </div>
 
             <div class="knowledge-hub-grid">

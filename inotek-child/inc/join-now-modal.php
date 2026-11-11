@@ -333,7 +333,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
      2B. Full-Screen "START A CSIRT" Dedicated Modal Overlay
          (Official Formation Documents & BSSN Roadmap Portal)
      ========================================================================== -->
-<div class="adigsi-fullscreen-page-overlay acadcsirt-start-csirt-modal-overlay" id="acadcsirtStartCsirtModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="startCsirtModalTitle">
+<div class="adigsi-fullscreen-page-overlay acadcsirt-start-csirt-modal-overlay" id="acadcsirtStartCsirtModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Panduan &amp; Dokumen Pembentukan CSIRT Kampus">
     
     <!-- Top Minimal Navigation Bar -->
     <div class="adigsi-fullscreen-topbar">
@@ -342,12 +342,6 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
                 <a href="#" class="adigsi-topbar-brand" onclick="closeAcadcsirtStartCsirtModal(); return false;" title="Kembali ke Beranda ACAD CSIRT">
                     <img src="<?php echo esc_url( $logo_url ); ?>" alt="ACAD CSIRT Logo" class="adigsi-topbar-logo" />
                 </a>
-            </div>
-            <div class="start-csirt-topbar-center">
-                <div class="start-csirt-topbar-pill" id="startCsirtModalTitle">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span data-lang-id="Panduan &amp; Dokumen Pembentukan CSIRT Kampus" data-lang-en="Campus CSIRT Formation &amp; Registration Kit">Panduan &amp; Dokumen Pembentukan CSIRT Kampus</span>
-                </div>
             </div>
             <div class="adigsi-topbar-right">
                 <button type="button" class="adigsi-topbar-close-btn" onclick="closeAcadcsirtStartCsirtModal();" aria-label="Tutup Panduan" title="Tutup (ESC)">
@@ -672,32 +666,6 @@ html[data-theme="light"] .acadcsirt-start-csirt-modal-overlay .adigsi-fullscreen
     border-bottom: 1px solid rgba(184, 80, 53, 0.16) !important;
 }
 
-.start-csirt-topbar-center {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-}
-
-.start-csirt-topbar-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 9px !important;
-    padding: 6px 18px !important;
-    background: rgba(184, 80, 53, 0.14) !important;
-    border: 1px solid rgba(184, 80, 53, 0.35) !important;
-    border-radius: 999px !important;
-    color: #FF7B54 !important;
-    font-size: 0.84rem !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.02em !important;
-}
-
-html[data-theme="light"] .start-csirt-topbar-pill {
-    background: rgba(184, 80, 53, 0.08) !important;
-    border-color: rgba(184, 80, 53, 0.28) !important;
-    color: #B85035 !important;
-}
-
 .acadcsirt-start-csirt-modal-overlay .adigsi-topbar-close-btn {
     background: rgba(255, 255, 255, 0.08) !important;
     border-color: rgba(255, 255, 255, 0.16) !important;
@@ -736,10 +704,6 @@ html[data-theme="light"] .acadcsirt-start-csirt-modal-overlay .adigsi-topbar-clo
 @media (max-width: 767px) {
     .start-csirt-modal-content-wrapper {
         padding: 12px 14px 60px 14px !important;
-    }
-    .start-csirt-topbar-pill {
-        padding: 5px 12px !important;
-        font-size: 0.74rem !important;
     }
 }
 
