@@ -18,13 +18,26 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 ?>
 
 <!-- ==========================================================================
-     1. Sticky Floating "JOIN NOW" Side Tab (ACAD-CSIRT Terracotta Style)
+     1. Sticky Floating Side Dock (JOIN NOW + START A CSIRT Tabs)
      ========================================================================== -->
-<div class="acadcsirt-join-floating-wrapper" id="acadcsirtJoinFloatingTab" role="button" tabindex="0" aria-label="Buka Formulir Pendaftaran Join Now" title="Join Now - Pendaftaran Anggota ACAD CSIRT">
-    <div class="acadcsirt-join-floating-tab">
-        <div class="acadcsirt-join-content-rotated">
-            <i class="fa-solid fa-user-plus acadcsirt-join-icon"></i>
-            <span class="acadcsirt-join-text">JOIN NOW</span>
+<div class="acadcsirt-side-dock-container" id="acadcsirtSideDock">
+    <!-- Tab 1: JOIN NOW (Membership Registration Modal) -->
+    <div class="acadcsirt-join-floating-wrapper" id="acadcsirtJoinFloatingTab" role="button" tabindex="0" aria-label="Buka Formulir Pendaftaran Join Now" title="Join Now - Pendaftaran Anggota ACAD CSIRT">
+        <div class="acadcsirt-join-floating-tab">
+            <div class="acadcsirt-join-content-rotated">
+                <i class="fa-solid fa-user-plus acadcsirt-join-icon"></i>
+                <span class="acadcsirt-join-text">JOIN NOW</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 2: START A CSIRT (Campus CSIRT Establishment & Roadmap) -->
+    <div class="acadcsirt-start-csirt-floating-wrapper" id="acadcsirtStartCsirtFloatingTab" role="button" tabindex="0" aria-label="Panduan & Roadmap Pembentukan CSIRT Kampus" title="Start a CSIRT - Panduan & Roadmap Pembentukan CSIRT Kampus">
+        <div class="acadcsirt-start-csirt-floating-tab">
+            <div class="acadcsirt-start-csirt-content-rotated">
+                <i class="fa-solid fa-shield-halved acadcsirt-start-csirt-icon"></i>
+                <span class="acadcsirt-start-csirt-text">START A CSIRT</span>
+            </div>
         </div>
     </div>
 </div>
@@ -315,13 +328,36 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
      3. CSS Styles (Exact ADIGSI Form Layout + ACAD CSIRT Orange Brand Palette)
      ========================================================================== -->
 <style id="adigsi-form-styles">
-/* Container Floating Right Edge - ACAD-CSIRT Terracotta Style */
-.acadcsirt-join-floating-wrapper {
+/* Container Floating Right Edge Dock - ACAD-CSIRT Terracotta Style */
+.acadcsirt-side-dock-container {
     position: fixed !important;
     right: 0 !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
     z-index: 999999 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 12px !important;
+    pointer-events: none !important;
+}
+
+html.modal-open .acadcsirt-side-dock-container,
+body.modal-open .acadcsirt-side-dock-container,
+html.reader-open .acadcsirt-side-dock-container,
+body.reader-open .acadcsirt-side-dock-container {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.acadcsirt-join-floating-wrapper,
+.acadcsirt-start-csirt-floating-wrapper {
+    position: relative !important;
+    right: 0 !important;
+    top: auto !important;
+    transform: none !important;
+    pointer-events: auto !important;
     background: rgba(184, 80, 53, 0.18) !important;
     border-radius: 16px 0 0 16px !important;
     padding: 3px 0 3px 3px !important;
@@ -333,14 +369,16 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease !important;
 }
 
-.acadcsirt-join-floating-wrapper:hover {
-    transform: translateY(-50%) translateX(-4px) !important;
+.acadcsirt-join-floating-wrapper:hover,
+.acadcsirt-start-csirt-floating-wrapper:hover {
+    transform: translateX(-4px) !important;
     background: rgba(184, 80, 53, 0.28) !important;
     box-shadow: 0 12px 32px rgba(184, 80, 53, 0.6) !important;
 }
 
-.acadcsirt-join-floating-wrapper:active {
-    transform: translateY(-50%) translateX(-2px) scale(0.98) !important;
+.acadcsirt-join-floating-wrapper:active,
+.acadcsirt-start-csirt-floating-wrapper:active {
+    transform: translateX(-2px) scale(0.98) !important;
 }
 
 .acadcsirt-join-floating-tab {
@@ -356,7 +394,21 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2) !important;
 }
 
-.acadcsirt-join-content-rotated {
+.acadcsirt-start-csirt-floating-tab {
+    background: linear-gradient(180deg, #B85035 0%, #E06341 48%, #8D321A 100%) !important;
+    border-radius: 13px 0 0 13px !important;
+    width: 36px !important;
+    height: 154px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    overflow: visible !important;
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.acadcsirt-join-content-rotated,
+.acadcsirt-start-csirt-content-rotated {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -365,7 +417,8 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     white-space: nowrap !important;
 }
 
-.acadcsirt-join-icon {
+.acadcsirt-join-icon,
+.acadcsirt-start-csirt-icon {
     color: #FFFFFF !important;
     font-size: 0.85rem !important;
     line-height: 1 !important;
@@ -383,38 +436,43 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
 }
 
-/* Permanent Vertical Side-Tab Docked to Right Edge (Always Stays as Vertical Side-Tab across all screens) */
+.acadcsirt-start-csirt-text {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    font-size: 0.74rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em !important;
+    color: #FFFFFF !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Permanent Vertical Side-Tabs Docked to Right Edge (Tablet and Mobile Adaptive) */
 @media (max-width: 991px) {
-    .acadcsirt-join-floating-wrapper {
-        position: fixed !important;
-        right: 0 !important;
-        top: 50% !important;
-        bottom: auto !important;
-        transform: translateY(-50%) !important;
-        border-radius: 16px 0 0 16px !important;
-        padding: 3px 0 3px 3px !important;
-        box-shadow: 0 8px 24px -2px rgba(184, 80, 53, 0.42) !important;
+    .acadcsirt-side-dock-container {
+        gap: 8px !important;
     }
     .acadcsirt-join-floating-tab {
-        width: 36px !important;
-        height: 132px !important;
-        border-radius: 13px 0 0 13px !important;
-        padding: 0 !important;
+        width: 32px !important;
+        height: 120px !important;
+        border-radius: 12px 0 0 12px !important;
     }
-    .acadcsirt-join-content-rotated {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 9px !important;
-        transform: rotate(-90deg) !important;
-        white-space: nowrap !important;
+    .acadcsirt-start-csirt-floating-tab {
+        width: 32px !important;
+        height: 140px !important;
+        border-radius: 12px 0 0 12px !important;
     }
-    .acadcsirt-join-icon {
-        font-size: 0.85rem !important;
+    .acadcsirt-join-icon,
+    .acadcsirt-start-csirt-icon {
+        font-size: 0.78rem !important;
     }
     .acadcsirt-join-text {
-        font-size: 0.78rem !important;
-        letter-spacing: 0.14em !important;
+        font-size: 0.72rem !important;
+        letter-spacing: 0.12em !important;
+    }
+    .acadcsirt-start-csirt-text {
+        font-size: 0.68rem !important;
+        letter-spacing: 0.10em !important;
     }
 }
 
@@ -1203,6 +1261,38 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     openAcadcsirtModal();
+                }
+            });
+        }
+
+        // 2B. Attach "START A CSIRT" Trigger (Scrolls to Roadmap/Documents on Homepage or Redirects)
+        function handleStartCsirtNavigation(e) {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            var target = document.getElementById('whyCampusCsirt') || document.getElementById('documents');
+            if (target) {
+                try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(err) {}
+                var scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+                var topPos = Math.max(0, target.getBoundingClientRect().top + scrollY - 85);
+                try { window.scrollTo({ top: topPos, behavior: 'smooth' }); } catch(err) {}
+                try { document.documentElement.scrollTo({ top: topPos, behavior: 'smooth' }); } catch(err) {}
+                try { document.body.scrollTo({ top: topPos, behavior: 'smooth' }); } catch(err) {}
+                if (window.history && window.history.pushState) {
+                    window.history.pushState(null, '', '#' + target.id);
+                } else {
+                    window.location.hash = target.id;
+                }
+            } else {
+                var siteUrl = (window.ACADCSIRT_SITE_URL || '/');
+                window.location.href = siteUrl.replace(/\/?$/, '/') + '#whyCampusCsirt';
+            }
+        }
+
+        var startCsirtBtn = document.getElementById('acadcsirtStartCsirtFloatingTab');
+        if (startCsirtBtn) {
+            startCsirtBtn.addEventListener('click', handleStartCsirtNavigation);
+            startCsirtBtn.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    handleStartCsirtNavigation(e);
                 }
             });
         }
