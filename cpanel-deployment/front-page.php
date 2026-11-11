@@ -8873,13 +8873,6 @@ html[data-theme="light"] .stat-number.counter-done {
             </div>
     </section>
 
-
-    <!-- ==========================================================================
-         Section 2B: Dokumen & Panduan Resmi Pembentukan CSIRT Kampus (Unduh Kit)
-         Wireframe Implementation: Left PICTURE | Right Stacked Download Rows
-         ========================================================================== -->
-    <?php get_template_part( 'inc/csirt-documents-section' ); ?>
-
     <!-- ==========================================================================
          Section 3: What We Do - 5 Pilar Ekosistem Komunitas Sesuai Brief (Services)
          ========================================================================== -->

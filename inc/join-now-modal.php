@@ -47,13 +47,18 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
      ========================================================================== -->
 <div class="adigsi-fullscreen-page-overlay" id="acadcsirtRegistrationModal" aria-hidden="true">
     
-    <!-- Top Minimal Navigation Bar (Clean Logo, No "Kembali ke Portal" Button) -->
+    <!-- Top Minimal Navigation Bar -->
     <div class="adigsi-fullscreen-topbar">
         <div class="adigsi-topbar-inner">
             <div class="adigsi-topbar-left">
-                <a href="#" class="adigsi-topbar-brand" onclick="event.preventDefault(); window.history.back();" title="ACAD CSIRT Portal">
+                <a href="#" class="adigsi-topbar-brand" onclick="closeAcadcsirtModal(); return false;" title="Kembali ke Beranda ACAD CSIRT">
                     <img src="<?php echo esc_url( $logo_url ); ?>" alt="ACAD CSIRT Logo" class="adigsi-topbar-logo" />
                 </a>
+            </div>
+            <div class="adigsi-topbar-right">
+                <button type="button" class="adigsi-topbar-close-btn" onclick="closeAcadcsirtModal();" aria-label="Tutup Formulir" title="Tutup (ESC)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
         </div>
     </div>
@@ -325,6 +330,45 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 </div>
 
 <!-- ==========================================================================
+     2B. Full-Screen "START A CSIRT" Dedicated Modal Overlay
+         (Official Formation Documents & BSSN Roadmap Portal)
+     ========================================================================== -->
+<div class="adigsi-fullscreen-page-overlay acadcsirt-start-csirt-modal-overlay" id="acadcsirtStartCsirtModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="startCsirtModalTitle">
+    
+    <!-- Top Minimal Navigation Bar -->
+    <div class="adigsi-fullscreen-topbar">
+        <div class="adigsi-topbar-inner">
+            <div class="adigsi-topbar-left">
+                <a href="#" class="adigsi-topbar-brand" onclick="closeAcadcsirtStartCsirtModal(); return false;" title="Kembali ke Beranda ACAD CSIRT">
+                    <img src="<?php echo esc_url( $logo_url ); ?>" alt="ACAD CSIRT Logo" class="adigsi-topbar-logo" />
+                </a>
+            </div>
+            <div class="start-csirt-topbar-center">
+                <div class="start-csirt-topbar-pill" id="startCsirtModalTitle">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span data-lang-id="Panduan &amp; Dokumen Pembentukan CSIRT Kampus" data-lang-en="Campus CSIRT Formation &amp; Registration Kit">Panduan &amp; Dokumen Pembentukan CSIRT Kampus</span>
+                </div>
+            </div>
+            <div class="adigsi-topbar-right">
+                <button type="button" class="adigsi-topbar-close-btn" onclick="closeAcadcsirtStartCsirtModal();" aria-label="Tutup Panduan" title="Tutup (ESC)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container: Dokumen & Panduan Pembentukan CSIRT Kampus + BSSN Roadmap -->
+    <div class="start-csirt-modal-content-wrapper">
+        <?php
+        $docs_file = get_stylesheet_directory() . '/inc/csirt-documents-section.php';
+        if ( file_exists( $docs_file ) ) {
+            include $docs_file;
+        }
+        ?>
+    </div>
+</div>
+
+<!-- ==========================================================================
      3. CSS Styles (Exact ADIGSI Form Layout + ACAD CSIRT Orange Brand Palette)
      ========================================================================== -->
 <style id="adigsi-form-styles">
@@ -568,7 +612,135 @@ html.is-desktop body #acadcsirtStartCsirtFloatingTab:active {
     margin: 0 auto !important;
     display: flex !important;
     align-items: center !important;
-    justify-content: flex-start !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+}
+
+.acadcsirt-start-csirt-modal-overlay .adigsi-topbar-inner {
+    max-width: 1260px !important;
+}
+
+.adigsi-topbar-close-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50% !important;
+    background: rgba(184, 80, 53, 0.1) !important;
+    border: 1px solid rgba(184, 80, 53, 0.25) !important;
+    color: #B85035 !important;
+    font-size: 1.1rem !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+
+.adigsi-topbar-close-btn:hover {
+    background: #B85035 !important;
+    color: #ffffff !important;
+    transform: rotate(90deg) scale(1.06) !important;
+    box-shadow: 0 4px 12px rgba(184, 80, 53, 0.35) !important;
+}
+
+/* START A CSIRT Modal Overrides */
+.acadcsirt-start-csirt-modal-overlay {
+    background-color: #060B13 !important;
+    background-image: 
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(184, 80, 53, 0.12) 0%, transparent 70%),
+        radial-gradient(circle at 15% 30%, rgba(30, 58, 138, 0.10) 0%, transparent 60%) !important;
+}
+
+html[data-theme="light"] .acadcsirt-start-csirt-modal-overlay,
+body.light-theme .acadcsirt-start-csirt-modal-overlay {
+    background-color: #F8FAFC !important;
+    background-image: 
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(184, 80, 53, 0.08) 0%, transparent 70%),
+        radial-gradient(circle at 85% 20%, rgba(254, 215, 170, 0.3) 0%, transparent 50%) !important;
+}
+
+.acadcsirt-start-csirt-modal-overlay .adigsi-fullscreen-topbar {
+    background: rgba(11, 19, 32, 0.94) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-theme="light"] .acadcsirt-start-csirt-modal-overlay .adigsi-fullscreen-topbar {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-bottom: 1px solid rgba(184, 80, 53, 0.16) !important;
+}
+
+.start-csirt-topbar-center {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.start-csirt-topbar-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 6px 18px !important;
+    background: rgba(184, 80, 53, 0.14) !important;
+    border: 1px solid rgba(184, 80, 53, 0.35) !important;
+    border-radius: 999px !important;
+    color: #FF7B54 !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+}
+
+html[data-theme="light"] .start-csirt-topbar-pill {
+    background: rgba(184, 80, 53, 0.08) !important;
+    border-color: rgba(184, 80, 53, 0.28) !important;
+    color: #B85035 !important;
+}
+
+.acadcsirt-start-csirt-modal-overlay .adigsi-topbar-close-btn {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: #E2E8F0 !important;
+}
+
+.acadcsirt-start-csirt-modal-overlay .adigsi-topbar-close-btn:hover {
+    background: #B85035 !important;
+    border-color: #B85035 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="light"] .acadcsirt-start-csirt-modal-overlay .adigsi-topbar-close-btn {
+    background: rgba(184, 80, 53, 0.08) !important;
+    border-color: rgba(184, 80, 53, 0.22) !important;
+    color: #B85035 !important;
+}
+
+html[data-theme="light"] .acadcsirt-start-csirt-modal-overlay .adigsi-topbar-close-btn:hover {
+    background: #B85035 !important;
+    color: #ffffff !important;
+}
+
+.start-csirt-modal-content-wrapper {
+    width: 100% !important;
+    max-width: 1260px !important;
+    margin: 0 auto !important;
+    padding: 24px 20px 80px 20px !important;
+    box-sizing: border-box !important;
+}
+
+.start-csirt-modal-content-wrapper .acad-documents-section {
+    padding: 15px 0 60px 0 !important;
+}
+
+@media (max-width: 767px) {
+    .start-csirt-modal-content-wrapper {
+        padding: 12px 14px 60px 14px !important;
+    }
+    .start-csirt-topbar-pill {
+        padding: 5px 12px !important;
+        font-size: 0.74rem !important;
+    }
 }
 
 .adigsi-topbar-brand {
@@ -1027,11 +1199,73 @@ html.is-desktop body #acadcsirtStartCsirtFloatingTab:active {
         }
     }
 
+    // =========================================================================
+    // START A CSIRT Modal Controller (Formation Documents & Roadmap)
+    // =========================================================================
+    function getStartCsirtOverlay() {
+        return document.getElementById('acadcsirtStartCsirtModal');
+    }
+
+    window.openAcadcsirtStartCsirtModal = function(pushState) {
+        if (typeof closeAcadcsirtModal === 'function') {
+            closeAcadcsirtModal(false);
+        }
+        var overlay = getStartCsirtOverlay();
+        if (!overlay) return;
+        overlay.classList.add('is-active');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        document.documentElement.classList.add('modal-open');
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+
+        if (window.lenis && typeof window.lenis.stop === 'function') {
+            try { window.lenis.stop(); } catch(err) {}
+        }
+
+        if (pushState !== false && window.location.hash !== '#start-a-csirt') {
+            try {
+                window.history.pushState({ acadcsirtStartModal: 'open' }, document.title, '#start-a-csirt');
+            } catch(e) {}
+        }
+
+        overlay.scrollTop = 0;
+    };
+
+    window.closeAcadcsirtStartCsirtModal = function(popHistory) {
+        var overlay = getStartCsirtOverlay();
+        if (!overlay) return;
+        overlay.classList.remove('is-active');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        document.documentElement.classList.remove('modal-open');
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+
+        if (window.lenis && typeof window.lenis.start === 'function') {
+            try { window.lenis.start(); } catch(err) {}
+        }
+
+        if (popHistory !== false && (window.location.hash === '#start-a-csirt' || window.location.hash === '#documents' || window.location.hash === '#panduan-csirt')) {
+            try {
+                window.history.back();
+            } catch(e) {}
+        }
+    };
+
+    // =========================================================================
+    // JOIN NOW Modal Controller (Membership Registration Form)
+    // =========================================================================
     window.openAcadcsirtModal = function(pushState) {
+        if (typeof closeAcadcsirtStartCsirtModal === 'function') {
+            closeAcadcsirtStartCsirtModal(false);
+        }
         var overlay = getOverlay();
         if (!overlay) return;
         overlay.classList.add('is-active');
         overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        document.documentElement.classList.add('modal-open');
         document.body.style.overflow = 'hidden';
         document.documentElement.style.overflow = 'hidden';
 
@@ -1065,6 +1299,8 @@ html.is-desktop body #acadcsirtStartCsirtFloatingTab:active {
         if (!overlay) return;
         overlay.classList.remove('is-active');
         overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        document.documentElement.classList.remove('modal-open');
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
 
@@ -1083,21 +1319,34 @@ html.is-desktop body #acadcsirtStartCsirtFloatingTab:active {
 
     // Native Browser Back / Forward Button (popstate listener)
     window.addEventListener('popstate', function(e) {
+        var startOverlay = getStartCsirtOverlay();
+        if (startOverlay && startOverlay.classList.contains('is-active')) {
+            closeAcadcsirtStartCsirtModal(false);
+        }
         var overlay = getOverlay();
         if (overlay && overlay.classList.contains('is-active')) {
-            // Closed via browser back button (←)
             closeAcadcsirtModal(false);
         }
     });
 
     // Hashchange fallback listener
     window.addEventListener('hashchange', function() {
+        var hash = window.location.hash;
+        var startOverlay = getStartCsirtOverlay();
         var overlay = getOverlay();
-        if (window.location.hash === '#registration-form') {
+
+        if (hash === '#start-a-csirt' || hash === '#documents' || hash === '#panduan-csirt') {
+            if (startOverlay && !startOverlay.classList.contains('is-active')) {
+                openAcadcsirtStartCsirtModal(false);
+            }
+        } else if (hash === '#registration-form') {
             if (overlay && !overlay.classList.contains('is-active')) {
                 openAcadcsirtModal(false);
             }
         } else {
+            if (startOverlay && startOverlay.classList.contains('is-active')) {
+                closeAcadcsirtStartCsirtModal(false);
+            }
             if (overlay && overlay.classList.contains('is-active')) {
                 closeAcadcsirtModal(false);
             }
@@ -1274,27 +1523,69 @@ html.is-desktop body #acadcsirtStartCsirtFloatingTab:active {
             }, { passive: false });
         }
 
-        // 2. Attach All Join Triggers (Floating Tab, Bottom CTA Button, Hash Links, Gabung CSIRT buttons)
+        var startOverlay = getStartCsirtOverlay();
+        if (startOverlay) {
+            startOverlay.addEventListener('wheel', function(e) {
+                e.stopPropagation();
+                var delta = e.deltaY;
+                if (delta) {
+                    startOverlay.scrollTop += delta;
+                }
+            }, { passive: false });
+        }
+
+        // 2. Global Click Listener for All Modals
         document.addEventListener('click', function(e) {
-            var trigger = e.target.closest('#acadcsirtJoinFloatingTab, .acadcsirt-join-floating-wrapper, .acad-join-cta-trigger, .island-btn-join, .hero-btn-join, [data-acad-join-trigger], a[href$="#registration-form"]');
-            if (!trigger) {
-                var candidate = e.target.closest('button, a, [role="button"]');
-                if (candidate) {
-                    var txt = (candidate.textContent || '').trim().toLowerCase();
-                    if (txt.includes('gabung csirt') || txt.includes('join csirt')) {
-                        trigger = candidate;
+            // A. Check START A CSIRT triggers
+            var startTrigger = e.target.closest('#acadcsirtStartCsirtFloatingTab, .acadcsirt-start-csirt-floating-wrapper, [data-acad-start-csirt-trigger], a[href="#start-a-csirt"], a[href="#documents"], a[href="#panduan-csirt"]');
+            if (!startTrigger) {
+                var candStart = e.target.closest('button, a, [role="button"]');
+                if (candStart && !candStart.closest('.adigsi-fullscreen-topbar') && !candStart.closest('.csirt-doc-action-btn') && !candStart.closest('#acadcsirtRegistrationModal')) {
+                    var sTxt = (candStart.textContent || '').trim().toLowerCase();
+                    if (sTxt === 'start a csirt' || sTxt.includes('unduh dokumen & kit') || sTxt.includes('download csirt kit')) {
+                        startTrigger = candStart;
                     }
                 }
             }
-            if (trigger) {
+            if (startTrigger) {
+                e.preventDefault();
+                openAcadcsirtStartCsirtModal();
+                return;
+            }
+
+            // B. Check JOIN NOW triggers
+            var joinTrigger = e.target.closest('#acadcsirtJoinFloatingTab, .acadcsirt-join-floating-wrapper, .acad-join-cta-trigger, .island-btn-join, .hero-btn-join, [data-acad-join-trigger], a[href$="#registration-form"]');
+            if (!joinTrigger) {
+                var candJoin = e.target.closest('button, a, [role="button"]');
+                if (candJoin && !candJoin.closest('.adigsi-fullscreen-topbar') && !candJoin.closest('#acadcsirtStartCsirtModal')) {
+                    var jTxt = (candJoin.textContent || '').trim().toLowerCase();
+                    if (jTxt.includes('gabung csirt') || jTxt.includes('join csirt') || jTxt === 'join now') {
+                        joinTrigger = candJoin;
+                    }
+                }
+            }
+            if (joinTrigger) {
                 e.preventDefault();
                 openAcadcsirtModal();
+                return;
             }
         });
 
-        var trigger = document.getElementById('acadcsirtJoinFloatingTab');
-        if (trigger) {
-            trigger.addEventListener('keydown', function(e) {
+        // Keyboard trigger for START A CSIRT floating tab
+        var startCsirtBtn = document.getElementById('acadcsirtStartCsirtFloatingTab');
+        if (startCsirtBtn) {
+            startCsirtBtn.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openAcadcsirtStartCsirtModal();
+                }
+            });
+        }
+
+        // Keyboard trigger for JOIN NOW floating tab
+        var joinTrigger = document.getElementById('acadcsirtJoinFloatingTab');
+        if (joinTrigger) {
+            joinTrigger.addEventListener('keydown', function(e) {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     openAcadcsirtModal();
@@ -1302,39 +1593,30 @@ html.is-desktop body #acadcsirtStartCsirtFloatingTab:active {
             });
         }
 
-        // 2B. Attach "START A CSIRT" Trigger (Scrolls to Roadmap/Documents on Homepage or Redirects)
-        function handleStartCsirtNavigation(e) {
-            if (e && typeof e.preventDefault === 'function') e.preventDefault();
-            var target = document.getElementById('whyCampusCsirt') || document.getElementById('documents');
-            if (target) {
-                try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(err) {}
-                var scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-                var topPos = Math.max(0, target.getBoundingClientRect().top + scrollY - 85);
-                try { window.scrollTo({ top: topPos, behavior: 'smooth' }); } catch(err) {}
-                try { document.documentElement.scrollTo({ top: topPos, behavior: 'smooth' }); } catch(err) {}
-                try { document.body.scrollTo({ top: topPos, behavior: 'smooth' }); } catch(err) {}
-                if (window.history && window.history.pushState) {
-                    window.history.pushState(null, '', '#' + target.id);
-                } else {
-                    window.location.hash = target.id;
-                }
-            } else {
-                var siteUrl = (window.ACADCSIRT_SITE_URL || '/');
-                window.location.href = siteUrl.replace(/\/?$/, '/') + '#whyCampusCsirt';
-            }
-        }
-
-        var startCsirtBtn = document.getElementById('acadcsirtStartCsirtFloatingTab');
-        if (startCsirtBtn) {
-            startCsirtBtn.addEventListener('click', handleStartCsirtNavigation);
-            startCsirtBtn.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    handleStartCsirtNavigation(e);
+        // 3. Roadmap Accordion Toggle in START A CSIRT Modal
+        var wfToggle = document.getElementById('csirtWorkflowToggle');
+        var wfBody = document.getElementById('csirtWorkflowBody');
+        if (wfToggle && wfBody) {
+            wfToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                var isExpanded = wfToggle.getAttribute('aria-expanded') === 'true';
+                wfToggle.setAttribute('aria-expanded', !isExpanded);
+                wfBody.style.display = isExpanded ? 'none' : 'block';
+                var indicator = wfToggle.querySelector('.csirt-wf-toggle-indicator');
+                if (indicator) {
+                    var icon = indicator.querySelector('i');
+                    var label = indicator.querySelector('.csirt-wf-toggle-label');
+                    if (icon) {
+                        icon.className = isExpanded ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-up';
+                    }
+                    if (label) {
+                        label.textContent = isExpanded ? 'Buka Panduan' : 'Tutup Panduan';
+                    }
                 }
             });
         }
 
-        // 3. Real-time email validation on blur & input
+        // 4. Real-time email validation on blur & input
         var emailInput = document.getElementById('csirt_contact_email');
         if (emailInput) {
             emailInput.addEventListener('blur', checkEmailField);
@@ -1346,17 +1628,23 @@ html.is-desktop body #acadcsirtStartCsirtFloatingTab:active {
             });
         }
 
-        // 4. Close on Escape Key
+        // 5. Close on Escape Key
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
-                var ov = getOverlay();
-                if (ov && ov.classList.contains('is-active')) {
+                var startOv = getStartCsirtOverlay();
+                if (startOv && startOv.classList.contains('is-active')) {
+                    closeAcadcsirtStartCsirtModal();
+                    return;
+                }
+                var joinOv = getOverlay();
+                if (joinOv && joinOv.classList.contains('is-active')) {
                     closeAcadcsirtModal();
+                    return;
                 }
             }
         });
 
-        // 5. Real-time CAPTCHA error clear on input
+        // 6. Real-time CAPTCHA error clear on input
         var captchaInputEl = document.getElementById('membershipCaptchaInput');
         if (captchaInputEl) {
             captchaInputEl.addEventListener('input', function() {
@@ -1368,12 +1656,19 @@ html.is-desktop body #acadcsirtStartCsirtFloatingTab:active {
             });
         }
 
-        // 6. Initial CAPTCHA generation
+        // 7. Initial CAPTCHA generation
         generateMembershipCaptcha();
 
-        // 7. Open immediately if URL has hash on load
-        if (window.location.hash === '#registration-form') {
-            openAcadcsirtModal(false);
+        // 8. Open immediately if URL has matching hash on load
+        var initHash = window.location.hash;
+        if (initHash === '#start-a-csirt' || initHash === '#documents' || initHash === '#panduan-csirt') {
+            setTimeout(function() {
+                openAcadcsirtStartCsirtModal(false);
+            }, 180);
+        } else if (initHash === '#registration-form') {
+            setTimeout(function() {
+                openAcadcsirtModal(false);
+            }, 180);
         }
     });
 })();
