@@ -8320,19 +8320,46 @@ html.is-samsung-browser .hero-org-title .highlight-text {
   text-shadow: 0 0 16px rgba(255, 123, 84, 0.4) !important;
 }
 
-/* ── 4. Permanent Vertical Right-Edge Side-Tab (Image 2 - Zero Deviation) ─── */
-.acadcsirt-join-floating-wrapper,
-html.is-mobile .acadcsirt-join-floating-wrapper,
-html.is-xs .acadcsirt-join-floating-wrapper,
-html.is-sm .acadcsirt-join-floating-wrapper,
-html.is-tablet .acadcsirt-join-floating-wrapper,
-html.is-desktop .acadcsirt-join-floating-wrapper {
+/* ── 4. Permanent Vertical Right-Edge Side Dock (JOIN NOW + START A CSIRT) ─── */
+.acadcsirt-side-dock-container,
+html.is-mobile .acadcsirt-side-dock-container,
+html.is-xs .acadcsirt-side-dock-container,
+html.is-sm .acadcsirt-side-dock-container,
+html.is-tablet .acadcsirt-side-dock-container,
+html.is-desktop .acadcsirt-side-dock-container {
   position: fixed !important;
   right: 0 !important;
   top: 50% !important;
   bottom: auto !important;
   left: auto !important;
   transform: translateY(-50%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 14px !important;
+  z-index: 999999 !important;
+  pointer-events: none !important;
+}
+
+.acadcsirt-join-floating-wrapper,
+.acadcsirt-start-csirt-floating-wrapper,
+html.is-mobile .acadcsirt-join-floating-wrapper,
+html.is-mobile .acadcsirt-start-csirt-floating-wrapper,
+html.is-xs .acadcsirt-join-floating-wrapper,
+html.is-xs .acadcsirt-start-csirt-floating-wrapper,
+html.is-sm .acadcsirt-join-floating-wrapper,
+html.is-sm .acadcsirt-start-csirt-floating-wrapper,
+html.is-tablet .acadcsirt-join-floating-wrapper,
+html.is-tablet .acadcsirt-start-csirt-floating-wrapper,
+html.is-desktop .acadcsirt-join-floating-wrapper,
+html.is-desktop .acadcsirt-start-csirt-floating-wrapper {
+  position: relative !important;
+  right: 0 !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  pointer-events: auto !important;
   border-radius: 16px 0 0 16px !important;
   padding: 3px 0 3px 3px !important;
   box-shadow: 0 8px 24px -2px rgba(184, 80, 53, 0.42) !important;
@@ -8352,10 +8379,27 @@ html.is-sm .acadcsirt-join-floating-tab {
   justify-content: center !important;
 }
 
+.acadcsirt-start-csirt-floating-tab,
+html.is-mobile .acadcsirt-start-csirt-floating-tab,
+html.is-xs .acadcsirt-start-csirt-floating-tab,
+html.is-sm .acadcsirt-start-csirt-floating-tab {
+  width: 36px !important;
+  height: 154px !important;
+  border-radius: 13px 0 0 13px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
 .acadcsirt-join-content-rotated,
+.acadcsirt-start-csirt-content-rotated,
 html.is-mobile .acadcsirt-join-content-rotated,
+html.is-mobile .acadcsirt-start-csirt-content-rotated,
 html.is-xs .acadcsirt-join-content-rotated,
-html.is-sm .acadcsirt-join-content-rotated {
+html.is-xs .acadcsirt-start-csirt-content-rotated,
+html.is-sm .acadcsirt-join-content-rotated,
+html.is-sm .acadcsirt-start-csirt-content-rotated {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -8365,7 +8409,8 @@ html.is-sm .acadcsirt-join-content-rotated {
 }
 
 /* ── 5. Samsung Browser Backdrop Fallback ────────────────────────────────── */
-html.is-samsung-browser .acadcsirt-join-floating-wrapper {
+html.is-samsung-browser .acadcsirt-join-floating-wrapper,
+html.is-samsung-browser .acadcsirt-start-csirt-floating-wrapper {
   background: rgba(184, 80, 53, 0.9) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;

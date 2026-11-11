@@ -20,9 +20,9 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
 <!-- ==========================================================================
      1. Sticky Floating Side Dock (JOIN NOW + START A CSIRT Tabs)
      ========================================================================== -->
-<div class="acadcsirt-side-dock-container" id="acadcsirtSideDock">
+<div class="acadcsirt-side-dock-container" id="acadcsirtSideDock" style="position:fixed!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:center!important;gap:14px!important;z-index:999999!important;pointer-events:none!important;margin:0!important;padding:0!important;">
     <!-- Tab 1: JOIN NOW (Membership Registration Modal) -->
-    <div class="acadcsirt-join-floating-wrapper" id="acadcsirtJoinFloatingTab" role="button" tabindex="0" aria-label="Buka Formulir Pendaftaran Join Now" title="Join Now - Pendaftaran Anggota ACAD CSIRT">
+    <div class="acadcsirt-join-floating-wrapper" id="acadcsirtJoinFloatingTab" role="button" tabindex="0" aria-label="Buka Formulir Pendaftaran Join Now" title="Join Now - Pendaftaran Anggota ACAD CSIRT" style="position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:0!important;transform:none!important;pointer-events:auto!important;display:block!important;margin:0!important;">
         <div class="acadcsirt-join-floating-tab">
             <div class="acadcsirt-join-content-rotated">
                 <i class="fa-solid fa-user-plus acadcsirt-join-icon"></i>
@@ -32,7 +32,7 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
     </div>
 
     <!-- Tab 2: START A CSIRT (Campus CSIRT Establishment & Roadmap) -->
-    <div class="acadcsirt-start-csirt-floating-wrapper" id="acadcsirtStartCsirtFloatingTab" role="button" tabindex="0" aria-label="Panduan & Roadmap Pembentukan CSIRT Kampus" title="Start a CSIRT - Panduan & Roadmap Pembentukan CSIRT Kampus">
+    <div class="acadcsirt-start-csirt-floating-wrapper" id="acadcsirtStartCsirtFloatingTab" role="button" tabindex="0" aria-label="Panduan & Roadmap Pembentukan CSIRT Kampus" title="Start a CSIRT - Panduan & Roadmap Pembentukan CSIRT Kampus" style="position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:0!important;transform:none!important;pointer-events:auto!important;display:block!important;margin:0!important;">
         <div class="acadcsirt-start-csirt-floating-tab">
             <div class="acadcsirt-start-csirt-content-rotated">
                 <i class="fa-solid fa-shield-halved acadcsirt-start-csirt-icon"></i>
@@ -329,33 +329,59 @@ if ( ! file_exists( get_stylesheet_directory() . '/assets/images/acadcsirt-navba
      ========================================================================== -->
 <style id="adigsi-form-styles">
 /* Container Floating Right Edge Dock - ACAD-CSIRT Terracotta Style */
+html body #acadcsirtSideDock.acadcsirt-side-dock-container,
+#acadcsirtSideDock,
 .acadcsirt-side-dock-container {
     position: fixed !important;
     right: 0 !important;
     top: 50% !important;
+    bottom: auto !important;
+    left: auto !important;
     transform: translateY(-50%) !important;
     z-index: 999999 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-end !important;
-    gap: 12px !important;
+    justify-content: center !important;
+    gap: 14px !important;
     pointer-events: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-html.modal-open .acadcsirt-side-dock-container,
-body.modal-open .acadcsirt-side-dock-container,
-html.reader-open .acadcsirt-side-dock-container,
-body.reader-open .acadcsirt-side-dock-container {
+html.modal-open #acadcsirtSideDock,
+body.modal-open #acadcsirtSideDock,
+html.reader-open #acadcsirtSideDock,
+body.reader-open #acadcsirtSideDock {
     display: none !important;
     opacity: 0 !important;
     pointer-events: none !important;
 }
 
+/* Individual Tabs - STRICTLY relative inside flex container, NEVER fixed, NEVER overlapping */
+html body #acadcsirtSideDock #acadcsirtJoinFloatingTab,
+html body #acadcsirtSideDock #acadcsirtStartCsirtFloatingTab,
+html body #acadcsirtSideDock .acadcsirt-join-floating-wrapper,
+html body #acadcsirtSideDock .acadcsirt-start-csirt-floating-wrapper,
+html.is-desktop body .acadcsirt-join-floating-wrapper,
+html.is-desktop body .acadcsirt-start-csirt-floating-wrapper,
+html.is-mobile body .acadcsirt-join-floating-wrapper,
+html.is-mobile body .acadcsirt-start-csirt-floating-wrapper,
+html.is-tablet body .acadcsirt-join-floating-wrapper,
+html.is-tablet body .acadcsirt-start-csirt-floating-wrapper,
+html.is-xs body .acadcsirt-join-floating-wrapper,
+html.is-xs body .acadcsirt-start-csirt-floating-wrapper,
+html.is-sm body .acadcsirt-join-floating-wrapper,
+html.is-sm body .acadcsirt-start-csirt-floating-wrapper,
+#acadcsirtJoinFloatingTab,
+#acadcsirtStartCsirtFloatingTab,
 .acadcsirt-join-floating-wrapper,
 .acadcsirt-start-csirt-floating-wrapper {
     position: relative !important;
     right: 0 !important;
     top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
     transform: none !important;
     pointer-events: auto !important;
     background: rgba(184, 80, 53, 0.18) !important;
@@ -366,18 +392,29 @@ body.reader-open .acadcsirt-side-dock-container {
     -webkit-backdrop-filter: blur(8px) !important;
     cursor: pointer !important;
     user-select: none !important;
+    margin: 0 !important;
+    display: block !important;
+    flex-shrink: 0 !important;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease !important;
 }
 
+#acadcsirtJoinFloatingTab:hover,
+#acadcsirtStartCsirtFloatingTab:hover,
 .acadcsirt-join-floating-wrapper:hover,
-.acadcsirt-start-csirt-floating-wrapper:hover {
+.acadcsirt-start-csirt-floating-wrapper:hover,
+html.is-desktop body #acadcsirtJoinFloatingTab:hover,
+html.is-desktop body #acadcsirtStartCsirtFloatingTab:hover {
     transform: translateX(-4px) !important;
     background: rgba(184, 80, 53, 0.28) !important;
     box-shadow: 0 12px 32px rgba(184, 80, 53, 0.6) !important;
 }
 
+#acadcsirtJoinFloatingTab:active,
+#acadcsirtStartCsirtFloatingTab:active,
 .acadcsirt-join-floating-wrapper:active,
-.acadcsirt-start-csirt-floating-wrapper:active {
+.acadcsirt-start-csirt-floating-wrapper:active,
+html.is-desktop body #acadcsirtJoinFloatingTab:active,
+html.is-desktop body #acadcsirtStartCsirtFloatingTab:active {
     transform: translateX(-2px) scale(0.98) !important;
 }
 
