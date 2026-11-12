@@ -10,6 +10,21 @@ if ( ! function_exists( 'inotek_preloader' ) ) {
     }
 }
 
+// Takedown safeguard: Completely redirect any access to Munas III 2026 upcoming event directly to home
+add_action( 'template_redirect', function() {
+    if ( is_singular( 'post' ) ) {
+        global $post;
+        if ( ( isset( $post->ID ) && (int) $post->ID === 4137 ) || ( isset( $post->post_name ) && $post->post_name === 'munas-iii-acad-csirt-2026' ) ) {
+            wp_safe_redirect( home_url( '/' ), 301 );
+            exit;
+        }
+    }
+    if ( isset( $_SERVER['REQUEST_URI'] ) && strpos( $_SERVER['REQUEST_URI'], 'munas-iii-acad-csirt-2026' ) !== false ) {
+        wp_safe_redirect( home_url( '/' ), 301 );
+        exit;
+    }
+} );
+
 // Disable parent theme header completely on ACAD-CSIRT portal (prevents legacy commercial Inotek header)
 if ( ! function_exists( 'inotek_nav_area' ) ) {
     function inotek_nav_area() {

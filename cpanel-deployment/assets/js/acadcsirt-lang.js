@@ -98,7 +98,8 @@
       { id: "Kurikulum CSIRT", en: "CSIRT Curriculum" },
       { id: "Protokol Insiden", en: "Incident Protocol" },
       { id: "Area Riset", en: "Research Areas" },
-      { id: "Agenda & Munas", en: "Events & Summits" },
+      { id: "Agenda & Munas", en: "Events" },
+      { id: "Agenda", en: "Events" },
       { id: "Semua Warta Siber", en: "All Cyber Intelligence" },
       { id: "Kolaborasi Honeynet", en: "Honeynet Collaboration" },
       { id: "Blueprint SOC Kampus", en: "Campus SOC Blueprint" },
@@ -1820,34 +1821,6 @@
         content: "<p class=\"lead-text\">A hands-on Security Operations Center (SOC) best practices workshop convened by ACAD-CSIRT attracted over 100 security professionals, academic lecturers, and university IT directors from across Indonesia.</p><p>The workshop featured live-fire labs in open-source SIEM engineering, automated ransomware response playbooks, and regulatory compliance under Indonesia's Personal Data Protection Act.</p>"
       }
     },
-        "post-4137": {
-      "image": "news-munas-acad-csirt-2026.jpg",
-      "matches": [
-        "post-4137",
-        "4137",
-        "munas-iii-acad-csirt-2026",
-        "munas-acad-csirt-2026",
-        "munas-acad-csirt-ke-3",
-        "munas iii acad csirt 2026 jakarta",
-        "munas iii acad csirt"
-      ],
-      "id": {
-        "title": "Munas III ACAD CSIRT 2026 Jakarta: Sinergi Pentahelix untuk Ketahanan Siber Berbasis AI",
-        "excerpt": "Musyawarah Nasional (MUNAS) III ACAD CSIRT 2026 diselenggarakan pada Senin, 30 November 2026 di Mabes TNI Cilangkap Jakarta, mengangkat tema Sinergi Pentahelix untuk Ketahanan Siber Berbasis AI bersama SATSIBER TNI, BSSN, APTIKOM, dan APTISI.",
-        "category": "Acara Mendatang",
-        "date": "Senin, 30 November 2026",
-        "author": "Sekretariat Panitia Munas III ACAD CSIRT 2026",
-        "content": "<p class=\"lead-text\">Musyawarah Nasional (MUNAS) III ACAD CSIRT 2026 diselenggarakan secara resmi pada <strong>Senin, 30 November 2026</strong> bertempat di <strong>Markas Besar Tentara Nasional Indonesia (Mabes TNI) Cilangkap, Jakarta</strong>. Mengusung tema strategis <em>\"Sinergi Pentahelix untuk Ketahanan Siber Berbasis Artificial Intelligence\"</em>, perhelatan akbar ini menjadi tonggak sejarah konsolidasi kedaulatan dan kesiapsiagaan siber nasional di sektor pertahanan dan pendidikan tinggi Indonesia.</p><div style=\"text-align: center; margin: 28px 0;\"><img src=\"/wp-content/uploads/acadcsirt/news-munas-acad-csirt-2026.jpg\" alt=\"Poster Resmi MUNAS III ACAD CSIRT 2026 Jakarta\" style=\"max-width: 580px; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);\" loading=\"lazy\"></div><h3>Kolaborasi Sinergi Pentahelix</h3><p>MUNAS III ACAD CSIRT 2026 menyatukan lima pilar ekosistem pertahanan dan keamanan siber Indonesia: <strong>Pemerintah (BSSN)</strong>, <strong>Pertahanan &amp; Keamanan (SATSIBER TNI)</strong>, <strong>Akademia (ACAD-CSIRT, APTIKOM, APTISI)</strong>, <strong>Industri Keamanan Siber</strong>, dan <strong>Komunitas serta Media</strong>.</p><h3>Pimpinan &amp; Tokoh Kunci Pembicara</h3><ul><li><strong>Brigadir Jenderal (Brigjen) TNI Juinta Omboh Sembiring, S.H., S.E., M.M.</strong> &mdash; Komandan SATSIBER TNI</li><li><strong>Letnan Jenderal TNI Nugroho Sulistyo Budi</strong> &mdash; Kepala BSSN</li><li><strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., M.B.A., M.Phil., M.A.</strong> &mdash; Chairman ACAD CSIRT</li><li><strong>Prof. Husni Teja Sukmana, S.T., M.Sc., Ph.D.</strong> &mdash; Ketua Umum APTIKOM</li><li><strong>Prof. Dr. Ir. H. M. Budi Djatmiko, M.Si., M.E.I.</strong> &mdash; Ketua Umum APTISI</li></ul><h3>Agenda Strategis &amp; Pokok Bahasan</h3><ul><li><strong>Integrasi AI dalam Deteksi &amp; Respon Insiden Siber:</strong> Pemanfaatan AI dan automated behavioral analytics untuk deteksi ancaman real-time.</li><li><strong>Penguatan Security Operations Center (ASOC):</strong> Standardisasi telemetri sensor siber kampus terhubung pusat komando nasional.</li><li><strong>Penyelarasan Regulasi BSSN No. 10/2020, UU PDP &amp; UU ITE (2008–2024):</strong> Akselerasi sertifikasi Surat Tanda Registrasi (STR) untuk CSIRT perguruan tinggi se-Indonesia.</li><li><strong>Pengembangan Talenta &amp; Live Cyber Drill:</strong> Simulasi penanganan krisis siber gabungan antara taruna militer dan analis siber kampus.</li></ul><div style=\"margin: 28px 0; padding: 22px; background: rgba(224, 99, 65, 0.1); border-left: 4px solid #E06341; border-radius: 8px;\"><h4 style=\"margin: 0 0 8px; color: #E06341; font-family: var(--font-heading, inherit); font-size: 1.1rem;\">Informasi Pendaftaran &amp; Delegasi</h4><p style=\"margin: 0; font-size: 0.94rem; line-height: 1.6;\">Pendaftaran delegasi perguruan tinggi dan undangan resmi dapat menghubungi Sekretariat Panitia Pelaksana MUNAS III ACAD CSIRT 2026 di <strong>info@acad-csirt.org</strong>.</p></div>"
-      },
-      "en": {
-        "title": "MUNAS III ACAD CSIRT 2026 Jakarta: Pentahelix Synergy for AI-Driven Cyber Resilience",
-        "excerpt": "The 3rd National Congress (MUNAS III) of ACAD CSIRT 2026 will be held on Monday, November 30, 2026 at TNI Headquarters Cilangkap, Jakarta, focusing on Pentahelix Synergy for AI-Driven Cyber Resilience with SATSIBER TNI, BSSN, APTIKOM, and APTISI.",
-        "category": "Upcoming Event",
-        "date": "Monday, November 30, 2026",
-        "author": "MUNAS III ACAD CSIRT 2026 Organizing Secretariat",
-        "content": "<p class=\"lead-text\">The 3rd National Congress (MUNAS III) of ACAD CSIRT 2026 will officially convene on <strong>Monday, November 30, 2026</strong> at the <strong>Indonesian National Armed Forces Headquarters (Mabes TNI) in Cilangkap, Jakarta</strong>. Under the strategic banner <em>\"Pentahelix Synergy for AI-Driven Cyber Resilience\"</em>, this landmark summit unites the defense and higher education sectors to forge sovereign, intelligence-driven cyber defense capabilities across Indonesia.</p><div style=\"text-align: center; margin: 28px 0;\"><img src=\"/wp-content/uploads/acadcsirt/news-munas-acad-csirt-2026.jpg\" alt=\"Official Poster of MUNAS III ACAD CSIRT 2026 Jakarta\" style=\"max-width: 580px; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);\" loading=\"lazy\"></div><h3>Pentahelix Collaboration Model</h3><p>MUNAS III ACAD CSIRT 2026 brings together five foundational pillars of Indonesia's national cybersecurity ecosystem: <strong>Government (BSSN)</strong>, <strong>Defense &amp; Security (SATSIBER TNI)</strong>, <strong>Academia (ACAD-CSIRT, APTIKOM, APTISI)</strong>, <strong>Industry</strong>, and <strong>Community &amp; Media</strong>.</p><h3>Keynote Dignitaries &amp; Leadership</h3><ul><li><strong>Brigadier General (Brigjen) TNI Juinta Omboh Sembiring, S.H., S.E., M.M.</strong> &mdash; Commander of SATSIBER TNI</li><li><strong>Lieutenant General TNI Nugroho Sulistyo Budi</strong> &mdash; Head of BSSN</li><li><strong>Prof. Dr. Ir. Richardus Eko Indrajit, M.Sc., M.B.A., M.Phil., M.A.</strong> &mdash; Chairman of ACAD CSIRT</li><li><strong>Prof. Husni Teja Sukmana, S.T., M.Sc., Ph.D.</strong> &mdash; President of APTIKOM</li><li><strong>Prof. Dr. Ir. H. M. Budi Djatmiko, M.Si., M.E.I.</strong> &mdash; President of APTISI</li></ul><h3>Summit Highlights &amp; Strategic Objectives</h3><ul><li><strong>AI Integration in Cyber Threat Detection:</strong> Applying machine learning and behavioral telemetry to counter advanced threats.</li><li><strong>Campus Security Operations Center (ASOC) Expansion:</strong> Standardizing university telemetry feeds to integrate with national monitoring.</li><li><strong>UU PDP, UU ITE (2008–2024) &amp; BSSN Regulatory Compliance:</strong> Accelerating formal STR certification for campus CSIRTs nationwide.</li><li><strong>Joint Cyber Defense Drills &amp; Talent Pipeline:</strong> Live response exercises bridging military analysts and academic researchers.</li></ul><div style=\"margin: 28px 0; padding: 22px; background: rgba(224, 99, 65, 0.1); border-left: 4px solid #E06341; border-radius: 8px;\"><h4 style=\"margin: 0 0 8px; color: #E06341; font-family: var(--font-heading, inherit); font-size: 1.1rem;\">Delegation &amp; Registration Details</h4><p style=\"margin: 0; font-size: 0.94rem; line-height: 1.6;\">University delegations and official attendees can secure attendance through the MUNAS III ACAD CSIRT 2026 Secretariat at <strong>info@acad-csirt.org</strong>.</p></div>"
-      }
-    },
     "post-4109": {
       "image": "news-munas-aptikom-2026.jpg",
       "matches": [
@@ -2471,7 +2444,7 @@
         else if (text === 'Kapabilitas' || text === 'Layanan' || text === 'Layanan Siber') newText = 'Services';
         else if (text === 'Tanggap Insiden' || text === 'Lapor Insiden Siber') newText = (text === 'Lapor Insiden Siber' ? 'Cyber Incident Report' : 'Incident Response');
         else if (text === 'Knowledge' || text === 'Pengetahuan' || text === 'Riset') newText = 'Knowledge';
-        else if (text === 'Agenda & Munas') newText = 'Events';
+        else if (text === 'Agenda & Munas' || text === 'Agenda') newText = 'Events';
         else if (text === 'Warta & Edukasi' || text === 'Warta Siber' || text === 'Warta' || text === 'Berita') newText = 'News';
       } else {
         if (text === 'Publications') newText = 'Publikasi';
@@ -2483,7 +2456,7 @@
         else if (text === 'Incident Response') newText = 'Tanggap Insiden';
         else if (text === 'Cyber Incident Report') newText = 'Lapor Insiden Siber';
         else if (text === 'Knowledge' || text === 'Pengetahuan' || text === 'Research') newText = 'Pengetahuan';
-        else if (text === 'Events') newText = 'Agenda & Munas';
+        else if (text === 'Events') newText = 'Agenda';
         else if (text === 'News' || text === 'Warta') newText = 'Warta';
       }
 

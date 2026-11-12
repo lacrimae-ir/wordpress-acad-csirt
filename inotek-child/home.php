@@ -95,6 +95,7 @@ $asset_ver = '3.0.' . time();
                 'post_type'      => 'post',
                 'posts_per_page' => -1,
                 'post_status'    => 'publish',
+                'post__not_in'   => array( 4137 ),
                 'orderby'        => 'date',
                 'order'          => 'DESC',
             ) );
@@ -140,12 +141,10 @@ $asset_ver = '3.0.' . time();
                         }
                         $data_tags = implode( ' ', $tag_slugs );
 
-                        $is_upcoming = ( $post_id === 4137 || strpos( $post_lower, 'munas iii' ) !== false || strpos( $post_lower, 'ke-3' ) !== false );
+                        $is_upcoming = false;
 
                         // Smart Image Mapping for authentic consortium articles
-                        if ( $post_id === 4137 || strpos( $post_lower, 'munas iii' ) !== false || strpos( $post_lower, 'ke-3' ) !== false ) {
-                            $thumb_url = acadcsirt_asset_url( 'news-munas-acad-csirt-2026.jpg' );
-                        } elseif ( $post_id === 4109 || strpos( $post_lower, 'aptikom' ) !== false ) {
+                        if ( $post_id === 4109 || strpos( $post_lower, 'aptikom' ) !== false ) {
                             $thumb_url = acadcsirt_asset_url( 'news-munas-aptikom-2026.jpg' );
                         } else {
                             $thumb_url = acadcsirt_get_post_thumbnail_url( $post_id, 'large' );
@@ -168,7 +167,6 @@ $asset_ver = '3.0.' . time();
                             4105 => 'post-17',
                             4109 => 'post-4109',
                             4133 => 'post-4133',
-                            4137 => 'post-4137',
                         );
                         $assigned_story_id = isset( $story_id_map[$post_id] ) ? $story_id_map[$post_id] : 'post-' . $post_id;
                     ?>
