@@ -587,9 +587,9 @@ html[data-theme="light"] .btn-why-csirt-ghost {
                 </p>
             </div>
             <div class="why-cta-action-btns">
-                <button type="button" class="btn-why-csirt-primary" onclick="if(typeof __openJoinModal === 'function'){__openJoinModal();}else{window.location.href='<?php echo esc_url( home_url( '/#registration-form' ) ); ?>';}">
-                    <i class="fa-solid fa-user-plus"></i>
-                    <span data-lang-id="Daftarkan CSIRT Kampus" data-lang-en="Register Campus CSIRT">Daftarkan CSIRT Kampus</span>
+                <button type="button" class="btn-why-csirt-primary" data-acad-start-csirt-trigger="true" onclick="if(typeof openAcadcsirtStartCsirtModal === 'function'){openAcadcsirtStartCsirtModal();}else{window.location.href='<?php echo esc_url( home_url( '/#start-a-csirt' ) ); ?>';}">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span data-lang-id="Bentuk CSIRT Kampus" data-lang-en="Establish a CSIRT">Bentuk CSIRT Kampus</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
                 <a href="<?php echo esc_url( home_url( '/direktori-kampus/' ) ); ?>" class="btn-why-csirt-secondary">
