@@ -9232,38 +9232,6 @@ html[data-theme="light"] .stat-number.counter-done {
                     </div>
                 </div>
 
-                <!-- Upcoming Event Announcement Banner: Munas III ACAD CSIRT 2026 Jakarta (Image 2) -->
-                <div class="event-announcement-wrapper">
-                    <a href="<?php echo esc_url( home_url( '/munas-iii-acad-csirt-2026/' ) ); ?>" class="event-announcement-card" data-story-id="post-4137" aria-label="Pengumuman Acara Mendatang: Munas III ACAD CSIRT 2026 Jakarta">
-                        <div class="announcement-date-badge">
-                            <span class="date-badge-day">30</span>
-                            <span class="date-badge-month">NOV</span>
-                        </div>
-                        <div class="announcement-poster-preview" onclick="event.preventDefault(); event.stopPropagation(); __openMunasPosterModal();" title="Perbesar Flyer / Poster Resmi Munas III">
-                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/poster-munas-acadcsirt-2026.jpg' ); ?>" alt="Flyer Poster Resmi Munas III ACAD CSIRT 2026" class="announcement-poster-thumb-img" loading="lazy" />
-                            <span class="announcement-poster-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> <span data-lang-id="Flyer" data-lang-en="Flyer">Flyer</span></span>
-                        </div>
-                        <div class="announcement-content">
-                            <span class="announcement-kicker">
-                                <i class="fa-solid fa-calendar-check"></i> <span data-lang-id="Acara Mendatang" data-lang-en="Upcoming Event">Acara Mendatang</span>
-                            </span>
-                            <h4 class="announcement-title" data-lang-id="Munas III ACAD CSIRT 2026 Jakarta: Sinergi Pentahelix untuk Ketahanan Siber Berbasis AI" data-lang-en="MUNAS III ACAD CSIRT 2026 Jakarta: Pentahelix Synergy for AI-Driven Cyber Resilience">Munas III ACAD CSIRT 2026 Jakarta: Sinergi Pentahelix untuk Ketahanan Siber Berbasis AI</h4>
-                            <div class="announcement-meta-date">
-                                <i class="fa-regular fa-calendar"></i> <span data-lang-id="Senin, 30 November 2026" data-lang-en="Monday, November 30, 2026">Senin, 30 November 2026</span> &bull; <i class="fa-solid fa-location-dot"></i> <span data-lang-id="Mabes TNI Cilangkap, Jakarta" data-lang-en="TNI Headquarters Cilangkap, Jakarta">Mabes TNI Cilangkap, Jakarta</span>
-                            </div>
-                        </div>
-                        <div class="announcement-action">
-                            <button type="button" class="announcement-flyer-btn" onclick="event.preventDefault(); event.stopPropagation(); __openMunasPosterModal();" title="Lihat Flyer / Poster Resmi Munas III">
-                                <i class="fa-solid fa-file-image"></i>
-                                <span data-lang-id="Lihat Poster" data-lang-en="View Poster">Lihat Poster</span>
-                            </button>
-                            <span class="announcement-cta-btn">
-                                <span data-lang-id="Lihat Detail" data-lang-en="View Details">Lihat Detail</span> <i class="fa-solid fa-arrow-right"></i>
-                            </span>
-                        </div>
-                    </a>
-                </div>
-
                 <!-- Category Filter Pills (Full filtering available on /blog/ archive) -->
                 <div class="blog-filter-pills" id="blogFilterPills" style="display: none;">
                     <button type="button" class="blog-filter-pill active" data-filter="all">Semua (14)</button>
