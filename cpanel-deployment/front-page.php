@@ -5333,9 +5333,92 @@ body.dark-mode .acad-team-photo-wrap {
     font-size: 0.85rem;
 }
 
+/* Announcement Poster Preview Thumbnail */
+.announcement-poster-preview {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: 1px solid rgba(224, 99, 65, 0.4);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    background: #060911;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.announcement-poster-preview:hover {
+    transform: scale(1.08);
+    border-color: #E06341;
+}
+
+.announcement-poster-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.announcement-poster-zoom-pill {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    right: 2px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #FFA385;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 2px 0;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    line-height: 1;
+}
+
 /* Action CTA (Right) */
 .announcement-action {
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.announcement-flyer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(224, 99, 65, 0.15);
+    border: 1px solid rgba(224, 99, 65, 0.4);
+    color: #FFA385;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+}
+
+.announcement-flyer-btn:hover {
+    background: #E06341;
+    color: #FFFFFF !important;
+    border-color: #E06341;
+}
+
+html[data-theme="light"] .announcement-flyer-btn {
+    background: rgba(184, 80, 53, 0.08);
+    border-color: rgba(184, 80, 53, 0.35);
+    color: #B85035;
+}
+
+html[data-theme="light"] .announcement-flyer-btn:hover {
+    background: #B85035;
+    color: #FFFFFF !important;
 }
 
 .announcement-cta-btn {
@@ -8205,8 +8288,8 @@ html[data-theme="light"] .stat-number.counter-done {
         <section class="acad-home-hero" id="hero">
         <div class="container hero-container-wide">
             <div class="row align-items-center g-4 g-xl-5">
-                <!-- Left Column: Official Institutional Identity & Mission (Adigsi.id layout tailored in ACAD-CSIRT style) -->
-                <div class="col-lg-6 col-xl-6 hero-text-col">
+                <!-- Left Column: Official Institutional Identity & Mission -->
+                <div class="col-lg-5 col-xl-5 hero-text-col">
                     <div class="hero-adigsi-kicker">
                         <span class="kicker-accent-bar"></span>
                         <span class="kicker-text" data-lang-id="SELAMAT DATANG DI ACAD-CSIRT" data-lang-en="WELCOME TO ACAD-CSIRT">WELCOME TO ACAD-CSIRT</span>
@@ -8233,7 +8316,7 @@ html[data-theme="light"] .stat-number.counter-done {
                         </a>
                     </div>
 
-                    <!-- ACAD-CSIRT National Ecosystem & Trust Matrix (Fills vertical space harmoniously with the poster) -->
+                    <!-- ACAD-CSIRT National Ecosystem & Trust Matrix (Fills vertical space harmoniously with the map) -->
                     <div class="hero-trust-matrix" id="heroTrustMatrix">
                         <div class="trust-matrix-card" title="Total Perguruan Tinggi Terdaftar di Konsorsium ACAD-CSIRT">
                             <div class="trust-matrix-icon"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -8259,42 +8342,18 @@ html[data-theme="light"] .stat-number.counter-done {
                     </div>
                 </div>
 
-                <!-- Right Column: Official Munas III Poster Card (Adigsi.id poster position) -->
-                <div class="col-lg-6 col-xl-6 hero-poster-col">
-                    <div class="hero-poster-card" id="heroPosterCard">
-                        <div class="hero-poster-topbar">
-                            <div class="poster-badge-pill">
-                                <span class="badge-radar-dot"></span>
-                                <span class="badge-text" data-lang-id="AGENDA NASIONAL • MUNAS III 2026" data-lang-en="NATIONAL SUMMIT • MUNAS III 2026">AGENDA NASIONAL • MUNAS III 2026</span>
-                            </div>
-                            <div class="poster-date-pill">
-                                <i class="fa-regular fa-calendar-days"></i>
-                                <span>30 Nov 2026</span>
-                            </div>
-                        </div>
-
-                        <div class="hero-poster-image-frame" onclick="__openMunasPosterModal()" title="Klik untuk memperbesar poster Munas III">
-                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/poster-munas-acadcsirt-2026.jpg' ); ?>" 
-                                 alt="Poster Resmi Munas III ACAD CSIRT 2026 - Mabes TNI Cilangkap Jakarta" 
-                                 class="hero-poster-img" 
-                                 loading="eager" />
-                            <div class="hero-poster-overlay">
-                                <span class="poster-zoom-btn">
-                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
-                                    <span data-lang-id="Perbesar Poster" data-lang-en="Zoom Poster">Perbesar Poster</span>
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="hero-poster-bottom-meta">
-                            <div class="poster-venue-info">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <span data-lang-id="Mabes TNI Cilangkap, Jakarta" data-lang-en="TNI HQ Cilangkap, Jakarta">Mabes TNI Cilangkap, Jakarta</span>
-                            </div>
-                            <a href="#activities" class="poster-detail-link">
-                                <span data-lang-id="Lihat Agenda" data-lang-en="View Agenda">Lihat Agenda</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
+                <!-- Right Column: Interactive Indonesia Constellation Map (Original Map Restored) -->
+                <div class="col-lg-7 col-xl-7 hero-map-col">
+                    <div class="hero-cyber-map-wrapper" id="heroMapWrapper">
+                        <div class="hero-map-viewport">
+                            <?php 
+                            $hero_svg_path = get_stylesheet_directory() . '/assets/images/hero_indonesia_constellation_map.svg';
+                            if ( file_exists( $hero_svg_path ) ) {
+                                include( $hero_svg_path );
+                            } else {
+                                echo '<img src="' . esc_url( get_stylesheet_directory_uri() . '/assets/images/hero_indonesia_constellation_map.svg' ) . '" alt="Peta Konstelasi Siber ACAD CSIRT Indonesia" class="hero-cyber-indonesia-svg" />';
+                            }
+                            ?>
                         </div>
                     </div>
                 </div>
@@ -9180,6 +9239,10 @@ html[data-theme="light"] .stat-number.counter-done {
                             <span class="date-badge-day">30</span>
                             <span class="date-badge-month">NOV</span>
                         </div>
+                        <div class="announcement-poster-preview" onclick="event.preventDefault(); event.stopPropagation(); __openMunasPosterModal();" title="Perbesar Flyer / Poster Resmi Munas III">
+                            <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/poster-munas-acadcsirt-2026.jpg' ); ?>" alt="Flyer Poster Resmi Munas III ACAD CSIRT 2026" class="announcement-poster-thumb-img" loading="lazy" />
+                            <span class="announcement-poster-zoom-pill"><i class="fa-solid fa-magnifying-glass-plus"></i> <span data-lang-id="Flyer" data-lang-en="Flyer">Flyer</span></span>
+                        </div>
                         <div class="announcement-content">
                             <span class="announcement-kicker">
                                 <i class="fa-solid fa-calendar-check"></i> <span data-lang-id="Acara Mendatang" data-lang-en="Upcoming Event">Acara Mendatang</span>
@@ -9190,6 +9253,10 @@ html[data-theme="light"] .stat-number.counter-done {
                             </div>
                         </div>
                         <div class="announcement-action">
+                            <button type="button" class="announcement-flyer-btn" onclick="event.preventDefault(); event.stopPropagation(); __openMunasPosterModal();" title="Lihat Flyer / Poster Resmi Munas III">
+                                <i class="fa-solid fa-file-image"></i>
+                                <span data-lang-id="Lihat Poster" data-lang-en="View Poster">Lihat Poster</span>
+                            </button>
                             <span class="announcement-cta-btn">
                                 <span data-lang-id="Lihat Detail" data-lang-en="View Details">Lihat Detail</span> <i class="fa-solid fa-arrow-right"></i>
                             </span>
